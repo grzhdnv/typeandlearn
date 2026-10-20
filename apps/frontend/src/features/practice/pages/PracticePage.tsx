@@ -35,9 +35,9 @@ const PracticePage: Component = () => {
     if (story && story.id !== lastStoryId) {
       lastStoryId = story.id;
       const completed = new Set(story.completed_sentence_indices ?? []);
-      const firstIncomplete = Array.from({ length: story.total_sentences }, (_, i) => i)
-        .find(i => !completed.has(i));
-      setOriginalIndex(firstIncomplete ?? Math.max(0, story.total_sentences - 1));
+      const firstIncomplete = Array.from({ length: story.total_sentences }, (_, index) => index)
+        .find(index => !completed.has(index));
+      setOriginalIndex(firstIncomplete ?? 0);
       setGeneratedIndex(0);
       setCompletedMetrics(null);
       setLiveMetrics(null);
@@ -132,7 +132,6 @@ const PracticePage: Component = () => {
   };
 
   const handleSentenceComplete = (metrics: TypingMetrics) => {
-    setCompletedMetrics(metrics);
     setSrAnnouncement(
       `Drill completed. Speed: ${metrics.netWpm} words per minute. Accuracy: ${metrics.accuracy} percent.`
     );
@@ -155,9 +154,19 @@ const PracticePage: Component = () => {
         mistake_count: metrics.mistakeCount,
       }).catch(console.error);
     }
+    if (nextDisabled()) {
+      setCompletedMetrics(metrics);
+    } else {
+      setSrAnnouncement("Sentence complete. Press Enter to continue.");
+    }
   };
 
-  const advanceAfterResults = () => {
+  const navigateSentence = (direction: "previous" | "next") => {
+    if (direction === "previous" && !previousDisabled()) goToPreviousSentence();
+    if (direction === "next" && !nextDisabled()) goToNextSentence();
+  };
+
+  const continuePractice = () => {
     if (nextDisabled()) {
       navigate("/");
       return;
@@ -245,7 +254,7 @@ const PracticePage: Component = () => {
         if (e.key === "Enter" && e.target instanceof HTMLButtonElement) return;
         if (e.key === "Enter") {
           e.preventDefault();
-          advanceAfterResults();
+          continuePractice();
           return;
         } else if (e.key === "Escape") {
           e.preventDefault();
@@ -255,15 +264,15 @@ const PracticePage: Component = () => {
       }
 
       const target = e.target;
-      if (e.defaultPrevented || e.isComposing ||
+      if (e.defaultPrevented || e.isComposing || e.repeat ||
           (target instanceof HTMLElement && target.closest("input, textarea, select, button, a, [contenteditable=true]"))) return;
 
       if (e.key === "[") {
         e.preventDefault();
-        if (!previousDisabled()) goToPreviousSentence();
+        navigateSentence("previous");
       } else if (e.key === "]") {
         e.preventDefault();
-        if (!nextDisabled()) goToNextSentence();
+        navigateSentence("next");
       }
     };
     
@@ -425,6 +434,9 @@ const PracticePage: Component = () => {
               targetText={generatedSentences()[generatedIndex()].text}
               hints={generatedSentences()[generatedIndex()].hints}
               fullTranslation={generatedSentences()[generatedIndex()].translation}
+              onContinue={continuePractice}
+              continueLabel={nextDisabled() ? "Enter to finish" : "Enter to continue"}
+              onNavigate={navigateSentence}
               onComplete={handleSentenceComplete}
               onMetricsUpdate={setLiveMetrics}
             />
@@ -435,6 +447,9 @@ const PracticePage: Component = () => {
               targetText={originalSentences()[originalIndex()].text}
               hints={originalSentences()[originalIndex()].hints}
               fullTranslation={originalSentences()[originalIndex()].translation}
+              onContinue={continuePractice}
+              continueLabel={nextDisabled() ? "Enter to finish" : "Enter to continue"}
+              onNavigate={navigateSentence}
               onComplete={handleSentenceComplete}
               onMetricsUpdate={setLiveMetrics}
             />
@@ -503,6 +518,7 @@ const PracticePage: Component = () => {
         {/* Controls Footer */}
         <div class="mt-8 pt-8 border-t border-outline-variant grid grid-cols-2 gap-4 md:flex md:justify-between md:items-center">
           <button 
+            title="Previous sentence ([)"
             disabled={previousDisabled()}
             onClick={handleControlClick(goToPreviousSentence)}
             class="flex items-center justify-center gap-2 px-3 md:px-8 py-3 bg-white border border-outline-variant text-on-surface hover:border-primary transition-all active:scale-95 disabled:opacity-50 disabled:pointer-events-none"
@@ -528,6 +544,7 @@ const PracticePage: Component = () => {
           </div>
 
           <button 
+            title="Next sentence (])"
             disabled={nextDisabled()}
             onClick={handleControlClick(goToNextSentence)}
             class="flex items-center justify-center gap-2 px-3 md:px-10 py-3 bg-primary text-on-primary hover:bg-on-primary-fixed-variant transition-all active:scale-95 disabled:opacity-50 disabled:pointer-events-none"
@@ -584,7 +601,7 @@ const PracticePage: Component = () => {
                   Review (Esc)
                 </button>
                 <button
-                  onClick={advanceAfterResults}
+                  onClick={continuePractice}
                   class="flex-1 py-3 bg-primary text-on-primary font-mono-label text-mono-label hover:bg-primary/90 transition-colors uppercase tracking-wider font-bold"
                   id="btn-results-next"
                 >
