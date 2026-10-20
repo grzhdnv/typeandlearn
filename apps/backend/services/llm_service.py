@@ -16,18 +16,22 @@ import httpx
 from groq import AsyncGroq, APIConnectionError as GroqConnectionError
 from openai import AsyncOpenAI, APIConnectionError as OpenAIConnectionError
 from pydantic import BaseModel
-from pydantic_ai import Agent, NativeOutput
-from pydantic_ai.exceptions import ModelHTTPError
+from pydantic_ai import Agent, ModelRetry, NativeOutput, PromptedOutput
+from pydantic_ai.exceptions import ModelHTTPError, UnexpectedModelBehavior
 from pydantic_ai.models import Model
 from pydantic_ai.models.groq import GroqModel
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.profiles.openai import OpenAIJsonSchemaTransformer, OpenAIModelProfile
 from pydantic_ai.providers.deepseek import DeepSeekProvider
 from pydantic_ai.providers.groq import GroqProvider
+from pydantic_ai.providers.openrouter import OpenRouterProvider
+
+from services.openrouter_policy import FREE_ROUTING, reasoning_settings, uses_native_output, uses_prompted_output, validate_free_model
 
 from core.settings import Settings
 from schemas.texts import FilteredWordsResponse, GeneratedMetadata, PracticeSentencesResponse, SentenceTranslation
 from services.provider_governor import ProviderBudgetExceeded, ProviderGovernor, QuotaUnavailable
+from services.hint_validation import normalize_hints
 
 logger = logging.getLogger("typeandlearn.llm")
 _owner: ContextVar[str] = ContextVar("provider_owner", default="owner_local_default")
@@ -40,6 +44,8 @@ def should_fallback(error: Exception) -> bool:
     cause: BaseException | None = error
     while cause is not None and id(cause) not in seen:
         seen.add(id(cause))
+        if isinstance(cause, UnexpectedModelBehavior):
+            return True  # Bounded output repair has already been exhausted.
         if isinstance(cause, ModelHTTPError):
             return cause.status_code in (408, 429, 500, 502, 503, 504)
         if isinstance(cause, (httpx.TransportError, GroqConnectionError, OpenAIConnectionError)):
@@ -58,17 +64,33 @@ class _GovernedTransport(httpx.AsyncBaseTransport):
     async def handle_async_request(self, request: httpx.Request) -> httpx.Response:
         body_bytes = await request.aread()
         body = json.loads(body_bytes)
-        hosts = {"api.groq.com": "groq", "api.deepseek.com": "deepseek"}
+        hosts = {"api.groq.com": "groq", "api.deepseek.com": "deepseek", "openrouter.ai": "openrouter"}
         provider = hosts[request.url.host]
         model = str(body["model"])
         if len(body_bytes) > self.settings.llm_max_request_bytes:
             return httpx.Response(400, request=request, json={"error": {"message": "LLM request exceeds the configured input size limit"}})
+        if provider == "openrouter":
+            # Public catalog preflight contains no key or learning content. Fail closed.
+            catalog_request = httpx.Request("GET", "https://openrouter.ai/api/v1/models")
+            catalog_response = await self.transport.handle_async_request(catalog_request)
+            try:
+                await catalog_response.aread()
+                if catalog_response.status_code != 200:
+                    raise ValueError(f"catalog HTTP {catalog_response.status_code}")
+                validate_free_model(model, catalog_response.json(), native=body.get("response_format", {}).get("type") == "json_schema",
+                                    prompted=body.get("response_format", {}).get("type") == "json_object")
+            except (ValueError, httpx.HTTPError) as error:
+                return httpx.Response(400, request=request, json={"error": {"message": f"OpenRouter free preflight failed: {error}"}})
+            finally:
+                await catalog_response.aclose()
+            if body.get("provider") != FREE_ROUTING or body.get("reasoning") != reasoning_settings(model) or any(key in body for key in ("models", "plugins", "route")):
+                return httpx.Response(400, request=request, json={"error": {"message": "OpenRouter requires free-only routing"}})
         max_output = int(body.get("max_completion_tokens") or body.get("max_tokens") or self.settings.llm_max_output_tokens)
         input_bound = len(body_bytes) + 512 + 64 * len(body.get("messages", []))
         estimate = math.ceil(len(body_bytes) / 3) + 128
         call_id = None
         if self.governor:
-            deadline = time.monotonic() + (self.settings.groq_max_wait_seconds if provider == "groq" else 0)
+            deadline = time.monotonic() + (self.settings.groq_max_wait_seconds if provider == "groq" else self.settings.openrouter_max_wait_seconds if provider == "openrouter" else 0)
             while True:
                 try:
                     call_id = await asyncio.to_thread(self.governor.reserve, provider, model, _owner.get(), _task.get(), input_bound, estimate, max_output)
@@ -106,6 +128,12 @@ def _create_model(model_spec: str, client: httpx.AsyncClient, max_tokens: int = 
         profile = (DeepSeekProvider.model_profile(model_name) or OpenAIModelProfile()).update(OpenAIModelProfile(openai_supports_tool_choice_required=False))
         return OpenAIChatModel(model_name, provider=provider, profile=profile,
                                settings={"max_tokens": max_tokens, "extra_body": {"thinking": {"type": "disabled"}}})
+    if provider_name == "openrouter":
+        sdk = AsyncOpenAI(api_key=os.getenv("OPENROUTER_API_KEY"), base_url="https://openrouter.ai/api/v1", http_client=client, max_retries=0)
+        profile = OpenAIModelProfile(supports_json_schema_output=uses_native_output(model_name), supports_json_object_output=uses_prompted_output(model_name),
+                                     json_schema_transformer=OpenAIJsonSchemaTransformer)
+        return OpenAIChatModel(model_name, provider=OpenRouterProvider(openai_client=sdk), profile=profile,
+                               settings={"max_tokens": max_tokens, "extra_body": {"provider": FREE_ROUTING, "reasoning": reasoning_settings(model_name)}})
     if provider_name == "groq":
         sdk = AsyncGroq(api_key=os.getenv("GROQ_API_KEY"), http_client=client, max_retries=0)
         # The pinned SDK predates Groq native schemas for Qwen 3.8.
@@ -119,9 +147,11 @@ def _create_model(model_spec: str, client: httpx.AsyncClient, max_tokens: int = 
 
 def _can_create_model(model_spec: str) -> bool:
     provider, _, model = model_spec.partition(":")
-    if not model or provider not in ("groq", "deepseek"):
-        raise ValueError("LLM models must use a groq: or deepseek: prefix")
-    return bool(os.getenv("GROQ_API_KEY" if provider == "groq" else "DEEPSEEK_API_KEY"))
+    if not model or provider not in ("groq", "deepseek", "openrouter"):
+        raise ValueError("LLM models must use a groq:, deepseek:, or openrouter: prefix")
+    if provider == "openrouter" and (not model.endswith(":free") or "/" not in model):
+        raise ValueError("OpenRouter requires an explicit :free model ID")
+    return bool(os.getenv({"groq": "GROQ_API_KEY", "deepseek": "DEEPSEEK_API_KEY", "openrouter": "OPENROUTER_API_KEY"}[provider]))
 
 
 class LlmNotConfiguredError(RuntimeError):
@@ -190,7 +220,7 @@ class LlmService:
             self._loop.close()
             self._loop, self._thread = None, None
 
-    async def _execute(self, task: str, prompt: str, output_type: type[T], owner_id: str) -> tuple[T, Any, str]:
+    async def _execute(self, task: str, prompt: str, output_type: type[T], owner_id: str, source_text: str | None = None) -> tuple[T, Any, str]:
         if not self.is_configured:
             raise LlmNotConfiguredError("LLM provider credentials are not configured.")
         owner_token, task_token = _owner.set(owner_id), _task.set(task)
@@ -198,10 +228,32 @@ class LlmService:
         specs = [spec for spec in dict.fromkeys([primary, *self._fallbacks]) if spec in self._models]
         try:
             for index, spec in enumerate(specs):
-                output = NativeOutput(output_type, strict=True) if spec.startswith("groq:") and self._models[spec].profile.supports_json_schema_output else output_type
+                output = NativeOutput(output_type, strict=True) if spec.startswith(("groq:", "openrouter:")) and self._models[spec].profile.supports_json_schema_output else output_type
+                if spec.startswith("openrouter:") and uses_prompted_output(spec.split(":", 1)[1]):
+                    output = PromptedOutput(output_type)
                 agent = Agent(self._models[spec], output_type=output, system_prompt=self._prompts[task], retries=1)
+                @agent.output_validator
+                def validate_result(result: T) -> T:
+                    try:
+                        if isinstance(result, SentenceTranslation):
+                            if not result.translation.strip():
+                                raise ValueError("The English translation must not be empty")
+                            result.translation_hints = normalize_hints(source_text or "", result.translation_hints)
+                        elif isinstance(result, PracticeSentencesResponse):
+                            if len(result.sentences) != 5:
+                                raise ValueError("Generate exactly five practice sentences")
+                            for index, sentence in enumerate(result.sentences, start=1):
+                                if not sentence.sentence.strip() or not sentence.translation.strip():
+                                    raise ValueError("Each exercise needs a source sentence and English translation")
+                                try:
+                                    sentence.translation_hints = normalize_hints(sentence.sentence, sentence.translation_hints)
+                                except ValueError as error:
+                                    raise ValueError(f"Exercise {index}: {error}") from error
+                    except ValueError as error:
+                        raise ModelRetry(str(error)) from error
+                    return result
                 try:
-                    result = await agent.run(prompt)
+                    result = await agent.run(prompt, model_settings={"max_tokens": self._settings.llm_practice_max_output_tokens} if task == "practice" else None)
                     return cast(T, result.output), result.usage(), spec
                 except Exception as error:
                     if index == len(specs) - 1 or not should_fallback(error):
@@ -215,7 +267,7 @@ class LlmService:
     async def translate_sentence_with_usage_async(self, title: str, context: str, target_sentence: str,
                                                   owner_id: str = "owner_local_default", source_language: str = "German") -> tuple[SentenceTranslation, Any]:
         result, usage, spec = await asyncio.wrap_future(self._submit(self._execute("translation",
-            f"LANGUAGE: {source_language}\nTITLE: {title}\nCONTEXT: {context}\nTARGET_SENTENCE: {target_sentence}", SentenceTranslation, owner_id)))
+            f"LANGUAGE: {source_language}\nTITLE: {title}\nCONTEXT: {context}\nTARGET_SENTENCE: {target_sentence}", SentenceTranslation, owner_id, target_sentence)))
         setattr(result, "provider", spec.split(":", 1)[0])
         setattr(result, "model", spec.split(":", 1)[1])
         return result, usage
