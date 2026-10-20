@@ -9,9 +9,9 @@ translations, and practice-sentence generation.
 
 Active local v2 prototype. Local repairs verified on 19 October 2026: text intake,
 metadata editing, original and generated practice navigation, reset, saved progress,
-results, and history. The current checks cover 81 backend tests, 27 frontend unit
-tests, and 21 Chromium browser regressions. A bounded live check also verified metadata
-and two translations through the configured providers.
+results, and history. The current checks cover 102 backend tests, 31 frontend unit
+tests, and 27 Chromium browser regressions. A live synthetic comparison verified
+five languages, metadata, generated exercises, and real DeepSeek fallback.
 
 Core library and original-text practice work without provider credentials when a
 supported language is selected during intake. Automatic metadata, translations,
@@ -25,8 +25,18 @@ builds and smoke-tests containers without deploying a hosted service. Private-be
 security, cross-browser/accessibility, recovery, and deployment acceptance remain
 unfinished. See [the roadmap](docs/roadmap.md).
 
-Next: reconcile API/worker job dispatch, expand realistic multilingual browser
-coverage, and verify staging and recovery before considering private beta.
+The OpenRouter free-only comparison completed on 20 October: Ultra 550B and Dots
+280B completed all seven final tasks with reasoning disabled; Super 120B returned
+upstream 404s. A MiniMax M3.1 Flash follow-up passed 7/7 using prompted JSON output
+and mandatory low-effort reasoning. MiniMax is the leading free challenger in this
+small sample, with Ultra as an alternative. A subsequent five-language technical
+acceptance pass saved ten translations and 25 drills with no missing UI hints;
+see [acceptance and content-use scope](docs/minimax-acceptance-2026-10-20.md). MiniMax
+was activated in the local profile with user approval: Groq → MiniMax → capped
+DeepSeek. CEFR estimates/exercise style still need review. Repository defaults
+remain Groq/DeepSeek. See the
+[evaluation report](docs/openrouter-evaluation-2026-10-20.md). Next, unify API/worker job dispatch, expand realistic
+multilingual browser coverage, and verify staging and recovery before private beta.
 
 ## Repository layout
 
