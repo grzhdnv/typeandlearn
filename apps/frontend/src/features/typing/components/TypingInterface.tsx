@@ -24,6 +24,9 @@ interface TypingInterfaceProps {
   disabled?: boolean;
   hints?: { words: string[]; hint: string }[];
   fullTranslation?: string;
+  onContinue?: () => void;
+  continueLabel?: string;
+  onNavigate?: (direction: "previous" | "next") => void;
   onComplete?: (metrics: TypingMetrics) => void;
   onMetricsUpdate?: (metrics: TypingMetrics | null) => void;
 }
@@ -74,6 +77,7 @@ export const TypingInterface: Component<TypingInterfaceProps> = (props) => {
     if (props.disabled) return;
     const previous = typingState();
     const next = typingReducer(previous, action);
+    if (next === previous) return;
     setTypingState(next);
     const metrics = computeSessionMetrics(next);
     props.onMetricsUpdate?.(action.type === "RESTART" ? null : metrics);
@@ -214,9 +218,20 @@ export const TypingInterface: Component<TypingInterfaceProps> = (props) => {
           class="bg-surface-container-lowest border border-outline-variant p-4 sm:p-10 min-h-[240px] sm:min-h-[320px] shadow-sm relative focus-within:border-primary transition-colors cursor-text"
           id="typing-canvas"
         >
-          <div class="mb-4 pb-2 border-b border-outline-variant/30 text-on-surface-variant font-mono-sm text-mono-sm opacity-60 flex justify-between items-center">
-            <span>Type the text as it appears.</span>
-            <span class="uppercase tracking-tighter">CTRL+R or ESC to restart</span>
+          <div class="mb-4 pb-2 min-h-10 border-b border-outline-variant/30 text-on-surface-variant font-mono-sm text-mono-sm grid grid-cols-[1fr_auto_1fr] gap-2 items-center">
+            <span class="opacity-60">Type the text as it appears.</span>
+            <div class="text-center">
+              <Show when={typingState().status === "completed" && !props.disabled && props.onContinue}>
+                <button
+                  id="sentence-review"
+                  onClick={() => props.onContinue?.()}
+                  class="relative z-20 whitespace-nowrap text-primary border-b border-primary cursor-pointer"
+                >
+                  {props.continueLabel ?? "Enter to continue"}
+                </button>
+              </Show>
+            </div>
+            <span class="uppercase tracking-tighter text-right opacity-60">CTRL+R or ESC to restart</span>
           </div>
 
           {/* Target Text Container */}
@@ -282,8 +297,21 @@ export const TypingInterface: Component<TypingInterfaceProps> = (props) => {
               }
             }}
             onKeyDown={(e) => {
+              if ((e.key === "[" || e.key === "]") && props.onNavigate &&
+                  !e.isComposing && !e.ctrlKey && !e.metaKey && !e.altKey &&
+                  typingState().targetGraphemes[typingState().cursorIndex] !== e.key) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (!e.repeat) props.onNavigate(e.key === "[" ? "previous" : "next");
+                return;
+              }
               if (e.key === "Enter" && !e.isComposing) {
                 e.preventDefault();
+                if (typingState().status === "completed" && props.onContinue) {
+                  e.stopPropagation();
+                  if (!e.repeat) props.onContinue();
+                  return;
+                }
                 dispatch({ type: "KEY_DOWN", char: "\n", timestampMs: Date.now() });
               }
               if (e.key === "Backspace") {
