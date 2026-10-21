@@ -13,12 +13,18 @@ from unittest import mock
 import httpx
 import sqlmodel
 from pydantic_ai.exceptions import ModelHTTPError
-from sqlmodel import Session, select
+from sqlmodel import Session, col, select
 
 sys.path.append(str(pathlib.Path(__file__).resolve().parents[2] / "apps/backend"))
 
 from core.settings import Settings
 from models.cache import TokenUsageRecord
+from models.llm_logs import LlmLogRecord
+from models.texts import TextRecord
+from core.llm_context import llm_text_id
+from services.preprocessing_service import PreprocessingService
+from services.text_service import TextService
+from repositories.text_repository import TextRepository
 from models.providers import ProviderCallRecord
 from services.llm_service import LlmNotConfiguredError, LlmService, _can_create_model, should_fallback
 from services.provider_governor import ProviderGovernor
@@ -97,6 +103,21 @@ class LlmProviderFallbackTests(unittest.TestCase):
                 self.assertEqual(error.exception.status_code, status)
                 self.assertEqual(len(self.requests), 1)
                 self.assertEqual(self.requests[0].url.host, "api.groq.com")
+
+    def test_local_daily_budget_reason_survives_real_sdk_without_paid_fallback(self):
+        from services.enrichment_errors import enrichment_failure_message
+        self.cfg.daily_token_limit = 4500
+        service = self.service(lambda request: self.requests.append(request) or self.success(request))
+        with self.assertRaises(ModelHTTPError) as failed:
+            asyncio.run(service.generate_practice_sentences_async(["Hund"], owner_id="reader"))
+        message = enrichment_failure_message(failed.exception)
+        assert message is not None
+        self.assertIn("remaining daily AI token allowance", message)
+        self.assertIn("4,500 tokens", message)
+        self.assertIn("request reserves up to", message)
+        self.assertIn("00:00 UTC", message)
+        self.assertEqual(self.requests, [])
+        self.assertFalse(should_fallback(failed.exception))
 
     def test_all_task_types_are_accounted_and_groq_uses_strict_schema(self):
         def handler(request):
@@ -375,3 +396,93 @@ class LlmProviderFallbackTests(unittest.TestCase):
             self.assertEqual(len(usage), 1)
             self.assertEqual(usage[0].provider, "openrouter")
             self.assertEqual(usage[0].estimated_cost_usd, 0)
+
+
+    def test_request_logs_capture_fallback_bodies_usage_and_source_context(self):
+        def handler(request):
+            if request.url.host == "api.groq.com":
+                return httpx.Response(429, json={"error": {"message": "synthetic quota"}})
+            return self.success(request)
+        repo = TextRepository(self.engine)
+        record = repo.save_text(TextRecord(owner_id="reader", title="Synthetic Garden", language="German"))
+        service = self.service(handler)
+        token = llm_text_id.set(record.id)
+        try:
+            asyncio.run(service.translate_sentence_async("Synthetic Garden", "", "Der Hund läuft.", owner_id="reader"))
+        finally:
+            llm_text_id.reset(token)
+        with Session(self.engine) as session:
+            rows = session.exec(select(LlmLogRecord).order_by(col(LlmLogRecord.created_at))).all()
+            self.assertEqual(len(rows), 2)
+            self.assertEqual([row.status for row in rows], ["failed", "succeeded"])
+            self.assertEqual(len({row.run_id for row in rows}), 1)
+            self.assertTrue(all(row.text_id == record.id and row.text_title == "Synthetic Garden" for row in rows))
+            self.assertTrue(all("TARGET_SENTENCE" in row.request_body for row in rows))
+            self.assertTrue(all("authorization" not in row.request_body.lower() for row in rows))
+            self.assertEqual(rows[1].total_tokens, 120)
+            self.assertEqual(rows[1].prompt_tokens, 100)
+            self.assertEqual(rows[1].completion_tokens, 20)
+            self.assertEqual(rows[1].response_model, "deepseek-flash-actual")
+            self.assertIn("The dog runs.", rows[1].response_body or "")
+            self.assertIsNone(rows[0].total_tokens)
+            self.assertIsNotNone(rows[1].duration_ms)
+            self.assertGreater(rows[1].estimated_cost_usd or 0, 0)
+
+    def test_request_logs_capture_local_blocks_and_connection_failures(self):
+        service = self.service(lambda request: self.success(request))
+        self.cfg.daily_token_limit = 1
+        with self.assertRaises(ModelHTTPError):
+            service.extract_metadata("Synthetic source")
+        with Session(self.engine) as session:
+            blocked = session.exec(select(LlmLogRecord)).one()
+            self.assertEqual(blocked.status, "blocked")
+            self.assertIsNone(blocked.total_tokens)
+            self.assertIsNone(blocked.provider_call_id)
+        self.cfg.daily_token_limit = 1000000
+        def broken(request):
+            raise httpx.ConnectError("do not copy private exception content", request=request)
+        service = self.service(broken)
+        with self.assertRaises(Exception):
+            service.extract_metadata("Synthetic source")
+        with Session(self.engine) as session:
+            failed = session.exec(select(LlmLogRecord).where(LlmLogRecord.status == "unknown")).all()
+            self.assertEqual(len(failed), 2)
+            self.assertTrue(all(row.error_type == "ConnectError" for row in failed))
+            self.assertTrue(all(row.response_body is None and row.total_tokens is None for row in failed))
+
+    def test_enrichment_pipeline_associates_all_request_tasks_with_text(self):
+        repo = TextRepository(self.engine)
+        record = repo.save_text(TextRecord(owner_id="reader", title="Synthetic", language="German", status="processing",
+            source_text="Der Hund läuft.", intake_options={"filtering_method": "llm"}))
+        assert record.id is not None
+        dictionary = mock.Mock()
+        dictionary.translate_word.return_value = "dog"
+        service = TextService(repo, self.service(self.success), PreprocessingService(), dictionary)
+        service.process_pending_text(record.id, "reader")
+        with Session(self.engine) as session:
+            rows = session.exec(select(LlmLogRecord)).all()
+            self.assertEqual({row.task for row in rows}, {"metadata", "filter", "translation", "practice"})
+            self.assertTrue(all(row.text_id == record.id and row.owner_id == "reader" for row in rows))
+            self.assertTrue(all(row.status == "succeeded" for row in rows))
+        self.assertIsNone(llm_text_id.get())
+
+
+    def test_parallel_request_context_does_not_mix_owners_or_texts(self):
+        repo = TextRepository(self.engine)
+        sources = [repo.save_text(TextRecord(owner_id=owner, title=owner, language="German")) for owner in ("reader-a", "reader-b")]
+        service = self.service(self.success)
+        async def translate(source):
+            token = llm_text_id.set(source.id)
+            try:
+                return await service.translate_sentence_async(source.title, "", "Der Hund läuft.", owner_id=source.owner_id)
+            finally:
+                llm_text_id.reset(token)
+        async def run():
+            return await asyncio.gather(*(translate(source) for source in sources))
+        asyncio.run(run())
+        with Session(self.engine) as session:
+            rows = session.exec(select(LlmLogRecord)).all()
+            self.assertEqual(len(rows), 2)
+            self.assertEqual({row.owner_id: row.text_id for row in rows}, {source.owner_id: source.id for source in sources})
+            self.assertTrue(all(row.text_title == row.owner_id for row in rows))
+            self.assertEqual(len({row.run_id for row in rows}), 2)

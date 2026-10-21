@@ -1,18 +1,20 @@
 """Database-backed repository for text records."""
 
 from typing import Any, Dict, List, Optional
+import unicodedata
 
 from core.metadata import normalize_optional_metadata
 
 from models.analytics import PracticeSessionRecord
 from models.jobs import BackgroundJobRecord, utc_now
+from models.llm_logs import LlmLogRecord
 from models.texts import (
     PracticeSentenceRecord,
     SentenceRecord,
     TextRecord,
     WordFrequencyRecord,
 )
-from sqlalchemy import Engine, delete, text
+from sqlalchemy import Engine, delete, func, text
 from sqlmodel import Session, col, select
 
 
@@ -80,6 +82,39 @@ class TextRepository:
                 .order_by(WordFrequencyRecord.count.desc())  # pyright: ignore
             )
             return list(session.exec(statement).all())
+
+    def load_language_word_counts(
+        self, owner_id: str, language: str, words: list[str]
+    ) -> dict[str, int]:
+        """Aggregate selected saved word forms within one owner's language library.
+
+        A single grouped query includes all vocabulary rows, not just each text's
+        displayed top 15. Preserve lexical case and ß/ss distinctions; accept NFC
+        and decomposed spellings of the same form without a data rewrite.
+        """
+        variants = {form for word in words for form in (
+            unicodedata.normalize("NFC", word), unicodedata.normalize("NFD", word)
+        )}
+        if not variants:
+            return {}
+        with Session(self._engine) as session:
+            rows = session.exec(
+                select(WordFrequencyRecord.word, func.sum(WordFrequencyRecord.count))
+                .join(TextRecord, (col(WordFrequencyRecord.text_id) == col(TextRecord.id))
+                      & (col(WordFrequencyRecord.owner_id) == col(TextRecord.owner_id)))
+                .where(
+                    WordFrequencyRecord.owner_id == owner_id,
+                    TextRecord.owner_id == owner_id,
+                    func.lower(func.trim(TextRecord.language)) == language.strip().lower(),
+                    col(WordFrequencyRecord.word).in_(variants),
+                )
+                .group_by(WordFrequencyRecord.word)
+            ).all()
+        totals: dict[str, int] = {}
+        for word, count in rows:
+            key = unicodedata.normalize("NFC", word)
+            totals[key] = totals.get(key, 0) + int(count)
+        return totals
 
     def load_titles(self, owner_id: str) -> List[TextRecord]:
         """Load metadata for all texts of an owner for lightweight lists."""
@@ -443,6 +478,7 @@ class TextRepository:
             record = self.load_one_text(text_id, owner_id)
             if record is not None:
                 for table in (
+                    LlmLogRecord,
                     SentenceRecord,
                     PracticeSentenceRecord,
                     WordFrequencyRecord,

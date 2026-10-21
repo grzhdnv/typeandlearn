@@ -7,6 +7,7 @@ interface StatusBadgeProps {
   completedCount?: number;
   totalCount?: number;
   errorMessage?: string | null;
+  showErrorDetails?: boolean;
   onRetry?: () => void;
   isRetrying?: boolean;
 }
@@ -23,7 +24,8 @@ export const StatusBadge: Component<StatusBadgeProps> = (props) => {
 
   return (
     <Show when={badgeInfo().variant !== "ready"}>
-      <div class="flex items-center gap-1.5">
+      <div class="flex min-w-0 flex-col items-start gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
         <span
           class={`font-mono-label text-mono-label uppercase px-2 py-0.5 border flex items-center gap-1.5 select-none ${
             badgeInfo().variant === "error"
@@ -35,15 +37,15 @@ export const StatusBadge: Component<StatusBadgeProps> = (props) => {
           title={props.errorMessage || badgeInfo().description}
         >
           <Show when={badgeInfo().isSpinning}>
-            <span class="material-symbols-outlined animate-spin text-[14px]">
+            <span aria-hidden="true" class="material-symbols-outlined animate-spin text-[14px]">
               autorenew
             </span>
           </Show>
           <Show when={badgeInfo().variant === "queue"}>
-            <span class="material-symbols-outlined text-[14px]">schedule</span>
+            <span aria-hidden="true" class="material-symbols-outlined text-[14px]">schedule</span>
           </Show>
           <Show when={badgeInfo().variant === "error"}>
-            <span class="material-symbols-outlined text-[14px]">warning</span>
+            <span aria-hidden="true" class="material-symbols-outlined text-[14px]">warning</span>
           </Show>
           {badgeInfo().label}
         </span>
@@ -59,9 +61,13 @@ export const StatusBadge: Component<StatusBadgeProps> = (props) => {
             class="px-2 py-0.5 bg-primary text-on-primary font-mono-label text-mono-label hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center gap-1"
             title="Retry AI enrichment"
           >
-            <span class="material-symbols-outlined text-[14px]">refresh</span>
+            <span aria-hidden="true" class="material-symbols-outlined text-[14px]">refresh</span>
             {props.isRetrying ? "RETRYING..." : "RETRY"}
           </button>
+        </Show>
+        </div>
+        <Show when={badgeInfo().variant === "error" && props.errorMessage && props.showErrorDetails !== false}>
+          <p class="text-xs text-red-700 dark:text-red-300 break-words">{props.errorMessage}</p>
         </Show>
       </div>
     </Show>

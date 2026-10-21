@@ -22,7 +22,7 @@ from sqlmodel import Session, create_engine
 sys.path.append(str(Path(__file__).resolve().parents[2] / "apps/backend"))
 
 from core.settings import Settings
-from models.texts import TextRecord
+from models.texts import TextRecord, WordFrequencyRecord
 from repositories.job_repository import JobRepository
 from repositories.text_repository import TextRepository
 from services.provider_governor import ProviderGovernor, QuotaUnavailable
@@ -145,7 +145,7 @@ failures = [p.stderr for p in runs if p.returncode]
 assert not failures, "\\n".join(failures)
 ''')
         with self.engine.connect() as connection:
-            self.assertEqual(connection.execute(text("SELECT version_num FROM alembic_version")).scalar(), "0006_durable_intake")
+            self.assertEqual(connection.execute(text("SELECT version_num FROM alembic_version")).scalar(), "0007_llm_request_logs")
 
     def test_parallel_claimers_and_legacy_duplicate_text_jobs(self):
         self.head()
@@ -233,6 +233,22 @@ assert not failures, "\\n".join(failures)
             list(pool.map(lambda _: TextRepository(self.engine).queue_enrichment(text_id, "owner_1"), range(8)))
         jobs = self.repo.load_jobs_by_text(text_id, "owner_1")
         self.assertEqual(sum(j.status == "pending" for j in jobs), 1)
+
+    def test_language_vocabulary_totals_use_owner_scoped_postgresql_join(self):
+        self.head()
+        repo = TextRepository(self.engine)
+        def seed(owner, language, count):
+            record = repo.save_text(TextRecord(owner_id=owner, title="Synthetic", language=language))
+            assert record.id is not None
+            repo.save_word_frequencies([WordFrequencyRecord(owner_id=owner, text_id=record.id, word="Hund", count=count)])
+            return record.id
+        seed("reader", "German", 2)
+        other = seed("reader", "german", 5)
+        seed("reader", "French", 50)
+        seed("another-reader", "German", 500)
+        self.assertEqual(repo.load_language_word_counts("reader", "GERMAN", ["Hund"]), {"Hund": 7})
+        repo.delete_text(other, "reader")
+        self.assertEqual(repo.load_language_word_counts("reader", "German", ["Hund"]), {"Hund": 2})
 
     def test_shared_provider_reservations_are_atomic(self):
         self.head()
@@ -398,4 +414,59 @@ assert saved.completed_sentence_indices == [0]
 assert saved.source_text == "Hallo Welt. Das ist ein Test."
 assert saved.status == "failed"
 assert job_repository.load_jobs_by_text(record.id, "crash-reader")[0].attempt_count == 2
+''')
+
+
+    def test_request_log_migration_api_usage_and_content_erasure(self):
+        self.head()
+        self.process('''
+import json
+from fastapi.testclient import TestClient
+from app import create_app
+from core.database import engine
+from core.llm_context import llm_text_id
+from core.settings import Settings
+from models.texts import TextRecord
+from repositories.text_repository import TextRepository
+from repositories.llm_log_repository import LlmLogRepository
+from services.provider_governor import ProviderGovernor
+repo = TextRepository(engine)
+source = repo.save_text(TextRecord(owner_id="reader", title="Synthetic audit", total_sentences=1))
+audit = LlmLogRepository(engine)
+token = llm_text_id.set(source.id)
+try:
+    log_id = audit.start("reader", "metadata", "groq", "test", '{"messages":[{"role":"user","content":"Synthetic prompt"}]}')
+finally:
+    llm_text_id.reset(token)
+governor = ProviderGovernor(engine, Settings())
+call_id = governor.reserve("groq", "test", "reader", "metadata", 10, 10, 10)
+audit.attach_call(log_id, call_id)
+body = {"model":"actual", "choices":[{"message":{"content":"Synthetic response"}}], "usage":{"prompt_tokens":10,"completion_tokens":5}}
+governor.finish(call_id, 200, body)
+audit.finish(log_id, 200, json.dumps(body), 125)
+client = TestClient(create_app(Settings(embedded_worker_enabled=False)))
+headers = {"X-Owner-Id":"reader"}
+assert client.get("/llm-logs", headers=headers).json()["total"] == 1
+assert client.get("/llm-logs/usage", headers=headers).json()["used"] == 15
+assert client.get("/llm-logs/"+log_id, headers=headers).json()["total_tokens"] == 15
+assert client.get("/llm-logs/"+log_id, headers={"X-Owner-Id":"other"}).status_code == 404
+client.close()
+''')
+        rollback = self.migrate("0006_durable_intake", "downgrade")
+        self.assertEqual(rollback.returncode, 0, rollback.stderr)
+        self.head()
+        self.process('''
+from sqlmodel import Session, select
+from core.database import engine
+from models.llm_logs import LlmLogRecord
+from models.providers import ProviderCallRecord
+from repositories.text_repository import TextRepository
+with Session(engine) as session:
+    row = session.exec(select(LlmLogRecord)).one()
+    assert "Synthetic prompt" in row.request_body
+    text_id = row.text_id
+TextRepository(engine).delete_text(text_id, "reader")
+with Session(engine) as session:
+    assert not session.exec(select(LlmLogRecord)).all()
+    assert session.exec(select(ProviderCallRecord)).one().tokens == 15
 ''')

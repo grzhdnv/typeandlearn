@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 import re
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from typing import Callable
 from uuid import uuid4
@@ -25,7 +25,9 @@ class QuotaUnavailable(RuntimeError):
 
 
 class ProviderBudgetExceeded(RuntimeError):
-    pass
+    def __init__(self, message: str, *, code: str = "provider_budget", **details: int | float):
+        super().__init__(message)
+        self.details = {"code": code, **details}
 
 
 def duration_seconds(value: str) -> float:
@@ -113,9 +115,18 @@ class ProviderGovernor:
             elif provider == "deepseek":
                 daily_cost = self._totals(session, provider, day_start)[2]
                 monthly_cost = self._totals(session, provider, month_start)[2]
-                if (daily_cost + cost_bound > round(self.settings.deepseek_daily_usd * 1_000_000)
-                        or monthly_cost + cost_bound > round(self.settings.deepseek_monthly_usd * 1_000_000)):
-                    raise ProviderBudgetExceeded("DeepSeek daily or monthly fallback budget exhausted")
+                if daily_cost + cost_bound > round(self.settings.deepseek_daily_usd * 1_000_000):
+                    raise ProviderBudgetExceeded(
+                        "DeepSeek daily fallback budget exhausted", code="deepseek_daily_limit",
+                        reset_at=day_start + 86400,
+                    )
+                if monthly_cost + cost_bound > round(self.settings.deepseek_monthly_usd * 1_000_000):
+                    next_month = month_start + 32 * 86400
+                    reset = datetime.fromtimestamp(next_month, timezone.utc).replace(day=1)
+                    raise ProviderBudgetExceeded(
+                        "DeepSeek monthly fallback budget exhausted", code="deepseek_monthly_limit",
+                        reset_at=reset.timestamp(),
+                    )
 
             pending = session.exec(select(func.coalesce(func.sum(ProviderCallRecord.tokens), 0)).where(
                 ProviderCallRecord.owner_id == owner,
@@ -126,7 +137,11 @@ class ProviderGovernor:
                 TokenUsageRecord.owner_id == owner, TokenUsageRecord.created_at >= today,
             )).one()
             if int(pending) + int(used) + reservation_tokens > self.settings.daily_token_limit:
-                raise ProviderBudgetExceeded("Daily application token budget exhausted")
+                raise ProviderBudgetExceeded(
+                    "Daily application token budget exhausted", code="daily_token_limit",
+                    used=int(used), pending=int(pending), required=reservation_tokens,
+                    limit=self.settings.daily_token_limit, reset_at=(today + timedelta(days=1)).timestamp(),
+                )
 
             call_id = uuid4().hex
             session.add(gate)

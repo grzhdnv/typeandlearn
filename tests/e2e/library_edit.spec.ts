@@ -107,3 +107,29 @@ test("legacy null badges stay hidden and optional metadata can be cleared", asyn
   expect(data.author).toBeNull();
   expect(data.category).toBeNull();
 });
+
+for (const failure of [
+  { name: "token allowance", message: "Practice drills could not be generated. The remaining daily AI token allowance cannot fit this request (used 45,566; reserved 0; request reserves up to 6,000; daily limit 50,000 tokens). Allowance resets at 2026-10-22 00:00 UTC. Retry after the reset. Your source, completed translations and previous drills are saved." },
+  { name: "output validation", message: "Practice drills could not be generated. The AI response failed format or complete word-hint validation after a repair attempt. Retry enrichment. Your source, completed translations and previous drills are saved." },
+]) {
+  test(`${failure.name} errors are readable in library and practice on mobile`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    const text = {
+      id: "777", title: "Synthetic enrichment error", status: "failed", language: "German", difficulty_level: "A1",
+      enrichment_stage: "failed", error_message: failure.message, total_sentences: 1,
+      original_paragraphs: [{ index: 0, sentences: [{ index: 0, text: "Hallo Welt.", translation: "Hello world.", translation_hints: [] }] }],
+      practice_sentences: [], top_words: [],
+    };
+    await page.route("**/api/texts/titles", route => route.fulfill({ json: { titles: [text] } }));
+    await page.route("**/api/texts/777", route => route.fulfill({ json: { data: text } }));
+    await page.goto("/");
+    await expect(page.getByText(failure.message, { exact: true })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.getByRole("link", { name: /Practice text/ }).click();
+    await expect(page.getByRole("alert")).toContainText(failure.message);
+    await expect(page.getByText(failure.message, { exact: true })).toHaveCount(1);
+    await expect(page.locator("#typing-canvas")).toContainText("Hallo Welt.");
+    await expect(page.getByRole("button", { name: "Retry Enrichment", exact: true })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}

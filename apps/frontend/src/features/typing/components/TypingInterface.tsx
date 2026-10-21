@@ -19,10 +19,13 @@ import type {
   TypingState,
 } from "../core/types.ts";
 
+import { SpecialCharacterHelp } from "./SpecialCharacterHelp";
+
 import { buildHintSpans, hintAt } from "../core/hints.ts";
 
 interface TypingInterfaceProps {
   targetText: string;
+  specialCharacterText?: string;
   sessionKey?: string;
   disabled?: boolean;
   hints?: { words: string[]; hint: string }[];
@@ -107,7 +110,7 @@ export const TypingInterface: Component<TypingInterfaceProps> = (props) => {
     if (props.disabled || event.defaultPrevented || event.isComposing) return;
     const target = event.target;
     if (target instanceof HTMLElement && target !== inputRef &&
-        target.closest("input, textarea, select, button, a, [contenteditable=true], [role=dialog]")) return;
+        target.closest("input, textarea, select, button, a, summary, [contenteditable=true], [role=dialog]")) return;
     if (event.key === "Alt") setOptionPressed(true);
     if (event.key === "Meta") setCommandPressed(true);
 
@@ -330,6 +333,7 @@ export const TypingInterface: Component<TypingInterfaceProps> = (props) => {
           </Show>
         </div>
       </div>
+      <SpecialCharacterHelp text={props.specialCharacterText ?? props.targetText} />
     </>
   );
 };

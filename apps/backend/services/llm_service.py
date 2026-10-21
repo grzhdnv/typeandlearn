@@ -30,6 +30,9 @@ from services.openrouter_policy import FREE_ROUTING, reasoning_settings, uses_na
 
 from core.settings import Settings
 from schemas.texts import FilteredWordsResponse, GeneratedMetadata, PracticeSentencesResponse, SentenceTranslation
+from core.llm_context import llm_run_id
+from uuid import uuid4
+from repositories.llm_log_repository import LlmLogRepository
 from services.provider_governor import ProviderBudgetExceeded, ProviderGovernor, QuotaUnavailable
 from services.hint_validation import normalize_hints
 
@@ -57,18 +60,42 @@ def should_fallback(error: Exception) -> bool:
 class _GovernedTransport(httpx.AsyncBaseTransport):
     def __init__(self, transport: httpx.AsyncBaseTransport, governor: ProviderGovernor | None, settings: Settings):
         self.transport, self.governor, self.settings = transport, governor, settings
+        self.audit = LlmLogRepository(governor.engine) if governor else None
 
     async def aclose(self) -> None:
         await self.transport.aclose()
 
     async def handle_async_request(self, request: httpx.Request) -> httpx.Response:
+        if self.audit is None:
+            return await self._send_request(request, "")
+        body = (await request.aread()).decode("utf-8")
+        data = json.loads(body)
+        provider = {"api.groq.com": "groq", "api.deepseek.com": "deepseek", "openrouter.ai": "openrouter"}[request.url.host]
+        log_id = await asyncio.to_thread(self.audit.start, _owner.get(), _task.get(), provider, str(data["model"]), body)
+        started = time.monotonic()
+        response = None
+        error_type = None
+        try:
+            response = await self._send_request(request, log_id)
+            await response.aread()
+            return response
+        except BaseException as error:
+            error_type = type(error).__name__
+            raise
+        finally:
+            await asyncio.shield(asyncio.to_thread(self.audit.finish, log_id,
+                response.status_code if response is not None else None,
+                response.text if response is not None else None,
+                round((time.monotonic() - started) * 1000), error_type))
+
+    async def _send_request(self, request: httpx.Request, log_id: str) -> httpx.Response:
         body_bytes = await request.aread()
         body = json.loads(body_bytes)
         hosts = {"api.groq.com": "groq", "api.deepseek.com": "deepseek", "openrouter.ai": "openrouter"}
         provider = hosts[request.url.host]
         model = str(body["model"])
         if len(body_bytes) > self.settings.llm_max_request_bytes:
-            return httpx.Response(400, request=request, json={"error": {"message": "LLM request exceeds the configured input size limit"}})
+            return httpx.Response(400, request=request, json={"error": {"type": "typeandlearn_policy", "code": "input_size_limit", "message": "LLM request exceeds the configured input size limit"}})
         if provider == "openrouter":
             # Public catalog preflight contains no key or learning content. Fail closed.
             catalog_request = httpx.Request("GET", "https://openrouter.ai/api/v1/models")
@@ -94,15 +121,17 @@ class _GovernedTransport(httpx.AsyncBaseTransport):
             while True:
                 try:
                     call_id = await asyncio.to_thread(self.governor.reserve, provider, model, _owner.get(), _task.get(), input_bound, estimate, max_output)
+                    if self.audit and log_id:
+                        await asyncio.to_thread(self.audit.attach_call, log_id, call_id)
                     break
                 except QuotaUnavailable as error:
                     remaining = deadline - time.monotonic()
                     if remaining <= 0 or error.wait_seconds > remaining:
                         return httpx.Response(429, request=request, headers={"retry-after": str(math.ceil(error.wait_seconds))},
-                                              json={"error": {"message": "Provider quota is unavailable; try fallback or retry later"}})
+                                              json={"error": {"type": "typeandlearn_policy", "code": "provider_quota", "retry_after_seconds": math.ceil(error.wait_seconds), "message": "Provider quota is unavailable; try fallback or retry later"}})
                     await asyncio.sleep(min(error.wait_seconds, remaining))
                 except ProviderBudgetExceeded as error:
-                    return httpx.Response(402, request=request, json={"error": {"message": str(error)}})
+                    return httpx.Response(402, request=request, json={"error": {"type": "typeandlearn_policy", **error.details, "message": "AI allowance cannot fit this request"}})
         try:
             response = await self.transport.handle_async_request(request)
             await response.aread()
@@ -224,6 +253,7 @@ class LlmService:
         if not self.is_configured:
             raise LlmNotConfiguredError("LLM provider credentials are not configured.")
         owner_token, task_token = _owner.set(owner_id), _task.set(task)
+        run_token = llm_run_id.set(uuid4().hex)
         primary = self._model_name if task == "translation" else self._structured_model_name
         specs = [spec for spec in dict.fromkeys([primary, *self._fallbacks]) if spec in self._models]
         try:
@@ -261,6 +291,7 @@ class LlmService:
                     logger.warning("Switching provider after transient failure", extra={"model": spec, "status_code": getattr(error, "status_code", None)})
             raise LlmNotConfiguredError("No model is configured for this task.")
         finally:
+            llm_run_id.reset(run_token)
             _owner.reset(owner_token)
             _task.reset(task_token)
 

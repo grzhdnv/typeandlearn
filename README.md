@@ -9,9 +9,26 @@ translations, and practice-sentence generation.
 
 Active local v2 prototype. Local repairs verified on 19 October 2026: text intake,
 metadata editing, original and generated practice navigation, reset, saved progress,
-results, and history. The current checks cover 121 backend tests, 32 frontend unit
-tests, and 29 Chromium browser regressions. A live synthetic comparison verified
+results, and history. The current checks cover 139 backend tests, 35 frontend unit
+tests, and 41 Chromium browser regressions. A live synthetic comparison verified
 five languages, metadata, generated exercises, and real DeepSeek fallback.
+
+Top-frequency word chips show occurrences in the current text at the upper right
+and totals across the account’s saved texts in that language at the lower right.
+Language totals include the current text and do not grow from repeated practice.
+The aggregation is verified on SQLite and PostgreSQL 18 (12 live tests in the current suite).
+
+The Logs page shows source-linked LLM prompts/responses, task/provider/model,
+timing, HTTP status, input/output/cache tokens and estimated cost. Each transport
+attempt is recorded, including fallback, repair and locally blocked requests. A
+daily usage bar includes pending/unconfirmed reservations and the UTC reset.
+Full content is captured for new requests only; prior prompt/response bodies are
+unavailable. Logs are account-private and are removed with their text/account.
+
+Enrichment failures now distinguish token reservations, daily/monthly paid limits,
+provider rate limits, credentials/connectivity and invalid output. Safe explanations
+are visible on library cards and the practice page, including UTC reset times for
+application limits. Completed work remains available for retry.
 
 Absent author/category values are normalized on intake, inference, edits and API
 readback, including legacy serialized nulls. Clearing either field is persisted;
@@ -49,6 +66,10 @@ remain Groq/DeepSeek. See the
 acceptance now passes; reproduce recovery on protected staging, improve CEFR/exercise
 quality, and expand realistic multilingual practice coverage before private beta.
 
+Immediate next session: inspect the previously failed text, verify any needed live
+enrichment through the new Logs page, then review learning quality and the
+unresolved macOS accent-entry behavior. The current feature changes are committed
+locally; publishing them to the draft PR remains a separate step.
 ## Repository layout
 
 - `apps/backend` — FastAPI API with routes, schemas, services, repositories, and core configuration
@@ -136,8 +157,13 @@ Compose uses pinned PostgreSQL 18.6 with a new `postgres18_data` volume mounted 
 new volume creates a fresh database. The local `npm run dev` flow still defaults
 to SQLite unless `DATABASE_URL` selects PostgreSQL. See the
 [PostgreSQL acceptance and upgrade notes](docs/postgresql-acceptance-2026-10-21.md)
-for the 10 live tests, startup repair, synthetic 16-to-18 rehearsal and remaining
+for the original 10 live tests, startup repair, synthetic 16-to-18 rehearsal and remaining
 staging gates.
+
+The practice view includes a collapsed “How to type special characters” guide below
+the translation shortcuts. It lists only letters found in the selected original
+text or generated drills, groups Mac U.S./ABC shortcuts, and provides keyboard-layout
+help for other letters and layouts.
 
 ## Quality checks
 

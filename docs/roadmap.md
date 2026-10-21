@@ -14,8 +14,8 @@ checkmarks in the historical issue map do not establish production readiness.
   controls, saved original-text completion progress, results, and practice history.
 - Provider routing, owner scoping, backend JWT validation, analytics, and export/delete
   implementations with automated backend coverage.
-- Ruff, Python type checking, frontend type checking and build, 121 backend tests,
-  32 frontend unit tests, and 29 isolated Chromium browser regressions.
+- Ruff, Python type checking, frontend type checking and build, 139 backend tests,
+  35 frontend unit tests, and 41 isolated Chromium browser regressions.
 - Live synthetic comparison across five languages, metadata, exercises, and a real
   DeepSeek fallback flow; shared quotas and approved $0.50/day and $5/month limits.
 
@@ -33,6 +33,14 @@ checkmarks in the historical issue map do not establish production readiness.
   remain unchanged; no blanket no-training/ZDR commitment was established.
 - [ ] Improve CEFR grading and generated exercise naturalness with a labeled review set.
 
+## Immediate follow-up
+
+- Inspect the previously failed text’s current state; validate any needed live
+  enrichment through the new Logs page, checking translations and five drills.
+- Review CEFR/hints/exercise naturalness on German, French and Italian samples.
+- Investigate unresolved macOS hold-to-select accent input and review the locally
+  committed feature changes before publishing.
+
 ## Next: reliable processing and realistic practice
 
 - [x] Unify API and standalone worker dispatch through durable leases. SQLite
@@ -49,14 +57,23 @@ checkmarks in the historical issue map do not establish production readiness.
 - [ ] Exercise longer multilingual texts, mobile keyboards, real IME/dead keys,
   screen readers, and more browsers; broaden accessibility checks beyond the
   tested results-dialog focus containment.
+- [x] Add a text-aware, keyboard-accessible special-character guide below translation
+  shortcuts, with Mac U.S./ABC instructions and fallback layout guidance.
+- [x] Show current-text and account-language vocabulary frequencies on each word
+  chip; verify ownership, language isolation, deletion, Unicode and mobile layout.
 - [ ] Repair and validate shared contract artifacts against the runtime API.
 - [x] Normalize absent author/category metadata, hide legacy null badges and persist
   explicit clearing without allowing inference to overwrite user edits.
+- [x] Preserve actionable, content-free enrichment failure reasons through SDK and
+  queue boundaries; expose quota/reset/validation messages in library and practice.
+- [x] Add source-linked LLM request history with prompt/response details, per-attempt
+  timing/model/status/tokens/cost, private export/erasure and a daily allowance bar.
 - [ ] Replace remaining placeholder product copy and clarify empty legacy records.
 - [x] Verify local PostgreSQL 18.6 migrations, startup serialization, queue concurrency,
-  expiry/heartbeat/crash recovery and isolated Compose volume persistence; 10 live
+  expiry/heartbeat/crash recovery and isolated Compose volume persistence; the original 10 live
   tests plus a synthetic PostgreSQL 16-to-18 dump/restore rehearsal. See
-  `postgresql-acceptance-2026-10-21.md`.
+  `postgresql-acceptance-2026-10-21.md`. The current suite has 12 live tests,
+  including account-language vocabulary aggregation and request-log privacy/usage.
 
 ## Before private beta
 

@@ -8,7 +8,7 @@ backend_dir = Path(__file__).resolve().parents[2] / "apps" / "backend"
 sys.path.append(str(backend_dir))
 
 # Import directly (not via apps.backend) to prevent double-importing in SQLModel metadata registry
-from models.texts import SentenceRecord, TextRecord
+from models.texts import SentenceRecord, TextRecord, WordFrequencyRecord
 from repositories.text_repository import TextRepository
 
 
@@ -104,6 +104,43 @@ class TextRepositoryTests(unittest.TestCase):
         other_titles = self.repository.load_titles(self.other_owner)
         self.assertEqual(len(other_titles), 1)
         self.assertEqual(other_titles[0].title, "Other Text")
+
+    def test_language_totals_scope_owner_language_and_selected_word_forms(self) -> None:
+        def seed(owner, language, words):
+            record = self.repository.save_text(TextRecord(owner_id=owner, title="Synthetic", language=language))
+            assert record.id is not None
+            self.repository.save_word_frequencies([
+                WordFrequencyRecord(owner_id=owner, text_id=record.id, word=word, count=count)
+                for word, count in words
+            ])
+            return record.id
+        current = seed(self.owner, "German", [("Hund", 2), ("Maße", 3), ("Masse", 4)])
+        other = seed(self.owner, " german ", [("Hund", 5), ("Maße", 1), ("Masse", 7)])
+        seed(self.owner, "French", [("Hund", 99)])
+        foreign = seed(self.other_owner, "German", [("Hund", 999)])
+        # Even malformed legacy rows cannot cross the parent/word ownership join.
+        self.repository.save_word_frequencies([
+            WordFrequencyRecord(owner_id=self.owner, text_id=foreign, word="Hund", count=9999)
+        ])
+        self.assertEqual(self.repository.load_language_word_counts(self.owner, "GERMAN", ["Hund", "Maße", "Masse"]),
+                         {"Hund": 7, "Maße": 4, "Masse": 11})
+        self.assertEqual(self.repository.load_language_word_counts(self.owner, "German", []), {})
+        self.repository.delete_text(other, self.owner)
+        self.assertEqual(self.repository.load_language_word_counts(self.owner, "German", ["Hund"]), {"Hund": 2})
+        self.repository.delete_text(current, self.owner)
+        self.assertEqual(self.repository.load_language_word_counts(self.owner, "German", ["Hund"]), {})
+
+    def test_language_totals_include_lower_ranked_and_unicode_equivalent_words(self) -> None:
+        record = self.repository.save_text(TextRecord(owner_id=self.owner, title="Synthetic", language="French"))
+        assert record.id is not None
+        self.repository.save_word_frequencies([
+            WordFrequencyRecord(owner_id=self.owner, text_id=record.id, word=f"word-{index}", count=10)
+            for index in range(20)
+        ] + [
+            WordFrequencyRecord(owner_id=self.owner, text_id=record.id, word="école", count=2),
+            WordFrequencyRecord(owner_id=self.owner, text_id=record.id, word="e\u0301cole", count=3),
+        ])
+        self.assertEqual(self.repository.load_language_word_counts(self.owner, "French", ["école"]), {"école": 5})
 
     def test_delete(self) -> None:
         """Verify deleting records by ID and owner removes them cleanly."""
