@@ -58,10 +58,11 @@ test.describe("Typing engine resilience", () => {
 });
 
 // Keep these flows deterministic: provider work is represented by story refetches.
-async function openStory(page: import("@playwright/test").Page, sentences = ["Hallo Welt.", "Hallo Welt."], generated = ["Test."]) {
+async function openStory(page: import("@playwright/test").Page, sentences = ["Hallo Welt.", "Hallo Welt."], generated = ["Test."], topWords: { word: string; translation?: string; count: number; language_count: number }[] = []) {
   const story = {
     ...inProgressStory,
     status: "processed",
+    top_words: topWords,
     enrichment_stage: "completed",
     total_sentences: sentences.length,
     original_paragraphs: [{ index: 0, sentences: sentences.map((text, index) => ({
@@ -328,3 +329,98 @@ for (const example of [
     await page.keyboard.up("Alt");
   });
 }
+
+for (const sample of [
+  { name: "German", text: "Äpfel süß.", characters: ["Ä ü", "ß"], instructions: ["Option+U, release both, then A / u", "Option+S"] },
+  { name: "French", text: "Élève, cœur, Noël.", characters: ["É", "è", "ë", "œ"], instructions: ["Option+E, release both, then E", "Option+Q"] },
+  { name: "Italian", text: "Città, perché, più.", characters: ["à ù", "é"], instructions: ["Option+` (grave accent), release both, then a / u", "Option+E, release both, then e"] },
+]) {
+  test(`${sample.name} character help uses the whole text and opens with the keyboard`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await openStory(page, ["Hello.", sample.text]);
+    const help = page.locator("#special-character-help");
+    const summary = help.locator("summary");
+    await expect(summary).toHaveText("How to type special characters");
+    await expect(help.getByText("Mac · U.S./ABC keyboard", { exact: true })).not.toBeVisible();
+    await summary.focus();
+    await page.keyboard.press("Space");
+    await expect(summary).toBeFocused();
+    await expect(help.getByText("Mac · U.S./ABC keyboard", { exact: true })).toBeVisible();
+    for (const chars of sample.characters) await expect(help.locator("dt").getByText(chars, { exact: true })).toBeVisible();
+    for (const instruction of sample.instructions) await expect(help.locator("dd").getByText(instruction, { exact: true })).toBeVisible();
+    const translationKeys = page.getByText(/for word hint,.*for full translation/);
+    expect((await help.boundingBox())!.y).toBeGreaterThan((await translationKeys.boundingBox())!.y);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.screenshot({ path: test.info().outputPath("character-help-mobile.png"), fullPage: true });
+    await page.keyboard.press("Enter");
+    await expect(help.getByText("Mac · U.S./ABC keyboard", { exact: true })).not.toBeVisible();
+    await expect(page.locator("#typing-canvas span.text-completed")).toHaveCount(0);
+    await expect(page.locator("#metric-wpm")).toHaveText("--");
+  });
+}
+
+test("special-character help switches between original text and generated drills", async ({ page }) => {
+  await openStory(page, ["Hello.", "Äpfel."], ["L’été."]);
+  const help = page.locator("#special-character-help");
+  await help.locator("summary").click();
+  await expect(help.locator("dt")).toHaveText("Ä");
+  await page.getByRole("button", { name: "Generated", exact: true }).click();
+  await help.locator("summary").click();
+  await expect(help.locator("dt")).toHaveText("é");
+  await expect(help).not.toContainText("Option+U");
+  await expect(help).toContainText("Option+E");
+});
+
+test("character help is absent for ASCII text and gives a fallback for other letters", async ({ page }) => {
+  await openStory(page, ["Hello."], ["Łódź."]);
+  await expect(page.locator("#special-character-help")).not.toBeAttached();
+  await page.getByRole("button", { name: "Generated", exact: true }).click();
+  const help = page.locator("#special-character-help");
+  await help.locator("summary").click();
+  await expect(help).toContainText("Other letters in this text: Ł ź");
+  await expect(help).toContainText("system keyboard settings");
+});
+
+
+test("frequency chips show text and language counts in their respective corners", async ({ page }) => {
+  await openStory(page, ["Hallo Welt."], ["Test."], [
+    { word: "Hund", translation: "dog", count: 7, language_count: 124 },
+    { word: "Maße", translation: "measurements", count: 3, language_count: 12 },
+  ]);
+  const chip = page.locator('[data-frequency-word="Hund"]');
+  await expect(chip.getByLabel("7 occurrences in this text", { exact: true })).toHaveText("7");
+  await expect(chip.getByLabel("124 occurrences in your german library", { exact: true })).toHaveText("124");
+  await expect(page.getByText("Top right: this text · Bottom right: your german library, including this text.")).toBeVisible();
+  const word = (await chip.locator("[data-word-label]").boundingBox())!;
+  const local = (await chip.getByTitle("Frequency in this text", { exact: true }).boundingBox())!;
+  const account = (await chip.getByTitle("Frequency across your german texts, including this text", { exact: true }).boundingBox())!;
+  expect(local.x).toBeGreaterThan(word.x + word.width);
+  expect(account.x).toBeGreaterThan(word.x + word.width);
+  expect(local.y + local.height).toBeLessThanOrEqual(account.y + 1);
+  await chip.hover();
+  await expect(chip.getByText("dog", { exact: true })).toHaveCSS("opacity", "1");
+  await page.getByRole("button", { name: "Generated", exact: true }).click();
+  await expect(chip.getByTitle("Frequency in this text", { exact: true })).toHaveText("7");
+  await expect(chip.getByTitle("Frequency across your german texts, including this text", { exact: true })).toHaveText("124");
+  await page.screenshot({ path: test.info().outputPath("word-frequencies-desktop.png"), fullPage: true });
+});
+
+test("frequency chips accommodate large totals and long words on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await openStory(page, ["Hallo Welt."], ["Test."], [
+    { word: "Hund", translation: "dog", count: 17, language_count: 1234567 },
+    { word: "Donaudampfschifffahrtsgesellschaft", translation: "Danube steamship company", count: 1, language_count: 12345 },
+    { word: "Maße", translation: "measurements", count: 3, language_count: 12 },
+    { word: "Masse", translation: "mass", count: 2, language_count: 11 },
+  ]);
+  const chips = page.locator("[data-frequency-word]");
+  await chips.first().scrollIntoViewIfNeeded();
+  await expect(chips.first().getByTitle("Frequency across your german texts, including this text", { exact: true })).toHaveText("1,234,567");
+  for (const chip of await chips.all()) {
+    const label = (await chip.locator("[data-word-label]").boundingBox())!;
+    const count = (await chip.getByTitle("Frequency in this text", { exact: true }).boundingBox())!;
+    expect(count.x).toBeGreaterThanOrEqual(label.x + label.width);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: test.info().outputPath("word-frequencies-mobile.png"), fullPage: true });
+});

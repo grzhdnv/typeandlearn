@@ -265,7 +265,7 @@ const PracticePage: Component = () => {
 
       const target = e.target;
       if (e.defaultPrevented || e.isComposing || e.repeat ||
-          (target instanceof HTMLElement && target.closest("input, textarea, select, button, a, [contenteditable=true]"))) return;
+          (target instanceof HTMLElement && target.closest("input, textarea, select, button, a, summary, [contenteditable=true]"))) return;
 
       if (e.key === "[") {
         e.preventDefault();
@@ -330,6 +330,7 @@ const PracticePage: Component = () => {
                   status={storyData()!.status}
                   stage={storyData()!.enrichment_stage}
                   errorMessage={storyData()!.error_message}
+                  showErrorDetails={false}
                   onRetry={handleRetry}
                   isRetrying={isRetrying()}
                 />
@@ -399,9 +400,9 @@ const PracticePage: Component = () => {
         </Show>
 
         <Show when={storyData()?.status === "failed" || storyData()?.enrichment_stage === "failed"}>
-          <div class="p-4 mb-6 bg-red-50 border border-red-300 dark:bg-red-950/30 dark:border-red-800 text-red-900 dark:text-red-200 font-mono-label flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div role="alert" class="p-4 mb-6 bg-red-50 border border-red-300 dark:bg-red-950/30 dark:border-red-800 text-red-900 dark:text-red-200 font-mono-label flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-center gap-3">
-              <span class="material-symbols-outlined text-red-600 dark:text-red-400 text-[20px]">warning</span>
+              <span aria-hidden="true" class="material-symbols-outlined text-red-600 dark:text-red-400 text-[20px]">warning</span>
               <div>
                 <div class="font-bold">{originalSentences().length === 0 ? "Text Preparation Failed" : "AI Enrichment Failed"}</div>
                 <div class="text-xs text-red-700 dark:text-red-300">
@@ -414,7 +415,7 @@ const PracticePage: Component = () => {
               disabled={isRetrying()}
               class="px-4 py-2 bg-primary text-on-primary font-mono-label text-mono-label hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center gap-2 self-start sm:self-auto"
             >
-              <span class={`material-symbols-outlined text-[16px] ${isRetrying() ? "animate-spin" : ""}`}>
+              <span aria-hidden="true" class={`material-symbols-outlined text-[16px] ${isRetrying() ? "animate-spin" : ""}`}>
                 {isRetrying() ? "autorenew" : "refresh"}
               </span>
               {isRetrying() ? "Retrying..." : "Retry Enrichment"}
@@ -442,6 +443,7 @@ const PracticePage: Component = () => {
               sessionKey={`${params.id}:generated:${generatedIndex()}:${attempt()}`}
               disabled={Boolean(completedMetrics())}
               targetText={generatedSentences()[generatedIndex()].text}
+              specialCharacterText={generatedSentences().map(sentence => sentence.text).join(" ")}
               hints={generatedSentences()[generatedIndex()].hints}
               fullTranslation={generatedSentences()[generatedIndex()].translation}
               onContinue={continuePractice}
@@ -455,6 +457,7 @@ const PracticePage: Component = () => {
               sessionKey={`${params.id}:original:${originalIndex()}:${attempt()}`}
               disabled={Boolean(completedMetrics())}
               targetText={originalSentences()[originalIndex()].text}
+              specialCharacterText={originalSentences().map(sentence => sentence.text).join(" ")}
               hints={originalSentences()[originalIndex()].hints}
               fullTranslation={originalSentences()[originalIndex()].translation}
               onContinue={continuePractice}
@@ -503,11 +506,27 @@ const PracticePage: Component = () => {
                   No frequency list available. Select a filter and regenerate to extract the top words.
                 </div>
               }>
+                <p class="text-xs font-mono-sm text-on-surface-variant">
+                  Top right: this text · Bottom right: your {storyData()?.language} library, including this text.
+                </p>
                 <div class="flex flex-wrap gap-3">
                   {storyData()!.top_words.map(item => (
-                    <div class="relative group inline-block">
-                      <span class="bg-surface-container border border-outline-variant px-3 py-1 text-mono-label font-mono-label text-on-surface cursor-help transition-colors group-hover:border-primary block">
-                        {item.word}
+                    <div class="relative group inline-block max-w-full" data-frequency-word={item.word}>
+                      <span class="bg-surface-container border border-outline-variant px-3 py-1 text-mono-label font-mono-label text-on-surface cursor-help transition-colors group-hover:border-primary grid grid-cols-[minmax(0,1fr)_auto] grid-rows-2 items-center gap-x-3">
+                        <span class="row-span-2 min-w-0 break-words" data-word-label>{item.word}</span>
+                        <Show when={item.count != null}>
+                          <span class="col-start-2 row-start-1 justify-self-end text-[10px] leading-tight tabular-nums text-on-surface-variant"
+                            title="Frequency in this text" aria-label={`${item.count} occurrences in this text`}>
+                            {item.count.toLocaleString()}
+                          </span>
+                        </Show>
+                        <Show when={item.language_count != null}>
+                          <span class="col-start-2 row-start-2 justify-self-end text-[10px] leading-tight tabular-nums text-primary"
+                            title={`Frequency across your ${storyData()?.language} texts, including this text`}
+                            aria-label={`${item.language_count} occurrences in your ${storyData()?.language} library`}>
+                            {item.language_count.toLocaleString()}
+                          </span>
+                        </Show>
                       </span>
                       
                       {/* Immediate Custom Tooltip */}

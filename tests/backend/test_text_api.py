@@ -297,6 +297,30 @@ class TextApiTests(unittest.TestCase):
             self.assertEqual(client.get(f"/texts/{text_id}").status_code, 404)
         self.assertEqual(self.llm.translate_sentence_async.call_count, 1)
 
+    def test_frequency_api_exposes_local_and_account_language_counts(self) -> None:
+        owner = "owner_local_default"
+        repo = text_repository.TextRepository(self.engine)
+        first = repo.save_text(text_repository.TextRecord(owner_id=owner, title="Synthetic count", language="French", status="processed"))
+        second = repo.save_text(text_repository.TextRecord(owner_id=owner, title="Synthetic count 2", language="french", status="processed"))
+        other_language = repo.save_text(text_repository.TextRecord(owner_id=owner, title="Other language", language="German", status="processed"))
+        foreign = repo.save_text(text_repository.TextRecord(owner_id="another-reader", title="Private", language="French", status="processed"))
+        assert first.id and second.id and other_language.id and foreign.id
+        from models.texts import WordFrequencyRecord
+        repo.save_word_frequencies([
+            WordFrequencyRecord(owner_id=owner, text_id=first.id, word="école", count=2, translation="school"),
+            WordFrequencyRecord(owner_id=owner, text_id=first.id, word="e\u0301cole", count=1),
+            WordFrequencyRecord(owner_id=owner, text_id=second.id, word="école", count=5),
+            WordFrequencyRecord(owner_id=owner, text_id=other_language.id, word="école", count=50),
+            WordFrequencyRecord(owner_id="another-reader", text_id=foreign.id, word="école", count=500),
+        ])
+        path = f"/texts/{first.id}"
+        word = self.client.get(path).json()["data"]["top_words"][0]
+        self.assertEqual(word, {"word": "école", "translation": "school", "count": 3, "language_count": 8})
+        self.assertEqual(len(self.client.get(path).json()["data"]["top_words"]), 1)
+        self.client.delete(f"/texts/{second.id}")
+        self.assertEqual(self.client.get(path).json()["data"]["top_words"][0]["language_count"], 3)
+        self.assertEqual(self.client.get(path, headers={"X-Owner-Id": "another-reader"}).status_code, 404)
+
     def test_upload_processing_practice_progress_and_crud(self) -> None:
         text_id = self._upload()
         path = f"/texts/{text_id}"
@@ -437,6 +461,49 @@ class TextApiTests(unittest.TestCase):
         self.assertEqual(data["status"], "failed")
         self.assertIn("could not be generated", data["error_message"])
         self.assertTrue(data["original_paragraphs"][0]["sentences"][0]["translation"])
+
+    def test_drill_budget_failure_preserves_old_data_and_explains_limit(self) -> None:
+        from pydantic_ai.exceptions import ModelHTTPError
+        text_id = self._upload()
+        path = f"/texts/{text_id}"
+        before = self.client.get(path).json()["data"]
+        self.llm.generate_practice_sentences_async.side_effect = ModelHTTPError(
+            status_code=402, model_name="synthetic", body={"error": {
+                "type": "typeandlearn_policy", "code": "daily_token_limit", "used": 45566,
+                "pending": 0, "required": 6000, "limit": 50000, "reset_at": 1792627200,
+                "message": "PRIVATE SOURCE AND API KEY MUST NEVER APPEAR",
+            }},
+        )
+        self.assertEqual(self.client.post(path + "/regenerate-words").status_code, 200)
+        self.worker.process_one_job()
+        data = self.client.get(path).json()["data"]
+        self.assertEqual(data["status"], "failed")
+        self.assertIn("remaining daily AI token allowance", data["error_message"])
+        self.assertIn("45,566", data["error_message"])
+        self.assertIn("50,000", data["error_message"])
+        self.assertIn("2026-10-22 00:00 UTC", data["error_message"])
+        self.assertNotIn("PRIVATE", data["error_message"])
+        self.assertEqual(data["original_paragraphs"], before["original_paragraphs"])
+        self.assertEqual(data["practice_sentences"], before["practice_sentences"])
+        titles = self.client.get("/texts/titles").json()["titles"]
+        self.assertEqual(titles[0]["error_message"], data["error_message"])
+
+    def test_translation_validation_and_auth_failures_keep_safe_actionable_reasons(self) -> None:
+        from pydantic_ai.exceptions import ModelHTTPError, UnexpectedModelBehavior
+        for failure, expected in (
+            (UnexpectedModelBehavior("PRIVATE source content"), "word-hint validation"),
+            (ModelHTTPError(status_code=401, model_name="synthetic", body={"error": {"message": "PRIVATE key"}}), "credentials"),
+        ):
+            with self.subTest(expected=expected):
+                self.llm.translate_sentence_async.side_effect = failure
+                self._upload()
+                data = self.client.get("/texts").json()["data"][-1]
+                self.assertEqual(data["status"], "failed")
+                self.assertIn(expected, data["error_message"])
+                self.assertNotIn("PRIVATE", data["error_message"])
+                self.assertEqual(data["total_sentences"], 2)
+                self.assertTrue(data["source_text"])
+                self.client.delete(f"/texts/{data['id']}")
 
     def test_intake_without_provider_requires_explicit_language(self) -> None:
         self.llm.extract_metadata.side_effect = RuntimeError("No provider configured")

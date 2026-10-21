@@ -39,7 +39,9 @@ export type PracticeSentence = {
  */
 export type TopWord = {
   word: string;
-  translation?: string;
+  translation?: string | null;
+  count: number;
+  language_count: number;
 };
 
 /**

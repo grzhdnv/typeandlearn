@@ -88,6 +88,19 @@ class ProviderGovernorTests(unittest.TestCase):
         with self.assertRaises(ProviderBudgetExceeded):
             self.reserve("deepseek")
 
+    def test_spending_errors_distinguish_daily_and_monthly_reset_windows(self):
+        self.cfg.deepseek_daily_usd = 0
+        with self.assertRaises(ProviderBudgetExceeded) as daily:
+            self.reserve("deepseek")
+        self.assertEqual(daily.exception.details["code"], "deepseek_daily_limit")
+        self.assertEqual(daily.exception.details["reset_at"], datetime(2026, 10, 21, tzinfo=timezone.utc).timestamp())
+        self.cfg.deepseek_daily_usd = .50
+        self.cfg.deepseek_monthly_usd = 0
+        with self.assertRaises(ProviderBudgetExceeded) as monthly:
+            self.reserve("deepseek")
+        self.assertEqual(monthly.exception.details["code"], "deepseek_monthly_limit")
+        self.assertEqual(monthly.exception.details["reset_at"], datetime(2026, 11, 1, tzinfo=timezone.utc).timestamp())
+
     def test_monthly_cap_survives_day_rollover(self):
         self.cfg.deepseek_monthly_usd = .00015
         self.reserve("deepseek")

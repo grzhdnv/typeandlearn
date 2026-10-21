@@ -10,6 +10,8 @@ import PracticePage from './features/practice/pages/PracticePage';
 import PracticeRedirect from './features/practice/pages/PracticeRedirect';
 import AnalyticsPage from './features/analytics/pages/AnalyticsPage';
 
+import LogsPage from "./features/logs/pages/LogsPage";
+
 const root = document.getElementById('root');
 
 if (import.meta.env.DEV && !(root instanceof HTMLElement)) {
@@ -24,5 +26,6 @@ render(() => (
     <Route path="/practice" component={PracticeRedirect} />
     <Route path="/practice/:id" component={PracticePage} />
     <Route path="/analytics" component={AnalyticsPage} />
+    <Route path="/logs" component={LogsPage} />
   </Router>
 ), root!);

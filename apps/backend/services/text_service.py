@@ -2,6 +2,7 @@
 
 import concurrent.futures
 import logging
+import unicodedata
 from itertools import groupby
 from typing import Callable, Optional
 
@@ -12,6 +13,8 @@ from repositories.cache_repository import CacheRepository, DailyBudgetExceededEr
 from repositories.job_repository import JobRepository, LeaseLostError
 from repositories.text_repository import TextRepository
 from schemas.texts import HintGroup, Paragraph, PracticeSentence, Sentence, TextData, TextTitle, TextUpdateRequest, TopWord
+from core.llm_context import llm_text_id
+from services.enrichment_errors import enrichment_failure_message
 from services.dictionary_service import DictionaryService
 from services.llm_service import LlmService
 from services.preprocessing_service import PreprocessingService
@@ -168,7 +171,19 @@ class TextService:
         s_records = self._repository.load_sentences(record.id, owner_id)
         p_records = self._repository.load_practice_sentences(record.id, owner_id)
         frequencies = self._repository.load_word_frequencies(record.id, owner_id)
-        top_words = [TopWord(word=f.word, translation=f.translation) for f in frequencies[:15]]
+        local_words: dict[str, TopWord] = {}
+        for frequency in frequencies:
+            word = unicodedata.normalize("NFC", frequency.word)
+            item = local_words.setdefault(word, TopWord(word=word))
+            item.count += frequency.count
+            if not item.translation:
+                item.translation = frequency.translation
+        top_words = sorted(local_words.values(), key=lambda word: (-word.count, word.word))[:15]
+        language_counts = self._repository.load_language_word_counts(
+            owner_id, record.language, [word.word for word in top_words]
+        )
+        for word in top_words:
+            word.language_count = language_counts.get(word.word, 0)
 
         return self._build_text_data(record, s_records, p_records, top_words)
 
@@ -305,6 +320,7 @@ class TextService:
                 text_id, owner_id, "processing", "analyzing_metadata"
             )
             values = {}
+            metadata_failure = None
             try:
                 metadata = self._llm.extract_metadata(source, owner_id=owner_id)
                 values = metadata.model_dump()
@@ -315,7 +331,8 @@ class TextService:
                     values["language"] = inferred_language
                 else:
                     values.pop("language", None)
-            except Exception:
+            except Exception as error:
+                metadata_failure = enrichment_failure_message(error)
                 logger.info("Optional metadata unavailable for text %s", text_id)
             check_lease()
             latest = self._repository.load_one_text(text_id, owner_id)
@@ -323,7 +340,8 @@ class TextService:
                 raise LeaseLostError("Text was deleted during preparation")
             if latest.language.lower() not in languages and not values.get("language"):
                 raise ValueError(
-                    "Language detection was unavailable. Choose German, French, Italian, Spanish, or English in the text metadata, then retry enrichment. Your source is saved."
+                    "Language detection was unavailable. " + (metadata_failure + " " if metadata_failure else "")
+                    + "Choose German, French, Italian, Spanish, or English in the text metadata, then retry enrichment. Your source is saved."
                 )
             record = self._repository.apply_metadata(
                 text_id, owner_id, values, inferred=True
@@ -350,7 +368,8 @@ class TextService:
                 except Exception as error:
                     if (record.intake_options or {}).get("strict_filtering"):
                         raise RuntimeError(
-                            "AI word filtering is unavailable; retry later or use spaCy."
+                            "AI word filtering is unavailable; retry later or use spaCy. "
+                            + (enrichment_failure_message(error) or "Your previous vocabulary is saved.")
                         ) from error
                     _, words = self._preprocessing.process_text(
                         source, record.language, "spacy"
@@ -459,7 +478,14 @@ class TextService:
         return self.get_one(text_id, owner_id)
 
     def process_pending_text(self, text_id: int, owner_id: str, *, ensure_lease: Callable[[], None] | None = None) -> None:
-        """Background worker to translate sentences and generate practice sentences."""
+        """Associate every preparation/translation/drill request with its source."""
+        token = llm_text_id.set(text_id)
+        try:
+            self._process_pending_text(text_id, owner_id, ensure_lease=ensure_lease)
+        finally:
+            llm_text_id.reset(token)
+
+    def _process_pending_text(self, text_id: int, owner_id: str, *, ensure_lease: Callable[[], None] | None = None) -> None:
         loaded = self._repository.load_one_text(text_id, owner_id)
         if not loaded or loaded.status not in {"processing", "failed"}:
             return
@@ -494,6 +520,8 @@ class TextService:
             
             import asyncio
             
+            translation_failures: list[str] = []
+
             async def _translate_all():
                 sem = asyncio.Semaphore(15)
                 
@@ -603,14 +631,19 @@ class TextService:
                                     )
                         except (DailyBudgetExceededError, LeaseLostError):
                             raise
-                        except Exception:
+                        except Exception as error:
+                            detail = enrichment_failure_message(error)
+                            if detail:
+                                translation_failures.append(detail)
                             logger.info(f"Translation attempt failed for sentence {s.id}; use retry enrichment to try again.")
 
                 await asyncio.gather(*[_translate_and_update(s, idx) for idx, s in enumerate(s_records, start=1)])
 
             asyncio.run(_translate_all())
             if any(sentence.status != "processed" for sentence in s_records):
-                raise RuntimeError("Some sentences could not be translated. You can retry enrichment or practice the original text.")
+                detail = translation_failures[0] + " " if translation_failures else ""
+                raise RuntimeError("Some sentences could not be translated. " + detail
+                                   + "Your source and completed translations are saved; original-text practice is available.")
 
             # 2. Generate Practice Sentences
             check_lease()
@@ -676,7 +709,10 @@ class TextService:
                 except (DailyBudgetExceededError, LeaseLostError):
                     raise
                 except Exception as error:
-                    raise RuntimeError("Practice drills could not be generated. You can retry enrichment; completed translations have been saved.") from error
+                    detail = enrichment_failure_message(error)
+                    raise RuntimeError("Practice drills could not be generated. "
+                                       + (detail + " " if detail else "You can retry enrichment. ")
+                                       + "Your source and completed translations are saved; original-text practice is available.") from error
 
             # 3. Fetch Dictionary Translations for Top Words
             logger.info("Fetching dictionary translations for top words...")
@@ -708,7 +744,8 @@ class TextService:
             check_lease()
             from services.preprocessing_service import MissingLanguageModelError
             known = isinstance(err, (ValueError, MissingLanguageModelError, DailyBudgetExceededError))
-            message = str(err) if known or type(err) is RuntimeError else "Text preparation failed; your source is saved. Retry enrichment."
+            message = (enrichment_failure_message(err) if isinstance(err, DailyBudgetExceededError) else None)
+            message = message or (str(err) if known or type(err) is RuntimeError else "Text preparation failed; your source is saved. Retry enrichment.")
             self._repository.update_processing_state(text_id, owner_id, "failed", "failed", message)
             raise
 

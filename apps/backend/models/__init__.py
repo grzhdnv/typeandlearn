@@ -1,3 +1,4 @@
+from models.llm_logs import LlmLogRecord
 from models.analytics import PracticeSessionRecord, WeakWordRecord
 from models.cache import TokenUsageRecord, TranslationCacheRecord, compute_sentence_hash
 from models.providers import ProviderCallRecord, ProviderGateRecord
@@ -10,6 +11,7 @@ from models.texts import (
 )
 
 __all__ = [
+    "LlmLogRecord",
     "ProviderCallRecord",
     "ProviderGateRecord",
     "BackgroundJobRecord",

@@ -120,3 +120,98 @@ New practice visits and page reloads resume at the first unfinished original
 sentence. If every original sentence is complete (100% progress), they start at
 sentence one for another pass. Saved completion progress is retained. Background
 enrichment refetches preserve the current sentence and typed attempt during the same visit.
+
+## 8. Special-character instructions
+
+Below the translation-key explanation, a native collapsed disclosure labeled
+“How to type special characters” lists the non-ASCII letters found across the
+selected original text or generated drills. It stays stable between sentences,
+changes with the selected practice tab, and is omitted when no such letters exist.
+The guide deduplicates canonically equivalent Unicode spellings, groups letters
+that share an accent shortcut, preserves uppercase instructions, and explains
+switching keyboard layouts for unmapped letters. Shortcuts are explicitly labeled
+**Mac · U.S./ABC keyboard**; the app does not infer a user's keyboard layout from
+the text's language or operating system. Other layouts and Windows/Linux receive
+system-keyboard guidance instead of assumed Mac shortcuts.
+
+The disclosure and its help link participate in normal keyboard navigation.
+Space/Enter on its summary toggle the guide without focusing the typing input or
+changing practice progress/metrics. The guide is instructional; it does not change
+native input handling or fix the separately reported macOS hold-to-select issue.
+
+Shortcut references: [CMU language keyboard reference](https://www.cmu.edu/dietrich/lcal/mlrc/student-resources/keyboard-shortcuts.html),
+[UT Austin French accent reference](https://laits.utexas.edu/jnl/accents.html),
+[Apple Keyboard Viewer](https://support.apple.com/guide/mac-help/use-the-keyboard-viewer-mchlp1015/mac).
+
+## 9. Enrichment failure explanations
+
+Library cards show persisted enrichment failures as readable text, not only a
+hover tooltip. The practice page presents the same reason in an accessible alert.
+Application daily-token failures explain that the next request cannot fit the
+remaining allowance, even when actual usage is below the cap: existing usage,
+pending reservations and the conservative next-request reservation all count.
+Messages include known UTC reset times. Paid daily/monthly limits, temporary
+provider rate limits/outages, credentials and exhausted output validation are
+distinguished. A provider's billing error is not mislabeled as an application cap.
+
+Only known policy codes, bounded numeric fields and fixed safe text contribute
+to these messages. Provider error bodies, prompts, malformed model responses and
+credentials are never echoed into library metadata. Metadata language-detection,
+strict vocabulary filtering, translation and drill-generation failures retain
+safe reasons at their existing failure boundaries. Optional metadata/filtering
+fallback behavior is unchanged. Existing generic failures are not guessed or
+rewritten; retry is required to capture a newly classified failure.
+
+
+## 10. Vocabulary frequency counts
+
+Each top-frequency chip shows a small current-text occurrence count in its upper
+right corner and the account’s total for that language in its lower right corner.
+A legend and individual count labels distinguish the two. These counts stay tied
+to the saved source vocabulary when switching to generated practice sentences.
+
+The language total includes the current text and all saved vocabulary rows in the
+account’s texts of that language, even words outside another text’s displayed top
+15. Deleting a text removes its contribution on the next fetch; repeated practice
+does not add occurrences. Other owners and languages never contribute.
+
+Counts reflect the existing filter’s saved word forms (spaCy may use lemmas; AI
+filtering may retain surface forms), rather than a fresh raw-source recount.
+Canonical Unicode spellings are combined, while lexical case and German ß/ss
+distinctions are preserved. No provider calls, backfill or schema migration are
+needed. The API exposes `count` and `language_count` on each top word.
+
+
+## 11. LLM request logs and daily allowance
+
+The Logs navigation opens `/logs`. History is newest-first, paginated and filtered
+by text ID or status. Each provider transport attempt captures its source text
+ID/title, task, provider, requested/returned models, time/duration, HTTP status,
+full request body (including system messages/schema) and raw response body. Input,
+output, total and cached tokens plus estimated cost are shown when known. Unknown
+usage is never shown as zero. Each bounded repair or fallback is a separate entry;
+a shared run ID associates attempts within one logical AI task. HTTP success does
+not establish that the application's output validation accepted the result.
+
+Capture starts with this feature. Historical prompts/responses are not fabricated
+from existing usage records; cache hits make no provider call or log. Local policy
+blocks and network errors are visible. In-progress entries survive a process crash;
+no response is invented afterward. Duration includes local quota waiting/preflight.
+
+The daily bar uses existing owner-scoped usage accounting, including calls made
+before content logging existed. Pending and unknown reservations reduce available
+allowance. It displays used/reserved/remaining/limit and next midnight UTC, with
+the reset also rendered in local time. Usage refreshes every 15 seconds while
+visible; Refresh updates history without initiating AI work. Paid-provider limits
+continue to apply separately.
+
+Log list/detail/usage APIs use the existing owner identity dependency and no-store
+responses. List responses exclude prompt/response bodies; expanding one request
+loads its private content. Rendering is escaped text. Authorization headers are
+not stored, and request content never enters quota records or application logs.
+Deleting a text removes its logs; account export includes owned logs and account
+erasure removes them while preserving anonymized quota/spend reservations.
+SQLite serialization and PostgreSQL row locks/cascades protect audit updates
+against deletion; late responses cannot recreate deleted records. Logs otherwise
+remain in the local database. The additive migration retains history on a
+compatibility rollback to the previous app, and re-upgrade adopts it.

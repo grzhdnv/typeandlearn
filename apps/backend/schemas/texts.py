@@ -44,6 +44,8 @@ class TopWord(BaseModel):
     
     word: str
     translation: Optional[str] = None
+    count: int = 0
+    language_count: int = 0
 
 
 class TextData(BaseModel):

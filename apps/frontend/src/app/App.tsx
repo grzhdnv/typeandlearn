@@ -62,6 +62,11 @@ const App: Component<AppProps> = (props) => {
             >
               Analytics
             </A>
+            <A class="font-body-md text-body-md" href="/logs"
+              activeClass="border-primary text-primary font-bold border-b-2 pb-1"
+              inactiveClass="text-on-surface-variant font-medium hover:text-primary">
+              Logs
+            </A>
           </div>
         </div>
         <div class="flex items-center gap-4">
