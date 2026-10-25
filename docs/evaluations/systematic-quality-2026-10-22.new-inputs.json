@@ -1,0 +1,1749 @@
+[
+  {
+    "language": "German",
+    "source": "Bitte stell die Tasse neben den Teller. Meine Schwester kommt erst morgen zurück.",
+    "sample_set": "held-out",
+    "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+    "accepted": false,
+    "error": "RuntimeError: Practice drills could not be generated. The AI response failed format or complete word-hint validation after a repair attempt. Retry enrichment; repeated failures require reviewing the model output. Your source and completed translations are saved; original-text practice is available.",
+    "calls": [
+      {
+        "task": "metadata",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 879,
+        "cost_usd": 0.0,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "task": "metadata_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1158,
+        "cost_usd": 0.0,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "task": "filter",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 842,
+        "cost_usd": 0.0,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1129,
+        "cost_usd": 0.0,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1097,
+        "cost_usd": 0.0,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1293,
+        "cost_usd": 0.0,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1232,
+        "cost_usd": 0.0,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "task": "practice",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1880,
+        "cost_usd": 0.0,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "task": "practice",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 3249,
+        "cost_usd": 0.0,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      }
+    ],
+    "responses": [
+      {
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 821,
+          "completion_tokens": 58,
+          "total_tokens": 879,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "redacted-f56c5d96bfc3",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"title\": \"Two German Sentences: Household Instruction and Family Information\", \"difficulty_level\": \"A1\", \"language\": \"German\", \"author\": null, \"category\": \"Everyday communication\"}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 1121,
+          "completion_tokens": 37,
+          "total_tokens": 1158,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "redacted-7021d8b3c60f",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\n    \"approved\": true,\n    \"issues\": [],\n    \"uncertainties\": []\n  }"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 706,
+          "completion_tokens": 136,
+          "total_tokens": 842,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "redacted-e0a819738c41",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\n    \"words\": [\n      {\"word\": \"morgen\", \"count\": 2},\n      {\"word\": \"Tasse\", \"count\": 1},\n      {\"word\": \"Teller\", \"count\": 1},\n      {\"word\": \"Schwester\", \"count\": 1},\n      {\"word\": \"kommen\", \"count\": 1},\n      {\"word\": \"stellen\", \"count\": 1},\n      {\"word\": \"zurück\", \"count\": 1},\n      {\"word\": \"erst\", \"count\": 1}\n    ]\n  }"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 942,
+          "completion_tokens": 155,
+          "total_tokens": 1097,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "redacted-9ecfbf3abc9b",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"My sister is only coming back tomorrow.\", \"translation_hints\": [{\"words\": [\"Meine\"], \"hint\": \"my\", \"kind\": \"word\"}, {\"words\": [\"Schwester\"], \"hint\": \"sister\", \"kind\": \"word\"}, {\"words\": [\"kommt\"], \"hint\": \"is coming\", \"kind\": \"word\"}, {\"words\": [\"erst\"], \"hint\": \"only\", \"kind\": \"word\"}, {\"words\": [\"morgen\"], \"hint\": \"tomorrow\", \"kind\": \"word\"}, {\"words\": [\"zurück\"], \"hint\": \"back\", \"kind\": \"word\"}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 937,
+          "completion_tokens": 192,
+          "total_tokens": 1129,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "redacted-0a2a7e619afc",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"Please put the cup next to the plate.\", \"translation_hints\": [{\"words\": [\"Bitte\"], \"hint\": \"Please\", \"kind\": \"word\"}, {\"words\": [\"stell\"], \"hint\": \"put\", \"kind\": \"separable_verb\", \"reason\": \"Part of separable verb hinstellen; prefix hin not present\"}, {\"words\": [\"die\"], \"hint\": \"the\", \"kind\": \"word\"}, {\"words\": [\"Tasse\"], \"hint\": \"cup\", \"kind\": \"word\"}, {\"words\": [\"neben\"], \"hint\": \"next to\", \"kind\": \"word\"}, {\"words\": [\"den\"], \"hint\": \"the\", \"kind\": \"word\"}, {\"words\": [\"Teller\"], \"hint\": \"plate\", \"kind\": \"word\"}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 1192,
+          "completion_tokens": 40,
+          "total_tokens": 1232,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "redacted-33d4b1c9afaa",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\n      \"approved\": true,\n      \"issues\": [],\n      \"uncertainties\": []\n    }"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 1187,
+          "completion_tokens": 106,
+          "total_tokens": 1293,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "redacted-47763395c0ef",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\n      \"approved\": true,\n      \"issues\": [],\n      \"uncertainties\": [\n        \"The source sentence 'Meine Schwester kommt erst morgen zurück.' is at approximately A2 level; 'erst' as a temporal particle meaning 'not until' is a nuance that may require B1 for full productive control, but the translation and hints are correct and appropriate for receptive exposure at the claimed level.\"\n      ]\n    }"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 1163,
+          "completion_tokens": 717,
+          "total_tokens": 1880,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "redacted-030ac4cfff05",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"sentences\": [{\"sentence\": \"Bitte stellen Sie die Tasse auf den Tisch.\", \"translation\": \"Please put the cup on the table.\", \"translation_hints\": [{\"words\": [\"Bitte\"], \"hint\": \"Please\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"stellen\"], \"hint\": \"put (upright)\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"die\", \"Tasse\"], \"hint\": \"the cup\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"auf\", \"den\", \"Tisch\"], \"hint\": \"on the table\", \"kind\": \"word\", \"reason\": null}]}, {\"sentence\": \"Der Teller ist schmutzig.\", \"translation\": \"The plate is dirty.\", \"translation_hints\": [{\"words\": [\"Der\", \"Teller\"], \"hint\": \"The plate\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"ist\"], \"hint\": \"is\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"schmutzig\"], \"hint\": \"dirty\", \"kind\": \"word\", \"reason\": null}]}, {\"sentence\": \"Meine Schwester kommt am Freitag.\", \"translation\": \"My sister is coming on Friday.\", \"translation_hints\": [{\"words\": [\"Meine\", \"Schwester\"], \"hint\": \"My sister\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"kommt\"], \"hint\": \"is coming\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"am\", \"Freitag\"], \"hint\": \"on Friday\", \"kind\": \"word\", \"reason\": null}]}, {\"sentence\": \"Wir kommen erst morgen zurück.\", \"translation\": \"We are not coming back until tomorrow.\", \"translation_hints\": [{\"words\": [\"Wir\"], \"hint\": \"We\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"kommen\"], \"hint\": \"come\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"erst\"], \"hint\": \"not until / only\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"morgen\"], \"hint\": \"tomorrow\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"zurück\"], \"hint\": \"back\", \"kind\": \"word\", \"reason\": null}]}, {\"sentence\": \"Ich stelle das Buch zurück ins Regal.\", \"translation\": \"I put the book back on the shelf.\", \"translation_hints\": [{\"words\": [\"Ich\"], \"hint\": \"I\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"stelle\"], \"hint\": \"put\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"das\", \"Buch\"], \"hint\": \"the book\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"zurück\"], \"hint\": \"back\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"ins\", \"Regal\"], \"hint\": \"onto the shelf\", \"kind\": \"word\", \"reason\": null}]}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 1988,
+          "completion_tokens": 1261,
+          "total_tokens": 3249,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "redacted-ff9f3c95821d",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\n      \"sentences\": [\n        {\n          \"sentence\": \"Bitte stellen Sie die Tasse auf den Tisch.\",\n          \"translation\": \"Please put the cup on the table.\",\n          \"translation_hints\": [\n            {\n              \"words\": [\n                \"Bitte\"\n              ],\n              \"hint\": \"Please\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"stellen\"\n              ],\n              \"hint\": \"put (upright)\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"die\"\n              ],\n              \"hint\": \"the\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"Tasse\"\n              ],\n              \"hint\": \"cup\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"auf\"\n              ],\n              \"hint\": \"on\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"den\"\n              ],\n              \"hint\": \"the\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"Tisch\"\n              ],\n              \"hint\": \"table\",\n              \"kind\": \"word\",\n              \"reason\": null\n            }\n          ]\n        },\n        {\n          \"sentence\": \"Der Teller ist sauber.\",\n          \"translation\": \"The plate is clean.\",\n          \"translation_hints\": [\n            {\n              \"words\": [\n                \"Der\"\n              ],\n              \"hint\": \"The\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"Teller\"\n              ],\n              \"hint\": \"plate\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"ist\"\n              ],\n              \"hint\": \"is\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"sauber\"\n              ],\n              \"hint\": \"clean\",\n              \"kind\": \"word\",\n              \"reason\": null\n            }\n          ]\n        },\n        {\n          \"sentence\": \"Meine Schwester kommt nach Hause.\",\n          \"translation\": \"My sister is coming home.\",\n          \"translation_hints\": [\n            {\n              \"words\": [\n                \"Meine\"\n              ],\n              \"hint\": \"My\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"Schwester\"\n              ],\n              \"hint\": \"sister\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"kommt\"\n              ],\n              \"hint\": \"is coming\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"nach\"\n              ],\n              \"hint\": \"to\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"Hause\"\n              ],\n              \"hint\": \"home\",\n              \"kind\": \"word\",\n              \"reason\": null\n            }\n          ]\n        },\n        {\n          \"sentence\": \"Wir kommen erst morgen zurück.\",\n          \"translation\": \"We are not coming back until tomorrow.\",\n          \"translation_hints\": [\n            {\n              \"words\": [\n                \"Wir\"\n              ],\n              \"hint\": \"We\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"kommen\"\n              ],\n              \"hint\": \"come\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"erst\"\n              ],\n              \"hint\": \"not until / only\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"morgen\"\n              ],\n              \"hint\": \"tomorrow\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"zurück\"\n              ],\n              \"hint\": \"back\",\n              \"kind\": \"word\",\n              \"reason\": null\n            }\n          ]\n        },\n        {\n          \"sentence\": \"Ich stelle das Buch zurück ins Regal.\",\n          \"translation\": \"I put the book back on the shelf.\",\n          \"translation_hints\": [\n            {\n              \"words\": [\n                \"Ich\"\n              ],\n              \"hint\": \"I\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"stelle\"\n              ],\n              \"hint\": \"put\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"das\"\n              ],\n              \"hint\": \"the\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"Buch\"\n              ],\n              \"hint\": \"book\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"zurück\"\n              ],\n              \"hint\": \"back\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"ins\"\n              ],\n              \"hint\": \"into the\",\n              \"kind\": \"word\",\n              \"reason\": null\n            },\n            {\n              \"words\": [\n                \"Regal\"\n              ],\n              \"hint\": \"shelf\",\n              \"kind\": \"word\",\n              \"reason\": null\n            }\n          ]\n        }\n      ]\n    }"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      }
+    ],
+    "seconds": 76.91,
+    "saved": {
+      "id": 1,
+      "source_text": "Bitte stell die Tasse neben den Teller. Meine Schwester kommt erst morgen zurück.",
+      "title": "Two German Sentences: Household Instruction and Family Information",
+      "status": "failed",
+      "language": "German",
+      "difficulty_level": "A1",
+      "author": null,
+      "category": "Everyday communication",
+      "word_count": 13,
+      "completed_sentences": 0,
+      "total_sentences": 2,
+      "estimated_time_minutes": 1,
+      "completed_sentence_indices": [],
+      "original_paragraphs": [
+        {
+          "index": 0,
+          "sentences": [
+            {
+              "index": 0,
+              "text": "Bitte stell die Tasse neben den Teller.",
+              "translation": "Please put the cup next to the plate.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Bitte"
+                  ],
+                  "hint": "Please",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "stell"
+                  ],
+                  "hint": "put",
+                  "kind": "separable_verb",
+                  "reason": "Part of separable verb hinstellen; prefix hin not present"
+                },
+                {
+                  "words": [
+                    "die"
+                  ],
+                  "hint": "the",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "Tasse"
+                  ],
+                  "hint": "cup",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "neben"
+                  ],
+                  "hint": "next to",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "den"
+                  ],
+                  "hint": "the",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "Teller"
+                  ],
+                  "hint": "plate",
+                  "kind": "word",
+                  "reason": null
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "text": "Meine Schwester kommt erst morgen zurück.",
+              "translation": "My sister is only coming back tomorrow.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Meine"
+                  ],
+                  "hint": "my",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "Schwester"
+                  ],
+                  "hint": "sister",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "kommt"
+                  ],
+                  "hint": "is coming",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "erst"
+                  ],
+                  "hint": "only",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "morgen"
+                  ],
+                  "hint": "tomorrow",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "zurück"
+                  ],
+                  "hint": "back",
+                  "kind": "word",
+                  "reason": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "practice_sentences": [],
+      "top_words": [
+        {
+          "word": "morgen",
+          "translation": null,
+          "count": 2,
+          "language_count": 2
+        },
+        {
+          "word": "Schwester",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "Tasse",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "Teller",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "erst",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "kommen",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "stellen",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "zurück",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        }
+      ],
+      "enrichment_stage": "failed",
+      "error_message": "Practice drills could not be generated. The AI response failed format or complete word-hint validation after a repair attempt. Retry enrichment; repeated failures require reviewing the model output. Your source and completed translations are saved; original-text practice is available."
+    }
+  },
+  {
+    "language": "French",
+    "source": "Tu ne dois en prendre que deux, même si ta sœur en demande davantage. Je lui ai promis de les lui rapporter dès que nous serions rentrés.",
+    "sample_set": "held-out",
+    "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+    "accepted": false,
+    "error": "RuntimeError: Practice drills could not be generated. The AI response failed format or complete word-hint validation after a repair attempt. Retry enrichment; repeated failures require reviewing the model output. Your source and completed translations are saved; original-text practice is available.",
+    "calls": [
+      {
+        "task": "metadata",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 906,
+        "cost_usd": 0.0,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "task": "metadata_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1214,
+        "cost_usd": 0.0,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "task": "filter",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 982,
+        "cost_usd": 0.0,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1477,
+        "cost_usd": 0.0,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1266,
+        "cost_usd": 0.0,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1310,
+        "cost_usd": 0.0,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1444,
+        "cost_usd": 0.0,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "task": "practice",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2141,
+        "cost_usd": 0.0,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "task": "practice",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 3671,
+        "cost_usd": 0.0,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      }
+    ],
+    "responses": [
+      {
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 836,
+          "completion_tokens": 70,
+          "total_tokens": 906,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "redacted-2a6a9109e191",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\n      \"title\": \"Excerpt about medicine dosage and promise\",\n      \"difficulty_level\": \"B1\",\n      \"language\": \"French\",\n      \"author\": null,\n      \"category\": \"Dialogue / Everyday life\"\n    }"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 1135,
+          "completion_tokens": 79,
+          "total_tokens": 1214,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "redacted-874553c20554",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [\"The text is very short (two sentences), which makes confident CEFR placement difficult; B1 is defensible but A2 could also be argued for the first sentence, while the second sentence's conditional/conditional perfect structure leans B1+.\"]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 845,
+          "completion_tokens": 137,
+          "total_tokens": 982,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "redacted-9bd8d537802e",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"words\": [{\"word\": \"sœur\", \"count\": 1}, {\"word\": \"demander\", \"count\": 1}, {\"word\": \"davantage\", \"count\": 1}, {\"word\": \"promettre\", \"count\": 1}, {\"word\": \"rapporter\", \"count\": 1}, {\"word\": \"rentrer\", \"count\": 1}, {\"word\": \"prendre\", \"count\": 1}, {\"word\": \"même\", \"count\": 1}, {\"word\": \"devoir\", \"count\": 1}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 938,
+          "completion_tokens": 328,
+          "total_tokens": 1266,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "redacted-29e7d0b48f7e",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"You must take only two of them, even if your sister asks for more.\", \"translation_hints\": [{\"words\": [\"Tu\"], \"hint\": \"You\", \"kind\": \"word\"}, {\"words\": [\"ne\", \"dois\"], \"hint\": \"must (not)\", \"kind\": \"construction\", \"reason\": \"ne ... dois forms the negative of the modal verb devoir (must)\"}, {\"words\": [\"en\"], \"hint\": \"of them\", \"kind\": \"word\"}, {\"words\": [\"prendre\"], \"hint\": \"take\", \"kind\": \"word\"}, {\"words\": [\"que\", \"deux\"], \"hint\": \"only two\", \"kind\": \"construction\", \"reason\": \"ne ... que deux is the restrictive construction meaning only two\"}, {\"words\": [\"même\"], \"hint\": \"even\", \"kind\": \"word\"}, {\"words\": [\"si\"], \"hint\": \"if\", \"kind\": \"word\"}, {\"words\": [\"ta\"], \"hint\": \"your\", \"kind\": \"word\"}, {\"words\": [\"sœur\"], \"hint\": \"sister\", \"kind\": \"word\"}, {\"words\": [\"en\"], \"hint\": \"for more\", \"kind\": \"word\"}, {\"words\": [\"demande\"], \"hint\": \"asks\", \"kind\": \"word\"}, {\"words\": [\"davantage\"], \"hint\": \"more\", \"kind\": \"word\"}], \"notes\": \"\"}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 1281,
+          "completion_tokens": 29,
+          "total_tokens": 1310,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "redacted-5c5a5333da88",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": []}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 952,
+          "completion_tokens": 525,
+          "total_tokens": 1477,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "redacted-8887efaef58d",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"I promised her to give them back to her as soon as we were back home.\", \"translation_hints\": [{\"words\": [\"Je\"], \"hint\": \"I\", \"kind\": \"word\", \"reason\": \"subject pronoun, first person singular\"}, {\"words\": [\"lui\"], \"hint\": \"her (indirect object)\", \"kind\": \"word\", \"reason\": \"indirect object pronoun referring to the sister\"}, {\"words\": [\"ai\"], \"hint\": \"have (auxiliary)\", \"kind\": \"word\", \"reason\": \"first person singular of avoir used as auxiliary for passé composé\"}, {\"words\": [\"promis\"], \"hint\": \"promised\", \"kind\": \"word\", \"reason\": \"past participle of promettre\"}, {\"words\": [\"de\"], \"hint\": \"to (introduces infinitive)\", \"kind\": \"word\", \"reason\": \"preposition required before infinitive after promettre\"}, {\"words\": [\"les\"], \"hint\": \"them (direct object)\", \"kind\": \"word\", \"reason\": \"direct object pronoun referring to the two pills mentioned previously\"}, {\"words\": [\"lui\"], \"hint\": \"her (indirect object)\", \"kind\": \"word\", \"reason\": \"second occurrence, indirect object pronoun for rapporter à quelqu'un\"}, {\"words\": [\"rapporter\"], \"hint\": \"give back / return\", \"kind\": \"word\", \"reason\": \"infinitive verb meaning to return something to someone\"}, {\"words\": [\"dès\"], \"hint\": \"as soon as\", \"kind\": \"word\", \"reason\": \"temporal conjunction introducing immediacy\"}, {\"words\": [\"que\"], \"hint\": \"as soon as (part of dès que)\", \"kind\": \"construction\", \"reason\": \"combined with dès to form the fixed temporal conjunction dès que\"}, {\"words\": [\"nous\"], \"hint\": \"we\", \"kind\": \"word\", \"reason\": \"subject pronoun, first person plural\"}, {\"words\": [\"serions\"], \"hint\": \"were (imperfect subjunctive)\", \"kind\": \"word\", \"reason\": \"first person plural imperfect subjunctive of être, required after dès que for past reference\"}, {\"words\": [\"rentrés\"], \"hint\": \"back home / returned\", \"kind\": \"word\", \"reason\": \"past participle of rentrer agreeing with nous\"}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 1347,
+          "completion_tokens": 97,
+          "total_tokens": 1444,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "redacted-94719ef7aa3a",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\n      \"approved\": true,\n      \"issues\": [],\n      \"uncertainties\": [\n        \"Whether 'rentrés' alone is best glossed as 'back home' rather than 'returned' and whether the English past perfect ('had returned') might better match the French pluperfect subjunctive, but both choices are defensible at this level.\"\n      ]\n    }"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 1222,
+          "completion_tokens": 919,
+          "total_tokens": 2141,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "redacted-cd827811327b",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\n      \"sentences\": [\n        {\n          \"sentence\": \"Tu ne dois en prendre que deux, même si ta sœur en demande davantage.\",\n          \"translation\": \"You must only take two of them, even if your sister asks for more.\",\n          \"translation_hints\": [\n            {\"words\": [\"Tu\"], \"hint\": \"you\"},\n            {\"words\": [\"ne\", \"dois\"], \"hint\": \"must not\"},\n            {\"words\": [\"en\", \"prendre\"], \"hint\": \"take (of them)\"},\n            {\"words\": [\"que\", \"deux\"], \"hint\": \"only two\"},\n            {\"words\": [\"même\", \"si\"], \"hint\": \"even if\"},\n            {\"words\": [\"ta\", \"sœur\"], \"hint\": \"your sister\"},\n            {\"words\": [\"en\", \"demande\"], \"hint\": \"asks for (some)\"},\n            {\"words\": [\"davantage\"], \"hint\": \"more\"}\n          ]\n        },\n        {\n          \"sentence\": \"Je lui ai promis de les lui rapporter dès que nous serions rentrés.\",\n          \"translation\": \"I promised her to bring them back to her as soon as we got back.\",\n          \"translation_hints\": [\n            {\"words\": [\"Je\"], \"hint\": \"I\"},\n            {\"words\": [\"lui\", \"ai\", \"promis\"], \"hint\": \"promised her\"},\n            {\"words\": [\"de\", \"les\", \"lui\", \"rapporter\"], \"hint\": \"to bring them back to her\"},\n            {\"words\": [\"dès\", \"que\"], \"hint\": \"as soon as\"},\n            {\"words\": [\"nous\", \"serions\", \"rentrés\"], \"hint\": \"we got back\"}\n          ]\n        },\n        {\n          \"sentence\": \"Ma sœur m'a demandé de lui rapporter son livre dès que je rentrerais.\",\n          \"translation\": \"My sister asked me to bring her book back to her as soon as I got back.\",\n          \"translation_hints\": [\n            {\"words\": [\"Ma\", \"sœur\"], \"hint\": \"my sister\"},\n            {\"words\": [\"m'a\", \"demandé\"], \"hint\": \"asked me\"},\n            {\"words\": [\"de\", \"lui\", \"rapporter\"], \"hint\": \"to bring back to her\"},\n            {\"words\": [\"son\", \"livre\"], \"hint\": \"her book\"},\n            {\"words\": [\"dès\", \"que\"], \"hint\": \"as soon as\"},\n            {\"words\": [\"je\", \"rentrerais\"], \"hint\": \"I would get back\"}\n          ]\n        },\n        {\n          \"sentence\": \"Il a promis de ne prendre que ce qui lui était nécessaire.\",\n          \"translation\": \"He promised to take only what was necessary for him.\",\n          \"translation_hints\": [\n            {\"words\": [\"Il\"], \"hint\": \"he\"},\n            {\"words\": [\"a\", \"promis\"], \"hint\": \"promised\"},\n            {\"words\": [\"de\", \"ne\", \"prendre\"], \"hint\": \"to not take\"},\n            {\"words\": [\"que\"], \"hint\": \"only\"},\n            {\"words\": [\"ce\", \"qui\", \"lui\", \"était\", \"nécessaire\"], \"hint\": \"what was necessary for him\"}\n          ]\n        },\n        {\n          \"sentence\": \"Nous devions rentrer tôt, mais nous avons dû rester davantage.\",\n          \"translation\": \"We had to return early, but we had to stay longer.\",\n          \"translation_hints\": [\n            {\"words\": [\"Nous\"], \"hint\": \"we\"},\n            {\"words\": [\"devions\", \"rentrer\"], \"hint\": \"had to return\"},\n            {\"words\": [\"tôt\"], \"hint\": \"early\"},\n            {\"words\": [\"mais\"], \"hint\": \"but\"},\n            {\"words\": [\"nous\", \"avons\", \"dû\"], \"hint\": \"we had to\"},\n            {\"words\": [\"rester\"], \"hint\": \"stay\"},\n            {\"words\": [\"davantage\"], \"hint\": \"longer/more\"}\n          ]\n        }\n      ]\n    }"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 2172,
+          "completion_tokens": 1499,
+          "total_tokens": 3671,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "redacted-7778a29e0c31",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"sentences\": [{\"sentence\": \"Tu ne dois en prendre que deux, même si ta sœur en demande davantage.\", \"translation\": \"You must only take two of them, even if your sister asks for more.\", \"translation_hints\": [{\"words\": [\"Tu\"], \"hint\": \"you\", \"kind\": \"word\"}, {\"words\": [\"ne\", \"dois\"], \"hint\": \"must not\", \"kind\": \"construction\", \"reason\": \"negated modal verb phrase meaning 'must not'\"}, {\"words\": [\"en\"], \"hint\": \"of them\", \"kind\": \"word\"}, {\"words\": [\"prendre\"], \"hint\": \"take\", \"kind\": \"word\"}, {\"words\": [\"que\", \"deux\"], \"hint\": \"only two\", \"kind\": \"construction\", \"reason\": \"restriction construction meaning 'only two'\"}, {\"words\": [\"même\", \"si\"], \"hint\": \"even if\", \"kind\": \"construction\", \"reason\": \"conjunction meaning 'even if'\"}, {\"words\": [\"ta\"], \"hint\": \"your\", \"kind\": \"word\"}, {\"words\": [\"sœur\"], \"hint\": \"sister\", \"kind\": \"word\"}, {\"words\": [\"en\"], \"hint\": \"for some\", \"kind\": \"word\"}, {\"words\": [\"demande\"], \"hint\": \"asks\", \"kind\": \"word\"}, {\"words\": [\"davantage\"], \"hint\": \"more\", \"kind\": \"word\"}]}, {\"sentence\": \"Je lui ai promis de les lui rapporter dès que nous serions rentrés.\", \"translation\": \"I promised her to bring them back to her as soon as we got back.\", \"translation_hints\": [{\"words\": [\"Je\"], \"hint\": \"I\", \"kind\": \"word\"}, {\"words\": [\"lui\"], \"hint\": \"to her\", \"kind\": \"word\"}, {\"words\": [\"ai\", \"promis\"], \"hint\": \"promised\", \"kind\": \"word\"}, {\"words\": [\"de\"], \"hint\": \"to\", \"kind\": \"word\"}, {\"words\": [\"les\"], \"hint\": \"them\", \"kind\": \"word\"}, {\"words\": [\"lui\"], \"hint\": \"back to her\", \"kind\": \"word\"}, {\"words\": [\"rapporter\"], \"hint\": \"bring back\", \"kind\": \"word\"}, {\"words\": [\"dès\", \"que\"], \"hint\": \"as soon as\", \"kind\": \"construction\", \"reason\": \"conjunction meaning 'as soon as'\"}, {\"words\": [\"nous\"], \"hint\": \"we\", \"kind\": \"word\"}, {\"words\": [\"serions\"], \"hint\": \"would be\", \"kind\": \"word\"}, {\"words\": [\"rentrés\"], \"hint\": \"back/returned\", \"kind\": \"word\"}]}, {\"sentence\": \"Ma sœur m'a demandé de lui rapporter son livre dès que je rentrerais.\", \"translation\": \"My sister asked me to bring her book back to her as soon as I got back.\", \"translation_hints\": [{\"words\": [\"Ma\"], \"hint\": \"my\", \"kind\": \"word\"}, {\"words\": [\"sœur\"], \"hint\": \"sister\", \"kind\": \"word\"}, {\"words\": [\"m'\"], \"hint\": \"me\", \"kind\": \"word\"}, {\"words\": [\"a\"], \"hint\": \"has\", \"kind\": \"word\"}, {\"words\": [\"demandé\"], \"hint\": \"asked\", \"kind\": \"word\"}, {\"words\": [\"de\"], \"hint\": \"to\", \"kind\": \"word\"}, {\"words\": [\"lui\"], \"hint\": \"to her\", \"kind\": \"word\"}, {\"words\": [\"rapporter\"], \"hint\": \"bring back\", \"kind\": \"word\"}, {\"words\": [\"son\"], \"hint\": \"her\", \"kind\": \"word\"}, {\"words\": [\"livre\"], \"hint\": \"book\", \"kind\": \"word\"}, {\"words\": [\"dès\", \"que\"], \"hint\": \"as soon as\", \"kind\": \"construction\", \"reason\": \"conjunction meaning 'as soon as'\"}, {\"words\": [\"je\"], \"hint\": \"I\", \"kind\": \"word\"}, {\"words\": [\"rentrerais\"], \"hint\": \"would return\", \"kind\": \"word\"}]}, {\"sentence\": \"Il a promis de ne prendre que ce qui lui était nécessaire.\", \"translation\": \"He promised to take only what was necessary for him.\", \"translation_hints\": [{\"words\": [\"Il\"], \"hint\": \"he\", \"kind\": \"word\"}, {\"words\": [\"a\"], \"hint\": \"has\", \"kind\": \"word\"}, {\"words\": [\"promis\"], \"hint\": \"promised\", \"kind\": \"word\"}, {\"words\": [\"de\"], \"hint\": \"to\", \"kind\": \"word\"}, {\"words\": [\"ne\"], \"hint\": \"not\", \"kind\": \"word\"}, {\"words\": [\"prendre\"], \"hint\": \"take\", \"kind\": \"word\"}, {\"words\": [\"que\"], \"hint\": \"only\", \"kind\": \"word\"}, {\"words\": [\"ce\"], \"hint\": \"what\", \"kind\": \"word\"}, {\"words\": [\"qui\"], \"hint\": \"that\", \"kind\": \"word\"}, {\"words\": [\"lui\"], \"hint\": \"for him\", \"kind\": \"word\"}, {\"words\": [\"était\"], \"hint\": \"was\", \"kind\": \"word\"}, {\"words\": [\"nécessaire\"], \"hint\": \"necessary\", \"kind\": \"word\"}]}, {\"sentence\": \"Nous devions rentrer tôt, mais nous avons dû rester davantage.\", \"translation\": \"We had to return early, but we had to stay longer.\", \"translation_hints\": [{\"words\": [\"Nous\"], \"hint\": \"we\", \"kind\": \"word\"}, {\"words\": [\"devions\"], \"hint\": \"had to\", \"kind\": \"word\"}, {\"words\": [\"rentrer\"], \"hint\": \"return\", \"kind\": \"word\"}, {\"words\": [\"tôt\"], \"hint\": \"early\", \"kind\": \"word\"}, {\"words\": [\"mais\"], \"hint\": \"but\", \"kind\": \"word\"}, {\"words\": [\"nous\"], \"hint\": \"we\", \"kind\": \"word\"}, {\"words\": [\"avons\"], \"hint\": \"have\", \"kind\": \"word\"}, {\"words\": [\"dû\"], \"hint\": \"had to\", \"kind\": \"word\"}, {\"words\": [\"rester\"], \"hint\": \"stay\", \"kind\": \"word\"}, {\"words\": [\"davantage\"], \"hint\": \"longer/more\", \"kind\": \"word\"}]}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      }
+    ],
+    "seconds": 113.68,
+    "saved": {
+      "id": 2,
+      "source_text": "Tu ne dois en prendre que deux, même si ta sœur en demande davantage. Je lui ai promis de les lui rapporter dès que nous serions rentrés.",
+      "title": "Excerpt about medicine dosage and promise",
+      "status": "failed",
+      "language": "French",
+      "difficulty_level": "B1",
+      "author": null,
+      "category": "Dialogue / Everyday life",
+      "word_count": 27,
+      "completed_sentences": 0,
+      "total_sentences": 2,
+      "estimated_time_minutes": 1,
+      "completed_sentence_indices": [],
+      "original_paragraphs": [
+        {
+          "index": 0,
+          "sentences": [
+            {
+              "index": 0,
+              "text": "Tu ne dois en prendre que deux, même si ta sœur en demande davantage.",
+              "translation": "You must take only two of them, even if your sister asks for more.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Tu"
+                  ],
+                  "hint": "You",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "ne",
+                    "dois"
+                  ],
+                  "hint": "must (not)",
+                  "kind": "construction",
+                  "reason": "ne ... dois forms the negative of the modal verb devoir (must)"
+                },
+                {
+                  "words": [
+                    "en"
+                  ],
+                  "hint": "of them",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "prendre"
+                  ],
+                  "hint": "take",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "que",
+                    "deux"
+                  ],
+                  "hint": "only two",
+                  "kind": "construction",
+                  "reason": "ne ... que deux is the restrictive construction meaning only two"
+                },
+                {
+                  "words": [
+                    "même"
+                  ],
+                  "hint": "even",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "si"
+                  ],
+                  "hint": "if",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "ta"
+                  ],
+                  "hint": "your",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "sœur"
+                  ],
+                  "hint": "sister",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "en"
+                  ],
+                  "hint": "for more",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "demande"
+                  ],
+                  "hint": "asks",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "davantage"
+                  ],
+                  "hint": "more",
+                  "kind": "word",
+                  "reason": null
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "text": "Je lui ai promis de les lui rapporter dès que nous serions rentrés.",
+              "translation": "I promised her to give them back to her as soon as we were back home.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Je"
+                  ],
+                  "hint": "I",
+                  "kind": "word",
+                  "reason": "subject pronoun, first person singular"
+                },
+                {
+                  "words": [
+                    "lui"
+                  ],
+                  "hint": "her (indirect object)",
+                  "kind": "word",
+                  "reason": "indirect object pronoun referring to the sister"
+                },
+                {
+                  "words": [
+                    "ai"
+                  ],
+                  "hint": "have (auxiliary)",
+                  "kind": "word",
+                  "reason": "first person singular of avoir used as auxiliary for passé composé"
+                },
+                {
+                  "words": [
+                    "promis"
+                  ],
+                  "hint": "promised",
+                  "kind": "word",
+                  "reason": "past participle of promettre"
+                },
+                {
+                  "words": [
+                    "de"
+                  ],
+                  "hint": "to (introduces infinitive)",
+                  "kind": "word",
+                  "reason": "preposition required before infinitive after promettre"
+                },
+                {
+                  "words": [
+                    "les"
+                  ],
+                  "hint": "them (direct object)",
+                  "kind": "word",
+                  "reason": "direct object pronoun referring to the two pills mentioned previously"
+                },
+                {
+                  "words": [
+                    "lui"
+                  ],
+                  "hint": "her (indirect object)",
+                  "kind": "word",
+                  "reason": "second occurrence, indirect object pronoun for rapporter à quelqu'un"
+                },
+                {
+                  "words": [
+                    "rapporter"
+                  ],
+                  "hint": "give back / return",
+                  "kind": "word",
+                  "reason": "infinitive verb meaning to return something to someone"
+                },
+                {
+                  "words": [
+                    "dès"
+                  ],
+                  "hint": "as soon as",
+                  "kind": "word",
+                  "reason": "temporal conjunction introducing immediacy"
+                },
+                {
+                  "words": [
+                    "que"
+                  ],
+                  "hint": "as soon as (part of dès que)",
+                  "kind": "construction",
+                  "reason": "combined with dès to form the fixed temporal conjunction dès que"
+                },
+                {
+                  "words": [
+                    "nous"
+                  ],
+                  "hint": "we",
+                  "kind": "word",
+                  "reason": "subject pronoun, first person plural"
+                },
+                {
+                  "words": [
+                    "serions"
+                  ],
+                  "hint": "were (imperfect subjunctive)",
+                  "kind": "word",
+                  "reason": "first person plural imperfect subjunctive of être, required after dès que for past reference"
+                },
+                {
+                  "words": [
+                    "rentrés"
+                  ],
+                  "hint": "back home / returned",
+                  "kind": "word",
+                  "reason": "past participle of rentrer agreeing with nous"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "practice_sentences": [],
+      "top_words": [
+        {
+          "word": "davantage",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "demander",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "devoir",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "même",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "prendre",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "promettre",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "rapporter",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "rentrer",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "sœur",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        }
+      ],
+      "enrichment_stage": "failed",
+      "error_message": "Practice drills could not be generated. The AI response failed format or complete word-hint validation after a repair attempt. Retry enrichment; repeated failures require reviewing the model output. Your source and completed translations are saved; original-text practice is available."
+    }
+  },
+  {
+    "language": "Italian",
+    "source": "Ce ne sono rimasti soltanto tre, ma non li ho ancora pagati. Se me l’avessi detto prima, te li avrei portati ieri.",
+    "accepted": false,
+    "error": "Evaluation interrupted during an unfinished practice repair; billing reservation retained.",
+    "saved": {
+      "id": 3,
+      "source_text": "Ce ne sono rimasti soltanto tre, ma non li ho ancora pagati. Se me l’avessi detto prima, te li avrei portati ieri.",
+      "title": "Italian Conversation Fragment",
+      "status": "processing",
+      "language": "Italian",
+      "difficulty_level": "B1",
+      "author": null,
+      "category": "dialogue",
+      "word_count": 22,
+      "completed_sentences": 0,
+      "total_sentences": 2,
+      "estimated_time_minutes": 1,
+      "completed_sentence_indices": [],
+      "original_paragraphs": [
+        {
+          "index": 0,
+          "sentences": [
+            {
+              "index": 0,
+              "text": "Ce ne sono rimasti soltanto tre, ma non li ho ancora pagati.",
+              "translation": "There are only three of them left, but I haven't paid for them yet.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Ce"
+                  ],
+                  "hint": "there (of them)",
+                  "kind": "word",
+                  "reason": "Locative 'ci' mutated to 'ce' before 'ne'; part of 'ce ne sono' construction for 'there are (of them)'"
+                },
+                {
+                  "words": [
+                    "ne"
+                  ],
+                  "hint": "of them",
+                  "kind": "word",
+                  "reason": "Partitive clitic referring back to items previously mentioned; combines with 'ce' in 'ce ne sono'"
+                },
+                {
+                  "words": [
+                    "sono"
+                  ],
+                  "hint": "are",
+                  "kind": "word",
+                  "reason": "Third-person plural present of 'essere'; agrees with plural subject 'tre'"
+                },
+                {
+                  "words": [
+                    "rimasti"
+                  ],
+                  "hint": "left / remained",
+                  "kind": "word",
+                  "reason": "Past participle of 'rimanere' used with 'essere' to express 'are left/remaining'"
+                },
+                {
+                  "words": [
+                    "soltanto"
+                  ],
+                  "hint": "only",
+                  "kind": "word",
+                  "reason": "Adverb restricting quantity to just three"
+                },
+                {
+                  "words": [
+                    "tre"
+                  ],
+                  "hint": "three",
+                  "kind": "word",
+                  "reason": "Cardinal number; subject of 'sono rimasti'"
+                },
+                {
+                  "words": [
+                    "ma"
+                  ],
+                  "hint": "but",
+                  "kind": "word",
+                  "reason": "Coordinating conjunction contrasting the two clauses"
+                },
+                {
+                  "words": [
+                    "non"
+                  ],
+                  "hint": "not",
+                  "kind": "word",
+                  "reason": "Negation particle for the perfect tense 'ho pagati'"
+                },
+                {
+                  "words": [
+                    "li"
+                  ],
+                  "hint": "them",
+                  "kind": "word",
+                  "reason": "Direct object clitic (masculine plural) referring to the three items; triggers past participle agreement"
+                },
+                {
+                  "words": [
+                    "ho"
+                  ],
+                  "hint": "have",
+                  "kind": "word",
+                  "reason": "First-person singular present of 'avere'; auxiliary for present perfect"
+                },
+                {
+                  "words": [
+                    "ancora"
+                  ],
+                  "hint": "yet / still",
+                  "kind": "word",
+                  "reason": "Adverb indicating the action has not occurred up to now; with negation means 'not yet'"
+                },
+                {
+                  "words": [
+                    "pagati"
+                  ],
+                  "hint": "paid",
+                  "kind": "word",
+                  "reason": "Past participle of 'pagare', masculine plural to agree with preceding direct object 'li'"
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "text": "Se me l’avessi detto prima, te li avrei portati ieri.",
+              "translation": "If you had told me earlier, I would have brought them to you yesterday.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Se"
+                  ],
+                  "hint": "If",
+                  "kind": "word",
+                  "reason": "Conditional conjunction introducing the protasis."
+                },
+                {
+                  "words": [
+                    "me"
+                  ],
+                  "hint": "to me",
+                  "kind": "word",
+                  "reason": "Indirect object pronoun (1st person singular)."
+                },
+                {
+                  "words": [
+                    "l'avessi"
+                  ],
+                  "hint": "had it",
+                  "kind": "construction",
+                  "reason": "Elided direct object 'l'' + subjunctive 'avessi' form a single clitic-verb unit."
+                },
+                {
+                  "words": [
+                    "detto"
+                  ],
+                  "hint": "told",
+                  "kind": "word",
+                  "reason": "Past participle of dire."
+                },
+                {
+                  "words": [
+                    "prima"
+                  ],
+                  "hint": "earlier",
+                  "kind": "word",
+                  "reason": "Adverb of time modifying the telling."
+                },
+                {
+                  "words": [
+                    "te"
+                  ],
+                  "hint": "to you",
+                  "kind": "word",
+                  "reason": "Indirect object pronoun (2nd person singular)."
+                },
+                {
+                  "words": [
+                    "li"
+                  ],
+                  "hint": "them",
+                  "kind": "word",
+                  "reason": "Direct object pronoun (3rd person plural masculine) referring to the items."
+                },
+                {
+                  "words": [
+                    "avrei"
+                  ],
+                  "hint": "would have",
+                  "kind": "word",
+                  "reason": "Conditional present of avere, 1st person singular."
+                },
+                {
+                  "words": [
+                    "portati"
+                  ],
+                  "hint": "brought",
+                  "kind": "word",
+                  "reason": "Past participle of portare, agreeing with 'li'."
+                },
+                {
+                  "words": [
+                    "ieri"
+                  ],
+                  "hint": "yesterday",
+                  "kind": "word",
+                  "reason": "Adverb of time for the apodosis."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "practice_sentences": [],
+      "top_words": [
+        {
+          "word": "dire",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "ieri",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "pagare",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "portare",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "rimanere",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "tre",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        }
+      ],
+      "enrichment_stage": "generating_practice",
+      "error_message": null
+    }
+  }
+]

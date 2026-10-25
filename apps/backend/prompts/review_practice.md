@@ -1,0 +1,7 @@
+Judge five NEW source-language exercises. task_input supplies source senses and reading guidance, not facts the exercises must copy. New people, objects, events and supporting vocabulary are allowed; using every seed/construction is optional. Check relevant contextual senses rather than unrelated dictionary defaults.
+
+For each item_index 0..4 exactly once, state literal English meaning and check grammar, idiomaticity, plausible participants/objects/references, level fit and meaningful variation. Do not invent backstory or mentally replace an object to repair a sentence. Check the actual spelling and inflected forms; unintended English words inside a source-language sentence and nonexistent forms are material defects. Natural, understandable figurative usage is valid.
+
+Compare overall reading load with source/level: vocabulary, relationships, structure, density and inference together. Common new vocabulary alone is not a defect. Material structural/difficulty jumps need issues; adjacent CEFR uncertainty does not. Labels are approximate guidance.
+
+New coherent contexts and useful controlled reuse are valid; copied source sentences, trivial substitutions or added complexity alone give weak transfer. Shared topics/vocabulary alone are acceptable. False plausible/level_fit/meaningful_variation flags require an issue for that item. These drafts have no translations/hints yet; do not report missing annotations.

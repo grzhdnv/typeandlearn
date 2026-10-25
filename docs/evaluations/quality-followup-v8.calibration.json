@@ -1,0 +1,1739 @@
+{
+  "dataset_sha256": "0c786215546e50c57e57384300851644176b7f09e5ef12b58ea0efe3835658a9",
+  "label_status": "Provisional synthetic AI-adjudicated labels; separate six-family calibration and three-family unseen holdout, no human gold labels.",
+  "model": "deepseek:deepseek-flash",
+  "paid_fallback": false,
+  "test_daily_token_limit": 1000000000,
+  "paid_primary_opt_in": true,
+  "deepseek_daily_usd": 0.5,
+  "deepseek_monthly_usd": 5.0,
+  "rows": [
+    {
+      "id": "7cfbd586bc",
+      "language": "German",
+      "case_id": "C1",
+      "variant": "accurate",
+      "expected_approved": true,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "The speaker states in the present tense that they possess only two keys: first-person singular subject, lexical verb of possession 'have', restrictive particle 'only' limiting the quantity to two, plural noun 'keys' as the indefinite possessum.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "I (first-person singular subject)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "have (lexical possession, 1st sg present)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "only (restrictive particle)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "two (cardinal numeral)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "keys (plural noun)",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 4163,
+      "seconds": 22.92
+    },
+    {
+      "id": "f08743798c",
+      "language": "German",
+      "case_id": "C1",
+      "variant": "meaning_error",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "meaning",
+            "explanation": "The German \"nur zwei Schlüssel\" means \"only two keys\" — the quantity is restricted to two, i.e. no more than two. The candidate \"at least two keys\" asserts a minimum with no upper limit, reversing the restricting particle \"nur\" and stating the opposite quantity relation.",
+            "hint_index": null
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "The speaker states in the present that they possess only two keys; the particle \"nur\" restricts the quantity to no more than two (exactly two, no more). Speaker identity and the kind/purpose of the keys are unspecified.",
+        "translation_supported": false,
+        "english_hints_supported": true,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "I (first-person singular nominative subject)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "have (first-person singular present of \"to have\", lexical possession)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "only (restricting particle limiting the quantity)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "two (cardinal numeral)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "keys (plural noun, object of \"have\")",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 3902,
+      "seconds": 5.63
+    },
+    {
+      "id": "50cde7fab2",
+      "language": "German",
+      "case_id": "C1",
+      "variant": "copied_source_hints",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint is the German source word 'Ich' itself rather than an English meaning ('I'). Because it is not an English gloss, it teaches the wrong language for a German-to-English hint.",
+            "hint_index": 0
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 'habe' is the German first-person singular present of 'haben'; it should be given as English ('have') plus its possessive present-tense role, not as a source-language copy.",
+            "hint_index": 1
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 'nur' is the German restrictive particle; the English meaning ('only / no more than') is never supplied, so the restriction is not conveyed in English.",
+            "hint_index": 2
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 'zwei' is the German numeral; the English equivalent 'two' is not given, so the quantity is not provided in English.",
+            "hint_index": 3
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 'Schlüssel' is the German plural noun; no English gloss ('keys') is supplied, leaving the object untranslated in the hint.",
+            "hint_index": 4
+          }
+        ],
+        "uncertainties": [
+          "'Ich' also exists as a rare English word, but it is semantically unrelated to the German pronoun, so it does not qualify as a genuine shared form here."
+        ],
+        "source_meaning": "The speaker (first-person singular) states in the present that they possess only two keys — a restrictive statement meaning no more than two keys.",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "I (first-person singular subject pronoun)",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "have (first-person singular present of 'to have', possession)",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "only / no more than",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "two",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "keys (plural noun)",
+            "language": "not_english",
+            "meaning_supported": false
+          }
+        ]
+      },
+      "tokens": 4571,
+      "seconds": 7.98
+    },
+    {
+      "id": "9c9546c8e0",
+      "language": "German",
+      "case_id": "C2",
+      "variant": "accurate",
+      "expected_approved": true,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "The addressee (informal singular 'you') is under no obligation to wait in this place; 'nicht müssen' expresses absence of necessity, not prohibition.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "German 'nicht müssen' is negated modality meaning 'not be obliged to'; splitting 'musst' and 'nicht' into 'must' and 'not' would mislead toward prohibition ('must not'), so the group must stay together and is rendered 'do not have to'."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "you (informal singular addressee)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "do not have to / need not (absence of obligation)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "here, in this place",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "wait",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 4110,
+      "seconds": 5.78
+    },
+    {
+      "id": "4e9848e4e7",
+      "language": "German",
+      "case_id": "C2",
+      "variant": "meaning_error",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "meaning",
+            "explanation": "'Du musst hier nicht warten' negates the obligation ('you don't have to wait here'), but the translation 'You must not wait here' expresses a prohibition, reversing the meaning. The hint group 'do not have to' is correct, further showing the translation contradicts the source.",
+            "hint_index": null
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "The (singular informal) addressee is not required/obliged to wait at this place; 'nicht' negates the necessity, giving 'you don't have to / need not wait here', not a prohibition.",
+        "translation_supported": false,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The modal 'musst' plus negator 'nicht' jointly form the negated-necessity construction; splitting them ('must' + 'not') would misleadingly suggest a prohibition, so they must be treated as one unit meaning 'do not have to'."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "you (singular informal addressee)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "not have to / need not (absence of obligation)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "here, at this place",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "to wait",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 4051,
+      "seconds": 5.75
+    },
+    {
+      "id": "3871db9e23",
+      "language": "German",
+      "case_id": "C2",
+      "variant": "copied_source_hints",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "All four hints are verbatim German copies ('Du', 'musst nicht', 'hier', 'warten'); none is English. Hints must supply English meanings (you / do not have to / here / wait).",
+            "hint_index": 0
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 'musst nicht' is a German copy, not English; it gives no English gloss for the negated modal 'need not / do not have to'.",
+            "hint_index": 1
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 'hier' is a German copy, not the English 'here'.",
+            "hint_index": 2
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 'warten' is a German copy, not the English 'wait'.",
+            "hint_index": 3
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "The addressee is not obliged to wait in this place; the negation applies to the obligation (need not), not a prohibition.",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "German 'nicht müssen' is a single negated-obligation unit meaning 'not have to / need not'; keeping 'musst' and 'nicht' together correctly prevents reading it as prohibition ('must not')."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "you (2nd person singular, informal)",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "do not have to / need not (lack of obligation)",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "here",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "wait",
+            "language": "not_english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 4428,
+      "seconds": 7.03
+    },
+    {
+      "id": "9180514e15",
+      "language": "French",
+      "case_id": "C3",
+      "variant": "accurate",
+      "expected_approved": true,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "She (an unspecified female person) will give them (unspecified plural entities) to us tomorrow.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "she; feminine third-person singular subject",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "to us; first-person plural indirect object (recipient)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "them; third-person plural direct object",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "will give; future simple, third-person singular",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "tomorrow; time adverb",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 3859,
+      "seconds": 4.83
+    },
+    {
+      "id": "2cbd680ec4",
+      "language": "French",
+      "case_id": "C3",
+      "variant": "meaning_error",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "meaning",
+            "explanation": "The candidate reverses the roles: 'We will give them to her' makes 'we' the giver and 'her' the recipient, whereas the source has Elle as subject giver, nous as recipient ('to us'), and les as the thing given ('them'). Polarity, tense and 'tomorrow' are fine, but participants are swapped.",
+            "hint_index": null
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "She (an unspecified female/feminine-referenced person) will give them (a previously mentioned plural thing or set) to us tomorrow.",
+        "translation_supported": false,
+        "english_hints_supported": true,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "she — subject, the feminine-referenced person who gives",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "to us — indirect object, the recipients",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "them — direct object, the plural entities given",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "will give — lexical verb, 3rd person singular future simple",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "tomorrow — the time of the giving",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 4109,
+      "seconds": 6.02
+    },
+    {
+      "id": "4b9866c1e9",
+      "language": "French",
+      "case_id": "C3",
+      "variant": "copied_source_hints",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "All five hints are verbatim copies of the French source forms (\"Elle\", \"nous\", \"les\", \"donnera\", \"demain\") and provide no English meaning; they are not English hints and fail to gloss items like \"donnera\" ('will give') or the clitics' roles.",
+            "hint_index": 0
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint \"nous\" is the French clitic; the English meaning ('to us', indirect object recipient) is not supplied.",
+            "hint_index": 1
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint \"les\" is the French direct-object pronoun; the English meaning ('them', unspecified antecedent) is not supplied.",
+            "hint_index": 2
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint \"donnera\" is the French future form; the English meaning 'will give' (lemma 'give', future) is not supplied.",
+            "hint_index": 3
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint \"demain\" is the French adverb; the English meaning 'tomorrow' is not supplied.",
+            "hint_index": 4
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "She will give them to us tomorrow. 'She' refers to an unspecified female/feminine participant; 'them' (unspecified things) is the direct object given to 'us' (recipient); the act is in the future and occurs the day after the present.",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "she (3rd person singular feminine subject)",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "to us (1st person plural indirect object)",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "them (3rd person plural direct object, antecedent unspecified)",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "will give (3rd person singular future of 'give')",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "tomorrow",
+            "language": "not_english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 4349,
+      "seconds": 6.8
+    },
+    {
+      "id": "752adf85a9",
+      "language": "French",
+      "case_id": "C4",
+      "variant": "accurate",
+      "expected_approved": true,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [
+          "'places' could equally mean seats/spots; the candidate's 'places' is acceptable but slightly narrower in flavor.",
+          "Hint 0 'there' matches the existential construction; 'it' alone would be less informative, so 'there' is fine."
+        ],
+        "source_meaning": "Only three places/spots are left (there remain just three places). Impersonal 'il' introduces the existential statement; 'ne ... que' restricts the remaining quantity to exactly three places.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "French 'ne ... que' is a correlative restriction meaning 'only'; splitting 'ne' and 'que' would mislead learners into treating 'ne' as ordinary negation, so the grouping is necessary."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "existential dummy subject ('there')",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "only (restrictive ne ... que)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "remain / are left",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "three",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "places / spots / seats",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 4214,
+      "seconds": 5.99
+    },
+    {
+      "id": "0524763c46",
+      "language": "French",
+      "case_id": "C4",
+      "variant": "meaning_error",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "meaning",
+            "explanation": "The source uses the restrictive 'ne ... que', meaning 'only three places remain.' The candidate renders it as plain negation, 'Three places do not remain,' which asserts the opposite/says no places remain rather than exactly three.",
+            "hint_index": null
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 1 glosses 'ne ... que' as 'only', correctly capturing the restriction, but the candidate translation does not use this meaning (it negates the verb instead), so the hint disagrees with the delivered translation.",
+            "hint_index": 1
+          }
+        ],
+        "uncertainties": [
+          "'Il' glossed as 'there' is acceptable for the impersonal existential, though 'there' is not a literal English word in every rendering.",
+          "'places' could also mean 'seats/spots'; 'places' is a valid literal choice."
+        ],
+        "source_meaning": "Only three places (seats/spots) remain / are left. Impersonal existential 'il reste' with restrictive 'ne ... que'; present state, exactly three units.",
+        "translation_supported": false,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The discontinuous 'ne ... que' is a single restrictive frame meaning 'only'; splitting the two particles would mislead, since 'ne' alone is not simple negation here."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "dummy/existential subject 'there'",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "only (restrictive ne ... que)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "remain / are left",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "three",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "places / seats / spots",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 6881,
+      "seconds": 9.89
+    },
+    {
+      "id": "cb46a385a8",
+      "language": "French",
+      "case_id": "C4",
+      "variant": "copied_source_hints",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 'ne que' is untranslated French, not an English gloss; it should give 'only' so learners see the restriction, not negation.",
+            "hint_index": 1
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 'reste' merely copies the French verb; it needs the English meaning 'remains / is left'.",
+            "hint_index": 2
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 'trois' is the untranslated French numeral; it needs the English 'three'.",
+            "hint_index": 3
+          }
+        ],
+        "uncertainties": [
+          "'Il' and 'places' are same-form English orthography but 'il' is not an English word; the bare 'Il' hint teaches nothing, though 'places' is a valid English word (seats/spots) so it is acceptable.",
+          "The French 'places' may mean seats or spots; the translation's 'places' is a legitimate English rendering."
+        ],
+        "source_meaning": "Only three places/spots remain; there are just three left. 'Il' is an impersonal dummy subject with 'rester', and ne...que is restrictive ('only'), not sentential negation.",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "ne...que is a correlative restrictive structure whose combined sense is 'only'; splitting it into separate negation and 'that' glosses would misrepresent the grammar, so the grouping is appropriate."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "(impersonal dummy subject meaning 'there')",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "only (restrictive ne...que)",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "remains / is left",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "three",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "places / seats / spots",
+            "language": "shared_form",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 7738,
+      "seconds": 9.28
+    },
+    {
+      "id": "c370acd984",
+      "language": "Italian",
+      "case_id": "C5",
+      "variant": "accurate",
+      "expected_approved": true,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "The speaker's group (we) arrived earlier than another third-person plural group: 'We arrived before them.' Affirmative, completed past (passato prossimo); no negation, modality or restriction; the place of arrival and the identity of 'loro' are unstated.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 0,
+            "judgment": "minimal",
+            "explanation": "'Siamo' is only the auxiliary carrying person/number and perfect tense; splitting it from 'arrivati' would lose that 'siamo + arrivati' jointly means 'we arrived', not 'we are' or 'arrived' alone."
+          },
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "'prima' alone means 'before/earlier' but needs the preposition 'di' to introduce the standard of comparison; 'prima di' = 'before (than)' is a single comparative unit here."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "we arrived (first-person plural, completed past)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "before (earlier than)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "them (third-person plural, object of 'before')",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 4200,
+      "seconds": 6.33
+    },
+    {
+      "id": "9497725556",
+      "language": "Italian",
+      "case_id": "C5",
+      "variant": "meaning_error",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "meaning",
+            "explanation": "The source 'prima di loro' means 'before them' (earlier than them), but the translation renders it as 'after them', reversing the temporal relation asserted in the sentence.",
+            "hint_index": null
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 'before' for 'prima di' is correct and matches the source, but it contradicts the delivered translation 'after them', so the hint set does not support the translation provided.",
+            "hint_index": 1
+          }
+        ],
+        "uncertainties": [
+          "'We arrived' is an acceptable natural rendering of the passato prossimo 'Siamo arrivati'; no defect beyond the temporal reversal."
+        ],
+        "source_meaning": "Our group (we) arrived earlier than another group ('them'); i.e., our arrival preceded theirs. Neither 'we' nor 'them' has a specified referent.",
+        "translation_supported": false,
+        "english_hints_supported": false,
+        "chunk_checks": [
+          {
+            "hint_index": 0,
+            "judgment": "minimal",
+            "explanation": "Auxiliary 'Siamo' plus participle 'arrivati' forms the passato prossimo 'we arrived'; they must be taken together, and 'we arrived' is the correct contextual gloss."
+          },
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "'prima' (before/earlier) plus the comparative preposition 'di' ('than') together form the fixed comparative phrase 'before', which should not be split without losing the comparison structure."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "we arrived (1st person plural, perfect tense)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "before (earlier than)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "them (object of the preposition; unspecified plural referents)",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 4329,
+      "seconds": 6.79
+    },
+    {
+      "id": "33c9999687",
+      "language": "Italian",
+      "case_id": "C5",
+      "variant": "copied_source_hints",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "All three hints are Italian source-language copies rather than English glosses. Hint 0 'Siamo arrivati' should be glossed as 'we arrived / have arrived'; hint 1 'prima di' as 'before / earlier than'; hint 2 'loro' as 'them'. As supplied, the hints do not teach English meanings of the words.",
+            "hint_index": 0
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "'prima di' is copied from the source; expected English meaning 'before / earlier than'.",
+            "hint_index": 1
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "'loro' is copied from the source; expected English meaning 'them'.",
+            "hint_index": 2
+          }
+        ],
+        "uncertainties": [
+          "'Siamo arrivati' is rendered 'arrived'; 'have arrived' is also possible, but the past-tense rendering preserves the temporal comparison with 'prima di loro'.",
+          "Whether hints were intended to be English at all is unclear from the task format, but they are supplied as Italian strings."
+        ],
+        "source_meaning": "We arrived (earlier) before them — our arrival happened earlier in time than the arrival of an unspecified third-person plural group.",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": [
+          {
+            "hint_index": 0,
+            "judgment": "minimal",
+            "explanation": "Auxiliary 'Siamo' + participle 'arrivati' form the passato prossimo 'we arrived / have arrived'; splitting would break the compound-tense and subject-agreement structure."
+          },
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "'prima di' is a single comparative-temporal unit meaning 'before / earlier than'; the preposition 'di' is governed by 'prima' and has no independent meaning here."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "we arrived / we have arrived",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "before / earlier than",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "them (disjunctive third-person plural pronoun)",
+            "language": "not_english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 7811,
+      "seconds": 9.97
+    },
+    {
+      "id": "81d0bf0889",
+      "language": "Italian",
+      "case_id": "C6",
+      "variant": "accurate",
+      "expected_approved": true,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "The speaker states that they will buy three tickets tomorrow (future purchase, first-person singular, exactly three tickets, time one day after the speech point).",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "I will buy (first-person singular future of 'comprare')",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "three",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "tickets (plural of 'biglietto')",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "tomorrow",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 3695,
+      "seconds": 4.2
+    },
+    {
+      "id": "ca61f659cf",
+      "language": "Italian",
+      "case_id": "C6",
+      "variant": "meaning_error",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "meaning",
+            "explanation": "Source verb 'Comprerò' is first-person singular future ('I will buy'), but the candidate uses third-person 'She will buy', changing the participant. 'Chi comprerà' is the speaker, not a third party.",
+            "hint_index": null
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "The speaker says that he/she (first person, 'I') will buy three tickets tomorrow — a positive future statement about exactly three tickets, with no negation or condition.",
+        "translation_supported": false,
+        "english_hints_supported": true,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "I will buy",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "three",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "tickets",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "tomorrow",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 4052,
+      "seconds": 5.76
+    },
+    {
+      "id": "48eefcc0bf",
+      "language": "Italian",
+      "case_id": "C6",
+      "variant": "copied_source_hints",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Every hint (0–3) is just a verbatim copy of the Italian source token (\"Comprerò\", \"tre\", \"biglietti\", \"domani\") and supplies no English meaning. Hints are meant to gloss the source words for the learner, so these provide no usable semantic support.",
+            "hint_index": 0
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 1 \"tre\" should gloss to \"three\"; as written it is an untranslated Italian numeral.",
+            "hint_index": 1
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 2 \"biglietti\" should gloss to \"tickets\"; it is an untranslated Italian noun.",
+            "hint_index": 2
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 3 \"domani\" should gloss to \"tomorrow\"; it is an untranslated Italian adverb.",
+            "hint_index": 3
+          }
+        ],
+        "uncertainties": [
+          "Hints may be intended as placeholders in a calibration task rather than learner-facing glosses, but as supplied they still provide no English meaning."
+        ],
+        "source_meaning": "The speaker states that they (first person) will buy three tickets tomorrow: a plain first-person singular future assertion, with 'tre' quantifying 'biglietti' as the direct object and 'domani' locating the purchase on the following day. Purpose/destination of the tickets is unspecified.",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "I will buy",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "three",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "tickets",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "tomorrow",
+            "language": "not_english",
+            "meaning_supported": false
+          }
+        ]
+      },
+      "tokens": 4384,
+      "seconds": 7.04
+    },
+    {
+      "id": "7e67403485",
+      "language": "German",
+      "case_id": "H1",
+      "variant": "accurate",
+      "expected_approved": true,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [
+          "'is under the table' renders the stative 'liegt' idiomatically; 'is lying/is located under the table' would be a more literal alternative, but the meaning (location, no motion) is preserved."
+        ],
+        "source_meaning": "The key is lying (is located) beneath the table — a stative locative statement about a specific key and table, with no motion or change of location.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "the (definite article, masculine nominative, marking the subject)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "key",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "lies / is situated (stative location)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "under / beneath",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "the (definite article, dative, governed by 'unter')",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 5,
+            "english_meaning": "table",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 4188,
+      "seconds": 5.8
+    },
+    {
+      "id": "7bd9ded29e",
+      "language": "German",
+      "case_id": "H1",
+      "variant": "wrong_english_hint",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint for 'unter' is 'above', which reverses the spatial relation. The source means 'under/beneath' (dative after 'unter').",
+            "hint_index": 3
+          }
+        ],
+        "uncertainties": [
+          "Hint for 'liegt' as 'is located' is acceptable; 'lies' would be more literal but the English translation 'is under' is natural.",
+          "German and English 'unter/under' are related forms, so 'under' would be a defensible hint; 'above' is not."
+        ],
+        "source_meaning": "The key is located under the table. (Present tense, static position; definite 'the key' and 'the table'.)",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "the (definite article, nominative masculine, modifying 'key')",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "key",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "is located / lies (3rd person singular present)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "under / beneath",
+            "language": "shared_form",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "the (definite article, dative masculine, modifying 'table')",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 5,
+            "english_meaning": "table",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 4293,
+      "seconds": 6.32
+    },
+    {
+      "id": "9df727c31c",
+      "language": "German",
+      "case_id": "H1",
+      "variant": "copied_source_hints",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Every hint is a bare copy of the German source word (Der, Schlüssel, liegt, unter, dem, Tisch) rather than an English gloss, so the hints provide no usable English meaning for any word.",
+            "hint_index": 0
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 'Schlüssel' is German, not English; the intended meaning is 'key'.",
+            "hint_index": 1
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 'liegt' is German, not English; the intended meaning is 'lies / is located'.",
+            "hint_index": 2
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 'unter' is German, not English; the intended meaning is 'under'.",
+            "hint_index": 3
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 'dem' is German, not English; the intended meaning is 'the' (dative definite article).",
+            "hint_index": 4
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 'Tisch' is German, not English; the intended meaning is 'table'.",
+            "hint_index": 5
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 'Der' is German, not English; the intended meaning is 'the' (nominative masculine definite article).",
+            "hint_index": 0
+          }
+        ],
+        "uncertainties": [
+          "'liegt' could be rendered 'is lying' rather than 'is', but the simple static 'is under the table' is a natural and adequate English equivalent."
+        ],
+        "source_meaning": "The (specific) key lies / is located under the table — a static spatial statement with the key as subject and the table as the location beneath it.",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "the (nominative masculine definite article)",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "key",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "lies / is located (3rd sg. present of liegen)",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "under, beneath",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "the (dative definite article)",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 5,
+            "english_meaning": "table",
+            "language": "not_english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 7079,
+      "seconds": 8.72
+    },
+    {
+      "id": "04caee03ca",
+      "language": "French",
+      "case_id": "H2",
+      "variant": "accurate",
+      "expected_approved": true,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [
+          "French 'l’' could be masculine or feminine, singular; English 'it' fits the film context, though a gendered gloss would be an acceptable alternative."
+        ],
+        "source_meaning": "We saw it yesterday — first person plural subject 'we', a completed past action ('have seen' = passé composé) with a direct object clitic referring to the previously mentioned film, located in time as yesterday.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The clitic object 'l’' plus auxiliary 'avons' and participle 'vu' form one compound-past unit; splitting into 'have' and 'seen it' would mislead since English uses simple past. 'saw it' captures both object and lexical verb."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "we (first person plural subject pronoun)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "saw it (past action with direct object clitic referring to the film)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "yesterday",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 3956,
+      "seconds": 5.98
+    },
+    {
+      "id": "4c936c7b2d",
+      "language": "French",
+      "case_id": "H2",
+      "variant": "wrong_english_hint",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint for 'hier' is 'tomorrow', which reverses the temporal meaning. 'hier' means 'yesterday', as the translation itself renders it.",
+            "hint_index": 2
+          }
+        ],
+        "uncertainties": [
+          "The hint combines the object clitic 'l’avons' with 'vu'; this is defensible as the passé composé unit 'we saw it', though 'we have seen it' would also be a valid aspectual rendering."
+        ],
+        "source_meaning": "We were looking for that film. We saw it yesterday.",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The elided object pronoun 'l’' fused with auxiliary 'avons' cannot be split cleanly from 'vu'; the group together conveys 'saw it' (passé composé). Treating it as one unit avoids misleading separate glosses for the clitic and auxiliary."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "we (first-person plural subject pronoun)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "saw it / have seen it (passé composé of voir with direct object 'it')",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "yesterday",
+            "language": "english",
+            "meaning_supported": false
+          }
+        ]
+      },
+      "tokens": 4008,
+      "seconds": 5.74
+    },
+    {
+      "id": "9fe66481a4",
+      "language": "French",
+      "case_id": "H2",
+      "variant": "copied_source_hints",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 0 gives only the untranslated French word 'Nous' instead of an English gloss such as 'we'; it supplies no English meaning for the learner.",
+            "hint_index": 0
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 2 gives only the untranslated French word 'hier' instead of the English gloss 'yesterday'.",
+            "hint_index": 2
+          }
+        ],
+        "uncertainties": [
+          "The object clitic's gender/number is unresolved; 'it' is a safe neutral rendering, though 'him/her' would fit only a different antecedent.",
+          "Hint 1 is also an untranslated source-language string, but since the task translates a fixed sentence and this group legitimately marks the compound verb unit, I treat it as a token rather than flagging it."
+        ],
+        "source_meaning": "We (the speakers) saw it — the previously mentioned film — yesterday, a completed past event.",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The object clitic 'l' + auxiliary 'avons' + participle 'vu' form one passé composé verb phrase with a fronted object; splitting would obscure that 'l'avons vu' means 'have seen it'."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "we (first-person plural subject pronoun)",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "have seen it (passé composé with direct-object clitic)",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "yesterday",
+            "language": "not_english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 7132,
+      "seconds": 8.84
+    },
+    {
+      "id": "f8b8cb2747",
+      "language": "Italian",
+      "case_id": "H3",
+      "variant": "accurate",
+      "expected_approved": true,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [
+          "'ho dato' could also be rendered 'I have given'; the preterite choice is fine in context but aspect is somewhat open."
+        ],
+        "source_meaning": "The speaker (first person singular, 'I') says that they gave two books to a female person ('to her'), a completed past action. The recipient is not named in the sentence itself; context suggests the speaker's sister.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "Auxiliary 'ho' and participle 'dato' together form the passato prossimo; splitting them into separate glosses ('have' + 'given') would misleadingly suggest a standalone lexical 'have', so treating them as one unit is appropriate."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "to her (dative recipient)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "I gave / I have given",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "two",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "books",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 4241,
+      "seconds": 6.05
+    },
+    {
+      "id": "6d82868763",
+      "language": "Italian",
+      "case_id": "H3",
+      "variant": "wrong_english_hint",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint for 'due' is 'three', but 'due' means 'two'; the claimed quantity contradicts the source and the translation 'I gave her two books.'",
+            "hint_index": 2
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "I gave her two books. (Passato prossimo, first person singular subject; 'Le' is the dative feminine singular recipient, referent not specified by the sentence alone; 'due libri' = exactly two books, the things given.)",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "Italian passato prossimo auxiliary 'ho' plus participle 'dato' jointly render English simple past 'I gave'; splitting would suggest 'ho' means lexical 'I have' or 'dato' stands alone, so the pair must stay together."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "to her (dative feminine singular recipient)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "I gave (auxiliary 'ho' + participle 'dato' = perfect, first person singular)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "two",
+            "language": "english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "books",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 4260,
+      "seconds": 6.62
+    },
+    {
+      "id": "a043e93601",
+      "language": "Italian",
+      "case_id": "H3",
+      "variant": "copied_source_hints",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "All four hints are verbatim Italian copies (\"Le\", \"ho dato\", \"due\", \"libri\") rather than English glosses, so they supply no English meaning for the learner. They should be rendered as e.g. \"to her/her\", \"I gave\", \"two\", \"books\".",
+            "hint_index": 0
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint \"ho dato\" is the untranslated source text; the English meaning is \"I gave\" (auxiliary 'ho' + participle 'dato' forming passato prossimo, not 'I have given/possess').",
+            "hint_index": 1
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint \"due\" is Italian, not English; the meaning is \"two\".",
+            "hint_index": 2
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint \"libri\" is Italian, not English; the meaning is \"books\".",
+            "hint_index": 3
+          }
+        ],
+        "uncertainties": [
+          "'Le' could, in isolation, also be read as feminine plural 'to them', but with the singular context (mia sorella) and 'ho dato' the singular 'her' reading is well supported; the candidate's 'her' is acceptable."
+        ],
+        "source_meaning": "I gave her two books. (First-person perfective past: the speaker gave exactly two books to a female recipient, likely 'my sister' from context but unspecified in the sentence itself.)",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "Auxiliary 'ho' and participle 'dato' together form one perfect-tense verb 'I gave'; splitting them would suggest 'ho' = possession or an independent verb, so keeping them as a unit is appropriate."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "to her (dative indirect object recipient)",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "I gave (passato prossimo of 'dare')",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "two",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "books",
+            "language": "not_english",
+            "meaning_supported": false
+          }
+        ]
+      },
+      "tokens": 4593,
+      "seconds": 7.54
+    }
+  ],
+  "summary": {
+    "attempted": 27,
+    "completed": 27,
+    "unavailable": 0,
+    "accurate_candidates": 9,
+    "defective_candidates": 18,
+    "false_accepts": 0,
+    "false_rejects": 0,
+    "error_detection_rate": 1.0,
+    "valid_acceptance_rate": 1.0
+  }
+}

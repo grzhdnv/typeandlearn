@@ -19,18 +19,29 @@ All four enrichment tasks share the same provider transport and database ledger.
 
 Transient HTTP 408/429/500/502/503/504 and typed transport/SDK connection errors
 allow fallback. Provider reset headers and Retry-After establish a shared cooldown.
-Local Groq quota contention waits at most ten seconds before selecting fallback;
+Local Groq quota contention waits at most 120 seconds before selecting fallback;
 an upstream transient failure can select fallback immediately. There is no SDK
 retry stack. One bounded schema-repair attempt is allowed and accounted separately.
 After the single bounded repair, exhausted schema/hint validation can select the
 next configured provider. Exhausted application or paid budgets terminate without
-further routing.
+further routing. A catalog/preflight rejection of a configured free OpenRouter
+model is classified as provider unavailability and may select the next explicitly
+configured provider; it never sends inference to a paid OpenRouter variant.
+Requests exceeding Groq's entire minute capacity select fallback immediately.
+Ordinary HTTP 400, credential failures and input-size errors remain terminal.
+
+Waiting workers publish `waiting_for_capacity` with active processing status;
+original practice remains usable. Concurrent waiters restore the prior stage only
+when the last waiter leaves. The rolling minute gate reports the next sufficient
+expiry and the transport rechecks at most once per second, releasing no unknown
+reservations. Worker lease checks guard wait-status changes.
 
 ## Quotas and spending
 
 The supplied account limits are 30 requests/minute, 1,000 requests/day,
-8,000 tokens/minute, and 200,000 tokens/day. Defaults reserve 20% headroom:
-24 RPM, 800 RPD, 6,400 TPM, and 160,000 TPD. The application's Groq limits aggregate
+8,000 tokens/minute, and 200,000 tokens/day. The TPM default uses the supplied
+8,000 allowance. Other defaults retain their existing headroom: 24 RPM, 800 RPD,
+and 160,000 TPD. The application's Groq limits aggregate
 all configured models conservatively. Actual remaining/reset headers can restrict
 these further. Live Qwen testing also encountered an output-token-per-minute limit
 not visible in the screenshot; upstream 429 handling remains necessary.
@@ -43,8 +54,10 @@ and abandoned requests retain their reservation until its window expires. Zero
 budget blocks paid requests. Account deletion anonymizes reservations rather than
 resetting global spend.
 
-The defaults also cap each request at 32,000 serialized bytes and 2,048 output
-tokens, and each owner at 50,000 actual plus reserved tokens/day. SQLite uses an
+The defaults cap each request at 32,000 serialized bytes, with a 2,048 base output
+budget and length-aware annotation budgets up to 8,192 tokens. Provider capacity
+and the owner allowance must admit the full reservation. Each owner defaults to
+50,000 actual plus reserved tokens/day (the authorized local test profile now uses 0 to disable this cap). SQLite uses an
 immediate transaction; PostgreSQL uses a transaction advisory lock. PostgreSQL
 concurrency has not yet been integration-tested. Separate databases or other apps
 using these keys are outside this ledger's control.
@@ -111,3 +124,16 @@ Local PostgreSQL 18.6 migrations, concurrent startup, durable queue/recovery and
 provider-reservation concurrency now pass live acceptance. Startup migrations
 serialize with an advisory lock and widen the Alembic version column for existing
 revision IDs. See [acceptance and remaining staging gates](../postgresql-acceptance-2026-10-21.md).
+
+## Uncapped local test profile — 23 October 2026
+
+The user explicitly removed app-owned free-testing ceilings. `DAILY_TOKEN_LIMIT=0`
+disables owner token admission checks in both cache and transport, retaining all
+usage and unknown reservations. Usage API returns null limit/remaining and Logs
+shows an uncapped state without a misleading progress bar. Positive limits retain
+prior behavior; negatives are rejected. Repository defaults remain capped.
+
+Local ignored `.env` also uses OpenRouter RPD 0, deferring daily free limits to the
+provider, and RPM 20. Groq uses the supplied 30 RPM / 1,000 RPD / 8,000 TPM / 200,000
+TPD allowances without the prior headroom. Upstream 429/reset handling is unchanged.
+No paid-cap relaxation or quota reset is part of uncapped testing.

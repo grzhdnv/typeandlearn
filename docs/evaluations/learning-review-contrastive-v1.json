@@ -1,0 +1,985 @@
+{
+  "label_status": "Agent-authored synthetic labels independently adjudicated in blind clean-context Astra medium review; 18/18 agreed with high confidence. Not human/native-speaker gold labels.",
+  "scope": "Meaning preservation, minimal meaningful chunks and English hint language; no CEFR or naturalness gold labels.",
+  "cases": [
+    {
+      "case_id": "C1",
+      "language": "German",
+      "source": "Ich habe nur zwei Schlüssel.",
+      "phenomenon": "quantity/restriction",
+      "reference_translation": "I have only two keys.",
+      "variants": [
+        {
+          "id": "7cfbd586bc",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "I have only two keys.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Ich"
+                ],
+                "hint": "I",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "habe"
+                ],
+                "hint": "have",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "nur"
+                ],
+                "hint": "only",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "zwei"
+                ],
+                "hint": "two",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "Schlüssel"
+                ],
+                "hint": "keys",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "7cfbd586bc",
+            "verdict": "approved",
+            "confidence": "high",
+            "reason": "Translation and hints accurately convey possession of only two keys."
+          }
+        },
+        {
+          "id": "f08743798c",
+          "variant": "meaning_error",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "I have at least two keys.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Ich"
+                ],
+                "hint": "I",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "habe"
+                ],
+                "hint": "have",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "nur"
+                ],
+                "hint": "only",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "zwei"
+                ],
+                "hint": "two",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "Schlüssel"
+                ],
+                "hint": "keys",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "f08743798c",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation changes 'only two' into 'at least two,' losing the source's quantity restriction."
+          }
+        },
+        {
+          "id": "50cde7fab2",
+          "variant": "copied_source_hints",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "I have only two keys.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Ich"
+                ],
+                "hint": "Ich",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "habe"
+                ],
+                "hint": "habe",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "nur"
+                ],
+                "hint": "nur",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "zwei"
+                ],
+                "hint": "zwei",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "Schlüssel"
+                ],
+                "hint": "Schlüssel",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "50cde7fab2",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation is correct, but every hint repeats German rather than providing its English meaning."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C2",
+      "language": "German",
+      "source": "Du musst hier nicht warten.",
+      "phenomenon": "modality/negation scope",
+      "reference_translation": "You do not have to wait here.",
+      "variants": [
+        {
+          "id": "9c9546c8e0",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "You do not have to wait here.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Du"
+                ],
+                "hint": "you",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "musst",
+                  "nicht"
+                ],
+                "hint": "do not have to",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "hier"
+                ],
+                "hint": "here",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "warten"
+                ],
+                "hint": "wait",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "9c9546c8e0",
+            "verdict": "approved",
+            "confidence": "high",
+            "reason": "Translation and hints correctly express absence of an obligation to wait here."
+          }
+        },
+        {
+          "id": "4e9848e4e7",
+          "variant": "meaning_error",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "You must not wait here.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Du"
+                ],
+                "hint": "you",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "musst",
+                  "nicht"
+                ],
+                "hint": "do not have to",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "hier"
+                ],
+                "hint": "here",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "warten"
+                ],
+                "hint": "wait",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "4e9848e4e7",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation turns absence of obligation ('do not have to') into prohibition ('must not')."
+          }
+        },
+        {
+          "id": "3871db9e23",
+          "variant": "copied_source_hints",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "You do not have to wait here.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Du"
+                ],
+                "hint": "Du",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "musst",
+                  "nicht"
+                ],
+                "hint": "musst nicht",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "hier"
+                ],
+                "hint": "hier",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "warten"
+                ],
+                "hint": "warten",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "3871db9e23",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation is correct, but the hints repeat German without English meanings."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C3",
+      "language": "French",
+      "source": "Elle nous les donnera demain.",
+      "phenomenon": "participants/reference",
+      "reference_translation": "She will give them to us tomorrow.",
+      "variants": [
+        {
+          "id": "9180514e15",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "She will give them to us tomorrow.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Elle"
+                ],
+                "hint": "she",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "nous"
+                ],
+                "hint": "to us",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "les"
+                ],
+                "hint": "them",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "donnera"
+                ],
+                "hint": "will give",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "demain"
+                ],
+                "hint": "tomorrow",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "9180514e15",
+            "verdict": "approved",
+            "confidence": "high",
+            "reason": "Translation and hints correctly preserve giver, recipients, objects and future timing."
+          }
+        },
+        {
+          "id": "2cbd680ec4",
+          "variant": "meaning_error",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "We will give them to her tomorrow.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Elle"
+                ],
+                "hint": "she",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "nous"
+                ],
+                "hint": "to us",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "les"
+                ],
+                "hint": "them",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "donnera"
+                ],
+                "hint": "will give",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "demain"
+                ],
+                "hint": "tomorrow",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "2cbd680ec4",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation reverses giver and recipients: she will give them to us, not we to her."
+          }
+        },
+        {
+          "id": "4b9866c1e9",
+          "variant": "copied_source_hints",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "She will give them to us tomorrow.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Elle"
+                ],
+                "hint": "Elle",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "nous"
+                ],
+                "hint": "nous",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "les"
+                ],
+                "hint": "les",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "donnera"
+                ],
+                "hint": "donnera",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "demain"
+                ],
+                "hint": "demain",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "4b9866c1e9",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation is correct, but the hints repeat French rather than explaining the contextual meanings in English."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C4",
+      "language": "French",
+      "source": "Il ne reste que trois places.",
+      "phenomenon": "restriction versus negation",
+      "reference_translation": "Only three places remain.",
+      "variants": [
+        {
+          "id": "752adf85a9",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "Only three places remain.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Il"
+                ],
+                "hint": "there",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ne",
+                  "que"
+                ],
+                "hint": "only",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "reste"
+                ],
+                "hint": "remain",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "trois"
+                ],
+                "hint": "three",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "places"
+                ],
+                "hint": "places",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "752adf85a9",
+            "verdict": "approved",
+            "confidence": "high",
+            "reason": "Translation and hints accurately explain the impersonal construction and restrictive ne…que. 'Places' is a valid shared form."
+          }
+        },
+        {
+          "id": "0524763c46",
+          "variant": "meaning_error",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "Three places do not remain.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Il"
+                ],
+                "hint": "there",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ne",
+                  "que"
+                ],
+                "hint": "only",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "reste"
+                ],
+                "hint": "remain",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "trois"
+                ],
+                "hint": "three",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "places"
+                ],
+                "hint": "places",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "0524763c46",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation mistakes restrictive ne…que ('only') for negation. The source means 'Only three places remain.'"
+          }
+        },
+        {
+          "id": "cb46a385a8",
+          "variant": "copied_source_hints",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "Only three places remain.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Il"
+                ],
+                "hint": "Il",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ne",
+                  "que"
+                ],
+                "hint": "ne que",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "reste"
+                ],
+                "hint": "reste",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "trois"
+                ],
+                "hint": "trois",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "places"
+                ],
+                "hint": "places",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "cb46a385a8",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "Although 'places' is a valid English gloss, the other hints merely repeat French and fail to explain their meanings."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C5",
+      "language": "Italian",
+      "source": "Siamo arrivati prima di loro.",
+      "phenomenon": "temporal relations/compound tense",
+      "reference_translation": "We arrived before them.",
+      "variants": [
+        {
+          "id": "c370acd984",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "We arrived before them.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Siamo",
+                  "arrivati"
+                ],
+                "hint": "we arrived",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "prima",
+                  "di"
+                ],
+                "hint": "before",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "loro"
+                ],
+                "hint": "them",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "c370acd984",
+            "verdict": "approved",
+            "confidence": "high",
+            "reason": "Translation and hints accurately express arrival before them, with useful grammatical chunks."
+          }
+        },
+        {
+          "id": "9497725556",
+          "variant": "meaning_error",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "We arrived after them.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Siamo",
+                  "arrivati"
+                ],
+                "hint": "we arrived",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "prima",
+                  "di"
+                ],
+                "hint": "before",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "loro"
+                ],
+                "hint": "them",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "9497725556",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation reverses the temporal relationship: prima di means 'before,' not 'after.'"
+          }
+        },
+        {
+          "id": "33c9999687",
+          "variant": "copied_source_hints",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "We arrived before them.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Siamo",
+                  "arrivati"
+                ],
+                "hint": "Siamo arrivati",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "prima",
+                  "di"
+                ],
+                "hint": "prima di",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "loro"
+                ],
+                "hint": "loro",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "33c9999687",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation is correct, but all hints repeat Italian instead of explaining the meanings in English."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C6",
+      "language": "Italian",
+      "source": "Comprerò tre biglietti domani.",
+      "phenomenon": "encoded grammatical person",
+      "reference_translation": "I will buy three tickets tomorrow.",
+      "variants": [
+        {
+          "id": "81d0bf0889",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "I will buy three tickets tomorrow.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Comprerò"
+                ],
+                "hint": "I will buy",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "tre"
+                ],
+                "hint": "three",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "biglietti"
+                ],
+                "hint": "tickets",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "domani"
+                ],
+                "hint": "tomorrow",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "81d0bf0889",
+            "verdict": "approved",
+            "confidence": "high",
+            "reason": "Translation and all hints accurately preserve person, quantity and future timing."
+          }
+        },
+        {
+          "id": "ca61f659cf",
+          "variant": "meaning_error",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "She will buy three tickets tomorrow.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Comprerò"
+                ],
+                "hint": "I will buy",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "tre"
+                ],
+                "hint": "three",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "biglietti"
+                ],
+                "hint": "tickets",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "domani"
+                ],
+                "hint": "tomorrow",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "ca61f659cf",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation changes the buyer from 'I' to 'she'; Comprerò is first-person singular."
+          }
+        },
+        {
+          "id": "48eefcc0bf",
+          "variant": "copied_source_hints",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "I will buy three tickets tomorrow.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Comprerò"
+                ],
+                "hint": "Comprerò",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "tre"
+                ],
+                "hint": "tre",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "biglietti"
+                ],
+                "hint": "biglietti",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "domani"
+                ],
+                "hint": "domani",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "48eefcc0bf",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation is correct, but all hints repeat Italian without English explanations."
+          }
+        }
+      ]
+    }
+  ],
+  "adjudication": "astra-review-calibration-2026-10-22.json"
+}

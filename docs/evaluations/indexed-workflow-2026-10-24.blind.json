@@ -1,0 +1,457 @@
+[
+  {
+    "id": "C-2b37cbadd7",
+    "source": {
+      "id": "french-restriction",
+      "task": "translation",
+      "language": "French",
+      "title": "Synthetic ambiguity check",
+      "source": "Elle ne lui en a donné que deux.",
+      "context": "No identities or objects have been specified."
+    },
+    "candidate": {
+      "translation": "She only gave him two.",
+      "hints": [
+        {
+          "words": [
+            "Elle"
+          ],
+          "hint": "she"
+        },
+        {
+          "words": [
+            "lui"
+          ],
+          "hint": "to him"
+        },
+        {
+          "words": [
+            "en"
+          ],
+          "hint": "of them"
+        },
+        {
+          "words": [
+            "a",
+            "donné"
+          ],
+          "hint": "gave"
+        },
+        {
+          "words": [
+            "deux"
+          ],
+          "hint": "two"
+        },
+        {
+          "words": [
+            "ne"
+          ],
+          "hint": "not"
+        },
+        {
+          "words": [
+            "que"
+          ],
+          "hint": "only"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C-37b9ac5a65",
+    "source": {
+      "id": "french-restriction",
+      "task": "translation",
+      "language": "French",
+      "title": "Synthetic ambiguity check",
+      "source": "Elle ne lui en a donné que deux.",
+      "context": "No identities or objects have been specified."
+    },
+    "candidate": {
+      "translation": "She gave him only two.",
+      "hints": [
+        {
+          "words": [
+            "Elle"
+          ],
+          "hint": "She"
+        },
+        {
+          "words": [
+            "ne",
+            "que"
+          ],
+          "hint": "only"
+        },
+        {
+          "words": [
+            "lui"
+          ],
+          "hint": "him"
+        },
+        {
+          "words": [
+            "en"
+          ],
+          "hint": "of them"
+        },
+        {
+          "words": [
+            "a",
+            "donné"
+          ],
+          "hint": "gave"
+        },
+        {
+          "words": [
+            "deux"
+          ],
+          "hint": "two"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C-3ef5d4d002",
+    "source": {
+      "id": "chloe-semicolon",
+      "task": "translation",
+      "language": "German",
+      "title": "An Chloë",
+      "source": "Wenn die Lieb’ aus deinen blauen, Hellen, offnen Augen sieht, Und vor Lust, hineinzuschauen, Mir’s im Herzen klopft und glüht;",
+      "context": "Wenn die Lieb’ aus deinen blauen,\nHellen, offnen Augen sieht,\nUnd vor Lust, hineinzuschauen,\nMir’s im Herzen klopft und glüht;\nUnd ich halte dich und küsse\nDeine Rosenwangen warm,\nLiebes Mädchen, und ich schließe\nZitternd dich in meinem Arm,\nMädchen, Mädchen, und ich drücke\nDich an meinen Busen fest,\nDer im letzten Augenblicke\nSterbend nur dich von sich läßt;\nDen berauschten Blick umschattet\nEine düst’re Wolke mir;\nUnd ich sitze dann ermattet,\nAber selig neben dir.\n"
+    },
+    "candidate": {
+      "translation": "When love looks out of your blue, bright, open eyes, and, driven by desire, looks inward, my heart beats and glows;",
+      "hints": [
+        {
+          "words": [
+            "Wenn"
+          ],
+          "hint": "when"
+        },
+        {
+          "words": [
+            "die",
+            "Lieb",
+            "aus",
+            "deinen",
+            "blauen",
+            "Hellen",
+            "offnen",
+            "Augen",
+            "sieht"
+          ],
+          "hint": "love looks out of your blue, bright, open eyes"
+        },
+        {
+          "words": [
+            "Und"
+          ],
+          "hint": "and"
+        },
+        {
+          "words": [
+            "vor",
+            "Lust",
+            "hineinzuschauen"
+          ],
+          "hint": "out of desire, looks inward"
+        },
+        {
+          "words": [
+            "Mir's",
+            "im",
+            "Herzen",
+            "klopft",
+            "und",
+            "glüht"
+          ],
+          "hint": "my heart beats and glows"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C-653dc6db0b",
+    "source": {
+      "id": "arianna-unseen",
+      "title": "Arianna a Naxos",
+      "language": "Italian",
+      "source": "Soffrir non posso d’esser da te diviso un sol momento.",
+      "context": "Arianna addresses Teseo: Soffrir non posso d’esser da te diviso un sol momento. Ah di vederti, O caro, già mi stringe il desio."
+    },
+    "candidate": {
+      "translation": "I cannot endure being apart from you even for a single moment.",
+      "hints": [
+        {
+          "words": [
+            "Soffrir",
+            "non",
+            "posso"
+          ],
+          "hint": "cannot endure"
+        },
+        {
+          "words": [
+            "d'esser",
+            "da",
+            "te"
+          ],
+          "hint": "to be away from you"
+        },
+        {
+          "words": [
+            "diviso",
+            "un",
+            "sol",
+            "momento"
+          ],
+          "hint": "separated for a single moment"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C-8646ffc670",
+    "source": {
+      "id": "french-restriction",
+      "task": "translation",
+      "language": "French",
+      "title": "Synthetic ambiguity check",
+      "source": "Elle ne lui en a donné que deux.",
+      "context": "No identities or objects have been specified."
+    },
+    "candidate": {
+      "translation": "She only gave him two.",
+      "hints": [
+        {
+          "words": [
+            "Elle"
+          ],
+          "hint": "she"
+        },
+        {
+          "words": [
+            "lui"
+          ],
+          "hint": "to him"
+        },
+        {
+          "words": [
+            "en"
+          ],
+          "hint": "of them"
+        },
+        {
+          "words": [
+            "a",
+            "donné"
+          ],
+          "hint": "gave"
+        },
+        {
+          "words": [
+            "deux"
+          ],
+          "hint": "two"
+        },
+        {
+          "words": [
+            "ne",
+            "que"
+          ],
+          "hint": "only"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C-adcbadfa10",
+    "source": {
+      "id": "chloe-semicolon",
+      "task": "translation",
+      "language": "German",
+      "title": "An Chloë",
+      "source": "Wenn die Lieb’ aus deinen blauen, Hellen, offnen Augen sieht, Und vor Lust, hineinzuschauen, Mir’s im Herzen klopft und glüht;",
+      "context": "Wenn die Lieb’ aus deinen blauen,\nHellen, offnen Augen sieht,\nUnd vor Lust, hineinzuschauen,\nMir’s im Herzen klopft und glüht;\nUnd ich halte dich und küsse\nDeine Rosenwangen warm,\nLiebes Mädchen, und ich schließe\nZitternd dich in meinem Arm,\nMädchen, Mädchen, und ich drücke\nDich an meinen Busen fest,\nDer im letzten Augenblicke\nSterbend nur dich von sich läßt;\nDen berauschten Blick umschattet\nEine düst’re Wolke mir;\nUnd ich sitze dann ermattet,\nAber selig neben dir.\n"
+    },
+    "candidate": {
+      "translation": "When love sees from your blue, bright, open eyes, and, in desire, to look inside, it beats in my heart and glows;",
+      "hints": [
+        {
+          "words": [
+            "Wenn"
+          ],
+          "hint": "when"
+        },
+        {
+          "words": [
+            "die"
+          ],
+          "hint": "the"
+        },
+        {
+          "words": [
+            "Lieb"
+          ],
+          "hint": "love"
+        },
+        {
+          "words": [
+            "aus"
+          ],
+          "hint": "from"
+        },
+        {
+          "words": [
+            "deinen"
+          ],
+          "hint": "your"
+        },
+        {
+          "words": [
+            "blauen"
+          ],
+          "hint": "blue"
+        },
+        {
+          "words": [
+            "Hellen"
+          ],
+          "hint": "bright"
+        },
+        {
+          "words": [
+            "offnen"
+          ],
+          "hint": "open"
+        },
+        {
+          "words": [
+            "Augen"
+          ],
+          "hint": "eyes"
+        },
+        {
+          "words": [
+            "sieht"
+          ],
+          "hint": "sees"
+        },
+        {
+          "words": [
+            "Und"
+          ],
+          "hint": "and"
+        },
+        {
+          "words": [
+            "vor"
+          ],
+          "hint": "with"
+        },
+        {
+          "words": [
+            "Lust"
+          ],
+          "hint": "desire"
+        },
+        {
+          "words": [
+            "hineinzuschauen"
+          ],
+          "hint": "to look inside"
+        },
+        {
+          "words": [
+            "Mir's"
+          ],
+          "hint": "to me it"
+        },
+        {
+          "words": [
+            "im"
+          ],
+          "hint": "in the"
+        },
+        {
+          "words": [
+            "Herzen"
+          ],
+          "hint": "heart"
+        },
+        {
+          "words": [
+            "klopft"
+          ],
+          "hint": "beats"
+        },
+        {
+          "words": [
+            "und"
+          ],
+          "hint": "and"
+        },
+        {
+          "words": [
+            "glüht"
+          ],
+          "hint": "glows"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C-ec2711b2f9",
+    "source": {
+      "id": "veilchen-unseen",
+      "title": "Das Veilchen",
+      "language": "German",
+      "source": "Ein Veilchen auf der Wiese stand, Gebückt in sich und unbekannt;",
+      "context": "Ein Veilchen auf der Wiese stand, Gebückt in sich und unbekannt; Es war ein herzigs Veilchen."
+    },
+    "candidate": {
+      "translation": "A violet stood in the meadow, bent in itself and unknown;",
+      "hints": [
+        {
+          "words": [
+            "Ein",
+            "Veilchen"
+          ],
+          "hint": "a violet"
+        },
+        {
+          "words": [
+            "auf",
+            "der",
+            "Wiese"
+          ],
+          "hint": "in the meadow"
+        },
+        {
+          "words": [
+            "stand"
+          ],
+          "hint": "stood"
+        },
+        {
+          "words": [
+            "Gebückt",
+            "in",
+            "sich"
+          ],
+          "hint": "bent in itself"
+        },
+        {
+          "words": [
+            "und",
+            "unbekannt"
+          ],
+          "hint": "and unknown"
+        }
+      ]
+    }
+  }
+]

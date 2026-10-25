@@ -1,0 +1,189 @@
+{
+  "source_packet": {
+    "cases": [
+      {
+        "id": "chloe-semicolon",
+        "task": "translation",
+        "language": "German",
+        "title": "An Chloë",
+        "source": "Wenn die Lieb’ aus deinen blauen, Hellen, offnen Augen sieht, Und vor Lust, hineinzuschauen, Mir’s im Herzen klopft und glüht;",
+        "context": "Wenn die Lieb’ aus deinen blauen,\nHellen, offnen Augen sieht,\nUnd vor Lust, hineinzuschauen,\nMir’s im Herzen klopft und glüht;\nUnd ich halte dich und küsse\nDeine Rosenwangen warm,\nLiebes Mädchen, und ich schließe\nZitternd dich in meinem Arm,\nMädchen, Mädchen, und ich drücke\nDich an meinen Busen fest,\nDer im letzten Augenblicke\nSterbend nur dich von sich läßt;\nDen berauschten Blick umschattet\nEine düst’re Wolke mir;\nUnd ich sitze dann ermattet,\nAber selig neben dir.\n"
+      },
+      {
+        "id": "arianna-dream",
+        "task": "translation",
+        "language": "Italian",
+        "title": "Arianna a Naxos",
+        "source": "Vicino d’averti mi parea ma un lusinghiero sogno fallace m’ingannò.",
+        "context": "Adagio\nTeseo mio ben, dove sei tu?\nVicino d’averti mi parea\nma un lusinghiero sogno fallace m’ingannò.\nGià sorge in ciel la rosea\nAurora e l’erbe e i fior colora Febo\nuscendo dal mar col crine aurato.\nSposo adorato, dove guidasti il piè?\nForse le fere ad inseguir ti chiama il tuo nobile ardor.\nAh vieni, O caro\ned offrirò più grata preda a tuoi lacci.\nIl cor d’Arianna amante, che t’adora costante, stringi con\nnodo più tenace\ne più bella la face splenda del nostro amor.\nSoffrir non posso d’esser da te diviso un sol momento.\nAh di vederti, O caro, già mi stringe il desio.\nTi sospira il mio cuor. Vieni, idol mio.\nAria\nDove sei, mio bel tesoro?\nChi t’invola a questo cor?\nSe non vieni, io già mi m"
+      },
+      {
+        "id": "french-restriction",
+        "task": "translation",
+        "language": "French",
+        "title": "Synthetic ambiguity check",
+        "source": "Elle ne lui en a donné que deux.",
+        "context": "No identities or objects have been specified."
+      },
+      {
+        "id": "chloe-metadata",
+        "task": "metadata",
+        "language": "German",
+        "source": "An Chloë\nJohann Georg Jacobi (1740–1814)\n\nWenn die Lieb’ aus deinen blauen,\nHellen, offnen Augen sieht,\nUnd vor Lust, hineinzuschauen,\nMir’s im Herzen klopft und glüht;\nUnd ich halte dich und küsse\nDeine Rosenwangen warm,\nLiebes Mädchen, und ich schließe\nZitternd dich in meinem Arm,\nMädchen, Mädchen, und ich drücke\nDich an meinen Busen fest,\nDer im letzten Augenblicke\nSterbend nur dich von sich läßt;\nDen berauschten Blick umschattet\nEine düst’re Wolke mir;\nUnd ich sitze dann ermattet,\nAber selig neben dir.\n"
+      },
+      {
+        "id": "chloe-practice",
+        "task": "practice",
+        "language": "German",
+        "source": "Wenn die Lieb’ aus deinen blauen,\nHellen, offnen Augen sieht,\nUnd vor Lust, hineinzuschauen,\nMir’s im Herzen klopft und glüht;\nUnd ich halte dich und küsse\nDeine Rosenwangen warm,\nLiebes Mädchen, und ich schließe\nZitternd dich in meinem Arm,\nMädchen, Mädchen, und ich drücke\nDich an meinen Busen fest,\nDer im letzten Augenblicke\nSterbend nur dich von sich läßt;\nDen berauschten Blick umschattet\nEine düst’re Wolke mir;\nUnd ich sitze dann ermattet,\nAber selig neben dir.\n",
+        "words": [
+          "Lust",
+          "Herz",
+          "küssen",
+          "schließen",
+          "selig"
+        ],
+        "learning_context": {
+          "source": {
+            "text": "Wenn die Lieb’ aus deinen blauen,\nHellen, offnen Augen sieht,\nUnd vor Lust, hineinzuschauen,\nMir’s im Herzen klopft und glüht;\nUnd ich halte dich und küsse\nDeine Rosenwangen warm,\nLiebes Mädchen, und ich schließe\nZitternd dich in meinem Arm,\nMädchen, Mädchen, und ich drücke\nDich an meinen Busen fest,\nDer im letzten Augenblicke\nSterbend nur dich von sich läßt;\nDen berauschten Blick umschattet\nEine düst’re Wolke mir;\nUnd ich sitze dann ermattet,\nAber selig neben dir.\n"
+          },
+          "target_reading_level": "B2"
+        }
+      }
+    ],
+    "segmentation": [
+      {
+        "file": "01 - Der Frühling.txt",
+        "sha256": "907a517e8a11c2b762b847889cccafdc51ff332c401058df1f24887949df95d1",
+        "sentences": 13,
+        "semicolons": 1,
+        "max_words": 38
+      },
+      {
+        "file": "02 - Die Veilchen.txt",
+        "sha256": "25d037c1cc0ecd1b26bcab1c66883a0e7ad62220140cc6ae7f4de63443f54582",
+        "sentences": 14,
+        "semicolons": 2,
+        "max_words": 14
+      },
+      {
+        "file": "03 - An Chloë.txt",
+        "sha256": "a111cf0e6472914d1d8b58c38ced0666d1ecab447cf8d29679c5cea89c7be87d",
+        "sentences": 4,
+        "semicolons": 3,
+        "max_words": 39
+      },
+      {
+        "file": "04 - Das Veilchen.txt",
+        "sha256": "e14e1e1aa5618c23963ead234583edcb48f8fa8af0673b35f343e642e3003d3f",
+        "sentences": 8,
+        "semicolons": 1,
+        "max_words": 28
+      },
+      {
+        "file": "05 - Arianna a Naxos.txt",
+        "sha256": "fb90475fde5e521f2d76b90d7bccf916f4c82ca3079f63ce8b487e41eec7d45f",
+        "sentences": 45,
+        "semicolons": 2,
+        "max_words": 21
+      },
+      {
+        "file": "06 - Monolog des Tasso.txt",
+        "sha256": "6a41f4157d77f83a1afcc23a501de21a8b6f8da5c9a935f88546d46941d56355",
+        "sentences": 25,
+        "semicolons": 1,
+        "max_words": 40
+      }
+    ]
+  },
+  "provenance": {
+    "segmentation": [
+      {
+        "file": "01 - Der Frühling.txt",
+        "before": {
+          "sentences": 12,
+          "max_words": 38
+        },
+        "after": {
+          "sentences": 13,
+          "max_words": 38
+        }
+      },
+      {
+        "file": "02 - Die Veilchen.txt",
+        "before": {
+          "sentences": 12,
+          "max_words": 26
+        },
+        "after": {
+          "sentences": 14,
+          "max_words": 14
+        }
+      },
+      {
+        "file": "03 - An Chloë.txt",
+        "before": {
+          "sentences": 1,
+          "max_words": 76
+        },
+        "after": {
+          "sentences": 4,
+          "max_words": 39
+        }
+      },
+      {
+        "file": "04 - Das Veilchen.txt",
+        "before": {
+          "sentences": 7,
+          "max_words": 28
+        },
+        "after": {
+          "sentences": 8,
+          "max_words": 28
+        }
+      },
+      {
+        "file": "05 - Arianna a Naxos.txt",
+        "before": {
+          "sentences": 43,
+          "max_words": 21
+        },
+        "after": {
+          "sentences": 45,
+          "max_words": 21
+        }
+      },
+      {
+        "file": "06 - Monolog des Tasso.txt",
+        "before": {
+          "sentences": 24,
+          "max_words": 40
+        },
+        "after": {
+          "sentences": 25,
+          "max_words": 40
+        }
+      }
+    ],
+    "prompt_sha256": {
+      "review_metadata.md": "e5372af6acc63ea09a24554868857db23415672e9196d95ff1ff2db629662020",
+      "review_translation.md": "be43608f569c8a322a9ffa6b54677682a797bcb9d0b055441cf76dfa692ffe4a",
+      "review_practice.md": "0d9fc36b6c79297b661f6e8a7dd36ff1275055f91a369ddd3991ec045af07d02",
+      "filter_words_prompt.txt": "1399c0a65758de601bf2e649612a932c617ba226b38da6422e84961e12839bf8",
+      "translate_sentence.md": "94906309a747c1a9a73ec5a473f85659fc3bc5ef9f14534f354c72f905046b11",
+      "analyze_source.md": "d9ea18da8532d2511988092003a135fe1410b9c2d250f2ad9e63002036790982",
+      "generate_practice.md": "0e38ecf54756cea830c004a65c379d69fd540109c947b9099e6c7afb47992b39",
+      "metadata_prompt.txt": "78acd6d37f1aa707098d32b9eb965f0ac0b4592ccc33a0f650cea24df250f021",
+      "review_learning.md": "33455aa1ab8ec885b882605d38fa949c49733710eb2e6dfa00e13d5bc5b8aa3e"
+    },
+    "configuration": {
+      "groq_rpm": 30,
+      "groq_rpd": 1000,
+      "groq_tpm": 8000,
+      "groq_tpd": 200000,
+      "openrouter_rpm": 20,
+      "openrouter_rpd": 0,
+      "prompt_version": "v10-compact-inputs"
+    }
+  }
+}

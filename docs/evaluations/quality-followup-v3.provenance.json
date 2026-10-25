@@ -1,0 +1,38 @@
+{
+  "started_at_utc": "2026-10-22T17:34:32.541718+00:00",
+  "model": "groq:openai/gpt-oss-120b",
+  "authorization": "User authorized removing local free-token limits for tests. Subprocess-only daily/local minute/local daily token caps lifted; normal app config unchanged; provider headers, upstream limits and request limits enforced.",
+  "test_environment_overrides": {
+    "DAILY_TOKEN_LIMIT": "1000000000",
+    "GROQ_TPM": "1000000000",
+    "GROQ_TPD": "1000000000"
+  },
+  "paid_fallback": false,
+  "policy": "semantic-review-v2",
+  "source_sha256": {
+    "apps/backend/services/llm_service.py": "25a2b53514e235c49c491766ad42884ea5abd9990c910e48d67b8264eb6f7d8d",
+    "apps/backend/schemas/quality.py": "b58af4e0e8265bc1d506848bcacd5ed7259ac7dc1599217570e9193e7a82813e",
+    "apps/backend/core/settings.py": "892d49e49a2a91a4c58e490ab1db4834fbcab5539ebf08efb9877ec95bd6c4fc",
+    "apps/backend/prompts/translate_sentence.md": "12fa2fbce07505ed302f5a7adad72f3761c21a4beab0c9ae855231d3949a6255",
+    "apps/backend/prompts/generate_practice.md": "ef5f91fea12a35555e6ad8369f8b07243db12b50150a6fcdc0b623bde3965e71",
+    "apps/backend/prompts/review_learning.md": "01281718f46641ca0c566556fdf14cd1b8afab20d9c71308440d352c54c268e0",
+    "apps/backend/prompts/metadata_prompt.txt": "674d2b2c625682f7c95d7092681765bd9ff96c47d50191ae303a59108f3c58f9",
+    "scripts/evaluate_learning_review.py": "c1a95b572a9fee9f34e8aaea4f355ea39b5cde9db272387f8b9740e4a984a4f7",
+    "scripts/accept_minimax.py": "e8ce0b42e722824a567f5bb3b9cf59b9ee73a1504659ef4846cc2d0be13204a7"
+  },
+  "runs": [
+    {
+      "kind": "calibration",
+      "exit_code": 1,
+      "seconds": 247.26,
+      "argv": [
+        ".venv/bin/python",
+        "scripts/evaluate_learning_review.py",
+        "--output",
+        "/private/tmp/typeandlearn-audited-quality-rerun-2026-10-22/calibration.json"
+      ]
+    }
+  ],
+  "ended_at_utc": "2026-10-22T17:38:39.806371+00:00",
+  "source_files_unchanged": false
+}

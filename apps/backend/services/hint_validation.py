@@ -3,7 +3,8 @@
 from collections import Counter
 import unicodedata
 
-from schemas.texts import HintGroup
+from schemas.texts import HintGroup, SentenceTranslation
+from schemas.quality import IndexedSentenceTranslation
 
 APOSTROPHES = str.maketrans({"’": "'", "‘": "'", "ʼ": "'", "＇": "'", "‐": "-", "‑": "-"})
 
@@ -17,8 +18,13 @@ def word_key(value: str) -> str:
     return value if any(c.isalnum() for c in value) else ""
 
 
+def source_tokens(source: str) -> list[str]:
+    """The authoritative occurrence list used for both prompting and coverage."""
+    return [word_key(word) for word in source.split() if word_key(word)]
+
+
 def normalize_hints(source: str, hints: list[HintGroup]) -> list[HintGroup]:
-    source_words = [word_key(word) for word in source.split() if word_key(word)]
+    source_words = source_tokens(source)
     expected = Counter(source_words)
     case_forms: dict[str, set[str]] = {}
     for word in source_words:
@@ -28,7 +34,7 @@ def normalize_hints(source: str, hints: list[HintGroup]) -> list[HintGroup]:
     for group in hints:
         if not group.hint.strip():
             raise ValueError("Every hint group must have a nonempty English meaning")
-        # Phrase-valued entries are harmless if they describe actual source words.
+        # Normalize source spellings before enforcing learning-hint granularity.
         pieces = [p for entry in group.words for p in entry.split() if word_key(p)]
         words: list[str] = []
         i = 0
@@ -53,7 +59,20 @@ def normalize_hints(source: str, hints: list[HintGroup]) -> list[HintGroup]:
             i += 1
         if not words:
             raise ValueError("Every hint group must contain source words")
-        normalized.append(HintGroup(words=words, hint=group.hint.strip()))
+        reason = group.reason.strip() if group.reason else None
+        if len(words) > 1 and (group.kind == "word" or not reason):
+            raise ValueError(
+                "Hints must use minimal meaningful chunks, word-by-word by default. "
+                "A multi-word group requires kind separable_verb, idiom, or construction "
+                "and a reason identifying the exact expression and why a smaller split "
+                "would misrepresent its contextual meaning. Ordinary phrases, clauses "
+                "and poetic lines must be split into individual contextual hints. "
+                "Do not copy a phrase translation onto each word."
+            )
+        item = HintGroup(words=words, hint=group.hint.strip(), kind=group.kind, reason=reason)
+        item._source_indices = group._source_indices
+        normalized.append(item)
+
     missing = sum((expected - observed).values())
     extra = sum((observed - expected).values())
     if missing or extra:
@@ -66,3 +85,21 @@ def normalize_hints(source: str, hints: list[HintGroup]) -> list[HintGroup]:
                 missing_positions.append(position)
         raise ValueError(f"Hints must cover each source word occurrence exactly once (missing={missing}, extra={extra}); missing source word positions (1-based): {missing_positions}. Keep source spellings, apostrophe words, and repeated occurrences. Recompute coverage instead of copying the previous answer.")
     return normalized
+
+
+def bind_indexed_translation(source: str, draft: IndexedSentenceTranslation) -> SentenceTranslation:
+    """Materialize exact source occurrences; never infer or repair their meanings."""
+    if not draft.translation.strip():
+        raise ValueError("The English translation must not be empty")
+    tokens = source_tokens(source)
+    observed = [index for hint in draft.translation_hints for index in hint.word_indices]
+    if Counter(observed) != Counter(range(len(tokens))):
+        missing = sorted(set(range(len(tokens))) - set(observed))
+        raise ValueError(f"Cover every source index exactly once; missing indices: {missing}. No duplicate or out-of-range indices.")
+    hints = []
+    for hint in draft.translation_hints:
+        item = HintGroup(words=[tokens[index] for index in hint.word_indices], hint=hint.hint,
+                         kind=hint.kind, reason=hint.reason)
+        item._source_indices = hint.word_indices.copy()
+        hints.append(item)
+    return SentenceTranslation(translation=draft.translation.strip(), translation_hints=normalize_hints(source, hints))

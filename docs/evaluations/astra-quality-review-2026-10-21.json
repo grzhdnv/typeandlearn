@@ -1,0 +1,409 @@
+{
+  "summary": "Reviewed all 21 supplied items only. Full translations are mostly accurate; the clearest weaknesses are misleading hint splits, French exercise naturalness, and uneven difficulty. The assigned source labels appear low, especially French A2 and Italian A1. These are independent AI judgments of a short historical sample, not gold labels or evidence about current outputs.",
+  "languages": [
+    {
+      "language": "German",
+      "source_cefr_range": "A1–A2",
+      "source_cefr_confidence": "medium",
+      "assigned_cefr_assessment": "Everyday vocabulary, present tense and a short direct quotation support beginner accessibility. The temporal subordinate clause with verb-final abfährt adds processing demands. A1 is plausible with support, but A2 is a safer overall placement.",
+      "exercise_set_assessment": "The exercises are grammatical, plausibly situated and generally accurate. They reinforce railway vocabulary through useful changes in syntax, although repeated departure times offer limited semantic variety. The dass and weil clauses lean toward A2. The vocabulary target stehen obscures that the original teaches aufstehen; none of the exercises reinforces that complete verb.",
+      "items": [
+        {
+          "id": "DE-O1",
+          "verdict": "pass",
+          "reading_cefr_range": "A1",
+          "cefr_confidence": "high",
+          "findings": []
+        },
+        {
+          "id": "DE-O2",
+          "verdict": "revise",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "Am Bahnhof; der Zug",
+              "explanation": "Both groups combine independently meaningful words. The contraction Am is already a suitable single-word unit.",
+              "proposal": "Split into Am → at the, Bahnhof → station, der → the, and Zug → train.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "DE-G1",
+          "verdict": "pass",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "DE-G2",
+          "verdict": "pass",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "DE-G3",
+          "verdict": "pass",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "DE-G4",
+          "verdict": "pass",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "DE-G5",
+          "verdict": "pass",
+          "reading_cefr_range": "A2",
+          "cefr_confidence": "medium",
+          "findings": []
+        }
+      ]
+    },
+    {
+      "language": "French",
+      "source_cefr_range": "B1–B2",
+      "source_cefr_confidence": "medium",
+      "assigned_cefr_assessment": "The market sentence is accessible around A1–A2. The first sentence requires tracking an unreal past condition, compound verb forms and an embedded report about the train. In combination, these demands make A2 an optimistic label for independent reading of the complete passage. B1–B2 is plausible despite the familiar vocabulary.",
+      "exercise_set_assessment": "Most exercises fall around A2, substantially below the hardest source sentence, and none rehearses its past counterfactual meaning. Bread buying is repeated heavily. FR-G2 forces savoir into an underexplained achievement context, while FR-G5 joins purposes without a clear practical relationship. The target su should be understood through savoir and its contextual senses, rather than treated as a reusable isolated word.",
+      "items": [
+        {
+          "id": "FR-O1",
+          "verdict": "revise",
+          "reading_cefr_range": "B1–B2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_meaning",
+              "severity": "minor",
+              "excerpt": "j’avais su",
+              "explanation": "The grouped hint omits the subject encoded in j’. The full translation includes it correctly.",
+              "proposal": "Use j’avais su → I had known.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "plus tôt",
+              "explanation": "This is a transparent comparative; combining it solely to obtain the English word earlier is unnecessary under the requested single-word default.",
+              "proposal": "Use plus → more and tôt → early, optionally explaining that plus tôt means earlier.",
+              "confidence": "medium"
+            },
+            {
+              "dimension": "pedagogical_fit",
+              "severity": "minor",
+              "excerpt": "le train était en retard, je serais venu plus tôt",
+              "explanation": "Coming earlier because a train was delayed is possible, but the motivation is missing. That makes an already demanding conditional harder to interpret.",
+              "proposal": "If the source can be adapted, use à l’heure instead of en retard, or supply context explaining why the delay would have prompted an earlier arrival.",
+              "confidence": "medium"
+            }
+          ]
+        },
+        {
+          "id": "FR-O2",
+          "verdict": "revise",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "high",
+          "findings": [
+            {
+              "dimension": "hint_meaning",
+              "severity": "major",
+              "excerpt": "rentre chez elle",
+              "explanation": "chez alone does not mean home, and the final elle is a stressed pronoun meaning her, not she. The hint for rentre also loses the return meaning.",
+              "proposal": "Use rentre → returns/goes back and chez elle → to her home. Keep the earlier subject occurrences of elle as she.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "FR-G1",
+          "verdict": "revise",
+          "reading_cefr_range": "A2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "puis je vais rentrer",
+              "explanation": "The second vais is a future auxiliary, unlike the earlier movement verb vais. Its isolated hint does not make that distinction clear.",
+              "proposal": "Group the second vais with rentrer as vais rentrer → am going to go home, or explicitly mark that occurrence of vais as the future auxiliary.",
+              "confidence": "medium"
+            }
+          ]
+        },
+        {
+          "id": "FR-G2",
+          "verdict": "revise",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "translation_accuracy",
+              "severity": "major",
+              "excerpt": "J'ai su acheter",
+              "explanation": "In this completed-event context, ai su acheter most naturally conveys successfully managing to buy, rather than the past state knew how to buy.",
+              "proposal": "Translate as I managed to buy. If past knowledge is intended, change the source to Je savais comment acheter.",
+              "confidence": "medium"
+            },
+            {
+              "dimension": "hint_meaning",
+              "severity": "major",
+              "excerpt": "J'ai; su; suis; rentré",
+              "explanation": "The hints fragment compound tenses into misleading lexical meanings. suis does not independently mean went, and known how does not capture the contextual achievement sense.",
+              "proposal": "Use J'ai su → I managed, acheter → to buy, and suis rentré → went home/returned home, retaining the separate je → I.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "exercise_naturalness",
+              "severity": "minor",
+              "excerpt": "J'ai su acheter du pain au marché",
+              "explanation": "Treating an ordinary bread purchase as an achievement is grammatical but needs a reason to be useful teaching material.",
+              "proposal": "Add a short obstacle such as malgré mon français limité, or replace J'ai su acheter with J'ai acheté if achievement is not the teaching target.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "FR-G3",
+          "verdict": "revise",
+          "reading_cefr_range": "A2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_chunking",
+              "severity": "major",
+              "excerpt": "ne vais pas",
+              "explanation": "Giving ne and pas separate not hints presents a single negative construction as two independent negations.",
+              "proposal": "Group the discontinuous ne … pas → not. Identify vais as the future auxiliary, or group ne vais pas être → am not going to be.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "FR-G4",
+          "verdict": "revise",
+          "reading_cefr_range": "A2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "plus tôt",
+              "explanation": "The comparative is transparent and does not require a multiword hint unit.",
+              "proposal": "Use plus → more and tôt → early, optionally retaining earlier as a construction-level note.",
+              "confidence": "medium"
+            }
+          ]
+        },
+        {
+          "id": "FR-G5",
+          "verdict": "revise",
+          "reading_cefr_range": "A2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "exercise_naturalness",
+              "severity": "minor",
+              "excerpt": "pour acheter du pain et avoir du temps",
+              "explanation": "The translation follows the source, but being at the market in order to have time lacks a clear purpose or causal connection.",
+              "proposal": "Remove et avoir du temps, or replace it with a concrete second purpose such as parler aux commerçants.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "va être",
+              "explanation": "va functions as a future auxiliary here; the isolated is going hint can suggest physical movement.",
+              "proposal": "Use va être → is going to be, or explicitly label va as a future auxiliary.",
+              "confidence": "medium"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "language": "Italian",
+      "source_cefr_range": "A2–B1",
+      "source_cefr_confidence": "medium",
+      "assigned_cefr_assessment": "The travel vocabulary is familiar, but the complete passage combines an opaque anticipation idiom, attached object pronouns, an imperative and two temporal relationships. A2 is the most plausible center, with B1 possible for unsupported reading; A1 understates the combined demands.",
+      "exercise_set_assessment": "The set varies sentence structure and broadly reinforces travel vocabulary, but difficulty rises to A2–B1/B1 in G3–G5. G3 introduces a subjunctive temporal clause, and G4 adds a relative clause and permission construction. Several sentences force target vocabulary into weak contexts. The original idiom non vedere l’ora is never reinforced; reusing ora as now and vedere as see does not practice its meaning.",
+      "items": [
+        {
+          "id": "IT-O1",
+          "verdict": "revise",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "Non vedo l’ora di rivederti",
+              "explanation": "The idiom is appropriately grouped, but di is its complement linker. Grouping di with the already meaningful single word rivederti obscures that boundary.",
+              "proposal": "Use Non vedo l’ora di → I can’t wait to and rivederti → see you again, preserving the source spelling l’ora.",
+              "confidence": "medium"
+            }
+          ]
+        },
+        {
+          "id": "IT-O2",
+          "verdict": "revise",
+          "reading_cefr_range": "A2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_chunking",
+              "severity": "major",
+              "excerpt": "prima di comprare",
+              "explanation": "prima di is the temporal construction before followed by an infinitive. Giving di the independent meaning to produces a misleading before to buy sequence.",
+              "proposal": "Use prima di → before and comprare → buying in this context.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "IT-G1",
+          "verdict": "revise",
+          "reading_cefr_range": "A2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_chunking",
+              "severity": "major",
+              "excerpt": "Prima di arrivare",
+              "explanation": "The isolated of hint for di is misleading within prima di.",
+              "proposal": "Use Prima di → Before and arrivare → arriving in this context.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "IT-G2",
+          "verdict": "revise",
+          "reading_cefr_range": "A2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "pedagogical_fit",
+              "severity": "minor",
+              "excerpt": "chiamare Marta, perché voglio rivedere un amico",
+              "explanation": "The causal link between calling Marta and meeting an unnamed male friend is unexplained. It is possible, but weak as a standalone learning example.",
+              "proposal": "If Marta is the intended person to meet, replace rivedere un amico with rivederla. Otherwise add brief context for her role.",
+              "confidence": "medium"
+            }
+          ]
+        },
+        {
+          "id": "IT-G3",
+          "verdict": "revise",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_chunking",
+              "severity": "major",
+              "excerpt": "prima che arrivi",
+              "explanation": "prima che is the conjunction before; che does not independently contribute that here.",
+              "proposal": "Use prima che → before and retain a contextual hint for arrivi.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "translation_accuracy",
+              "severity": "uncertain",
+              "excerpt": "prima che arrivi alla stazione",
+              "explanation": "The English it plausibly refers to the train, but arrivi can be first-, second- or third-person singular subjunctive. The source does not uniquely specify the subject.",
+              "proposal": "Keep the translation if the train is intended; make the source explicit with prima che il treno arrivi alla stazione if unique interpretation is required.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "cefr",
+              "severity": "minor",
+              "excerpt": "Vorrei vedere il paesaggio … prima che arrivi",
+              "explanation": "The added descriptive vocabulary and subjunctive temporal clause raise the reading demand above the assigned A1 level and toward the upper end of the source range.",
+              "proposal": "Mark this as an extension exercise or simplify the temporal clause to prima di arrivare alla stazione if the traveler is the intended subject.",
+              "confidence": "medium"
+            }
+          ]
+        },
+        {
+          "id": "IT-G4",
+          "verdict": "revise",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_chunking",
+              "severity": "major",
+              "excerpt": "in arrivo",
+              "explanation": "The separate in and arrival hints fail to convey the expression meaning arriving or incoming.",
+              "proposal": "Group in arrivo → arriving/incoming.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "exercise_naturalness",
+              "severity": "minor",
+              "excerpt": "mi permette di vedere il treno in arrivo",
+              "explanation": "A ticket usually permits travel or access, rather than simply seeing a train. Restricted platform access could explain this, but no such context is supplied.",
+              "proposal": "Replace vedere il treno in arrivo with salire sul treno, or explicitly establish a platform-access context.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "cefr",
+              "severity": "minor",
+              "excerpt": "che compro alla stazione mi permette di",
+              "explanation": "The relative clause and permission construction make this a noticeable progression beyond a beginner A1 exercise.",
+              "proposal": "Label it A2–B1 extension material or simplify the clause structure if maintaining an introductory set.",
+              "confidence": "medium"
+            }
+          ]
+        },
+        {
+          "id": "IT-G5",
+          "verdict": "revise",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_meaning",
+              "severity": "minor",
+              "excerpt": "rivedere gli orari",
+              "explanation": "To check is plausible, but loses the reviewing or checking-again sense of rivedere. The full translation makes the same simplification.",
+              "proposal": "Use rivedere → to review/to check again and reflect that nuance in the translation if retaining the source.",
+              "confidence": "medium"
+            },
+            {
+              "dimension": "exercise_naturalness",
+              "severity": "minor",
+              "excerpt": "chiamare la stazione per rivedere gli orari",
+              "explanation": "Reviewing timetables by calling a station is possible, but checking or asking about departure times is a more natural stated purpose. The wording appears driven by the target rivedere.",
+              "proposal": "Use verificare gli orari or chiedere informazioni sugli orari here, and practice rivedere in a separate reunion or review context.",
+              "confidence": "medium"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prioritized_recommendations": [
+    "Correct misleading construction hints first: French compound tenses, ne … pas and chez elle; Italian prima di, prima che and in arrivo.",
+    "Resolve FR-G2’s achievement meaning and replace or contextualize the weak situations in FR-G5 and IT-G4.",
+    "Reassess complete-passage labels: German A1–A2, French B1–B2 and Italian A2–B1 are plausible review ranges, not exact gold assignments.",
+    "Align exercise progression with the source: introduce a supported French past-counterfactual exercise and identify harder Italian sentences as extensions.",
+    "Track vocabulary as contextual lexical units, including aufstehen and non vedere l’ora, and reduce repeated bread-buying and departure-time scenarios.",
+    "Split transparent phrases where individual hints remain useful, while preserving constructions whose meanings would be distorted by splitting."
+  ],
+  "requires_independent_verification": [
+    "Have CEFR-trained reviewers independently calibrate the complete passages, especially the mixed-difficulty French passage and the upper boundary of the Italian range.",
+    "Ask a French native reviewer to confirm the preferred interpretation of J'ai su acheter in this isolated context and whether an achievement context makes it suitable teaching material.",
+    "Confirm the intended subject of arrivi in IT-G3 before treating the English it as uniquely determined.",
+    "Ask native reviewers to judge the context needed for the French delayed-train counterfactual and the Italian ticket-access and timetable-review scenarios.",
+    "If enforcing strict minimal chunking, independently check the treatment of transparent comparatives and future auxiliaries so the same policy is applied consistently."
+  ]
+}

@@ -9,9 +9,28 @@ translations, and practice-sentence generation.
 
 Active local v2 prototype. Local repairs verified on 19 October 2026: text intake,
 metadata editing, original and generated practice navigation, reset, saved progress,
-results, and history. The current checks cover 139 backend tests, 35 frontend unit
-tests, and 41 Chromium browser regressions. A live synthetic comparison verified
+results, and history. The latest checks (24 October) cover 228 backend tests, 38 frontend unit
+tests, and 52 Chromium browser regressions. A live synthetic comparison verified
 five languages, metadata, generated exercises, and real DeepSeek fallback.
+
+The [concert-text reasoning/model evaluation](docs/concert-model-evaluation-2026-10-24.md)
+completed 26 live task runs, with 23 anonymous candidates independently reviewed
+by Astra. Groq low was strongest in this small sample; high reasoning did not
+improve outcomes, and Dots/Super VL are not demonstrated quality upgrades.
+Five app-accepted tasks had clear reviewer-identified defects. Current routing
+remains Groq low → Ultra free → capped DeepSeek; hint/critic reliability remains
+an acceptance blocker. No paid fallback was used in this evaluation.
+
+The [indexed workflow follow-up](docs/indexed-workflow-followup-2026-10-24.md)
+replaces model-copied source words and audit indices with local occurrence binding,
+handles empty native audits and compacts format repairs. Groq accepted the final
+empty-audit schema; French controls distinguish a wrong negative gloss from valid
+ellipsis. Chloë semantic acceptance remains open. Work is saved for continuation;
+all evaluation runners are stopped and the development app remains running.
+
+New intake treats semicolons as sentence breaks, including lowercase/short clauses
+and text without following whitespace. Chloë's body splits from one 76-word
+sentence into four segments (longest 39 words), with original source preserved.
 
 Top-frequency word chips show occurrences in the current text at the upper right
 and totals across the account’s saved texts in that language at the lower right.
@@ -66,10 +85,83 @@ remain Groq/DeepSeek. See the
 acceptance now passes; reproduce recovery on protected staging, improve CEFR/exercise
 quality, and expand realistic multilingual practice coverage before private beta.
 
-Immediate next session: inspect the previously failed text, verify any needed live
-enrichment through the new Logs page, then review learning quality and the
-unresolved macOS accent-entry behavior. The current feature changes are committed
-locally; publishing them to the draft PR remains a separate step.
+Hints now default to individual contextual words and group only minimal idioms or
+grammatical constructions, with no fixed word-count cap. Multiword output must
+identify its construction and explain why splitting would mislead; cache reuse
+checks the same requirements. The reported second-sentence hint grouping is
+repaired locally. See [hint granularity](docs/hint-granularity-2026-10-21.md).
+
+The formerly failed text now has completed enrichment: all 12 source translations
+and five translated drills are available, with saved completion preserved. IME
+Backspace/shortcut handling and duplicate final-input commits are fixed and covered
+by five new browser regressions, including real Chromium composition. The native
+macOS hold-and-number picker remains unverified; see
+[IME acceptance](docs/ime-input-acceptance-2026-10-21.md).
+
+A [clean-context Astra review](docs/learning-quality-review-2026-10-21.md) of the
+historical German/French/Italian synthetic sample identified construction-hint
+errors, weak exercise contexts and likely low CEFR labels. It is an AI quality
+baseline, not human gold labels or acceptance of current prompt outputs.
+
+The [fresh current-prompt comparison](docs/current-prompt-quality-2026-10-21.md)
+completed all three synthetic languages and a second clean-context Astra review.
+Some hint constructions improved, but a new clock-time mistranslation, persistent
+French hint/CEFR issues and weak exercise scenarios prevent quality acceptance.
+The [systematic pipeline](docs/systematic-learning-quality-2026-10-22.md) and
+[bounded follow-up](docs/learning-quality-followup-2026-10-22.md) add source-bound
+hint vocabulary, candidate-blind source analysis, per-hint meaning/chunk audits,
+separate task rubrics, source-copy rejection and context-aware reviewed caching.
+New exercise drafts are annotated through the original-text translation path;
+semantic revision is bounded and partial exercise sets cannot publish.
+
+The final German/French/Italian synthetic flow saved six original translations
+and fifteen drills with successful readback. **Linguistic acceptance remains open**:
+the critic falsely accepted four of 26 labeled defects; twelve valid candidates
+were accepted, and one disputed label was excluded from scoring. A free reviewer
+probe also missed four of six observed defects. Final outputs have no new
+independent Astra review, and CEFR remains provisional (Italian is Unrated).
+The bounded experiment passed 183 backend / 35 frontend / 46 Chromium checks. Test-only quota overrides
+were authorized; normal local limits, paid caps and routing are unchanged.
+The bounded experiment is finished; no further inference or redesign is scheduled.
+Native input, Logs UI and protected staging remain open; changes are unpublished.
+
+New-text intake (23 October): recognized leading title/author headers now populate
+metadata and are excluded from practice, vocabulary and drill input. The complete
+submitted source stays available. Ambiguous opening verse is preserved unless its
+header role is confirmed before sentence preparation; retries cannot shift saved
+progress. Existing imports are untouched. See [header intake acceptance](docs/intake-headers-2026-10-23.md).
+
+Prompt cleanup (23 October): active system instructions are 43.9% smaller by UTF-8
+bytes, retaining the source/review stages and validators. Task inputs are compact
+JSON objects; reviewer inputs no longer nest escaped label-based prompts. Logs
+shows decoded messages and responses by default, with raw JSON/schema expandable.
+Prompt cache version is `v10-compact-inputs`. See [prompt compaction](docs/prompt-compaction-2026-10-23.md).
+
+Local model profile (23 October): Groq remains primary for generation, metadata
+and reviews. The user-selected free OpenRouter fallback is Nemotron Ultra, with
+reasoning disabled and typed tool output, followed by the existing capped DeepSeek
+provider. The retired MiniMax free endpoint is removed from local routing. Catalog
+preflight continues to enforce explicit zero pricing. The development app is running. Repository defaults remain Groq.
+
+Local test allowance (23 October): the user requested uncapped testing. Ignored
+local configuration uses `DAILY_TOKEN_LIMIT=0`; Logs shows no app token cap while
+retaining all actual and unknown usage. Provider limits and existing paid-spend
+caps still apply. `OPENROUTER_RPD=0` disables the duplicate local free daily counter.
+Repository defaults remain capped. Latest verification: 216 backend / 38 frontend /
+52 Chromium; lint/types/build pass.
+
+Provider pacing follow-up (23 October): Groq now uses the supplied 8,000 TPM
+allowance. The local profile and `.env.example` now set
+`GROQ_MAX_WAIT_SECONDS=2`: longer known waits immediately select the configured
+fallback. Chloë finished before the backend reload, which activated this setting.
+Library/practice shows capacity waits.
+Logs refreshes requests every two seconds while visible, preserves expanded details,
+and updates completed responses; usage refreshes every 15 seconds. Unavailable free
+OpenRouter models can select the next configured fallback while paid caps and
+free-only OpenRouter checks remain enforced. Generic invalid requests still stop.
+This addresses transport reliability, not linguistic acceptance or metadata-header
+removal. See [provider pacing acceptance](docs/provider-pacing-2026-10-23.md).
+
 ## Repository layout
 
 - `apps/backend` — FastAPI API with routes, schemas, services, repositories, and core configuration

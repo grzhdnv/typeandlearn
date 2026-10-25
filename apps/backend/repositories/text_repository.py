@@ -308,7 +308,8 @@ class TextRepository:
             return record
 
     def apply_metadata(
-        self, text_id: int, owner_id: str, values: Dict[str, Any], *, inferred: bool = False
+        self, text_id: int, owner_id: str, values: Dict[str, Any], *, inferred: bool = False,
+        practice_body_start: int | None = None,
     ) -> TextRecord:
         with Session(self._engine) as session:
             if self._engine.dialect.name == "sqlite":
@@ -342,6 +343,10 @@ class TextRepository:
                     continue
                 if not inferred or (name in missing and current == defaults[name]):
                     setattr(record, name, value)
+            if practice_body_start is not None and not options.get("prepared") and not options.get("headers_checked"):
+                if not 0 <= practice_body_start < len(record.source_text or ""):
+                    raise ValueError("Invalid practice source boundary")
+                options.update(practice_body_start=practice_body_start, headers_checked=True)
             if inferred:
                 options["metadata_done"] = True
                 record.intake_options = options
@@ -366,6 +371,7 @@ class TextRepository:
         *,
         sentences: Optional[List[SentenceRecord]] = None,
         words_pending: bool = False,
+        practice_body_start: int | None = None,
     ) -> TextRecord:
         """Commit sentence boundaries and vocabulary checkpoints without replacing progress."""
         with Session(self._engine) as session:
@@ -385,6 +391,10 @@ class TextRepository:
             if sentences is not None:
                 if options.get("prepared"):
                     return record
+                if practice_body_start is not None:
+                    if not 0 <= practice_body_start < len(record.source_text or ""):
+                        raise ValueError("Invalid practice source boundary")
+                    options.update(practice_body_start=practice_body_start, headers_checked=True)
                 session.add_all(sentences)
                 record.total_sentences = len(sentences)
                 record.word_count = sum(

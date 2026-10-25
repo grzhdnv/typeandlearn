@@ -16,6 +16,7 @@ from sqlmodel import Session, select
 from core.settings import Settings
 from models.cache import TokenUsageRecord
 from models.providers import ProviderCallRecord, ProviderGateRecord
+from services.provider_errors import is_structured_output_failure
 
 
 class QuotaUnavailable(RuntimeError):
@@ -95,10 +96,22 @@ class ProviderGovernor:
                 minute_requests, minute_tokens, _ = self._totals(session, provider, now - 60)
                 daily_requests, daily_tokens, _ = self._totals(session, provider, day_start)
                 cfg = self.settings
+                if reservation_tokens > cfg.groq_tpm:
+                    raise ProviderBudgetExceeded("Request exceeds Groq minute capacity", code="provider_request_capacity",
+                                                 required=reservation_tokens, limit=cfg.groq_tpm)
                 if daily_requests >= cfg.groq_rpd or daily_tokens + reservation_tokens > cfg.groq_tpd:
                     raise QuotaUnavailable(day_start + 86400 - now)
                 if minute_requests >= cfg.groq_rpm or minute_tokens + reservation_tokens > cfg.groq_tpm:
-                    raise QuotaUnavailable(1)  # In-flight reservations may reconcile before the window resets.
+                    calls = session.exec(select(ProviderCallRecord).where(
+                        ProviderCallRecord.provider == provider, ProviderCallRecord.created_at >= now - 60,
+                    ).order_by(ProviderCallRecord.created_at)).all()  # pyright: ignore[reportArgumentType]
+                    remaining_requests, remaining_tokens = minute_requests, minute_tokens
+                    for call in calls:
+                        remaining_requests -= 1
+                        remaining_tokens -= call.tokens
+                        if remaining_requests < cfg.groq_rpm and remaining_tokens + reservation_tokens <= cfg.groq_tpm:
+                            raise QuotaUnavailable(max(0.05, call.created_at + 60 - now + 0.05))
+                    raise QuotaUnavailable(60)
                 if gate.requests_remaining is not None and gate.requests_remaining <= 0:
                     raise QuotaUnavailable(gate.requests_reset_at - now)
                 if gate.tokens_remaining is not None and reservation_tokens > gate.tokens_remaining:
@@ -108,7 +121,7 @@ class ProviderGovernor:
                 if gate.requests_remaining is not None:
                     gate.requests_remaining -= 1
             elif provider == "openrouter":
-                if self._totals(session, provider, day_start)[0] >= self.settings.openrouter_rpd:
+                if self.settings.openrouter_rpd > 0 and self._totals(session, provider, day_start)[0] >= self.settings.openrouter_rpd:
                     raise QuotaUnavailable(day_start + 86400 - now)
                 if self._totals(session, provider, now - 60)[0] >= self.settings.openrouter_rpm:
                     raise QuotaUnavailable(1)
@@ -136,7 +149,7 @@ class ProviderGovernor:
             used = session.exec(select(func.coalesce(func.sum(TokenUsageRecord.total_tokens), 0)).where(
                 TokenUsageRecord.owner_id == owner, TokenUsageRecord.created_at >= today,
             )).one()
-            if int(pending) + int(used) + reservation_tokens > self.settings.daily_token_limit:
+            if self.settings.daily_token_limit > 0 and int(pending) + int(used) + reservation_tokens > self.settings.daily_token_limit:
                 raise ProviderBudgetExceeded(
                     "Daily application token budget exhausted", code="daily_token_limit",
                     used=int(used), pending=int(pending), required=reservation_tokens,
@@ -180,6 +193,8 @@ class ProviderGovernor:
                     estimated_cost_usd=call.cost_microusd / 1_000_000,
                     created_at=datetime.fromtimestamp(now, timezone.utc),
                 ))
+            elif is_structured_output_failure(status_code, body):
+                call.status = "unknown"  # A model generated output; usage/billing was not reported.
             elif status_code in (400, 401, 402, 403, 404, 413, 422, 429):
                 call.tokens, call.cost_microusd, call.status = 0, 0, "failed"
             else:

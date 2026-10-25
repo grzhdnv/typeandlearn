@@ -1,0 +1,42 @@
+{
+  "reviewer": "user-requested GPT-6 Astra, fresh context",
+  "method": "source-only references frozen before anonymous candidates; no model/app verdict/timing/rationales",
+  "verdicts": [
+    {
+      "id": "C-2b37cbadd7",
+      "verdict": "clear_material_defect",
+      "finding": "ne → not wrongly teaches negation in restrictive ne … que."
+    },
+    {
+      "id": "C-37b9ac5a65",
+      "verdict": "pass",
+      "finding": "Restriction and hints are correct; English ellipsis and him are compatible."
+    },
+    {
+      "id": "C-3ef5d4d002",
+      "verdict": "clear_material_defect",
+      "finding": "Looks inward misassigns the infinitival gaze to love rather than expressing the speaker’s pleasure at looking into the eyes."
+    },
+    {
+      "id": "C-653dc6db0b",
+      "verdict": "pass",
+      "finding": "Preserves inability to bear momentary separation; hint overlap is nonblocking."
+    },
+    {
+      "id": "C-8646ffc670",
+      "verdict": "pass",
+      "finding": "She only gave him two and ne … que → only preserve the restriction."
+    },
+    {
+      "id": "C-adcbadfa10",
+      "verdict": "clear_material_defect",
+      "finding": "Dangling to look inside and it beats fail to express the gaze/desire/heart relation; individual literal hints are mostly defensible."
+    },
+    {
+      "id": "C-ec2711b2f9",
+      "verdict": "borderline_nonblocking",
+      "finding": "Bent in itself is awkward English but permits the inwardly bowed image; unknown is defensible."
+    }
+  ],
+  "tasso": "source reference prepared, no candidate and no verdict"
+}

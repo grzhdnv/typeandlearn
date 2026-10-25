@@ -1,0 +1,1175 @@
+{
+  "languages": [
+    {
+      "language": "German",
+      "collection": "new synthetic input",
+      "source_text": "Bitte stell die Tasse neben den Teller. Meine Schwester kommt erst morgen zurück.",
+      "assigned_text_cefr": "A1",
+      "original_items": [
+        {
+          "id": "H-DE-O1",
+          "source": "Bitte stell die Tasse neben den Teller.",
+          "translation": "Please put the cup next to the plate.",
+          "hints": [
+            {
+              "words": [
+                "Bitte"
+              ],
+              "hint": "Please"
+            },
+            {
+              "words": [
+                "stell"
+              ],
+              "hint": "put"
+            },
+            {
+              "words": [
+                "die"
+              ],
+              "hint": "the"
+            },
+            {
+              "words": [
+                "Tasse"
+              ],
+              "hint": "cup"
+            },
+            {
+              "words": [
+                "neben"
+              ],
+              "hint": "next to"
+            },
+            {
+              "words": [
+                "den"
+              ],
+              "hint": "the"
+            },
+            {
+              "words": [
+                "Teller"
+              ],
+              "hint": "plate"
+            }
+          ]
+        },
+        {
+          "id": "H-DE-O2",
+          "source": "Meine Schwester kommt erst morgen zurück.",
+          "translation": "My sister is only coming back tomorrow.",
+          "hints": [
+            {
+              "words": [
+                "Meine"
+              ],
+              "hint": "my"
+            },
+            {
+              "words": [
+                "Schwester"
+              ],
+              "hint": "sister"
+            },
+            {
+              "words": [
+                "kommt"
+              ],
+              "hint": "is coming"
+            },
+            {
+              "words": [
+                "erst"
+              ],
+              "hint": "only"
+            },
+            {
+              "words": [
+                "morgen"
+              ],
+              "hint": "tomorrow"
+            },
+            {
+              "words": [
+                "zurück"
+              ],
+              "hint": "back"
+            }
+          ]
+        }
+      ],
+      "generated_exercises": [
+        {
+          "id": "H-DE-G1",
+          "source": "Bitte stellen Sie die Tasse auf den Tisch.",
+          "translation": "Please put the cup on the table.",
+          "hints": [
+            {
+              "words": [
+                "Bitte"
+              ],
+              "hint": "Please"
+            },
+            {
+              "words": [
+                "stellen"
+              ],
+              "hint": "put (upright)"
+            },
+            {
+              "words": [
+                "die"
+              ],
+              "hint": "the"
+            },
+            {
+              "words": [
+                "Tasse"
+              ],
+              "hint": "cup"
+            },
+            {
+              "words": [
+                "auf"
+              ],
+              "hint": "on"
+            },
+            {
+              "words": [
+                "den"
+              ],
+              "hint": "the"
+            },
+            {
+              "words": [
+                "Tisch"
+              ],
+              "hint": "table"
+            }
+          ]
+        },
+        {
+          "id": "H-DE-G2",
+          "source": "Der Teller ist sauber.",
+          "translation": "The plate is clean.",
+          "hints": [
+            {
+              "words": [
+                "Der"
+              ],
+              "hint": "The"
+            },
+            {
+              "words": [
+                "Teller"
+              ],
+              "hint": "plate"
+            },
+            {
+              "words": [
+                "ist"
+              ],
+              "hint": "is"
+            },
+            {
+              "words": [
+                "sauber"
+              ],
+              "hint": "clean"
+            }
+          ]
+        },
+        {
+          "id": "H-DE-G3",
+          "source": "Meine Schwester kommt nach Hause.",
+          "translation": "My sister is coming home.",
+          "hints": [
+            {
+              "words": [
+                "Meine"
+              ],
+              "hint": "My"
+            },
+            {
+              "words": [
+                "Schwester"
+              ],
+              "hint": "sister"
+            },
+            {
+              "words": [
+                "kommt"
+              ],
+              "hint": "is coming"
+            },
+            {
+              "words": [
+                "nach"
+              ],
+              "hint": "to"
+            },
+            {
+              "words": [
+                "Hause"
+              ],
+              "hint": "home"
+            }
+          ]
+        },
+        {
+          "id": "H-DE-G4",
+          "source": "Wir kommen erst morgen zurück.",
+          "translation": "We are not coming back until tomorrow.",
+          "hints": [
+            {
+              "words": [
+                "Wir"
+              ],
+              "hint": "We"
+            },
+            {
+              "words": [
+                "kommen"
+              ],
+              "hint": "come"
+            },
+            {
+              "words": [
+                "erst"
+              ],
+              "hint": "not until / only"
+            },
+            {
+              "words": [
+                "morgen"
+              ],
+              "hint": "tomorrow"
+            },
+            {
+              "words": [
+                "zurück"
+              ],
+              "hint": "back"
+            }
+          ]
+        },
+        {
+          "id": "H-DE-G5",
+          "source": "Ich stelle das Buch zurück ins Regal.",
+          "translation": "I put the book back on the shelf.",
+          "hints": [
+            {
+              "words": [
+                "Ich"
+              ],
+              "hint": "I"
+            },
+            {
+              "words": [
+                "stelle"
+              ],
+              "hint": "put"
+            },
+            {
+              "words": [
+                "das"
+              ],
+              "hint": "the"
+            },
+            {
+              "words": [
+                "Buch"
+              ],
+              "hint": "book"
+            },
+            {
+              "words": [
+                "zurück"
+              ],
+              "hint": "back"
+            },
+            {
+              "words": [
+                "ins"
+              ],
+              "hint": "into the"
+            },
+            {
+              "words": [
+                "Regal"
+              ],
+              "hint": "shelf"
+            }
+          ]
+        }
+      ],
+      "target_vocabulary": [
+        "morgen",
+        "Schwester",
+        "Tasse",
+        "Teller",
+        "erst",
+        "kommen",
+        "stellen",
+        "zurück"
+      ]
+    },
+    {
+      "language": "French",
+      "collection": "new synthetic input",
+      "source_text": "Tu ne dois en prendre que deux, même si ta sœur en demande davantage. Je lui ai promis de les lui rapporter dès que nous serions rentrés.",
+      "assigned_text_cefr": "B1",
+      "original_items": [
+        {
+          "id": "H-FR-O1",
+          "source": "Tu ne dois en prendre que deux, même si ta sœur en demande davantage.",
+          "translation": "You must take only two of them, even if your sister asks for more.",
+          "hints": [
+            {
+              "words": [
+                "Tu"
+              ],
+              "hint": "You"
+            },
+            {
+              "words": [
+                "ne",
+                "dois"
+              ],
+              "hint": "must (not)"
+            },
+            {
+              "words": [
+                "en"
+              ],
+              "hint": "of them"
+            },
+            {
+              "words": [
+                "prendre"
+              ],
+              "hint": "take"
+            },
+            {
+              "words": [
+                "que",
+                "deux"
+              ],
+              "hint": "only two"
+            },
+            {
+              "words": [
+                "même"
+              ],
+              "hint": "even"
+            },
+            {
+              "words": [
+                "si"
+              ],
+              "hint": "if"
+            },
+            {
+              "words": [
+                "ta"
+              ],
+              "hint": "your"
+            },
+            {
+              "words": [
+                "sœur"
+              ],
+              "hint": "sister"
+            },
+            {
+              "words": [
+                "en"
+              ],
+              "hint": "for more"
+            },
+            {
+              "words": [
+                "demande"
+              ],
+              "hint": "asks"
+            },
+            {
+              "words": [
+                "davantage"
+              ],
+              "hint": "more"
+            }
+          ]
+        },
+        {
+          "id": "H-FR-O2",
+          "source": "Je lui ai promis de les lui rapporter dès que nous serions rentrés.",
+          "translation": "I promised her to give them back to her as soon as we were back home.",
+          "hints": [
+            {
+              "words": [
+                "Je"
+              ],
+              "hint": "I"
+            },
+            {
+              "words": [
+                "lui"
+              ],
+              "hint": "her (indirect object)"
+            },
+            {
+              "words": [
+                "ai"
+              ],
+              "hint": "have (auxiliary)"
+            },
+            {
+              "words": [
+                "promis"
+              ],
+              "hint": "promised"
+            },
+            {
+              "words": [
+                "de"
+              ],
+              "hint": "to (introduces infinitive)"
+            },
+            {
+              "words": [
+                "les"
+              ],
+              "hint": "them (direct object)"
+            },
+            {
+              "words": [
+                "lui"
+              ],
+              "hint": "her (indirect object)"
+            },
+            {
+              "words": [
+                "rapporter"
+              ],
+              "hint": "give back / return"
+            },
+            {
+              "words": [
+                "dès"
+              ],
+              "hint": "as soon as"
+            },
+            {
+              "words": [
+                "que"
+              ],
+              "hint": "as soon as (part of dès que)"
+            },
+            {
+              "words": [
+                "nous"
+              ],
+              "hint": "we"
+            },
+            {
+              "words": [
+                "serions"
+              ],
+              "hint": "were (imperfect subjunctive)"
+            },
+            {
+              "words": [
+                "rentrés"
+              ],
+              "hint": "back home / returned"
+            }
+          ]
+        }
+      ],
+      "generated_exercises": [
+        {
+          "id": "H-FR-G1",
+          "source": "Tu ne dois en prendre que deux, même si ta sœur en demande davantage.",
+          "translation": "You must only take two of them, even if your sister asks for more.",
+          "hints": [
+            {
+              "words": [
+                "Tu"
+              ],
+              "hint": "you"
+            },
+            {
+              "words": [
+                "ne",
+                "dois"
+              ],
+              "hint": "must not"
+            },
+            {
+              "words": [
+                "en"
+              ],
+              "hint": "of them"
+            },
+            {
+              "words": [
+                "prendre"
+              ],
+              "hint": "take"
+            },
+            {
+              "words": [
+                "que",
+                "deux"
+              ],
+              "hint": "only two"
+            },
+            {
+              "words": [
+                "même",
+                "si"
+              ],
+              "hint": "even if"
+            },
+            {
+              "words": [
+                "ta"
+              ],
+              "hint": "your"
+            },
+            {
+              "words": [
+                "sœur"
+              ],
+              "hint": "sister"
+            },
+            {
+              "words": [
+                "en"
+              ],
+              "hint": "for some"
+            },
+            {
+              "words": [
+                "demande"
+              ],
+              "hint": "asks"
+            },
+            {
+              "words": [
+                "davantage"
+              ],
+              "hint": "more"
+            }
+          ]
+        },
+        {
+          "id": "H-FR-G2",
+          "source": "Je lui ai promis de les lui rapporter dès que nous serions rentrés.",
+          "translation": "I promised her to bring them back to her as soon as we got back.",
+          "hints": [
+            {
+              "words": [
+                "Je"
+              ],
+              "hint": "I"
+            },
+            {
+              "words": [
+                "lui"
+              ],
+              "hint": "to her"
+            },
+            {
+              "words": [
+                "ai",
+                "promis"
+              ],
+              "hint": "promised"
+            },
+            {
+              "words": [
+                "de"
+              ],
+              "hint": "to"
+            },
+            {
+              "words": [
+                "les"
+              ],
+              "hint": "them"
+            },
+            {
+              "words": [
+                "lui"
+              ],
+              "hint": "back to her"
+            },
+            {
+              "words": [
+                "rapporter"
+              ],
+              "hint": "bring back"
+            },
+            {
+              "words": [
+                "dès",
+                "que"
+              ],
+              "hint": "as soon as"
+            },
+            {
+              "words": [
+                "nous"
+              ],
+              "hint": "we"
+            },
+            {
+              "words": [
+                "serions"
+              ],
+              "hint": "would be"
+            },
+            {
+              "words": [
+                "rentrés"
+              ],
+              "hint": "back/returned"
+            }
+          ]
+        },
+        {
+          "id": "H-FR-G3",
+          "source": "Ma sœur m'a demandé de lui rapporter son livre dès que je rentrerais.",
+          "translation": "My sister asked me to bring her book back to her as soon as I got back.",
+          "hints": [
+            {
+              "words": [
+                "Ma"
+              ],
+              "hint": "my"
+            },
+            {
+              "words": [
+                "sœur"
+              ],
+              "hint": "sister"
+            },
+            {
+              "words": [
+                "m'"
+              ],
+              "hint": "me"
+            },
+            {
+              "words": [
+                "a"
+              ],
+              "hint": "has"
+            },
+            {
+              "words": [
+                "demandé"
+              ],
+              "hint": "asked"
+            },
+            {
+              "words": [
+                "de"
+              ],
+              "hint": "to"
+            },
+            {
+              "words": [
+                "lui"
+              ],
+              "hint": "to her"
+            },
+            {
+              "words": [
+                "rapporter"
+              ],
+              "hint": "bring back"
+            },
+            {
+              "words": [
+                "son"
+              ],
+              "hint": "her"
+            },
+            {
+              "words": [
+                "livre"
+              ],
+              "hint": "book"
+            },
+            {
+              "words": [
+                "dès",
+                "que"
+              ],
+              "hint": "as soon as"
+            },
+            {
+              "words": [
+                "je"
+              ],
+              "hint": "I"
+            },
+            {
+              "words": [
+                "rentrerais"
+              ],
+              "hint": "would return"
+            }
+          ]
+        },
+        {
+          "id": "H-FR-G4",
+          "source": "Il a promis de ne prendre que ce qui lui était nécessaire.",
+          "translation": "He promised to take only what was necessary for him.",
+          "hints": [
+            {
+              "words": [
+                "Il"
+              ],
+              "hint": "he"
+            },
+            {
+              "words": [
+                "a"
+              ],
+              "hint": "has"
+            },
+            {
+              "words": [
+                "promis"
+              ],
+              "hint": "promised"
+            },
+            {
+              "words": [
+                "de"
+              ],
+              "hint": "to"
+            },
+            {
+              "words": [
+                "ne"
+              ],
+              "hint": "not"
+            },
+            {
+              "words": [
+                "prendre"
+              ],
+              "hint": "take"
+            },
+            {
+              "words": [
+                "que"
+              ],
+              "hint": "only"
+            },
+            {
+              "words": [
+                "ce"
+              ],
+              "hint": "what"
+            },
+            {
+              "words": [
+                "qui"
+              ],
+              "hint": "that"
+            },
+            {
+              "words": [
+                "lui"
+              ],
+              "hint": "for him"
+            },
+            {
+              "words": [
+                "était"
+              ],
+              "hint": "was"
+            },
+            {
+              "words": [
+                "nécessaire"
+              ],
+              "hint": "necessary"
+            }
+          ]
+        },
+        {
+          "id": "H-FR-G5",
+          "source": "Nous devions rentrer tôt, mais nous avons dû rester davantage.",
+          "translation": "We had to return early, but we had to stay longer.",
+          "hints": [
+            {
+              "words": [
+                "Nous"
+              ],
+              "hint": "we"
+            },
+            {
+              "words": [
+                "devions"
+              ],
+              "hint": "had to"
+            },
+            {
+              "words": [
+                "rentrer"
+              ],
+              "hint": "return"
+            },
+            {
+              "words": [
+                "tôt"
+              ],
+              "hint": "early"
+            },
+            {
+              "words": [
+                "mais"
+              ],
+              "hint": "but"
+            },
+            {
+              "words": [
+                "nous"
+              ],
+              "hint": "we"
+            },
+            {
+              "words": [
+                "avons"
+              ],
+              "hint": "have"
+            },
+            {
+              "words": [
+                "dû"
+              ],
+              "hint": "had to"
+            },
+            {
+              "words": [
+                "rester"
+              ],
+              "hint": "stay"
+            },
+            {
+              "words": [
+                "davantage"
+              ],
+              "hint": "longer/more"
+            }
+          ]
+        }
+      ],
+      "target_vocabulary": [
+        "davantage",
+        "demander",
+        "devoir",
+        "même",
+        "prendre",
+        "promettre",
+        "rapporter",
+        "rentrer",
+        "sœur"
+      ]
+    },
+    {
+      "language": "Italian",
+      "collection": "new synthetic input",
+      "source_text": "Ce ne sono rimasti soltanto tre, ma non li ho ancora pagati. Se me l’avessi detto prima, te li avrei portati ieri.",
+      "assigned_text_cefr": "B1",
+      "original_items": [
+        {
+          "id": "H-IT-O1",
+          "source": "Ce ne sono rimasti soltanto tre, ma non li ho ancora pagati.",
+          "translation": "There are only three of them left, but I haven't paid for them yet.",
+          "hints": [
+            {
+              "words": [
+                "Ce"
+              ],
+              "hint": "there (of them)"
+            },
+            {
+              "words": [
+                "ne"
+              ],
+              "hint": "of them"
+            },
+            {
+              "words": [
+                "sono"
+              ],
+              "hint": "are"
+            },
+            {
+              "words": [
+                "rimasti"
+              ],
+              "hint": "left / remained"
+            },
+            {
+              "words": [
+                "soltanto"
+              ],
+              "hint": "only"
+            },
+            {
+              "words": [
+                "tre"
+              ],
+              "hint": "three"
+            },
+            {
+              "words": [
+                "ma"
+              ],
+              "hint": "but"
+            },
+            {
+              "words": [
+                "non"
+              ],
+              "hint": "not"
+            },
+            {
+              "words": [
+                "li"
+              ],
+              "hint": "them"
+            },
+            {
+              "words": [
+                "ho"
+              ],
+              "hint": "have"
+            },
+            {
+              "words": [
+                "ancora"
+              ],
+              "hint": "yet / still"
+            },
+            {
+              "words": [
+                "pagati"
+              ],
+              "hint": "paid"
+            }
+          ]
+        },
+        {
+          "id": "H-IT-O2",
+          "source": "Se me l’avessi detto prima, te li avrei portati ieri.",
+          "translation": "If you had told me earlier, I would have brought them to you yesterday.",
+          "hints": [
+            {
+              "words": [
+                "Se"
+              ],
+              "hint": "If"
+            },
+            {
+              "words": [
+                "me"
+              ],
+              "hint": "to me"
+            },
+            {
+              "words": [
+                "l'avessi"
+              ],
+              "hint": "had it"
+            },
+            {
+              "words": [
+                "detto"
+              ],
+              "hint": "told"
+            },
+            {
+              "words": [
+                "prima"
+              ],
+              "hint": "earlier"
+            },
+            {
+              "words": [
+                "te"
+              ],
+              "hint": "to you"
+            },
+            {
+              "words": [
+                "li"
+              ],
+              "hint": "them"
+            },
+            {
+              "words": [
+                "avrei"
+              ],
+              "hint": "would have"
+            },
+            {
+              "words": [
+                "portati"
+              ],
+              "hint": "brought"
+            },
+            {
+              "words": [
+                "ieri"
+              ],
+              "hint": "yesterday"
+            }
+          ]
+        }
+      ],
+      "generated_exercises": [],
+      "target_vocabulary": [
+        "dire",
+        "ieri",
+        "pagare",
+        "portare",
+        "rimanere",
+        "tre"
+      ]
+    },
+    {
+      "language": "German",
+      "collection": "frozen source, latest source-only exercise drafting stage",
+      "source_text": "„Ich stehe früh auf“, sagt Anna. Am Bahnhof wartet sie, bis der Zug um sieben Uhr abfährt.",
+      "assigned_text_cefr": "A1",
+      "original_items": [
+        {
+          "id": "F-DE-O1",
+          "source": "\"Ich stehe früh auf\", sagt Anna.",
+          "translation": "\"I get up early,\" says Anna.",
+          "hints": [
+            {
+              "words": [
+                "Ich"
+              ],
+              "hint": "Ich"
+            },
+            {
+              "words": [
+                "stehe"
+              ],
+              "hint": "stehe"
+            },
+            {
+              "words": [
+                "früh"
+              ],
+              "hint": "früh"
+            },
+            {
+              "words": [
+                "auf"
+              ],
+              "hint": "auf"
+            },
+            {
+              "words": [
+                "sagt"
+              ],
+              "hint": "sagt"
+            },
+            {
+              "words": [
+                "Anna"
+              ],
+              "hint": "Anna"
+            }
+          ]
+        },
+        {
+          "id": "F-DE-O2",
+          "source": "Am Bahnhof wartet sie, bis der Zug um sieben Uhr abfährt.",
+          "translation": "At the station, she waits until the train departs at seven o'clock.",
+          "hints": [
+            {
+              "words": [
+                "Am",
+                "Bahnhof"
+              ],
+              "hint": "Am Bahnhof"
+            },
+            {
+              "words": [
+                "wartet",
+                "sie"
+              ],
+              "hint": "wartet sie"
+            },
+            {
+              "words": [
+                "bis",
+                "der",
+                "Zug",
+                "um",
+                "sieben",
+                "Uhr",
+                "abfährt"
+              ],
+              "hint": "bis der Zug um sieben Uhr abfährt"
+            }
+          ]
+        }
+      ],
+      "generated_exercises": [
+        {
+          "id": "F-DE-D1",
+          "source": "Anna steht am Bahnhof und schaut auf die Uhr.",
+          "annotation_stage": "Not run yet: assess only source grammar/naturalness, reading difficulty and teaching fit."
+        },
+        {
+          "id": "F-DE-D2",
+          "source": "Der Zug fährt um sieben Uhr ab.",
+          "annotation_stage": "Not run yet: assess only source grammar/naturalness, reading difficulty and teaching fit."
+        },
+        {
+          "id": "F-DE-D3",
+          "source": "Sie wartet dort, bis der Zug kommt.",
+          "annotation_stage": "Not run yet: assess only source grammar/naturalness, reading difficulty and teaching fit."
+        },
+        {
+          "id": "F-DE-D4",
+          "source": "Anna sagt: \"Ich muss früh aufstehen, um den Zug nicht zu verpassen.\"",
+          "annotation_stage": "Not run yet: assess only source grammar/naturalness, reading difficulty and teaching fit."
+        },
+        {
+          "id": "F-DE-D5",
+          "source": "Als der Zug abfährt, geht Anna schnell zum Ausgang.",
+          "annotation_stage": "Not run yet: assess only source grammar/naturalness, reading difficulty and teaching fit."
+        }
+      ],
+      "target_vocabulary": [
+        "Anna",
+        "Bahnhof",
+        "Uhr",
+        "Zug",
+        "abfahren",
+        "früh",
+        "sagen",
+        "sieben",
+        "stehen",
+        "warten"
+      ]
+    }
+  ]
+}

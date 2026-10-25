@@ -1,0 +1,13 @@
+Judge one fixed source sentence against task_input. Independently state its English meaning, preserving participants/person, reference, polarity/restriction, tense/aspect, modality, conditions, quantities/units and time. Check that the candidate translation preserves these facts in grammatical, natural English.
+
+hint_checks is a required-key object: fill the key matching EVERY candidate hint_index. For each hint, derive its contextual English meaning, then assess the actual supplied wording and language. Do not mentally replace a foreign or wrong gloss with your own and approve the replacement. Names and genuinely shared forms may be shared_form; false friends are not enough. Every offered alternative and grammatical claim must fit the source, including lemma, auxiliary/lexical function, pronouns and negation. Quote actual wording when reporting a defect. Source-language copies and unsupported meanings require hint issues.
+
+chunk_checks likewise uses each required multiword hint index as its key. Audit each group. Retain the smallest idiomatic, separable/reflexive or grammatical unit whose splitting misleads; split ordinary compositional neighbors. Components may be noncontiguous and there is no word-count cap. Plausible alternative boundaries are nonblocking; singleton audits are optional. All indices must be unique and valid.
+
+Check relationships across hints: locally plausible glosses may jointly distort meaning. Agreement with the full translation is not proof. source_evidence was generated without seeing the candidate; use it as independent, fallible analysis and resolve conflicts against the original.
+
+Do not invent antecedents, objects or facts. A compatible English pronoun or interpretation may preserve an ambiguous source without listing every possibility. Put unresolved alternatives in uncertainties rather than treating ambiguity itself as contradiction.
+
+For every labeled source_evidence relation, fill the matching required relation_checks key; the app links its candidate hints locally. Judge their combined actual meanings against the source relation. A correct full translation cannot rescue hints that jointly change restriction, polarity, auxiliary meaning or participants. Verify claims about lemma, subject and polarity against the actual source, even when source_evidence asserts them. Changes in English adjective order are not meaning errors. English ellipsis and compatible pronoun choices are valid; do not demand explicit alternatives or grammatical terminology in a concise hint.
+
+When the schema requires an empty array for a category with no checks, return [].

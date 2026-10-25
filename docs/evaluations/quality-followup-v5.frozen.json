@@ -1,0 +1,290 @@
+[
+  {
+    "language": "German",
+    "source": "„Ich stehe früh auf“, sagt Anna. Am Bahnhof wartet sie, bis der Zug um sieben Uhr abfährt.",
+    "sample_set": "frozen",
+    "model": "groq:openai/gpt-oss-120b",
+    "accepted": false,
+    "error": "RuntimeError: Some sentences could not be translated. The AI provider is temporarily rate-limited. Retry enrichment in about 233 seconds. Your source and completed translations are saved; original-text practice is available.",
+    "saved": {
+      "id": 1,
+      "source_text": "„Ich stehe früh auf“, sagt Anna. Am Bahnhof wartet sie, bis der Zug um sieben Uhr abfährt.",
+      "title": "[Untitled]",
+      "status": "failed",
+      "language": "German",
+      "difficulty_level": "Unrated",
+      "author": null,
+      "category": null,
+      "word_count": 17,
+      "completed_sentences": 0,
+      "total_sentences": 2,
+      "estimated_time_minutes": 1,
+      "completed_sentence_indices": [],
+      "original_paragraphs": [
+        {
+          "index": 0,
+          "sentences": [
+            {
+              "index": 0,
+              "text": "\"Ich stehe früh auf\", sagt Anna.",
+              "translation": "",
+              "translation_hints": []
+            },
+            {
+              "index": 1,
+              "text": "Am Bahnhof wartet sie, bis der Zug um sieben Uhr abfährt.",
+              "translation": "",
+              "translation_hints": []
+            }
+          ]
+        }
+      ],
+      "practice_sentences": [],
+      "top_words": [
+        {
+          "word": "Anna",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "Bahnhof",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "Zug",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "abfähren",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "früh",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "stehen",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "warten",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        }
+      ],
+      "enrichment_stage": "failed",
+      "error_message": "Some sentences could not be translated. The AI provider is temporarily rate-limited. Retry enrichment in about 233 seconds. Your source and completed translations are saved; original-text practice is available."
+    },
+    "calls": [],
+    "responses": [],
+    "seconds": 0.44
+  },
+  {
+    "language": "French",
+    "source": "Si j’avais su que le train était en retard, je serais venu plus tôt. Au marché, elle achète du pain, puis elle rentre chez elle.",
+    "sample_set": "frozen",
+    "model": "groq:openai/gpt-oss-120b",
+    "accepted": false,
+    "error": "RuntimeError: Some sentences could not be translated. The AI provider is temporarily rate-limited. Retry enrichment in about 231 seconds. Your source and completed translations are saved; original-text practice is available.",
+    "saved": {
+      "id": 2,
+      "source_text": "Si j’avais su que le train était en retard, je serais venu plus tôt. Au marché, elle achète du pain, puis elle rentre chez elle.",
+      "title": "[Untitled]",
+      "status": "failed",
+      "language": "French",
+      "difficulty_level": "Unrated",
+      "author": null,
+      "category": null,
+      "word_count": 25,
+      "completed_sentences": 0,
+      "total_sentences": 2,
+      "estimated_time_minutes": 1,
+      "completed_sentence_indices": [],
+      "original_paragraphs": [
+        {
+          "index": 0,
+          "sentences": [
+            {
+              "index": 0,
+              "text": "Si j’avais su que le train était en retard, je serais venu plus tôt.",
+              "translation": "",
+              "translation_hints": []
+            },
+            {
+              "index": 1,
+              "text": "Au marché, elle achète du pain, puis elle rentre chez elle.",
+              "translation": "",
+              "translation_hints": []
+            }
+          ]
+        }
+      ],
+      "practice_sentences": [],
+      "top_words": [
+        {
+          "word": "achèt",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "marché",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "pain",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "rentrer",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "retard",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "savoir",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "train",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "tôt",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "venir",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        }
+      ],
+      "enrichment_stage": "failed",
+      "error_message": "Some sentences could not be translated. The AI provider is temporarily rate-limited. Retry enrichment in about 231 seconds. Your source and completed translations are saved; original-text practice is available."
+    },
+    "calls": [],
+    "responses": [],
+    "seconds": 1.41
+  },
+  {
+    "language": "Italian",
+    "source": "Non vedo l’ora di rivederti. Quando arrivi alla stazione, chiamami prima di comprare il biglietto.",
+    "sample_set": "frozen",
+    "model": "groq:openai/gpt-oss-120b",
+    "accepted": false,
+    "error": "RuntimeError: Some sentences could not be translated. The AI provider is temporarily rate-limited. Retry enrichment in about 231 seconds. Your source and completed translations are saved; original-text practice is available.",
+    "saved": {
+      "id": 3,
+      "source_text": "Non vedo l’ora di rivederti. Quando arrivi alla stazione, chiamami prima di comprare il biglietto.",
+      "title": "[Untitled]",
+      "status": "failed",
+      "language": "Italian",
+      "difficulty_level": "Unrated",
+      "author": null,
+      "category": null,
+      "word_count": 15,
+      "completed_sentences": 0,
+      "total_sentences": 2,
+      "estimated_time_minutes": 1,
+      "completed_sentence_indices": [],
+      "original_paragraphs": [
+        {
+          "index": 0,
+          "sentences": [
+            {
+              "index": 0,
+              "text": "Non vedo l’ora di rivederti.",
+              "translation": "",
+              "translation_hints": []
+            },
+            {
+              "index": 1,
+              "text": "Quando arrivi alla stazione, chiamami prima di comprare il biglietto.",
+              "translation": "",
+              "translation_hints": []
+            }
+          ]
+        }
+      ],
+      "practice_sentences": [],
+      "top_words": [
+        {
+          "word": "arrivare",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "biglietto",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "chiamamo",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "comprare",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "rivederto",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "stazione",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "vedere",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        }
+      ],
+      "enrichment_stage": "failed",
+      "error_message": "Some sentences could not be translated. The AI provider is temporarily rate-limited. Retry enrichment in about 231 seconds. Your source and completed translations are saved; original-text practice is available."
+    },
+    "calls": [],
+    "responses": [],
+    "seconds": 0.17
+  }
+]

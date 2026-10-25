@@ -47,6 +47,15 @@ export const TypingInterface: Component<TypingInterfaceProps> = (props) => {
   const [optionPressed, setOptionPressed] = createSignal(false);
   const [commandPressed, setCommandPressed] = createSignal(false);
   let inputRef: HTMLInputElement | undefined;
+  // Some browsers send the final input after compositionend in the same event turn.
+  let compositionCommitPending = false;
+  let compositionCommitTimer: ReturnType<typeof setTimeout> | undefined;
+  const resetCompositionCommit = () => {
+    clearTimeout(compositionCommitTimer);
+    compositionCommitPending = false;
+  };
+  const ownsCompositionKey = (event: KeyboardEvent) =>
+    event.isComposing || event.keyCode === 229 || typingState().isComposing;
 
   const dispatch = (action: TypingAction) => {
     if (props.disabled) return;
@@ -107,7 +116,7 @@ export const TypingInterface: Component<TypingInterfaceProps> = (props) => {
    * Track modifier keys and global shortcuts
    */
   const handleKeyDown = (event: KeyboardEvent) => {
-    if (props.disabled || event.defaultPrevented || event.isComposing) return;
+    if (props.disabled || event.defaultPrevented || ownsCompositionKey(event)) return;
     const target = event.target;
     if (target instanceof HTMLElement && target !== inputRef &&
         target.closest("input, textarea, select, button, a, summary, [contenteditable=true], [role=dialog]")) return;
@@ -167,6 +176,7 @@ export const TypingInterface: Component<TypingInterfaceProps> = (props) => {
   });
 
   onCleanup(() => {
+    resetCompositionCommit();
     globalThis.removeEventListener("keydown", handleKeyDown);
     globalThis.removeEventListener("keyup", handleKeyUp);
     globalThis.removeEventListener("blur", resetModifierState);
@@ -253,8 +263,16 @@ export const TypingInterface: Component<TypingInterfaceProps> = (props) => {
               if (e.inputType === "insertFromPaste" || e.inputType === "insertFromDrop") e.preventDefault();
             }}
             onInput={(e) => {
+              if (e.isComposing || typingState().isComposing) return;
+              // Composition text is committed by compositionend, regardless of
+              // whether the browser emits its final input before or after it.
+              if (compositionCommitPending || e.inputType === "insertFromComposition" ||
+                  e.inputType === "insertCompositionText") {
+                e.currentTarget.value = "";
+                return;
+              }
               const val = e.currentTarget.value;
-              if (val.length > 0 && !typingState().isComposing) {
+              if (val.length > 0) {
                 dispatch({
                   type: "KEY_DOWN",
                   char: val,
@@ -264,6 +282,8 @@ export const TypingInterface: Component<TypingInterfaceProps> = (props) => {
               }
             }}
             onKeyDown={(e) => {
+              if (ownsCompositionKey(e)) return;
+              resetCompositionCommit();
               if ((e.key === "[" || e.key === "]") && props.onNavigate &&
                   !e.isComposing && !e.ctrlKey && !e.metaKey && !e.altKey &&
                   typingState().targetGraphemes[typingState().cursorIndex] !== e.key) {
@@ -291,6 +311,7 @@ export const TypingInterface: Component<TypingInterfaceProps> = (props) => {
               }
             }}
             onCompositionStart={() => {
+              resetCompositionCommit();
               dispatch({ type: "COMPOSITION_START", timestampMs: Date.now() });
             }}
             onCompositionUpdate={(e) => {
@@ -301,6 +322,9 @@ export const TypingInterface: Component<TypingInterfaceProps> = (props) => {
               });
             }}
             onCompositionEnd={(e) => {
+              resetCompositionCommit();
+              compositionCommitPending = true;
+              compositionCommitTimer = setTimeout(resetCompositionCommit, 0);
               dispatch({
                 type: "COMPOSITION_END",
                 data: e.data,

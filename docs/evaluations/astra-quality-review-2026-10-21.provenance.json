@@ -1,0 +1,59 @@
+{
+  "reviewer_model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "cli_version": "0.163.0-alpha.10.2",
+  "fresh_ephemeral_session": true,
+  "ignore_user_config": true,
+  "project_doc_max_bytes": 0,
+  "sandbox": "read-only",
+  "web_search": "disabled",
+  "agent_tool_calls": 0,
+  "languages": [
+    "German",
+    "French",
+    "Italian"
+  ],
+  "original_sentences": 6,
+  "generated_exercises": 15,
+  "source_file": "docs/evaluations/minimax-acceptance-2026-10-20-final.json",
+  "source_sha256": "ae385186003dfb162f1f74337b66c47097c86646093c293ba23c05e79eb275b1",
+  "packet_sha256": "4d208cff7e8537b63057b176504fb93065cb0be7bef537be8e67e189dd3d8087",
+  "prompt_sha256": "7dad5a5694d5f57a645b4c36fcd4d22c0933ca456071aba8112d00ac0503633c",
+  "review_sha256": "da1c8f1d7a42d2a0681bbad234ab53324f91de991acdc7fe65ef5d086bae8158",
+  "started_at_utc": "2026-10-22T03:39:08.729018+00:00",
+  "duration_seconds": 130.46,
+  "exit_code": 0,
+  "validation": {
+    "all_21_items_reviewed": true,
+    "no_duplicate_ids": true,
+    "languages": 3,
+    "verdicts": {
+      "pass": 6,
+      "revise": 15
+    },
+    "finding_severities": {
+      "minor": 16,
+      "major": 8,
+      "uncertain": 1
+    },
+    "finding_dimensions": {
+      "hint_chunking": 11,
+      "hint_meaning": 4,
+      "pedagogical_fit": 2,
+      "translation_accuracy": 2,
+      "exercise_naturalness": 4,
+      "cefr": 2
+    },
+    "no_agent_tool_calls": true,
+    "source_file_unchanged": true,
+    "usage": {
+      "input_tokens": 20220,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4644,
+      "reasoning_output_tokens": 123
+    },
+    "review_sha256": "da1c8f1d7a42d2a0681bbad234ab53324f91de991acdc7fe65ef5d086bae8158"
+  },
+  "scope": "Historical synthetic baseline only; no personal learning texts or prior review conclusions supplied. Four dimensions: translation accuracy, hint meaning/chunking, reading CEFR, exercise naturalness. Not human gold labels."
+}

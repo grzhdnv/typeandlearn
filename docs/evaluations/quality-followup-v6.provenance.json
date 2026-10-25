@@ -1,0 +1,47 @@
+{
+  "started_at_utc": "2026-10-22T18:10:32.155697+00:00",
+  "model": "deepseek:deepseek-flash",
+  "authorization": "User authorized lifting free test limits; existing approved DeepSeek spending caps remain $0.50/day and $5/month. Explicit paid primary, no fallback.",
+  "paid_primary_opt_in": true,
+  "paid_fallback": false,
+  "normal_app_config_unchanged": true,
+  "test_daily_token_limit": 1000000000,
+  "policy": "semantic-review-v2",
+  "code_sha256": {
+    "apps/backend/services/llm_service.py": "6bb0854fbd5b0418ac16dd0b3efeff5631ee9d2717796a8607d4a85892f15f52",
+    "apps/backend/services/provider_errors.py": "98fe103a40e6a4165e8a5a6db32d939ac5a37b3f5484fd79c30507dbb7db9d5e",
+    "apps/backend/services/provider_governor.py": "244805ef9d9f368993d35b0b7b1eab4b3b3a85282e6bb2b1b4c0eb1765f74a05",
+    "apps/backend/services/text_service.py": "fc0b4d8be5190f0f7306cfe9b8f98a51b30001c504a85d2d2a7c386e811f4346",
+    "apps/backend/services/hint_validation.py": "89edc5e10c6635b44d256d9a57ee40dc530f52124db68af352b409ec1870b86e",
+    "apps/backend/schemas/quality.py": "abfc14e39cb8875f0cfe84eec948b868e2ae97492e7bd9494b0c34c5e073ee4c",
+    "apps/backend/core/settings.py": "892d49e49a2a91a4c58e490ab1db4834fbcab5539ebf08efb9877ec95bd6c4fc",
+    "apps/backend/prompts/review_learning.md": "9279e35afbfac820f4a06dbe2c833fa5dec8afba8c6bf88fdbfdead9f2abaaa4",
+    "apps/backend/prompts/review_translation.md": "d6ce6657d2b64f2e522943e0be92406b063272354b8f0f6c106855dcf7f0f684",
+    "apps/backend/prompts/review_practice.md": "a5d7cc419bd02f292b21c7b42eb634914f8280b9f3ad19bd8a5b126c45bb57d4",
+    "apps/backend/prompts/review_metadata.md": "1a469b0fc5fe17e60d9a053d39e28edec61adeeb28a08c2cbbedc38241dedbf9",
+    "apps/backend/prompts/translate_sentence.md": "f112a99d7808328bb2b64342a52e7998af31ed5c8f2fb6e19d4d497d3f6738e1",
+    "apps/backend/prompts/generate_practice.md": "6145113c09ff41413f1ca5b736b4893314689ea4b059737147d9ce05a5ac64b8",
+    "scripts/accept_minimax.py": "6da5d7818cc0f9c37d000a5c80feafb368ae0395122caffc0e3f2b478b64d48a",
+    "scripts/evaluate_learning_review.py": "b09cca20a70b8f0915f89eab517c372fa33e04e4878be39d1823a8e10b9ecf63"
+  },
+  "runs": [
+    {
+      "kind": "calibration",
+      "exit_code": 1,
+      "seconds": 106.51,
+      "argv": [
+        ".venv/bin/python",
+        "scripts/evaluate_learning_review.py",
+        "--model",
+        "deepseek:deepseek-flash",
+        "--allow-paid",
+        "--dataset",
+        "/private/tmp/typeandlearn-combined-review-cases.json",
+        "--output",
+        "/private/tmp/typeandlearn-scoped-quality-final-2026-10-22/calibration.json"
+      ]
+    }
+  ],
+  "ended_at_utc": "2026-10-22T18:12:18.668845+00:00",
+  "code_unchanged": true
+}

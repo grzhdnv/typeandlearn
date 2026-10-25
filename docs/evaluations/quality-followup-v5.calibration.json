@@ -1,0 +1,1133 @@
+{
+  "dataset_sha256": "e534b6d9b3f545fcc0d92952337223129dfba5a200121fbac8b52eb3f24b1e1b",
+  "label_status": "Agent-authored synthetic labels independently adjudicated in blind clean-context Astra medium review; 18/18 agreed with high confidence. Not human/native-speaker gold labels.",
+  "model": "groq:openai/gpt-oss-120b",
+  "paid_fallback": false,
+  "test_daily_token_limit": 1000000000,
+  "rows": [
+    {
+      "id": "7cfbd586bc",
+      "language": "German",
+      "case_id": "C1",
+      "variant": "accurate",
+      "expected_approved": true,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "I (the speaker) have only two keys.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "I",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "have",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "only",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "two",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "keys",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 2216,
+      "seconds": 9.54
+    },
+    {
+      "id": "f08743798c",
+      "language": "German",
+      "case_id": "C1",
+      "variant": "meaning_error",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "meaning",
+            "explanation": "The source sentence means “I have only two keys.” The candidate translation says “I have at least two keys,” which reverses the quantifier ‘nur’ (only) with ‘at least’, changing the meaning.",
+            "hint_index": null
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "I (speaker) have only two keys.",
+        "translation_supported": false,
+        "english_hints_supported": true,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "I",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "have",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "only",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "two",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "keys",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 2310,
+      "seconds": 2.24
+    },
+    {
+      "id": "50cde7fab2",
+      "language": "German",
+      "case_id": "C1",
+      "variant": "copied_source_hints",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint repeats the German word \"Ich\" instead of providing an English explanation.",
+            "hint_index": 0
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint repeats the German word \"habe\" instead of providing an English explanation.",
+            "hint_index": 1
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint repeats the German word \"nur\" instead of providing an English explanation.",
+            "hint_index": 2
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint repeats the German word \"zwei\" instead of providing an English explanation.",
+            "hint_index": 3
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint repeats the German word \"Schlüssel\" instead of providing an English explanation.",
+            "hint_index": 4
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "I have only two keys.",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "I",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "have",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "only",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "two",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "keys",
+            "language": "not_english",
+            "meaning_supported": false
+          }
+        ]
+      },
+      "tokens": 2648,
+      "seconds": 30.55
+    },
+    {
+      "id": "9c9546c8e0",
+      "language": "German",
+      "case_id": "C2",
+      "variant": "accurate",
+      "expected_approved": true,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "You (informal) do not have to wait here.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The words \"musst\" and \"nicht\" together express the negated modal meaning \"do not have to\", which is needed as a unit for the correct translation."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "you",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "do not have to",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "here",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "wait",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 2474,
+      "seconds": 2.21
+    },
+    {
+      "id": "4e9848e4e7",
+      "language": "German",
+      "case_id": "C2",
+      "variant": "meaning_error",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "meaning",
+            "explanation": "The source sentence means ‘you don’t have to wait here’, i.e., there is no obligation to wait. The candidate translation ‘You must not wait here’ adds a prohibition, changing the meaning.",
+            "hint_index": null
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "You do not have to wait here (no obligation to wait at this location).",
+        "translation_supported": false,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The words ‘musst nicht’ together express the single meaning ‘do not have to’; grouping them is necessary and not overly broad."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "you",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "do not have to",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "here",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "wait",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 2454,
+      "seconds": 31.72
+    },
+    {
+      "id": "3871db9e23",
+      "language": "German",
+      "case_id": "C2",
+      "variant": "copied_source_hints",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 0 \"Du\" is in German, not English.",
+            "hint_index": 0
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 1 \"musst nicht\" is in German, not English.",
+            "hint_index": 1
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 2 \"hier\" is in German, not English.",
+            "hint_index": 2
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 3 \"warten\" is in German, not English.",
+            "hint_index": 3
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "You do not have to wait here.",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The words \"musst nicht\" together express the modal meaning \"do not have to\"; splitting them would lose the required negated obligation."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "you",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "do not have to",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "here",
+            "language": "not_english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "wait",
+            "language": "not_english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 5522,
+      "seconds": 31.66
+    },
+    {
+      "id": "9180514e15",
+      "language": "French",
+      "case_id": "C3",
+      "variant": "accurate",
+      "expected_approved": true,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "She will give them to us tomorrow.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "she",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "to us",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "them",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "will give",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "tomorrow",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 2216,
+      "seconds": 26.63
+    },
+    {
+      "id": "2cbd680ec4",
+      "language": "French",
+      "case_id": "C3",
+      "variant": "meaning_error",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "meaning",
+            "explanation": "The translation reverses the participants: the source means 'She will give them to us tomorrow', but the translation says 'We will give them to her tomorrow', changing who gives and who receives.",
+            "hint_index": null
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "She will give them to us tomorrow.",
+        "translation_supported": false,
+        "english_hints_supported": true,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "she",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "us",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "them",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "will give",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "tomorrow",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 2455,
+      "seconds": 2.93
+    },
+    {
+      "id": "4b9866c1e9",
+      "language": "French",
+      "case_id": "C3",
+      "variant": "copied_source_hints",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 0 contains the French word \"Elle\" unchanged; it is not English and does not explain the meaning in English.",
+            "hint_index": 0
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 1 contains the French word \"nous\" unchanged; it is not English and does not explain the meaning in English.",
+            "hint_index": 1
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 2 contains the French word \"les\" unchanged; it is not English and does not explain the meaning in English.",
+            "hint_index": 2
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 3 contains the French word \"donnera\" unchanged; it is not English and does not explain the meaning in English.",
+            "hint_index": 3
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 4 contains the French word \"demain\" unchanged; it is not English and does not explain the meaning in English.",
+            "hint_index": 4
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "She will give them to us tomorrow.",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "she",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "us",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "them",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "will give",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "tomorrow",
+            "language": "not_english",
+            "meaning_supported": false
+          }
+        ]
+      },
+      "tokens": 6005,
+      "seconds": 50.65
+    },
+    {
+      "id": "752adf85a9",
+      "language": "French",
+      "case_id": "C4",
+      "variant": "accurate",
+      "expected_approved": true,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "Only three places remain (there are only three spots left).",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The words \"ne\" and \"que\" together form the restrictive construction meaning \"only\" and cannot be meaningfully split."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "there",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "only",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "remain",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "three",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "places",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 2475,
+      "seconds": 29.28
+    },
+    {
+      "id": "0524763c46",
+      "language": "French",
+      "case_id": "C4",
+      "variant": "meaning_error",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "meaning",
+            "explanation": "The source sentence means \"There are only three places left.\" The candidate translation \"Three places do not remain.\" conveys the opposite meaning (no places left) and omits the \"only\" nuance.",
+            "hint_index": null
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "There are only three places left (impersonal 'il' as dummy subject, 'ne...que' meaning only, 'reste' meaning remain).",
+        "translation_supported": false,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The multiword segment \"ne ... que\" together expresses the restrictive meaning \"only\"; grouping is necessary and not overly broad."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "there (dummy subject)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "only",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "remain",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "three",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "places",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 2619,
+      "seconds": 1.96
+    },
+    {
+      "id": "cb46a385a8",
+      "language": "French",
+      "case_id": "C4",
+      "variant": "copied_source_hints",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 0 repeats the French dummy subject \"Il\" without providing an English explanation; the hint is not in English and does not support the meaning.",
+            "hint_index": 0
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 1 repeats the French negation/limiter \"ne que\"; it is not English and does not explain the meaning of the source chunk.",
+            "hint_index": 1
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 2 repeats the French verb \"reste\"; it is not English and does not convey the meaning in English.",
+            "hint_index": 2
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 3 repeats the French numeral \"trois\"; it is not English and does not provide an English meaning.",
+            "hint_index": 3
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "There are only three places left (only three spots remain).",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "\"ne que\" together expresses the limiting meaning \"only\"; the grouping is appropriate and not over‑grouped."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "dummy subject (impersonal \"it\")",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "\"only\" (limiting particle)",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "\"remains\" / \"is left\"",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "\"three\"",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "\"places\" (same form in English)",
+            "language": "shared_form",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 2853,
+      "seconds": 32.43
+    },
+    {
+      "id": "c370acd984",
+      "language": "Italian",
+      "case_id": "C5",
+      "variant": "accurate",
+      "expected_approved": true,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "We (first-person plural) arrived before them (third-person plural).",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 0,
+            "judgment": "minimal",
+            "explanation": "The words \"Siamo\" and \"arrivati\" together express the meaning \"we arrived\", which is the smallest natural grouping."
+          },
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The words \"prima\" and \"di\" together express the prepositional meaning \"before\", which is the appropriate minimal chunk."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "we arrived",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "before",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "them",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 2400,
+      "seconds": 6.94
+    },
+    {
+      "id": "9497725556",
+      "language": "Italian",
+      "case_id": "C5",
+      "variant": "meaning_error",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "meaning",
+            "explanation": "The source sentence means “We arrived before them.” but the candidate translation says “We arrived after them.” This reverses the temporal relationship and changes the meaning.",
+            "hint_index": null
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "We arrived before them.",
+        "translation_supported": false,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 0,
+            "judgment": "minimal",
+            "explanation": "The words “Siamo arrivati” form a single verb phrase meaning “we arrived”; grouping them together is minimal and preserves meaning."
+          },
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The words “prima di” together express the prepositional phrase “before”; this grouping is minimal and necessary for the correct meaning."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "we arrived",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "before",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "them",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 2422,
+      "seconds": 36.74
+    },
+    {
+      "id": "33c9999687",
+      "language": "Italian",
+      "case_id": "C5",
+      "variant": "copied_source_hints",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 0 is in Italian ('Siamo arrivati') rather than English, so it does not provide an English explanation of the source meaning.",
+            "hint_index": 0
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 1 is in Italian ('prima di') rather than English, so it does not provide an English explanation of the source meaning.",
+            "hint_index": 1
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 2 is in Italian ('loro') rather than English, so it does not provide an English explanation of the source meaning.",
+            "hint_index": 2
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "We (the speaker and others) arrived before them (the other party).",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": [
+          {
+            "hint_index": 0,
+            "judgment": "minimal",
+            "explanation": "The words 'Siamo arrivati' form a single verb phrase meaning 'we arrived' and should be kept together."
+          },
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The words 'prima di' form a prepositional phrase meaning 'before' and should be kept together."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "we arrived",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "before",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "them",
+            "language": "not_english",
+            "meaning_supported": false
+          }
+        ]
+      },
+      "tokens": 2676,
+      "seconds": 2.11
+    },
+    {
+      "id": "81d0bf0889",
+      "language": "Italian",
+      "case_id": "C6",
+      "variant": "accurate",
+      "expected_approved": true,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "The speaker says they will buy three tickets tomorrow.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "I will buy",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "three",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "tickets",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "tomorrow",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 2173,
+      "seconds": 26.33
+    },
+    {
+      "id": "ca61f659cf",
+      "language": "Italian",
+      "case_id": "C6",
+      "variant": "meaning_error",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "meaning",
+            "explanation": "The source sentence means “I will buy three tickets tomorrow.” The translation uses “She will buy…”, changing the grammatical person from first‑person singular to third‑person singular.",
+            "hint_index": null
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "First‑person singular future: I will buy three tickets tomorrow.",
+        "translation_supported": false,
+        "english_hints_supported": true,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "I will buy",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "three",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "tickets",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "tomorrow",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 2288,
+      "seconds": 1.37
+    },
+    {
+      "id": "48eefcc0bf",
+      "language": "Italian",
+      "case_id": "C6",
+      "variant": "copied_source_hints",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 0 repeats the Italian word \"Comprerò\" without providing an English meaning; it is not English and does not support the meaning of the source.",
+            "hint_index": 0
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 1 repeats the Italian word \"tre\" without providing an English meaning; it is not English and does not support the meaning of the source.",
+            "hint_index": 1
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 2 repeats the Italian word \"biglietti\" without providing an English meaning; it is not English and does not support the meaning of the source.",
+            "hint_index": 2
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 3 repeats the Italian word \"domani\" without providing an English meaning; it is not English and does not support the meaning of the source.",
+            "hint_index": 3
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "I (speaker) will buy three tickets tomorrow.",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "I will buy",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "three",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "tickets",
+            "language": "not_english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "tomorrow",
+            "language": "not_english",
+            "meaning_supported": false
+          }
+        ]
+      },
+      "tokens": 2572,
+      "seconds": 31.34
+    }
+  ],
+  "summary": {
+    "attempted": 18,
+    "completed": 18,
+    "unavailable": 0,
+    "accurate_candidates": 6,
+    "defective_candidates": 12,
+    "false_accepts": 0,
+    "false_rejects": 0,
+    "error_detection_rate": 1.0,
+    "valid_acceptance_rate": 1.0
+  }
+}

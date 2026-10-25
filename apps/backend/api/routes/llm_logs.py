@@ -24,8 +24,8 @@ def usage(request: Request, response: Response, owner_id: Annotated[str, Depends
             ProviderCallRecord.owner_id == owner_id, ProviderCallRecord.created_at >= today.timestamp(),
             col(ProviderCallRecord.status).in_(["reserved", "unknown"]))).one()
     limit = request.app.state.settings.daily_token_limit
-    return {"used": int(used), "pending": int(pending), "limit": limit,
-            "remaining": max(0, limit - int(used) - int(pending)),
+    return {"used": int(used), "pending": int(pending), "limit": limit or None,
+            "remaining": max(0, limit - int(used) - int(pending)) if limit else None,
             "resets_at": (today + timedelta(days=1)).isoformat()}
 
 

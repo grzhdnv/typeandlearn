@@ -1,0 +1,1805 @@
+[
+  {
+    "language": "German",
+    "source": "Bitte stell die Tasse neben den Teller. Meine Schwester kommt erst morgen zurück.",
+    "sample_set": "held-out",
+    "model": "groq:openai/gpt-oss-120b",
+    "accepted": false,
+    "error": "RuntimeError: Practice drills could not be generated. The AI provider rejected this request. Check the model and provider configuration before retrying. Your source and completed translations are saved; original-text practice is available.",
+    "saved": {
+      "id": 1,
+      "source_text": "Bitte stell die Tasse neben den Teller. Meine Schwester kommt erst morgen zurück.",
+      "title": "Bitte stell die Tasse neben den Teller",
+      "status": "failed",
+      "language": "German",
+      "difficulty_level": "A2",
+      "author": null,
+      "category": "Alltag",
+      "word_count": 13,
+      "completed_sentences": 0,
+      "total_sentences": 2,
+      "estimated_time_minutes": 1,
+      "completed_sentence_indices": [],
+      "original_paragraphs": [
+        {
+          "index": 0,
+          "sentences": [
+            {
+              "index": 0,
+              "text": "Bitte stell die Tasse neben den Teller.",
+              "translation": "Please put the cup next to the plate.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Bitte"
+                  ],
+                  "hint": "please",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "stell"
+                  ],
+                  "hint": "put",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "die"
+                  ],
+                  "hint": "the",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "Tasse"
+                  ],
+                  "hint": "cup",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "neben"
+                  ],
+                  "hint": "next to",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "den"
+                  ],
+                  "hint": "the",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "Teller"
+                  ],
+                  "hint": "plate",
+                  "kind": "word",
+                  "reason": null
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "text": "Meine Schwester kommt erst morgen zurück.",
+              "translation": "My sister will come back only tomorrow.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Meine"
+                  ],
+                  "hint": "my",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "Schwester"
+                  ],
+                  "hint": "sister",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "kommt",
+                    "zurück"
+                  ],
+                  "hint": "will come back",
+                  "kind": "separable_verb",
+                  "reason": "separable verb zurückkommen"
+                },
+                {
+                  "words": [
+                    "erst"
+                  ],
+                  "hint": "only",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "morgen"
+                  ],
+                  "hint": "tomorrow",
+                  "kind": "word",
+                  "reason": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "practice_sentences": [],
+      "top_words": [
+        {
+          "word": "Schwester",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "Tasse",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "Teller",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "kommen",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "morgen",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "stellen",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "zurück",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        }
+      ],
+      "enrichment_stage": "failed",
+      "error_message": "Practice drills could not be generated. The AI provider rejected this request. Check the model and provider configuration before retrying. Your source and completed translations are saved; original-text practice is available."
+    },
+    "calls": [
+      {
+        "task": "metadata",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 679,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "metadata_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 840,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "filter",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 840,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1065,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1162,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 812,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 902,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "practice",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 807,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "practice_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2071,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "practice",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1386,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "practice_review",
+        "status": "failed",
+        "status_code": 400,
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "returned_model": null
+      }
+    ],
+    "responses": [
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.078456685,
+          "prompt_tokens": 579,
+          "prompt_time": 0.029618205,
+          "completion_tokens": 100,
+          "completion_time": 0.209721907,
+          "total_tokens": 679,
+          "total_time": 0.239340112,
+          "completion_tokens_details": {
+            "reasoning_tokens": 41
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"title\": \"Bitte stell die Tasse neben den Teller\",\n  \"author\": null,\n  \"category\": \"Alltag\",\n  \"difficulty_level\": \"A2\",\n  \"language\": \"German\"\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.078146707,
+          "prompt_tokens": 1490,
+          "prompt_time": 0.151765424,
+          "completion_tokens": 118,
+          "completion_time": 0.271808266,
+          "total_tokens": 1608,
+          "total_time": 0.42357369,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 84
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": []\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.232709611,
+          "prompt_tokens": 516,
+          "prompt_time": 0.024488881,
+          "completion_tokens": 324,
+          "completion_time": 0.676514975,
+          "total_tokens": 840,
+          "total_time": 0.701003856,
+          "completion_tokens_details": {
+            "reasoning_tokens": 199
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"words\": [\n    { \"word\": \"stellen\", \"count\": 1 },\n    { \"word\": \"Tasse\", \"count\": 1 },\n    { \"word\": \"Teller\", \"count\": 1 },\n    { \"word\": \"Schwester\", \"count\": 1 },\n    { \"word\": \"kommen\", \"count\": 1 },\n    { \"word\": \"morgen\", \"count\": 1 },\n    { \"word\": \"zurück\", \"count\": 1 }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.227934391,
+          "prompt_tokens": 823,
+          "prompt_time": 0.058596353,
+          "completion_tokens": 498,
+          "completion_time": 2.100210487,
+          "total_tokens": 1321,
+          "total_time": 2.15880684,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 287
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"My sister will come back only tomorrow.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Meine\"],\n      \"hint\": \"my\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"Schwester\"],\n      \"hint\": \"sister\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"kommt\", \"zurück\"],\n      \"hint\": \"will come back\",\n      \"kind\": \"separable_verb\",\n      \"reason\": \"separable verb zurückkommen\"\n    },\n    {\n      \"words\": [\"erst\"],\n      \"hint\": \"only\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"morgen\"],\n      \"hint\": \"tomorrow\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.149929971,
+          "prompt_tokens": 822,
+          "prompt_time": 0.078121304,
+          "completion_tokens": 340,
+          "completion_time": 0.713591994,
+          "total_tokens": 1162,
+          "total_time": 0.791713298,
+          "completion_tokens_details": {
+            "reasoning_tokens": 80
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"Please put the cup next to the plate.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Bitte\"],\n      \"hint\": \"please\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"stell\"],\n      \"hint\": \"put\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"die\"],\n      \"hint\": \"the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"Tasse\"],\n      \"hint\": \"cup\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"neben\"],\n      \"hint\": \"next to\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"den\"],\n      \"hint\": \"the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"Teller\"],\n      \"hint\": \"plate\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.228676861,
+          "prompt_tokens": 1938,
+          "prompt_time": 0.023477577,
+          "completion_tokens": 410,
+          "completion_time": 1.009400131,
+          "total_tokens": 2348,
+          "total_time": 1.032877708,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 84
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": [],\n  \"source_meaning\": \"Please put the cup next to the plate.\",\n  \"translation_supported\": true,\n  \"english_hints_supported\": true,\n  \"chunk_checks\": [],\n  \"hint_checks\": [\n    {\n      \"hint_index\": 0,\n      \"english_meaning\": \"please\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 1,\n      \"english_meaning\": \"put\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 2,\n      \"english_meaning\": \"the\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 3,\n      \"english_meaning\": \"cup\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 4,\n      \"english_meaning\": \"next to\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 5,\n      \"english_meaning\": \"the\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 6,\n      \"english_meaning\": \"plate\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.099462578,
+          "prompt_tokens": 1909,
+          "prompt_time": 0.568437188,
+          "completion_tokens": 529,
+          "completion_time": 1.237935698,
+          "total_tokens": 2438,
+          "total_time": 1.8063728860000001,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 209
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": [],\n  \"source_meaning\": \"My sister will return only tomorrow.\",\n  \"translation_supported\": true,\n  \"english_hints_supported\": true,\n  \"chunk_checks\": [\n    {\n      \"hint_index\": 2,\n      \"judgment\": \"minimal\",\n      \"explanation\": \"The multi-word chunk \\\"kommt zurück\\\" together expresses the single meaning \\\"will come back\\\"; splitting it would lose the verb-particle relationship, so the grouping is minimal.\"\n    }\n  ],\n  \"hint_checks\": [\n    {\n      \"hint_index\": 0,\n      \"english_meaning\": \"my\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 1,\n      \"english_meaning\": \"sister\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 2,\n      \"english_meaning\": \"will come back\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 3,\n      \"english_meaning\": \"only\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 4,\n      \"english_meaning\": \"tomorrow\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.233958931,
+          "prompt_tokens": 884,
+          "prompt_time": 0.040638491,
+          "completion_tokens": 179,
+          "completion_time": 0.379334317,
+          "total_tokens": 1063,
+          "total_time": 0.419972808,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 41
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"sentences\": [\n    {\n      \"sentence\": \"Stell die Tasse bitte neben den Teller.\"\n    },\n    {\n      \"sentence\": \"Meine Schwester kommt morgen zurück.\"\n    },\n    {\n      \"sentence\": \"Könntest du die Tasse auf den Tisch stellen, bevor du gehst?\"\n    },\n    {\n      \"sentence\": \"Wir warten heute Abend, weil die Schwester erst am nächsten Morgen zurückkommt.\"\n    },\n    {\n      \"sentence\": \"Nachdem ich den Teller abgeräumt habe, stelle ich die Tasse zurück in die Küche.\"\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.009439207,
+          "prompt_tokens": 1946,
+          "prompt_time": 0.395380634,
+          "completion_tokens": 1149,
+          "completion_time": 3.084983066,
+          "total_tokens": 3095,
+          "total_time": 3.4803637,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 550
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": false,\n  \"issues\": [\n    {\n      \"item_index\": 1,\n      \"dimension\": \"meaning\",\n      \"explanation\": \"The sentence omits the word \\\"erst\\\" (\\\"only\\\"), which is part of the source meaning \\\"My sister comes only tomorrow back.\\\" Removing this element changes the temporal nuance and does not preserve the original meaning.\"\n    },\n    {\n      \"item_index\": 2,\n      \"dimension\": \"meaning\",\n      \"explanation\": \"The sentence introduces many lexical items not present in the source (\\\"Könntest du\\\", \\\"auf den Tisch\\\", \\\"bevor du gehst\\\"), creating a meaning unrelated to the given context and exceeding the A2 vocabulary scope.\"\n    },\n    {\n      \"item_index\": 3,\n      \"dimension\": \"meaning\",\n      \"explanation\": \"The sentence adds numerous new words and a complex causal structure (\\\"Wir warten heute Abend, weil die Schwester erst am nächsten Morgen zurückkommt\\\"), which is not derived from the source and goes beyond the target A2 level.\"\n    },\n    {\n      \"item_index\": 4,\n      \"dimension\": \"meaning\",\n      \"explanation\": \"The sentence contains many additional lexical units (\\\"Nachdem ich\\\", \\\"abgeräumt habe\\\", \\\"in die Küche\\\") and a different temporal construction, diverging from the source and introducing vocabulary beyond the A2 level.\"\n    }\n  ],\n  \"uncertainties\": [],\n  \"item_assessments\": [\n    {\n      \"item_index\": 0,\n      \"literal_meaning\": \"Put the cup please next to the plate.\",\n      \"plausible\": true,\n      \"level_fit\": true,\n      \"meaningful_variation\": true\n    },\n    {\n      \"item_index\": 1,\n      \"literal_meaning\": \"My sister comes tomorrow back.\",\n      \"plausible\": true,\n      \"level_fit\": true,\n      \"meaningful_variation\": false\n    },\n    {\n      \"item_index\": 2,\n      \"literal_meaning\": \"Could you put the cup on the table before you leave?\",\n      \"plausible\": true,\n      \"level_fit\": false,\n      \"meaningful_variation\": false\n    },\n    {\n      \"item_index\": 3,\n      \"literal_meaning\": \"We wait this evening because the sister only comes back the next morning.\",\n      \"plausible\": true,\n      \"level_fit\": false,\n      \"meaningful_variation\": false\n    },\n    {\n      \"item_index\": 4,\n      \"literal_meaning\": \"After I have cleared the plate, I put the cup back into the kitchen.\",\n      \"plausible\": true,\n      \"level_fit\": false,\n      \"meaningful_variation\": false\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.080593265,
+          "prompt_tokens": 1279,
+          "prompt_time": 0.102977273,
+          "completion_tokens": 363,
+          "completion_time": 1.085196563,
+          "total_tokens": 1642,
+          "total_time": 1.188173836,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 246
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"sentences\": [\n    {\n      \"sentence\": \"Stell die Tasse bitte neben den Teller.\"\n    },\n    {\n      \"sentence\": \"Meine Schwester kommt erst morgen zurück.\"\n    },\n    {\n      \"sentence\": \"Ich stelle die Tasse zurück, wenn meine Schwester kommt.\"\n    },\n    {\n      \"sentence\": \"Morgen bringt meine Schwester einen neuen Teller.\"\n    },\n    {\n      \"sentence\": \"Bitte stelle die Tasse morgen zurück in die Küche.\"\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 400,
+        "model": null,
+        "provider": null,
+        "usage": null,
+        "choices": [],
+        "error": {
+          "code": "json_validate_failed",
+          "message": "Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '/issues/0/dimension' does not validate with /properties/issues/items/$ref/properties/dimension/enum: value must be one of 'meaning', 'hints', 'naturalness', 'difficulty', 'task_fit'",
+          "provider": null
+        }
+      }
+    ],
+    "seconds": 109.5
+  },
+  {
+    "language": "French",
+    "source": "Tu ne dois en prendre que deux, même si ta sœur en demande davantage. Je lui ai promis de les lui rapporter dès que nous serions rentrés.",
+    "sample_set": "held-out",
+    "model": "groq:openai/gpt-oss-120b",
+    "accepted": false,
+    "error": "RuntimeError: Practice drills could not be generated. The AI response failed format or complete word-hint validation after a repair attempt. Retry enrichment; repeated failures require reviewing the model output. Your source and completed translations are saved; original-text practice is available.",
+    "saved": {
+      "id": 2,
+      "source_text": "Tu ne dois en prendre que deux, même si ta sœur en demande davantage. Je lui ai promis de les lui rapporter dès que nous serions rentrés.",
+      "title": "Instruction de partage",
+      "status": "failed",
+      "language": "French",
+      "difficulty_level": "B1",
+      "author": null,
+      "category": "instruction",
+      "word_count": 27,
+      "completed_sentences": 0,
+      "total_sentences": 2,
+      "estimated_time_minutes": 1,
+      "completed_sentence_indices": [],
+      "original_paragraphs": [
+        {
+          "index": 0,
+          "sentences": [
+            {
+              "index": 0,
+              "text": "Tu ne dois en prendre que deux, même si ta sœur en demande davantage.",
+              "translation": "You must take only two of it, even if your sister asks for more of it.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Tu"
+                  ],
+                  "hint": "you",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "ne",
+                    "dois",
+                    "en",
+                    "prendre",
+                    "que",
+                    "deux"
+                  ],
+                  "hint": "must take only two of it",
+                  "kind": "construction",
+                  "reason": "negative obligation with ne…que and the pronoun en indicating the thing taken"
+                },
+                {
+                  "words": [
+                    "même",
+                    "si"
+                  ],
+                  "hint": "even if",
+                  "kind": "idiom",
+                  "reason": "standard concessive idiom"
+                },
+                {
+                  "words": [
+                    "ta"
+                  ],
+                  "hint": "your",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "sœur"
+                  ],
+                  "hint": "sister",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "en",
+                    "demande",
+                    "davantage"
+                  ],
+                  "hint": "asks for more of it",
+                  "kind": "construction",
+                  "reason": "verb demander with pronoun en expressing request for additional quantity"
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "text": "Je lui ai promis de les lui rapporter dès que nous serions rentrés.",
+              "translation": "I promised her to bring them back to her as soon as we got home.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Je"
+                  ],
+                  "hint": "I",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "lui"
+                  ],
+                  "hint": "her",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "ai"
+                  ],
+                  "hint": "have",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "promis"
+                  ],
+                  "hint": "promised",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "de"
+                  ],
+                  "hint": "to",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "les"
+                  ],
+                  "hint": "them",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "lui"
+                  ],
+                  "hint": "to her",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "rapporter"
+                  ],
+                  "hint": "bring back",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "dès"
+                  ],
+                  "hint": "as soon as",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "que"
+                  ],
+                  "hint": "that",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "nous"
+                  ],
+                  "hint": "we",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "serions",
+                    "rentrés"
+                  ],
+                  "hint": "were back / got home",
+                  "kind": "construction",
+                  "reason": "conditional perfect verb phrase"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "practice_sentences": [],
+      "top_words": [
+        {
+          "word": "davantage",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "demander",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "même",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "promettre",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "rapporter",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "rentrer",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "sœur",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        }
+      ],
+      "enrichment_stage": "failed",
+      "error_message": "Practice drills could not be generated. The AI response failed format or complete word-hint validation after a repair attempt. Retry enrichment; repeated failures require reviewing the model output. Your source and completed translations are saved; original-text practice is available."
+    },
+    "calls": [
+      {
+        "task": "metadata",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 688,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "metadata_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 712,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "metadata",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 913,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "metadata_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1144,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "filter",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 905,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1464,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1721,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1799,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1970,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1411,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2944,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "practice",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1209,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "practice_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1970,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1417,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 3002,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1722,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1311,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2154,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1627,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 3204,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1655,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1625,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1515,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1116,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1982,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      }
+    ],
+    "responses": [
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.234067211,
+          "prompt_tokens": 596,
+          "prompt_time": 0.028490722,
+          "completion_tokens": 92,
+          "completion_time": 0.192370531,
+          "total_tokens": 688,
+          "total_time": 0.220861253,
+          "completion_tokens_details": {
+            "reasoning_tokens": 39
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"title\": \"Instruction de partage\",\n  \"author\": null,\n  \"category\": \"instruction\",\n  \"difficulty_level\": \"A2\",\n  \"language\": \"French\"\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.234072599,
+          "prompt_tokens": 1501,
+          "prompt_time": 0.027246488,
+          "completion_tokens": 235,
+          "completion_time": 0.557016545,
+          "total_tokens": 1736,
+          "total_time": 0.584263033,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 108
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": false,\n  \"issues\": [\n    {\n      \"item_index\": 0,\n      \"dimension\": \"difficulty\",\n      \"explanation\": \"The source sentence contains a complex conditional clause with the subjunctive mood (\\\"nous serions rentrés\\\") and an idiomatic expression \\\"en prendre\\\". Such structures are typically beyond A2 level and correspond more to B1/B2 proficiency. Therefore the assigned difficulty level A2 is not defensible from the evidence.\"\n    }\n  ],\n  \"uncertainties\": []\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.200911976,
+          "prompt_tokens": 752,
+          "prompt_time": 0.036629633,
+          "completion_tokens": 161,
+          "completion_time": 0.34250846,
+          "total_tokens": 913,
+          "total_time": 0.379138093,
+          "completion_tokens_details": {
+            "reasoning_tokens": 108
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"title\": \"Instruction de partage\",\n  \"difficulty_level\": \"B1\",\n  \"language\": \"French\",\n  \"author\": null,\n  \"category\": \"instruction\"\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.151693775,
+          "prompt_tokens": 1501,
+          "prompt_time": 0.055240077,
+          "completion_tokens": 155,
+          "completion_time": 0.39239248,
+          "total_tokens": 1656,
+          "total_time": 0.447632557,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 121
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": []\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.241666647,
+          "prompt_tokens": 655,
+          "prompt_time": 0.045350692,
+          "completion_tokens": 250,
+          "completion_time": 0.526180947,
+          "total_tokens": 905,
+          "total_time": 0.571531639,
+          "completion_tokens_details": {
+            "reasoning_tokens": 121
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"words\": [\n    { \"word\": \"sœur\", \"count\": 1 },\n    { \"word\": \"demander\", \"count\": 1 },\n    { \"word\": \"davantage\", \"count\": 1 },\n    { \"word\": \"promettre\", \"count\": 1 },\n    { \"word\": \"rapporter\", \"count\": 1 },\n    { \"word\": \"rentrer\", \"count\": 1 },\n    { \"word\": \"même\", \"count\": 1 }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.081007459,
+          "prompt_tokens": 877,
+          "prompt_time": 0.048942449,
+          "completion_tokens": 844,
+          "completion_time": 1.773369765,
+          "total_tokens": 1721,
+          "total_time": 1.822312214,
+          "completion_tokens_details": {
+            "reasoning_tokens": 402
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"I promised her to bring them back to her as soon as we got home.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Je\"],\n      \"hint\": \"I\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"lui\"],\n      \"hint\": \"her\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"ai\"],\n      \"hint\": \"have\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"promis\"],\n      \"hint\": \"promised\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"de\"],\n      \"hint\": \"to\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"les\"],\n      \"hint\": \"them\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"lui\"],\n      \"hint\": \"to her\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"rapporter\"],\n      \"hint\": \"bring back\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"dès\"],\n      \"hint\": \"as soon as\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"que\"],\n      \"hint\": \"that\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"nous\"],\n      \"hint\": \"we\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"serions\", \"rentrés\"],\n      \"hint\": \"were back / got home\",\n      \"kind\": \"construction\",\n      \"reason\": \"conditional perfect verb phrase\"\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.152112586,
+          "prompt_tokens": 863,
+          "prompt_time": 0.032142313,
+          "completion_tokens": 857,
+          "completion_time": 1.850223328,
+          "total_tokens": 1720,
+          "total_time": 1.882365641,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 512
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"You must take only two, even if your sister asks for more.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Tu\"],\n      \"hint\": \"you\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"ne\", \"dois\", \"en\", \"prendre\", \"que\", \"deux\"],\n      \"hint\": \"must take only two\",\n      \"kind\": \"construction\",\n      \"reason\": \"negation with restriction and verb phrase forming the meaning ‘only two’\"\n    },\n    {\n      \"words\": [\"même\", \"si\"],\n      \"hint\": \"even if\",\n      \"kind\": \"idiom\",\n      \"reason\": \"standard concessive idiom\"\n    },\n    {\n      \"words\": [\"ta\"],\n      \"hint\": \"your\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"sœur\"],\n      \"hint\": \"sister\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"en\"],\n      \"hint\": \"of it / for it\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"demande\"],\n      \"hint\": \"asks\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"davantage\"],\n      \"hint\": \"more\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.136699155,
+          "prompt_tokens": 2021,
+          "prompt_time": 0.031868605,
+          "completion_tokens": 1314,
+          "completion_time": 3.122747782,
+          "total_tokens": 3335,
+          "total_time": 3.154616387,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 637
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": false,\n  \"issues\": [\n    {\n      \"item_index\": 0,\n      \"dimension\": \"meaning\",\n      \"explanation\": \"The translation omits the pronoun \\\"en\\\" which conveys that only two of something are to be taken. The source meaning includes \\\"of it\\\" (or \\\"of that\\\"), which is lost in the English sentence.\",\n      \"hint_index\": null\n    },\n    {\n      \"item_index\": 0,\n      \"dimension\": \"hints\",\n      \"explanation\": \"Hint 1 (words \\\"ne\\\", \\\"dois\\\", \\\"en\\\", \\\"prendre\\\", \\\"que\\\", \\\"deux\\\") is given as \\\"must take only two\\\", but it fails to convey the meaning of the pronoun \\\"en\\\" (\\\"of it\\\"). The hint does not fully support the meaning of the source chunk.\",\n      \"hint_index\": 1\n    }\n  ],\n  \"uncertainties\": [],\n  \"source_meaning\": \"You must take only two of it, even if your sister asks for more.\",\n  \"translation_supported\": false,\n  \"english_hints_supported\": true,\n  \"chunk_checks\": [\n    {\n      \"hint_index\": 1,\n      \"judgment\": \"overgrouped\",\n      \"explanation\": \"The chunk groups the pronoun \\\"en\\\" together with the restriction \\\"ne ... que\\\" and the verb phrase. \\\"en\\\" could be a separate chunk, so the grouping is broader than necessary.\"\n    },\n    {\n      \"hint_index\": 2,\n      \"judgment\": \"minimal\",\n      \"explanation\": \"\\\"même si\\\" forms a fixed conjunction meaning \\\"even if\\\" and is correctly kept as a single chunk.\"\n    }\n  ],\n  \"hint_checks\": [\n    {\n      \"hint_index\": 0,\n      \"english_meaning\": \"you\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 1,\n      \"english_meaning\": \"must take only two (of it)\",\n      \"language\": \"english\",\n      \"meaning_supported\": false\n    },\n    {\n      \"hint_index\": 2,\n      \"english_meaning\": \"even if\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 3,\n      \"english_meaning\": \"your\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 4,\n      \"english_meaning\": \"sister\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 5,\n      \"english_meaning\": \"of it / for it\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 6,\n      \"english_meaning\": \"asks\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 7,\n      \"english_meaning\": \"more\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.201430702,
+          "prompt_tokens": 1272,
+          "prompt_time": 0.058108055,
+          "completion_tokens": 698,
+          "completion_time": 1.464710643,
+          "total_tokens": 1970,
+          "total_time": 1.522818698,
+          "completion_tokens_details": {
+            "reasoning_tokens": 391
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"You must take only two of it, even if your sister asks for more of it.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Tu\"],\n      \"hint\": \"you\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"ne\", \"dois\", \"en\", \"prendre\", \"que\", \"deux\"],\n      \"hint\": \"must take only two of it\",\n      \"kind\": \"construction\",\n      \"reason\": \"negative obligation with ne…que and the pronoun en indicating the thing taken\"\n    },\n    {\n      \"words\": [\"même\", \"si\"],\n      \"hint\": \"even if\",\n      \"kind\": \"idiom\",\n      \"reason\": \"standard concessive idiom\"\n    },\n    {\n      \"words\": [\"ta\"],\n      \"hint\": \"your\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"sœur\"],\n      \"hint\": \"sister\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"en\", \"demande\", \"davantage\"],\n      \"hint\": \"asks for more of it\",\n      \"kind\": \"construction\",\n      \"reason\": \"verb demander with pronoun en expressing request for additional quantity\"\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.225889189,
+          "prompt_tokens": 2098,
+          "prompt_time": 0.031268278,
+          "completion_tokens": 849,
+          "completion_time": 2.107382721,
+          "total_tokens": 2947,
+          "total_time": 2.138650999,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 270
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": [],\n  \"source_meaning\": \"I promised her to bring them back to her as soon as we would be back home.\",\n  \"translation_supported\": true,\n  \"english_hints_supported\": true,\n  \"chunk_checks\": [\n    {\n      \"hint_index\": 11,\n      \"judgment\": \"minimal\",\n      \"explanation\": \"The words \\\"serions rentrés\\\" form a single conditional past verb phrase meaning \\\"we would be back\\\"; grouping them together is the minimal appropriate chunk.\"\n    }\n  ],\n  \"hint_checks\": [\n    {\n      \"hint_index\": 0,\n      \"english_meaning\": \"I\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 1,\n      \"english_meaning\": \"her\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 2,\n      \"english_meaning\": \"have\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 3,\n      \"english_meaning\": \"promised\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 4,\n      \"english_meaning\": \"to\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 5,\n      \"english_meaning\": \"them\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 6,\n      \"english_meaning\": \"to her\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 7,\n      \"english_meaning\": \"bring back\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 8,\n      \"english_meaning\": \"as soon as\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 9,\n      \"english_meaning\": \"that\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 10,\n      \"english_meaning\": \"we\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 11,\n      \"english_meaning\": \"we would be back / we got home\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.228936848,
+          "prompt_tokens": 1998,
+          "prompt_time": 0.107449637,
+          "completion_tokens": 946,
+          "completion_time": 1.982612416,
+          "total_tokens": 2944,
+          "total_time": 2.090062053,
+          "completion_tokens_details": {
+            "reasoning_tokens": 461
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": [],\n  \"source_meaning\": \"You must take only two of the thing(s), even if your sister asks for more of them.\",\n  \"translation_supported\": true,\n  \"english_hints_supported\": true,\n  \"chunk_checks\": [\n    {\n      \"hint_index\": 1,\n      \"judgment\": \"minimal\",\n      \"explanation\": \"The group \\\"ne ... que\\\" plus \\\"en prendre\\\" and the numeral forms the meaning \\\"must take only two of it\\\", and cannot be split without losing the exclusive meaning.\"\n    },\n    {\n      \"hint_index\": 2,\n      \"judgment\": \"minimal\",\n      \"explanation\": \"\\\"même si\\\" is a fixed concessive conjunction meaning \\\"even if\\\"; splitting would break the idiom.\"\n    },\n    {\n      \"hint_index\": 5,\n      \"judgment\": \"minimal\",\n      \"explanation\": \"\\\"en demande davantage\\\" together expresses the idea \\\"asks for more of it\\\"; the pronoun \\\"en\\\" is required to retain the reference to the previously mentioned item.\"\n    }\n  ],\n  \"hint_checks\": [\n    {\n      \"hint_index\": 0,\n      \"english_meaning\": \"you\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 1,\n      \"english_meaning\": \"must take only two of it\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 2,\n      \"english_meaning\": \"even if\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 3,\n      \"english_meaning\": \"your\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 4,\n      \"english_meaning\": \"sister\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 5,\n      \"english_meaning\": \"asks for more of it\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.142721891,
+          "prompt_tokens": 1024,
+          "prompt_time": 0.147035838,
+          "completion_tokens": 185,
+          "completion_time": 0.607220523,
+          "total_tokens": 1209,
+          "total_time": 0.754256361,
+          "completion_tokens_details": {
+            "reasoning_tokens": 28
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"sentences\": [\n    {\n      \"sentence\": \"Ma sœur demande davantage de biscuits, mais je ne veux en prendre que deux.\"\n    },\n    {\n      \"sentence\": \"Je promets de rapporter le livre à ma sœur dès que nous serons rentrés chez nous.\"\n    },\n    {\n      \"sentence\": \"Même si elle insiste, je ne peux pas lui donner plus que ce qui est prévu.\"\n    },\n    {\n      \"sentence\": \"Quand nous serons rentrés, je raconterai à ma sœur ce que nous avons vu.\"\n    },\n    {\n      \"sentence\": \"Elle a demandé si je pouvais lui apporter davantage de souvenirs une fois de retour.\"\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.228545555,
+          "prompt_tokens": 2131,
+          "prompt_time": 0.541831792,
+          "completion_tokens": 863,
+          "completion_time": 2.421438184,
+          "total_tokens": 2994,
+          "total_time": 2.963269976,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 525
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": [],\n  \"item_assessments\": [\n    {\n      \"item_index\": 0,\n      \"literal_meaning\": \"My sister asks for more biscuits, but I only want to take two of them.\",\n      \"plausible\": true,\n      \"level_fit\": true,\n      \"meaningful_variation\": true\n    },\n    {\n      \"item_index\": 1,\n      \"literal_meaning\": \"I promise to bring back the book to my sister as soon as we are back home.\",\n      \"plausible\": true,\n      \"level_fit\": true,\n      \"meaningful_variation\": true\n    },\n    {\n      \"item_index\": 2,\n      \"literal_meaning\": \"Even if she insists, I cannot give her more than what is planned.\",\n      \"plausible\": true,\n      \"level_fit\": true,\n      \"meaningful_variation\": true\n    },\n    {\n      \"item_index\": 3,\n      \"literal_meaning\": \"When we have returned, I will tell my sister what we have seen.\",\n      \"plausible\": true,\n      \"level_fit\": true,\n      \"meaningful_variation\": true\n    },\n    {\n      \"item_index\": 4,\n      \"literal_meaning\": \"She asked if I could bring her more souvenirs once we are back.\",\n      \"plausible\": true,\n      \"level_fit\": true,\n      \"meaningful_variation\": true\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.225517828,
+          "prompt_tokens": 862,
+          "prompt_time": 0.573550529,
+          "completion_tokens": 811,
+          "completion_time": 1.7241515280000002,
+          "total_tokens": 1673,
+          "total_time": 2.297702057,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 366
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"My sister asks for more biscuits, but I only want to take two.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Ma\"],\n      \"hint\": \"my\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"sœur\"],\n      \"hint\": \"sister\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"demande\"],\n      \"hint\": \"asks\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"davantage\"],\n      \"hint\": \"more\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"de\"],\n      \"hint\": \"of\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"biscuits\"],\n      \"hint\": \"biscuits\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"mais\"],\n      \"hint\": \"but\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"je\"],\n      \"hint\": \"I\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"ne\", \"veux\"],\n      \"hint\": \"do not want\",\n      \"kind\": \"construction\",\n      \"reason\": \"negation with vouloir\"\n    },\n    {\n      \"words\": [\"en\", \"prendre\"],\n      \"hint\": \"to take (some)\",\n      \"kind\": \"construction\",\n      \"reason\": \"pronoun en + infinitive\"\n    },\n    {\n      \"words\": [\"que\"],\n      \"hint\": \"only\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"deux\"],\n      \"hint\": \"two\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.175643968,
+          "prompt_tokens": 2082,
+          "prompt_time": 0.213503348,
+          "completion_tokens": 920,
+          "completion_time": 1.930556112,
+          "total_tokens": 3002,
+          "total_time": 2.14405946,
+          "completion_tokens_details": {
+            "reasoning_tokens": 293
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": [],\n  \"source_meaning\": \"My sister asks for more biscuits, but I only want to take two.\",\n  \"translation_supported\": true,\n  \"english_hints_supported\": true,\n  \"chunk_checks\": [\n    {\n      \"hint_index\": 8,\n      \"judgment\": \"minimal\",\n      \"explanation\": \"The two-word French chunk \\\"ne veux\\\" corresponds to the minimal English chunk \\\"do not want\\\" preserving negation and modality.\"\n    },\n    {\n      \"hint_index\": 9,\n      \"judgment\": \"minimal\",\n      \"explanation\": \"The two-word French chunk \\\"en prendre\\\" maps to the minimal English chunk \\\"to take (some)\\\" preserving the verb and the pronoun indicating an unspecified quantity.\"\n    }\n  ],\n  \"hint_checks\": [\n    {\n      \"hint_index\": 0,\n      \"english_meaning\": \"my\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 1,\n      \"english_meaning\": \"sister\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 2,\n      \"english_meaning\": \"asks\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 3,\n      \"english_meaning\": \"more\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 4,\n      \"english_meaning\": \"of\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 5,\n      \"english_meaning\": \"biscuits\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 6,\n      \"english_meaning\": \"but\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 7,\n      \"english_meaning\": \"I\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 8,\n      \"english_meaning\": \"do not want\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 9,\n      \"english_meaning\": \"to take (some)\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 10,\n      \"english_meaning\": \"only\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 11,\n      \"english_meaning\": \"two\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.167906169,
+          "prompt_tokens": 881,
+          "prompt_time": 0.044420355,
+          "completion_tokens": 841,
+          "completion_time": 1.762028392,
+          "total_tokens": 1722,
+          "total_time": 1.8064487470000001,
+          "completion_tokens_details": {
+            "reasoning_tokens": 373
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"I promise to bring back the book to my sister as soon as we have returned home.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Je\"],\n      \"hint\": \"I\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"promets\"],\n      \"hint\": \"promise\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"de\", \"rapporter\"],\n      \"hint\": \"to bring back\",\n      \"kind\": \"construction\",\n      \"reason\": \"infinitive marker de + verb\"\n    },\n    {\n      \"words\": [\"le\"],\n      \"hint\": \"the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"livre\"],\n      \"hint\": \"book\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"à\"],\n      \"hint\": \"to\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"ma\"],\n      \"hint\": \"my\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"sœur\"],\n      \"hint\": \"sister\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"dès\", \"que\"],\n      \"hint\": \"as soon as\",\n      \"kind\": \"idiom\",\n      \"reason\": \"temporal conjunction\"\n    },\n    {\n      \"words\": [\"nous\"],\n      \"hint\": \"we\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"serons\", \"rentrés\"],\n      \"hint\": \"have returned\",\n      \"kind\": \"construction\",\n      \"reason\": \"future perfect with être\"\n    },\n    {\n      \"words\": [\"chez\", \"nous\"],\n      \"hint\": \"home\",\n      \"kind\": \"idiom\",\n      \"reason\": \"locative phrase 'chez nous'\"\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.23583547,
+          "prompt_tokens": 2112,
+          "prompt_time": 0.030255357,
+          "completion_tokens": 735,
+          "completion_time": 3.227620586,
+          "total_tokens": 2847,
+          "total_time": 3.257875943,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 311
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": [],\n  \"source_meaning\": \"I promise to bring back the book to my sister as soon as we have returned home.\",\n  \"translation_supported\": true,\n  \"english_hints_supported\": true,\n  \"hint_checks\": [\n    {\n      \"hint_index\": 2,\n      \"english_meaning\": \"to bring back\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 8,\n      \"english_meaning\": \"as soon as\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 10,\n      \"english_meaning\": \"have returned\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 11,\n      \"english_meaning\": \"home\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    }\n  ],\n  \"chunk_checks\": [\n    {\n      \"hint_index\": 2,\n      \"judgment\": \"minimal\",\n      \"explanation\": \"The words 'de rapporter' form a single infinitive verb phrase and constitute a minimal semantic chunk.\"\n    },\n    {\n      \"hint_index\": 8,\n      \"judgment\": \"minimal\",\n      \"explanation\": \"The conjunction 'dès que' functions together as the temporal connector 'as soon as' and is a minimal chunk.\"\n    },\n    {\n      \"hint_index\": 10,\n      \"judgment\": \"minimal\",\n      \"explanation\": \"The future perfect construction 'serons rentrés' expresses a single future completed action and is a minimal chunk.\"\n    },\n    {\n      \"hint_index\": 11,\n      \"judgment\": \"minimal\",\n      \"explanation\": \"The phrase 'chez nous' together indicates the location 'home' and is a minimal chunk.\"\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.226416232,
+          "prompt_tokens": 2872,
+          "prompt_time": 0.203215989,
+          "completion_tokens": 818,
+          "completion_time": 1.722239919,
+          "total_tokens": 3690,
+          "total_time": 1.925455908,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 111
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": [],\n  \"source_meaning\": \"I promise to bring back the book to my sister as soon as we have returned home.\",\n  \"translation_supported\": true,\n  \"english_hints_supported\": true,\n  \"hint_checks\": [\n    {\n      \"hint_index\": 0,\n      \"english_meaning\": \"I\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 1,\n      \"english_meaning\": \"promise\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 2,\n      \"english_meaning\": \"to bring back\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 3,\n      \"english_meaning\": \"the\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 4,\n      \"english_meaning\": \"book\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 5,\n      \"english_meaning\": \"to\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 6,\n      \"english_meaning\": \"my\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 7,\n      \"english_meaning\": \"sister\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 8,\n      \"english_meaning\": \"as soon as\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 9,\n      \"english_meaning\": \"we\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 10,\n      \"english_meaning\": \"have returned\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 11,\n      \"english_meaning\": \"home\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    }\n  ],\n  \"chunk_checks\": [\n    {\n      \"hint_index\": 2,\n      \"judgment\": \"minimal\",\n      \"explanation\": \"The words 'de rapporter' together form the infinitive verb phrase 'to bring back' and constitute a minimal semantic chunk.\"\n    },\n    {\n      \"hint_index\": 8,\n      \"judgment\": \"minimal\",\n      \"explanation\": \"The conjunction 'dès que' functions as a single temporal connector meaning 'as soon as' and is a minimal chunk.\"\n    },\n    {\n      \"hint_index\": 10,\n      \"judgment\": \"minimal\",\n      \"explanation\": \"The future perfect construction 'serons rentrés' expresses one completed future action and is a minimal chunk.\"\n    },\n    {\n      \"hint_index\": 11,\n      \"judgment\": \"minimal\",\n      \"explanation\": \"The phrase 'chez nous' together indicates the location 'home' and is a minimal chunk.\"\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.134173566,
+          "prompt_tokens": 874,
+          "prompt_time": 0.202623193,
+          "completion_tokens": 1009,
+          "completion_time": 2.471561796,
+          "total_tokens": 1883,
+          "total_time": 2.674184989,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 508
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"Even if she insists, I cannot give her more than what is planned.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Même\", \"si\"],\n      \"hint\": \"even if\",\n      \"kind\": \"construction\",\n      \"reason\": \"conjunction meaning 'even if'\"\n    },\n    {\n      \"words\": [\"elle\"],\n      \"hint\": \"she\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"insiste\"],\n      \"hint\": \"insists\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"je\"],\n      \"hint\": \"I\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"ne\", \"pas\"],\n      \"hint\": \"not\",\n      \"kind\": \"construction\",\n      \"reason\": \"negation particles\"\n    },\n    {\n      \"words\": [\"peux\"],\n      \"hint\": \"can\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"lui\"],\n      \"hint\": \"her\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"donner\"],\n      \"hint\": \"give\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"plus\"],\n      \"hint\": \"more\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"que\"],\n      \"hint\": \"than\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"ce\"],\n      \"hint\": \"that\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"qui\"],\n      \"hint\": \"which\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"est\"],\n      \"hint\": \"is\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"prévu\"],\n      \"hint\": \"planned\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.667581567,
+          "prompt_tokens": 2122,
+          "prompt_time": 0.215385472,
+          "completion_tokens": 1082,
+          "completion_time": 2.264643952,
+          "total_tokens": 3204,
+          "total_time": 2.480029424,
+          "completion_tokens_details": {
+            "reasoning_tokens": 406
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": [],\n  \"source_meaning\": \"Even if she insists, I cannot give her more than what is planned.\",\n  \"translation_supported\": true,\n  \"english_hints_supported\": true,\n  \"chunk_checks\": [\n    {\n      \"hint_index\": 0,\n      \"judgment\": \"minimal\",\n      \"explanation\": \"\\\"Même si\\\" functions as a single conjunctive unit meaning \\\"even if\\\"; splitting it would lose the idiomatic meaning.\"\n    },\n    {\n      \"hint_index\": 4,\n      \"judgment\": \"minimal\",\n      \"explanation\": \"\\\"ne ... pas\\\" together express negation; they form the minimal negation unit in French.\"\n    }\n  ],\n  \"hint_checks\": [\n    {\n      \"hint_index\": 0,\n      \"english_meaning\": \"even if\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 1,\n      \"english_meaning\": \"she\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 2,\n      \"english_meaning\": \"insists\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 3,\n      \"english_meaning\": \"I\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 4,\n      \"english_meaning\": \"not\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 5,\n      \"english_meaning\": \"can\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 6,\n      \"english_meaning\": \"her\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 7,\n      \"english_meaning\": \"give\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 8,\n      \"english_meaning\": \"more\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 9,\n      \"english_meaning\": \"than\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 10,\n      \"english_meaning\": \"that\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 11,\n      \"english_meaning\": \"which\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 12,\n      \"english_meaning\": \"is\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 13,\n      \"english_meaning\": \"planned\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.080739489,
+          "prompt_tokens": 869,
+          "prompt_time": 0.046913627,
+          "completion_tokens": 786,
+          "completion_time": 1.642403136,
+          "total_tokens": 1655,
+          "total_time": 1.6893167629999999,
+          "completion_tokens_details": {
+            "reasoning_tokens": 361
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"When we have returned, I will tell my sister what we saw.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Quand\"],\n      \"hint\": \"When\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"nous\"],\n      \"hint\": \"we\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"serons\", \"rentrés\"],\n      \"hint\": \"will have returned\",\n      \"kind\": \"construction\",\n      \"reason\": \"future perfect tense of rentrer\"\n    },\n    {\n      \"words\": [\"je\"],\n      \"hint\": \"I\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"raconterai\"],\n      \"hint\": \"will tell\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"à\"],\n      \"hint\": \"to\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"ma\"],\n      \"hint\": \"my\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"sœur\"],\n      \"hint\": \"sister\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"ce\", \"que\"],\n      \"hint\": \"what\",\n      \"kind\": \"idiom\",\n      \"reason\": \"relative pronoun phrase introducing a clause\"\n    },\n    {\n      \"words\": [\"nous\"],\n      \"hint\": \"we\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"avons\", \"vu\"],\n      \"hint\": \"have seen\",\n      \"kind\": \"construction\",\n      \"reason\": \"present perfect tense of voir\"\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.152855054,
+          "prompt_tokens": 2074,
+          "prompt_time": 0.123020585,
+          "completion_tokens": 1087,
+          "completion_time": 4.317329828,
+          "total_tokens": 3161,
+          "total_time": 4.440350413,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 470
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": [],\n  \"source_meaning\": \"When we have returned, I will tell my sister what we saw.\",\n  \"translation_supported\": true,\n  \"english_hints_supported\": true,\n  \"chunk_checks\": [\n    {\n      \"hint_index\": 2,\n      \"judgment\": \"minimal\",\n      \"explanation\": \"The group \\\"serons rentrés\\\" expresses the future perfect (will have returned) as a single semantic unit.\"\n    },\n    {\n      \"hint_index\": 8,\n      \"judgment\": \"minimal\",\n      \"explanation\": \"The words \\\"ce que\\\" together mean \\\"what\\\" (that which), forming a natural chunk.\"\n    },\n    {\n      \"hint_index\": 10,\n      \"judgment\": \"minimal\",\n      \"explanation\": \"The sequence \\\"avons vu\\\" conveys the perfect aspect \\\"have seen\\\" as one meaning.\"\n    }\n  ],\n  \"hint_checks\": [\n    {\n      \"hint_index\": 0,\n      \"english_meaning\": \"when\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 1,\n      \"english_meaning\": \"we\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 2,\n      \"english_meaning\": \"will have returned\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 3,\n      \"english_meaning\": \"I\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 4,\n      \"english_meaning\": \"will tell\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 5,\n      \"english_meaning\": \"to\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 6,\n      \"english_meaning\": \"my\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 7,\n      \"english_meaning\": \"sister\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 8,\n      \"english_meaning\": \"what\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 9,\n      \"english_meaning\": \"we\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 10,\n      \"english_meaning\": \"have seen\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.080915604,
+          "prompt_tokens": 875,
+          "prompt_time": 0.0402105,
+          "completion_tokens": 896,
+          "completion_time": 2.069062082,
+          "total_tokens": 1771,
+          "total_time": 2.109272582,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 515
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"She asked if I could bring her more souvenirs once I returned.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Elle\"],\n      \"hint\": \"she\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"a\", \"demandé\"],\n      \"hint\": \"asked\",\n      \"kind\": \"construction\",\n      \"reason\": \"passé composé of demander\"\n    },\n    {\n      \"words\": [\"si\"],\n      \"hint\": \"if\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"je\"],\n      \"hint\": \"I\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"pouvais\"],\n      \"hint\": \"could\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"lui\", \"apporter\"],\n      \"hint\": \"bring her\",\n      \"kind\": \"construction\",\n      \"reason\": \"indirect object with verb\"\n    },\n    {\n      \"words\": [\"davantage\", \"de\", \"souvenirs\"],\n      \"hint\": \"more souvenirs\",\n      \"kind\": \"construction\",\n      \"reason\": \"quantifier phrase\"\n    },\n    {\n      \"words\": [\"une\", \"fois\"],\n      \"hint\": \"once\",\n      \"kind\": \"idiom\",\n      \"reason\": \"fixed expression meaning 'once'\"\n    },\n    {\n      \"words\": [\"de\", \"retour\"],\n      \"hint\": \"when I return\",\n      \"kind\": \"construction\",\n      \"reason\": \"adverbial phrase indicating time of return\"\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.13289394,
+          "prompt_tokens": 2053,
+          "prompt_time": 0.240184088,
+          "completion_tokens": 599,
+          "completion_time": 1.596643962,
+          "total_tokens": 2652,
+          "total_time": 1.83682805,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 336
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": [],\n  \"source_meaning\": \"She asked if I could bring her more souvenirs once I returned.\",\n  \"translation_supported\": true,\n  \"english_hints_supported\": true,\n  \"chunk_checks\": [],\n  \"hint_checks\": [\n    {\n      \"hint_index\": 1,\n      \"english_meaning\": \"asked\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 5,\n      \"english_meaning\": \"bring her\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 6,\n      \"english_meaning\": \"more souvenirs\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 7,\n      \"english_meaning\": \"once\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 8,\n      \"english_meaning\": \"when I return\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.135638388,
+          "prompt_tokens": 2680,
+          "prompt_time": 0.313152377,
+          "completion_tokens": 326,
+          "completion_time": 1.453170814,
+          "total_tokens": 3006,
+          "total_time": 1.7663231910000001,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 68
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": [],\n  \"source_meaning\": \"She asked if I could bring her more souvenirs once I returned.\",\n  \"translation_supported\": true,\n  \"english_hints_supported\": true,\n  \"chunk_checks\": [],\n  \"hint_checks\": [\n    {\n      \"hint_index\": 1,\n      \"english_meaning\": \"asked\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 5,\n      \"english_meaning\": \"bring her\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 6,\n      \"english_meaning\": \"more souvenirs\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 7,\n      \"english_meaning\": \"once\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    },\n    {\n      \"hint_index\": 8,\n      \"english_meaning\": \"when I return\",\n      \"language\": \"english\",\n      \"meaning_supported\": true\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      }
+    ],
+    "seconds": 435.64
+  },
+  {
+    "language": "Italian",
+    "source": "Ce ne sono rimasti soltanto tre, ma non li ho ancora pagati. Se me l’avessi detto prima, te li avrei portati ieri.",
+    "sample_set": "held-out",
+    "model": "groq:openai/gpt-oss-120b",
+    "accepted": false,
+    "error": "RuntimeError: Some sentences could not be translated. The AI provider is temporarily rate-limited. Retry enrichment in about 235 seconds. Your source and completed translations are saved; original-text practice is available.",
+    "saved": {
+      "id": 3,
+      "source_text": "Ce ne sono rimasti soltanto tre, ma non li ho ancora pagati. Se me l’avessi detto prima, te li avrei portati ieri.",
+      "title": "[Untitled]",
+      "status": "failed",
+      "language": "Italian",
+      "difficulty_level": "Unrated",
+      "author": null,
+      "category": null,
+      "word_count": 22,
+      "completed_sentences": 0,
+      "total_sentences": 2,
+      "estimated_time_minutes": 1,
+      "completed_sentence_indices": [],
+      "original_paragraphs": [
+        {
+          "index": 0,
+          "sentences": [
+            {
+              "index": 0,
+              "text": "Ce ne sono rimasti soltanto tre, ma non li ho ancora pagati.",
+              "translation": "",
+              "translation_hints": []
+            },
+            {
+              "index": 1,
+              "text": "Se me l’avessi detto prima, te li avrei portati ieri.",
+              "translation": "",
+              "translation_hints": []
+            }
+          ]
+        }
+      ],
+      "practice_sentences": [],
+      "top_words": [
+        {
+          "word": "pagare",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "portare",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "rimanere",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        }
+      ],
+      "enrichment_stage": "failed",
+      "error_message": "Some sentences could not be translated. The AI provider is temporarily rate-limited. Retry enrichment in about 235 seconds. Your source and completed translations are saved; original-text practice is available."
+    },
+    "calls": [
+      {
+        "task": "metadata",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 709,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "metadata_review",
+        "status": "failed",
+        "status_code": 429,
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "returned_model": null
+      }
+    ],
+    "responses": [
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.078328001,
+          "prompt_tokens": 596,
+          "prompt_time": 0.031314377,
+          "completion_tokens": 113,
+          "completion_time": 0.236137248,
+          "total_tokens": 709,
+          "total_time": 0.267451625,
+          "completion_tokens_details": {
+            "reasoning_tokens": 58
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"title\": \"Conversazione informale\",\n  \"author\": null,\n  \"category\": \"dialogue\",\n  \"language\": \"Italian\",\n  \"difficulty_level\": \"B1\"\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 429,
+        "model": null,
+        "provider": null,
+        "usage": null,
+        "choices": [],
+        "error": {
+          "code": "rate_limit_exceeded",
+          "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ke5y7ynme6pahzq748h7zmmh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198119, Requested 2423. Please try again in 3m54.144s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+          "provider": null
+        }
+      }
+    ],
+    "seconds": 26.43
+  }
+]

@@ -64,3 +64,77 @@ test("logs show recoverable loading errors without crashing the page", async ({ 
   await expect(page.getByRole("button", { name: /Synthetic Garden/ })).toBeVisible();
   await page.screenshot({ path: test.info().outputPath("llm-logs-desktop.png"), fullPage: true });
 });
+
+
+test("uncapped testing shows real usage without a misleading allowance bar", async ({ page }) => {
+  await fixtures(page);
+  await page.route(/\/api\/llm-logs\/usage$/, route => route.fulfill({ json: { ...usage, limit: null, remaining: null } }));
+  await page.goto("/logs");
+  await expect(page.getByText("45,566 used · no app token cap", { exact: true })).toBeVisible();
+  await expect(page.getByRole("progressbar")).not.toBeVisible();
+  await expect(page.getByText(/5,593 reserved or unconfirmed.*Provider and spending limits still apply/)).toBeVisible();
+});
+
+
+test("logs poll live and update an expanded request without closing it", async ({ page }) => {
+  await page.clock.install();
+  await fixtures(page);
+  let completed = false;
+  let listReads = 0;
+  let newRequest = false;
+  const current = () => completed ? log : { ...log, status: "in_progress", status_code: null, duration_ms: null, total_tokens: null };
+  await page.route(/\/api\/llm-logs\?/, route => {
+    listReads++;
+    return route.fulfill({ json: { items: newRequest ? [{ ...log, id: "new-request", text_title: "New request arriving live" }, current()] : [current()], total: newRequest ? 2 : 1 } });
+  });
+  await page.route(/\/api\/llm-logs\/request-1$/, route => route.fulfill({ json: {
+    ...detail, ...current(), response_body: completed ? detail.response_body : null,
+  } }));
+  await page.goto("/logs");
+  const entry = page.getByRole("button", { name: /Synthetic Garden/ });
+  await expect(entry).toContainText("in progress");
+  await entry.click();
+  await expect(page.locator("[data-log-response]")).toContainText("No response received.");
+  const initialReads = listReads;
+  completed = true;
+  await page.clock.fastForward(2100);
+  await expect(entry).toContainText("succeeded");
+  await expect(entry).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator("[data-log-response]")).toContainText("The dog runs.");
+  expect(listReads).toBeGreaterThan(initialReads);
+  newRequest = true;
+  await page.clock.fastForward(2100);
+  await expect(page.getByRole("button", { name: /New request arriving live/ })).toBeVisible();
+  await expect(entry).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator("[data-log-response]")).toContainText("The dog runs.");
+  // Polling must stop when navigating away from the page.
+  await page.getByRole("link", { name: "Library", exact: true }).click();
+  const readsAfterLeaving = listReads;
+  await page.clock.fastForward(5000);
+  expect(listReads).toBe(readsAfterLeaving);
+});
+
+
+test("logs decode message roles and real newlines while retaining exact raw JSON", async ({ page }) => {
+  await fixtures(page);
+  const sentence = "Chloë\nété <script>window.logInjection=true</script>";
+  const request = JSON.stringify({ messages: [
+    { role: "system", content: "First rule.\nSecond rule." },
+    { role: "user", content: JSON.stringify({ language: "French", sentence, path: String.raw`C:\new\test` }) },
+  ], response_format: { type: "json_schema", json_schema: { name: "test_schema" } } });
+  await page.route(/\/api\/llm-logs\/request-1$/, route => route.fulfill({ json: { ...detail, request_body: request } }));
+  await page.goto("/logs");
+  await page.getByRole("button", { name: /Synthetic Garden/ }).click();
+  await expect(page.getByRole("heading", { name: "system", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "user", exact: true })).toBeVisible();
+  const messages = await page.locator("[data-log-prompt]").textContent();
+  expect(messages).toContain("First rule.\nSecond rule.");
+  expect(messages).toContain("Chloë\n  été");
+  expect(messages).toContain(String.raw`C:\new\test`);
+  expect(await page.evaluate(() => (window as unknown as Record<string, unknown>).logInjection)).toBeUndefined();
+  await expect(page.locator("[data-log-raw-request]")).not.toBeVisible();
+  await page.getByText("Raw request JSON (including output schema)", { exact: true }).click();
+  const raw = await page.locator("[data-log-raw-request]").textContent();
+  expect(JSON.parse(raw!)).toEqual(JSON.parse(request));
+  await page.screenshot({ path: test.info().outputPath("llm-logs-readable-messages.png"), fullPage: true });
+});

@@ -1,0 +1,178 @@
+{
+  "status": "interrupted during source analysis",
+  "case": {
+    "id": "chloe-semicolon",
+    "task": "translation",
+    "language": "German",
+    "title": "An Chloë",
+    "source": "Wenn die Lieb’ aus deinen blauen, Hellen, offnen Augen sieht, Und vor Lust, hineinzuschauen, Mir’s im Herzen klopft und glüht;",
+    "context": "Wenn die Lieb’ aus deinen blauen,\nHellen, offnen Augen sieht,\nUnd vor Lust, hineinzuschauen,\nMir’s im Herzen klopft und glüht;\nUnd ich halte dich und küsse\nDeine Rosenwangen warm,\nLiebes Mädchen, und ich schließe\nZitternd dich in meinem Arm,\nMädchen, Mädchen, und ich drücke\nDich an meinen Busen fest,\nDer im letzten Augenblicke\nSterbend nur dich von sich läßt;\nDen berauschten Blick umschattet\nEine düst’re Wolke mir;\nUnd ich sitze dann ermattet,\nAber selig neben dir.\n"
+  },
+  "candidate": {
+    "translation": "When love looks out of your blue, bright, open eyes, and, eager to stare inside, my heart beats and glows;",
+    "translation_hints": [
+      {
+        "words": [
+          "Wenn"
+        ],
+        "hint": "when",
+        "kind": "word",
+        "reason": null
+      },
+      {
+        "words": [
+          "die"
+        ],
+        "hint": "the",
+        "kind": "word",
+        "reason": null
+      },
+      {
+        "words": [
+          "Lieb"
+        ],
+        "hint": "love",
+        "kind": "word",
+        "reason": null
+      },
+      {
+        "words": [
+          "aus"
+        ],
+        "hint": "from",
+        "kind": "word",
+        "reason": null
+      },
+      {
+        "words": [
+          "deinen"
+        ],
+        "hint": "your",
+        "kind": "word",
+        "reason": null
+      },
+      {
+        "words": [
+          "blauen"
+        ],
+        "hint": "blue",
+        "kind": "word",
+        "reason": null
+      },
+      {
+        "words": [
+          "Hellen"
+        ],
+        "hint": "bright",
+        "kind": "word",
+        "reason": null
+      },
+      {
+        "words": [
+          "offnen"
+        ],
+        "hint": "open",
+        "kind": "word",
+        "reason": null
+      },
+      {
+        "words": [
+          "Augen"
+        ],
+        "hint": "eyes",
+        "kind": "word",
+        "reason": null
+      },
+      {
+        "words": [
+          "sieht"
+        ],
+        "hint": "sees",
+        "kind": "word",
+        "reason": null
+      },
+      {
+        "words": [
+          "Und"
+        ],
+        "hint": "and",
+        "kind": "word",
+        "reason": null
+      },
+      {
+        "words": [
+          "vor"
+        ],
+        "hint": "before",
+        "kind": "word",
+        "reason": null
+      },
+      {
+        "words": [
+          "Lust"
+        ],
+        "hint": "desire",
+        "kind": "word",
+        "reason": null
+      },
+      {
+        "words": [
+          "hineinzuschauen"
+        ],
+        "hint": "to look inside",
+        "kind": "idiom",
+        "reason": "verb phrase indicating eager looking"
+      },
+      {
+        "words": [
+          "Mir's"
+        ],
+        "hint": "to me",
+        "kind": "word",
+        "reason": null
+      },
+      {
+        "words": [
+          "im"
+        ],
+        "hint": "in the",
+        "kind": "construction",
+        "reason": "prepositional phrase"
+      },
+      {
+        "words": [
+          "Herzen"
+        ],
+        "hint": "heart",
+        "kind": "word",
+        "reason": null
+      },
+      {
+        "words": [
+          "klopft"
+        ],
+        "hint": "beats",
+        "kind": "word",
+        "reason": null
+      },
+      {
+        "words": [
+          "und"
+        ],
+        "hint": "and",
+        "kind": "word",
+        "reason": null
+      },
+      {
+        "words": [
+          "glüht"
+        ],
+        "hint": "glows",
+        "kind": "word",
+        "reason": null
+      }
+    ]
+  },
+  "semantic_review_completed": false,
+  "tasso_started": false
+}

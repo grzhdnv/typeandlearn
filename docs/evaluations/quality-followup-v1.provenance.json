@@ -1,0 +1,19 @@
+{
+  "started_at_utc": "2026-10-22T17:17:25.605561+00:00",
+  "model": "groq:openai/gpt-oss-120b",
+  "authorization": "User explicitly allowed removal of test free-token limit; daily app-token gate raised only in this subprocess, normal app settings untouched.",
+  "test_daily_token_limit": 1000000000,
+  "paid_fallback": false,
+  "owner": "same historical synthetic evaluation owner",
+  "source_sha256": {
+    "apps/backend/services/llm_service.py": "c32212ca1a5e8784a19571332283c9e5d122915de4e1842f6f623f0cf53f931c",
+    "apps/backend/services/text_service.py": "ba7cefc32d1a55fd1536c88229d250a5217eb43258208637dd44f02c16908ff5",
+    "apps/backend/schemas/quality.py": "03914ce2f44255d9e656401d053196e193be8d56f5dd0c01905d6a0857486ffc",
+    "apps/backend/prompts/translate_sentence.md": "12fa2fbce07505ed302f5a7adad72f3761c21a4beab0c9ae855231d3949a6255",
+    "apps/backend/prompts/generate_practice.md": "dba6f3c563bd79bf49f09570113abab02bef9a304ba098aba5e92ae51c529ca7",
+    "apps/backend/prompts/review_learning.md": "c98e574b409f32068c7a03979495b768f18f8ae813ade517b66eb0ea8b36ec2d",
+    "apps/backend/prompts/metadata_prompt.txt": "674d2b2c625682f7c95d7092681765bd9ff96c47d50191ae303a59108f3c58f9",
+    "scripts/accept_minimax.py": "e8ce0b42e722824a567f5bb3b9cf59b9ee73a1504659ef4846cc2d0be13204a7"
+  },
+  "runs": []
+}

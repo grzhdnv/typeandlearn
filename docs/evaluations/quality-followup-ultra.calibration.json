@@ -1,0 +1,583 @@
+{
+  "dataset_sha256": "751afe9976e4be9e2d5eeeb80a838ee3d43ad5ada40d60f40e8095eafa07470f",
+  "label_status": "Provisional observed material defects independently flagged by clean-context Astra medium on v7 outputs; no human gold and no new held-out claim. Only negative cases; no false-reject estimate.",
+  "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "paid_fallback": false,
+  "test_daily_token_limit": 1000000000,
+  "paid_primary_opt_in": false,
+  "deepseek_daily_usd": 0.5,
+  "deepseek_monthly_usd": 5.0,
+  "rows": [
+    {
+      "id": "bee86a4814",
+      "language": "German",
+      "case_id": "DE-G1",
+      "variant": "observed_material_hint_defect",
+      "expected_approved": false,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "A polite request for someone to place the plate onto the table.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "please",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "put / place (imperative stem of aufstellen)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "the (accusative, masculine)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "plate",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "on / onto",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 5,
+            "english_meaning": "the (accusative, masculine)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 6,
+            "english_meaning": "table",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 4367,
+      "seconds": 23.53
+    },
+    {
+      "id": "b12b0d9362",
+      "language": "French",
+      "case_id": "FR-O1",
+      "variant": "observed_material_hint_defect",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "meaning",
+            "explanation": "The candidate translates 'Tu ne dois en prendre que deux' as 'You may take only two of them'. The source uses 'dois' (present of 'devoir'), which expresses obligation ('must'), not permission ('may'). The translation reverses the modality: it says the addressee is allowed to take two, while the original says the addressee is required to take no more than two.",
+            "hint_index": null
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 1 ('ne dois') is glossed as 'must not / may not (expressed here with 'only')'. This misstates the grammar: 'ne' is not negation but part of the restrictive 'ne ... que' meaning 'only'; 'dois' means 'must', not 'must not' or 'may not'. The hint gives the wrong modality and misrepresents the construction.",
+            "hint_index": null
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "You must take only two of them, even if your sister asks for more of them.",
+        "translation_supported": false,
+        "english_hints_supported": false,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The multiword group 'ne dois' correctly captures the negation particle 'ne' combined with the modal verb 'dois' as a single unit for the restrictive construction 'ne ... que'. Splitting them would obscure the grammar of 'ne ... que'."
+          },
+          {
+            "hint_index": 4,
+            "judgment": "minimal",
+            "explanation": "The group 'que deux' correctly pairs the restrictive particle 'que' with the numeral 'deux' to express the exact quantity restriction 'only two'. This is the standard way to teach the 'ne ... que' construction."
+          },
+          {
+            "hint_index": 5,
+            "judgment": "minimal",
+            "explanation": "The group 'même si' is a fixed concessive subordinator meaning 'even if'; splitting would lose the idiomatic meaning."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "you",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "must not / may not (expressed here with 'only')",
+            "language": "english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "of them",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "take",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "only two",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 5,
+            "english_meaning": "even if",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 6,
+            "english_meaning": "your",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 7,
+            "english_meaning": "sister",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 8,
+            "english_meaning": "of them",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 9,
+            "english_meaning": "asks for",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 10,
+            "english_meaning": "more",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 10681,
+      "seconds": 102.6
+    },
+    {
+      "id": "aa1d9ab2e7",
+      "language": "French",
+      "case_id": "FR-O2",
+      "variant": "observed_material_hint_defect",
+      "expected_approved": false,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [
+          "Source pronoun 'lui' is gender-ambiguous (him/her); translation chooses 'her' consistently. Both are valid given context.",
+          "Translation uses 'as soon as we got home' for 'dès que nous serions rentrés'; 'as soon as we were back' would also be acceptable."
+        ],
+        "source_meaning": "The speaker (I) made a past promise to someone (him/her) to return certain items (them) to that same person as soon as we (the speaker and others) returned home. The tense structure combines a past promise (passé composé) with a future-in-the-past temporal clause (imperfect subjunctive after 'dès que').",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 2,
+            "judgment": "minimal",
+            "explanation": "The French auxiliary 'ai' and past participle 'promis' form the passé composé; the combined hint 'promised (passé composé)' correctly captures the single English verb while noting the French compound structure."
+          },
+          {
+            "hint_index": 7,
+            "judgment": "minimal",
+            "explanation": "The conjunction 'dès que' functions as an inseparable unit meaning 'as soon as'; splitting it would misrepresent the grammatical function."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "I",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "to her (the person I promised)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "promised (passé composé)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "that (introduces the promised content)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "them (the two biscuits, direct object of rapporter)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 5,
+            "english_meaning": "to her (the beneficiary of rapporter)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 6,
+            "english_meaning": "bring back",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 7,
+            "english_meaning": "as soon as",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 8,
+            "english_meaning": "we",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 9,
+            "english_meaning": "would be / would have (auxiliary, future-in-the-past)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 10,
+            "english_meaning": "gotten home / returned home",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 5867,
+      "seconds": 42.28
+    },
+    {
+      "id": "bf4045de0e",
+      "language": "French",
+      "case_id": "FR-G1",
+      "variant": "observed_material_hint_defect",
+      "expected_approved": false,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "You must take only three of them, even if your brother asks for more.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The four-word group combines the restrictive negation structure ne...que with the numeral trois into a single idiomatic unit meaning 'must take only three'; splitting would lose the grammatical link between ne and que."
+          },
+          {
+            "hint_index": 2,
+            "judgment": "minimal",
+            "explanation": "en prendre is a reflexive-like partitive construction where en must stay attached to prendre to convey 'take some of them'; separating would obscure the pronoun's grammatical role."
+          },
+          {
+            "hint_index": 3,
+            "judgment": "minimal",
+            "explanation": "même si functions as a fixed concessive conjunction 'even if'; splitting would break the connective meaning."
+          },
+          {
+            "hint_index": 6,
+            "judgment": "minimal",
+            "explanation": "en demande forms a partitive verb phrase 'asks for some of them'; the pronoun en is syntactically bound to demande and splitting would misrepresent the object relation."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "you (subject)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "must take only three (ne ... que is restrictive, not negative)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "take of them",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "even if",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "your",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 5,
+            "english_meaning": "brother",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 6,
+            "english_meaning": "asks for some (of them)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 7,
+            "english_meaning": "more",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 5810,
+      "seconds": 100.68
+    },
+    {
+      "id": "b6d2772ab6",
+      "language": "Italian",
+      "case_id": "IT-O1",
+      "variant": "observed_material_hint_defect",
+      "expected_approved": false,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [
+          "The translation uses 'for them' (prepositional object) where the Italian uses a direct object clitic 'li'; this is a standard English rendering but shifts the syntactic frame."
+        ],
+        "source_meaning": "Only three of them remain, but I have not yet paid for them.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "of them (partitive clitic, combined with ne)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "of them (partitive clitic)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "are",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "left / remaining",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "only",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 5,
+            "english_meaning": "three",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 6,
+            "english_meaning": "but",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 7,
+            "english_meaning": "not",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 8,
+            "english_meaning": "them (masculine direct-object clitic)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 9,
+            "english_meaning": "I have",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 10,
+            "english_meaning": "yet",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 11,
+            "english_meaning": "paid (masculine plural past participle)",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 5595,
+      "seconds": 57.72
+    },
+    {
+      "id": "e4b04b21e7",
+      "language": "Italian",
+      "case_id": "IT-G2",
+      "variant": "observed_material_hint_defect",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "The hint for 'l'avessi' (index 2) reads 'you had it', but the source is 'avessi' (first person singular imperfect subjunctive of 'avere') with the accusative clitic 'lo'. In the conditional clause 'Se me l'avessi detto prima', the verb is 'avessi detto' (you had told) with 'lo' as object of 'detto', not 'you had it' as a possessive. The gloss misrepresents the person and grammatical structure.",
+            "hint_index": 2
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "The speaker expresses a hypothetical past condition: if the listener had told them about it earlier, they would have brought the book yesterday. The condition was not met, so the bringing did not happen.",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": [],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "If",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "to me",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "you had it",
+            "language": "english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "told",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "beforehand",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 5,
+            "english_meaning": "to you",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 6,
+            "english_meaning": "I would have",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 7,
+            "english_meaning": "brought",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 8,
+            "english_meaning": "the",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 9,
+            "english_meaning": "book",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 10,
+            "english_meaning": "yesterday",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ]
+      },
+      "tokens": 15519,
+      "seconds": 129.1
+    }
+  ],
+  "summary": {
+    "attempted": 6,
+    "completed": 6,
+    "unavailable": 0,
+    "accurate_candidates": 0,
+    "defective_candidates": 6,
+    "unadjudicated_candidates": 0,
+    "false_accepts": 4,
+    "false_rejects": 0,
+    "error_detection_rate": 0.3333333333333333,
+    "valid_acceptance_rate": null
+  }
+}

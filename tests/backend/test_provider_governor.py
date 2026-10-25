@@ -171,3 +171,69 @@ class ProviderGovernorTests(unittest.TestCase):
             self.reserve("unknown")
         with self.assertRaises(ValueError):
             self.reserve("openrouter")
+
+    def test_schema_generation_failure_retains_unreported_usage_reservation(self):
+        self.cfg.daily_token_limit = 300
+        call_id = self.reserve()
+        self.gov.finish(call_id, 400, {"error": {"code": "json_validate_failed"}}, {})
+        with Session(self.engine) as session:
+            row = session.get(ProviderCallRecord, call_id)
+            assert row is not None
+            self.assertEqual(row.status, "unknown")
+            self.assertEqual(row.status_code, 400)
+            self.assertEqual(row.tokens, 200)
+        with self.assertRaises(ProviderBudgetExceeded):
+            self.reserve()
+
+    def test_minute_wait_covers_the_actual_window_and_full_8000_capacity(self):
+        self.cfg.groq_tpm = 8000
+        call = self.reserve(inputs=3000, outputs=1000)
+        self.now += 15
+        with self.assertRaises(QuotaUnavailable) as blocked:
+            self.reserve(inputs=3000, outputs=1001)
+        self.assertAlmostEqual(blocked.exception.wait_seconds, 45.05, places=2)
+        self.gov.finish(call, 200, {"usage": {"prompt_tokens": 1000, "completion_tokens": 1000}})
+        self.reserve(inputs=4000, outputs=2000)  # Exactly 8,000 with the prior call.
+        with self.assertRaises(QuotaUnavailable):
+            self.reserve(inputs=1, outputs=1)
+        self.now += 61
+        self.reserve(inputs=6000, outputs=2000)
+
+    def test_request_larger_than_minute_capacity_cannot_wait_indefinitely(self):
+        self.cfg.groq_tpm = 8000
+        with self.assertRaises(ProviderBudgetExceeded) as blocked:
+            self.reserve(inputs=6000, outputs=2001)
+        self.assertEqual(blocked.exception.details["code"], "provider_request_capacity")
+        with Session(self.engine) as session:
+            self.assertEqual(len(session.exec(select(ProviderCallRecord)).all()), 0)
+
+    def test_uncapped_owner_keeps_usage_and_unknowns_and_enforces_paid_limits(self):
+        self.cfg.daily_token_limit = 0
+        call = self.reserve()
+        self.gov.finish(call, None)
+        with Session(self.engine) as session:
+            session.add(TokenUsageRecord(owner_id="reader", provider="groq", model="test", total_tokens=10_000_000))
+            session.commit()
+        self.reserve()
+        with Session(self.engine) as session:
+            unknown = session.get(ProviderCallRecord, call)
+            assert unknown is not None
+            self.assertEqual((unknown.status, unknown.tokens), ("unknown", 200))
+            self.assertEqual(session.exec(select(TokenUsageRecord)).one().total_tokens, 10_000_000)
+        self.cfg.deepseek_daily_usd = 0
+        with self.assertRaises(ProviderBudgetExceeded) as blocked:
+            self.reserve("deepseek")
+        self.assertEqual(blocked.exception.details["code"], "deepseek_daily_limit")
+
+    def test_uncapped_openrouter_daily_count_retains_minute_and_upstream_cooldown(self):
+        self.cfg.openrouter_rpd = 0
+        self.cfg.openrouter_rpm = 1
+        call = self.gov.reserve("openrouter", "test/model:free", "reader", "translation", 100, 100, 100)
+        with self.assertRaises(QuotaUnavailable):
+            self.gov.reserve("openrouter", "test/model:free", "reader", "translation", 100, 100, 100)
+        self.gov.finish(call, 429, {}, {"retry-after": "90"})
+        self.now += 61
+        with self.assertRaises(QuotaUnavailable):
+            self.gov.reserve("openrouter", "test/model:free", "reader", "translation", 100, 100, 100)
+        self.now += 30
+        self.gov.reserve("openrouter", "test/model:free", "reader", "translation", 100, 100, 100)

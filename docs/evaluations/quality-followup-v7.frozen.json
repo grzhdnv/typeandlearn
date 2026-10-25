@@ -1,0 +1,4299 @@
+[
+  {
+    "language": "German",
+    "source": "„Ich stehe früh auf“, sagt Anna. Am Bahnhof wartet sie, bis der Zug um sieben Uhr abfährt.",
+    "sample_set": "frozen",
+    "model": "deepseek:deepseek-flash",
+    "saved": {
+      "id": 1,
+      "source_text": "„Ich stehe früh auf“, sagt Anna. Am Bahnhof wartet sie, bis der Zug um sieben Uhr abfährt.",
+      "title": "Annas Morgen",
+      "status": "processed",
+      "language": "German",
+      "difficulty_level": "A1",
+      "author": null,
+      "category": "Everyday life / short reading passage",
+      "word_count": 17,
+      "completed_sentences": 0,
+      "total_sentences": 2,
+      "estimated_time_minutes": 1,
+      "completed_sentence_indices": [],
+      "original_paragraphs": [
+        {
+          "index": 0,
+          "sentences": [
+            {
+              "index": 0,
+              "text": "\"Ich stehe früh auf\", sagt Anna.",
+              "translation": "\"I get up early,\" says Anna.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Ich"
+                  ],
+                  "hint": "I",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "stehe",
+                    "auf"
+                  ],
+                  "hint": "get up (separable verb aufstehen, 1st person singular)",
+                  "kind": "separable_verb",
+                  "reason": "Separable prefix verb: 'stehe ... auf' together means 'get up'."
+                },
+                {
+                  "words": [
+                    "früh"
+                  ],
+                  "hint": "early",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "sagt"
+                  ],
+                  "hint": "says",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "Anna"
+                  ],
+                  "hint": "Anna",
+                  "kind": "word",
+                  "reason": null
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "text": "Am Bahnhof wartet sie, bis der Zug um sieben Uhr abfährt.",
+              "translation": "At the station she waits until the train departs at seven o'clock.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Am"
+                  ],
+                  "hint": "at the",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "Bahnhof"
+                  ],
+                  "hint": "station",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "wartet"
+                  ],
+                  "hint": "waits",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "sie"
+                  ],
+                  "hint": "she",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "bis"
+                  ],
+                  "hint": "until",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "der"
+                  ],
+                  "hint": "the",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "Zug"
+                  ],
+                  "hint": "train",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "um"
+                  ],
+                  "hint": "at",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "sieben"
+                  ],
+                  "hint": "seven",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "Uhr"
+                  ],
+                  "hint": "o'clock",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "abfährt"
+                  ],
+                  "hint": "departs",
+                  "kind": "word",
+                  "reason": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "practice_sentences": [
+        {
+          "index": 0,
+          "sentence": "Ich stehe um sechs Uhr auf.",
+          "translation": "I get up at six o'clock.",
+          "translation_hints": [
+            {
+              "words": [
+                "Ich"
+              ],
+              "hint": "I",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "stehe",
+                "auf"
+              ],
+              "hint": "get up",
+              "kind": "separable_verb",
+              "reason": "Separable verb aufstehen split across the clause; 'stehe ... auf' means 'get up', not 'stand on'."
+            },
+            {
+              "words": [
+                "um"
+              ],
+              "hint": "at",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "sechs"
+              ],
+              "hint": "six",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Uhr"
+              ],
+              "hint": "o'clock",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "sentence": "Anna steht früh auf.",
+          "translation": "Anna gets up early.",
+          "translation_hints": [
+            {
+              "words": [
+                "Anna"
+              ],
+              "hint": "Anna",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "steht",
+                "auf"
+              ],
+              "hint": "gets up",
+              "kind": "separable_verb",
+              "reason": "Separable verb aufstehen: 'steht ... auf' means 'gets up'."
+            },
+            {
+              "words": [
+                "früh"
+              ],
+              "hint": "early",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "sentence": "Am Bahnhof wartet sie auf den Zug.",
+          "translation": "At the train station, she is waiting for the train.",
+          "translation_hints": [
+            {
+              "words": [
+                "Am"
+              ],
+              "hint": "At the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Bahnhof"
+              ],
+              "hint": "train station",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "wartet"
+              ],
+              "hint": "is waiting",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "sie"
+              ],
+              "hint": "she",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "auf",
+                "den"
+              ],
+              "hint": "for the",
+              "kind": "construction",
+              "reason": "part of the fixed 'warten auf' construction, where 'auf' means 'for' rather than 'on'"
+            },
+            {
+              "words": [
+                "Zug"
+              ],
+              "hint": "train",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "sentence": "Der Zug fährt um sieben Uhr ab.",
+          "translation": "The train departs at seven o'clock.",
+          "translation_hints": [
+            {
+              "words": [
+                "Der"
+              ],
+              "hint": "the (masculine nominative)",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Zug"
+              ],
+              "hint": "train",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "fährt",
+                "ab"
+              ],
+              "hint": "departs",
+              "kind": "separable_verb",
+              "reason": "abfahren is a separable verb; ab- is the separated prefix appearing at the end of the clause"
+            },
+            {
+              "words": [
+                "um"
+              ],
+              "hint": "at (a time)",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "sieben"
+              ],
+              "hint": "seven",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Uhr"
+              ],
+              "hint": "o'clock",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "sentence": "„Der Zug ist spät“, sagt Anna.",
+          "translation": "\"The train is late,\" says Anna.",
+          "translation_hints": [
+            {
+              "words": [
+                "Der"
+              ],
+              "hint": "the (nominative masculine definite article)",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Zug"
+              ],
+              "hint": "train",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "ist"
+              ],
+              "hint": "is",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "spät"
+              ],
+              "hint": "late",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "sagt"
+              ],
+              "hint": "says",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Anna"
+              ],
+              "hint": "Anna",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "top_words": [
+        {
+          "word": "Anna",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "Bahnhof",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "Uhr",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "Zug",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "abfahren",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "früh",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "sagen",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "sieben",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "stehen",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "warten",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        }
+      ],
+      "enrichment_stage": "completed",
+      "error_message": null
+    },
+    "accepted": true,
+    "calls": [
+      {
+        "task": "metadata",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 884,
+        "cost_usd": 0.000217,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "metadata_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1000,
+        "cost_usd": 0.000213,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "filter",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 898,
+        "cost_usd": 0.000306,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1424,
+        "cost_usd": 0.000476,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1245,
+        "cost_usd": 0.000351,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2361,
+        "cost_usd": 0.000809,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2068,
+        "cost_usd": 0.000601,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "practice",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1270,
+        "cost_usd": 0.000297,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "practice_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2132,
+        "cost_usd": 0.000704,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1237,
+        "cost_usd": 0.000345,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2050,
+        "cost_usd": 0.000596,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1154,
+        "cost_usd": 0.000262,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1945,
+        "cost_usd": 0.000524,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1277,
+        "cost_usd": 0.000384,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1593,
+        "cost_usd": 0.000361,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2207,
+        "cost_usd": 0.000754,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1275,
+        "cost_usd": 0.000381,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2205,
+        "cost_usd": 0.000746,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1235,
+        "cost_usd": 0.000341,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2049,
+        "cost_usd": 0.000572,
+        "returned_model": "deepseek-flash"
+      }
+    ],
+    "responses": [
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 771,
+          "completion_tokens": 113,
+          "total_tokens": 884,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 259
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_Z1u8oWWjtACHaPg9HcLs8629",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"title\": \"Annas Morgen\", \"language\": \"German\", \"author\": null, \"category\": \"Everyday life / short reading passage\", \"difficulty_level\": \"A1\"}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 888,
+          "completion_tokens": 112,
+          "total_tokens": 1000,
+          "prompt_tokens_details": {
+            "cached_tokens": 640
+          },
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 248
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_7ZXWPyApIKhW8Y07SBDy7998",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [\"Text is very short (~two sentences), so the A1 label is plausible but adjacent levels (e.g., A1–A2) cannot be firmly excluded; this is not a material error.\"]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 732,
+          "completion_tokens": 166,
+          "total_tokens": 898,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 348
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_YUGqmVWjgWk9A63OGBYk6765",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"words\": [{\"word\": \"stehen\", \"count\": 1}, {\"word\": \"früh\", \"count\": 1}, {\"word\": \"sagen\", \"count\": 1}, {\"word\": \"Anna\", \"count\": 1}, {\"word\": \"Bahnhof\", \"count\": 1}, {\"word\": \"warten\", \"count\": 1}, {\"word\": \"Zug\", \"count\": 1}, {\"word\": \"sieben\", \"count\": 1}, {\"word\": \"Uhr\", \"count\": 1}, {\"word\": \"abfahren\", \"count\": 1}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1078,
+          "completion_tokens": 346,
+          "total_tokens": 1424,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 182
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_f887gSrrIahWN0MHnFV41681",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"At the station she waits until the train departs at seven o'clock.\", \"translation_hints\": [{\"words\": [\"Am\"], \"hint\": \"at the\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"Bahnhof\"], \"hint\": \"station\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"wartet\"], \"hint\": \"waits\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"sie\"], \"hint\": \"she\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"bis\"], \"hint\": \"until\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"der\"], \"hint\": \"the\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"Zug\"], \"hint\": \"train\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"um\"], \"hint\": \"at\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"sieben\"], \"hint\": \"seven\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"Uhr\"], \"hint\": \"o'clock\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"abfährt\"], \"hint\": \"departs\", \"kind\": \"word\", \"reason\": null}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1831,
+          "completion_tokens": 530,
+          "total_tokens": 2361,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 551
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_yfKb7RmNgjcfvm6dLece9807",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [], \"source_meaning\": \"At the station she waits until the train departs at seven o'clock (present tense, habitual/ongoing; female subject \\\"she\\\").\", \"translation_supported\": true, \"english_hints_supported\": true, \"chunk_checks\": [], \"hint_checks\": [{\"hint_index\": 0, \"english_meaning\": \"at the (contracted preposition + article)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 1, \"english_meaning\": \"station\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 2, \"english_meaning\": \"waits (third-person singular present)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 3, \"english_meaning\": \"she\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 4, \"english_meaning\": \"until\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 5, \"english_meaning\": \"the\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 6, \"english_meaning\": \"train\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 7, \"english_meaning\": \"at (clock time)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 8, \"english_meaning\": \"seven\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 9, \"english_meaning\": \"o'clock\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 10, \"english_meaning\": \"departs\", \"language\": \"english\", \"meaning_supported\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1020,
+          "completion_tokens": 225,
+          "total_tokens": 1245,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 252
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_whCRRUwlXOGUc1YVe1vs0165",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"\\\"I get up early,\\\" says Anna.\", \"translation_hints\": [{\"words\": [\"Ich\"], \"hint\": \"I\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"stehe\", \"auf\"], \"hint\": \"get up (separable verb aufstehen, 1st person singular)\", \"kind\": \"separable_verb\", \"reason\": \"Separable prefix verb: 'stehe ... auf' together means 'get up'.\"}, {\"words\": [\"früh\"], \"hint\": \"early\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"sagt\"], \"hint\": \"says\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"Anna\"], \"hint\": \"Anna\", \"kind\": \"word\", \"reason\": null}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1672,
+          "completion_tokens": 396,
+          "total_tokens": 2068,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 392
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_UcYrpM5LwHLE7kf2d1Wl0245",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [], \"source_meaning\": \"Anna reports: \\\"I get up early.\\\" Present tense, first person, quoted as direct speech.\", \"translation_supported\": true, \"english_hints_supported\": true, \"chunk_checks\": [{\"hint_index\": 1, \"judgment\": \"minimal\", \"explanation\": \"stehe + auf form the separable verb aufstehen, whose meaning 'get up' cannot be derived by splitting; keeping them together is correct.\"}], \"hint_checks\": [{\"hint_index\": 0, \"english_meaning\": \"I\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 1, \"english_meaning\": \"get up (separable verb aufstehen, first person singular)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 2, \"english_meaning\": \"early\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 3, \"english_meaning\": \"says\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 4, \"english_meaning\": \"Anna (proper name)\", \"language\": \"shared_form\", \"meaning_supported\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1155,
+          "completion_tokens": 115,
+          "total_tokens": 1270,
+          "prompt_tokens_details": {
+            "cached_tokens": 640
+          },
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 515
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_W46AtXPV0v7txne9aCyw7387",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"sentences\": [{\"sentence\": \"Ich stehe um sechs Uhr auf.\"}, {\"sentence\": \"Anna steht früh auf.\"}, {\"sentence\": \"Am Bahnhof wartet sie auf den Zug.\"}, {\"sentence\": \"Der Zug fährt um sieben Uhr ab.\"}, {\"sentence\": \"„Der Zug ist spät“, sagt Anna.\"}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1726,
+          "completion_tokens": 406,
+          "total_tokens": 2132,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 702
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_kaBaNwHbt250LlwIAbhD1171",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [\"Item 2 uses 'warten auf' (wait for) rather than the source's 'warten, bis ...'; this is idiomatic and common at A1, though the prepositional pattern is a small new structural element.\", \"Item 4 introduces 'spät' as new vocabulary and a quoted speech pattern; both are ordinary A1 material, and the overall register stays concrete and short.\"], \"item_assessments\": [{\"item_index\": 0, \"literal_meaning\": \"I get up at six o'clock.\", \"plausible\": true, \"level_fit\": true, \"meaningful_variation\": true}, {\"item_index\": 1, \"literal_meaning\": \"Anna gets up early.\", \"plausible\": true, \"level_fit\": true, \"meaningful_variation\": true}, {\"item_index\": 2, \"literal_meaning\": \"At the station she waits for the train. (subject 'sie' refers to Anna from the preceding sentence)\", \"plausible\": true, \"level_fit\": true, \"meaningful_variation\": true}, {\"item_index\": 3, \"literal_meaning\": \"The train departs at seven o'clock.\", \"plausible\": true, \"level_fit\": true, \"meaningful_variation\": true}, {\"item_index\": 4, \"literal_meaning\": \"\\\"The train is late,\\\" says Anna.\", \"plausible\": true, \"level_fit\": true, \"meaningful_variation\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1016,
+          "completion_tokens": 221,
+          "total_tokens": 1237,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 248
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_ykd0qenxLtQ3eK4UCbLb6907",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"I get up at six o'clock.\", \"translation_hints\": [{\"words\": [\"Ich\"], \"hint\": \"I\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"stehe\", \"auf\"], \"hint\": \"get up\", \"kind\": \"separable_verb\", \"reason\": \"Separable verb aufstehen split across the clause; 'stehe ... auf' means 'get up', not 'stand on'.\"}, {\"words\": [\"um\"], \"hint\": \"at\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"sechs\"], \"hint\": \"six\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"Uhr\"], \"hint\": \"o'clock\", \"kind\": \"word\", \"reason\": null}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1653,
+          "completion_tokens": 397,
+          "total_tokens": 2050,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 373
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_GOIEi2FMRVfPV2wJCeBV8849",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [], \"source_meaning\": \"I get up at six o'clock.\", \"translation_supported\": true, \"english_hints_supported\": true, \"chunk_checks\": [{\"hint_index\": 1, \"judgment\": \"minimal\", \"explanation\": \"Separable verb 'aufstehen' means 'get up'; splitting 'stehe'/'auf' would give misleading parts ('stand'/'up'), so keeping them as one unit is correct.\"}], \"hint_checks\": [{\"hint_index\": 0, \"english_meaning\": \"I\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 1, \"english_meaning\": \"get up (separable verb aufstehen, first person)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 2, \"english_meaning\": \"at (used for clock time)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 3, \"english_meaning\": \"six\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 4, \"english_meaning\": \"o'clock (clock/hour)\", \"language\": \"english\", \"meaning_supported\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 997,
+          "completion_tokens": 157,
+          "total_tokens": 1154,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 229
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_D9dSNDcgJPXlgBPKWjXX3800",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"Anna gets up early.\", \"translation_hints\": [{\"words\": [\"Anna\"], \"hint\": \"Anna\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"steht\", \"auf\"], \"hint\": \"gets up\", \"kind\": \"separable_verb\", \"reason\": \"Separable verb aufstehen: 'steht ... auf' means 'gets up'.\"}, {\"words\": [\"früh\"], \"hint\": \"early\", \"kind\": \"word\", \"reason\": null}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1594,
+          "completion_tokens": 351,
+          "total_tokens": 1945,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 314
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_ajdadVhWshkG94J0t7CJ7708",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [], \"source_meaning\": \"Anna (third person singular) gets up early; a present-tense statement about a habitual/current action, no negation or modality.\", \"translation_supported\": true, \"english_hints_supported\": true, \"chunk_checks\": [{\"hint_index\": 1, \"judgment\": \"minimal\", \"explanation\": \"Separable verb 'aufstehen' means 'to get up'; 'steht ... auf' alone would not convey the meaning, so the particle must stay with the verb. Correctly grouped.\"}], \"hint_checks\": [{\"hint_index\": 0, \"english_meaning\": \"Anna (the person's name)\", \"language\": \"shared_form\", \"meaning_supported\": true}, {\"hint_index\": 1, \"english_meaning\": \"gets up (rises from bed)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 2, \"english_meaning\": \"early\", \"language\": \"shared_form\", \"meaning_supported\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1026,
+          "completion_tokens": 251,
+          "total_tokens": 1277,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 258
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_dSvBpCmWr7olLKg0Y3y11936",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"At the train station, she is waiting for the train.\", \"translation_hints\": [{\"words\": [\"Am\"], \"hint\": \"At the\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"Bahnhof\"], \"hint\": \"train station\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"wartet\"], \"hint\": \"is waiting\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"sie\"], \"hint\": \"she\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"auf\", \"den\", \"Zug\"], \"hint\": \"for the train\", \"kind\": \"idiom\", \"reason\": \"warten auf is a fixed verb-preposition construction meaning 'to wait for'; the preposition cannot be glossed literally\"}, {\"words\": [\"Zug\"], \"hint\": \"train\", \"kind\": \"word\", \"reason\": null}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1347,
+          "completion_tokens": 246,
+          "total_tokens": 1593,
+          "prompt_tokens_details": {
+            "cached_tokens": 1152
+          },
+          "prompt_cache_hit_tokens": 1152,
+          "prompt_cache_miss_tokens": 195
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_QEUbkVkSv2bIN7JatlDY5655",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"At the train station, she is waiting for the train.\", \"translation_hints\": [{\"words\": [\"Am\"], \"hint\": \"At the\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"Bahnhof\"], \"hint\": \"train station\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"wartet\"], \"hint\": \"is waiting\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"sie\"], \"hint\": \"she\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"auf\", \"den\"], \"hint\": \"for the\", \"kind\": \"construction\", \"reason\": \"part of the fixed 'warten auf' construction, where 'auf' means 'for' rather than 'on'\"}, {\"words\": [\"Zug\"], \"hint\": \"train\", \"kind\": \"word\", \"reason\": null}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1687,
+          "completion_tokens": 520,
+          "total_tokens": 2207,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 407
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_xtTYEVQMHFq1X3off6ph6042",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [], \"source_meaning\": \"At the train station, she is waiting for the train. (Present tense; subject 'she' — third-person singular feminine; prepositional phrase 'at the station'; 'wartet auf' = is waiting for; object 'den Zug' = the train, masculine accusative.)\", \"translation_supported\": true, \"english_hints_supported\": true, \"chunk_checks\": [{\"hint_index\": 4, \"judgment\": \"minimal\", \"explanation\": \"'auf den' together is the preposition governing 'Zug' in 'warten auf' + accusative, glossed 'for the'; splitting into 'on'/'the' would mislead, and 'den' alone carries no separable meaning here. The pair is a minimal preposition+article unit supporting 'for the'.\"}], \"hint_checks\": [{\"hint_index\": 0, \"english_meaning\": \"At the (contracted 'an dem')\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 1, \"english_meaning\": \"train station\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 2, \"english_meaning\": \"is waiting (third-person singular present)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 3, \"english_meaning\": \"she\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 4, \"english_meaning\": \"for the (preposition 'auf' + accusative article 'den', part of 'warten auf')\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 5, \"english_meaning\": \"train\", \"language\": \"english\", \"meaning_supported\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1026,
+          "completion_tokens": 249,
+          "total_tokens": 1275,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 258
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_4GY5w2qVAEqkzqtUnmwC0060",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"The train departs at seven o'clock.\", \"translation_hints\": [{\"words\": [\"Der\"], \"hint\": \"the (masculine nominative)\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"Zug\"], \"hint\": \"train\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"fährt\", \"ab\"], \"hint\": \"departs\", \"kind\": \"separable_verb\", \"reason\": \"abfahren is a separable verb; ab- is the separated prefix appearing at the end of the clause\"}, {\"words\": [\"um\"], \"hint\": \"at (a time)\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"sieben\"], \"hint\": \"seven\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"Uhr\"], \"hint\": \"o'clock\", \"kind\": \"word\", \"reason\": null}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1693,
+          "completion_tokens": 512,
+          "total_tokens": 2205,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 413
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_jZa401rEvaTl0ZmHZqIk7872",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [\"'sieben Uhr' is rendered as 'seven o'clock' with the hint group split into 'seven' and 'o'clock'; splitting is compositional enough and not misleading, though one could argue for a joint chunk.\"], \"source_meaning\": \"The train departs at seven o'clock (present tense, indicative, stating a scheduled departure).\", \"translation_supported\": true, \"english_hints_supported\": true, \"chunk_checks\": [{\"hint_index\": 2, \"judgment\": \"minimal\", \"explanation\": \"'fährt ... ab' is a separable verb (abfahren) meaning 'departs'; the two parts form one lexical/grammatical unit whose split would mislead (e.g., 'drives' + 'off'), so grouping them is minimal and necessary.\"}], \"hint_checks\": [{\"hint_index\": 0, \"english_meaning\": \"the (definite article, masculine nominative)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 1, \"english_meaning\": \"train\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 2, \"english_meaning\": \"departs (separable verb abfahren, third person singular)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 3, \"english_meaning\": \"at (used with clock times)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 4, \"english_meaning\": \"seven\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 5, \"english_meaning\": \"o'clock (used after a numeral to give the hour)\", \"language\": \"english\", \"meaning_supported\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1017,
+          "completion_tokens": 218,
+          "total_tokens": 1235,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 249
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_i478LLoZTOL4Z5I66jL16044",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"\\\"The train is late,\\\" says Anna.\", \"translation_hints\": [{\"words\": [\"Der\"], \"hint\": \"the (nominative masculine definite article)\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"Zug\"], \"hint\": \"train\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"ist\"], \"hint\": \"is\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"spät\"], \"hint\": \"late\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"sagt\"], \"hint\": \"says\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"Anna\"], \"hint\": \"Anna\", \"kind\": \"word\", \"reason\": null}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1679,
+          "completion_tokens": 370,
+          "total_tokens": 2049,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 399
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_pTZ6CkZUh2tG6eHiT1cc2476",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [], \"source_meaning\": \"Anna says that the train is late. Present tense in both clauses; assertive statement, no modality or negation.\", \"translation_supported\": true, \"english_hints_supported\": true, \"chunk_checks\": [], \"hint_checks\": [{\"hint_index\": 0, \"english_meaning\": \"the (nominative masculine definite article)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 1, \"english_meaning\": \"train\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 2, \"english_meaning\": \"is\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 3, \"english_meaning\": \"late\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 4, \"english_meaning\": \"says\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 5, \"english_meaning\": \"Anna (personal name)\", \"language\": \"english\", \"meaning_supported\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      }
+    ],
+    "seconds": 67.31
+  },
+  {
+    "language": "French",
+    "source": "Si j’avais su que le train était en retard, je serais venu plus tôt. Au marché, elle achète du pain, puis elle rentre chez elle.",
+    "sample_set": "frozen",
+    "model": "deepseek:deepseek-flash",
+    "saved": {
+      "id": 2,
+      "source_text": "Si j’avais su que le train était en retard, je serais venu plus tôt. Au marché, elle achète du pain, puis elle rentre chez elle.",
+      "title": "Deux phrases d'exemple : conditionnel passé et marché",
+      "status": "processed",
+      "language": "French",
+      "difficulty_level": "B1",
+      "author": null,
+      "category": "Grammar example sentences",
+      "word_count": 25,
+      "completed_sentences": 0,
+      "total_sentences": 2,
+      "estimated_time_minutes": 1,
+      "completed_sentence_indices": [],
+      "original_paragraphs": [
+        {
+          "index": 0,
+          "sentences": [
+            {
+              "index": 0,
+              "text": "Si j’avais su que le train était en retard, je serais venu plus tôt.",
+              "translation": "If I had known that the train was late, I would have come earlier.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Si"
+                  ],
+                  "hint": "If",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "j'avais",
+                    "su"
+                  ],
+                  "hint": "I had known",
+                  "kind": "construction",
+                  "reason": "The pluperfect (avoir in the imperfect + past participle) forms the past conditional's si-clause; splitting would obscure the compound tense."
+                },
+                {
+                  "words": [
+                    "que"
+                  ],
+                  "hint": "that",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "le"
+                  ],
+                  "hint": "the",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "train"
+                  ],
+                  "hint": "train",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "était"
+                  ],
+                  "hint": "was",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "en",
+                    "retard"
+                  ],
+                  "hint": "late",
+                  "kind": "idiom",
+                  "reason": "'en retard' is a fixed adverbial expression meaning 'late'."
+                },
+                {
+                  "words": [
+                    "je"
+                  ],
+                  "hint": "I",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "serais",
+                    "venu"
+                  ],
+                  "hint": "would have come",
+                  "kind": "construction",
+                  "reason": "The past conditional (conditional of être + past participle) expresses a hypothetical past result."
+                },
+                {
+                  "words": [
+                    "plus",
+                    "tôt"
+                  ],
+                  "hint": "earlier",
+                  "kind": "idiom",
+                  "reason": "'plus tôt' is a comparative adverbial expression meaning 'earlier', not 'more' + 'early' separately."
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "text": "Au marché, elle achète du pain, puis elle rentre chez elle.",
+              "translation": "At the market, she buys some bread, then she goes home.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Au"
+                  ],
+                  "hint": "at the (contraction of à + le)",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "marché"
+                  ],
+                  "hint": "market",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "elle"
+                  ],
+                  "hint": "she",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "achète"
+                  ],
+                  "hint": "buys",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "du"
+                  ],
+                  "hint": "some (partitive article)",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "pain"
+                  ],
+                  "hint": "bread",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "puis"
+                  ],
+                  "hint": "then",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "elle"
+                  ],
+                  "hint": "she",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "rentre"
+                  ],
+                  "hint": "goes back / returns",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "chez",
+                    "elle"
+                  ],
+                  "hint": "home (to her own place)",
+                  "kind": "idiom",
+                  "reason": "chez elle conventionally means 'at/to her home', not 'at her' literally"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "practice_sentences": [
+        {
+          "index": 0,
+          "sentence": "Nous sommes arrivés à la gare, mais le train était déjà parti.",
+          "translation": "We arrived at the station, but the train had already left.",
+          "translation_hints": [
+            {
+              "words": [
+                "Nous"
+              ],
+              "hint": "we",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "sommes",
+                "arrivés"
+              ],
+              "hint": "arrived",
+              "kind": "construction",
+              "reason": "Passé composé formed with être plus past participle; the auxiliary and participle jointly express the past event."
+            },
+            {
+              "words": [
+                "à"
+              ],
+              "hint": "at",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "la"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "gare"
+              ],
+              "hint": "station",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "mais"
+              ],
+              "hint": "but",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "le"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "train"
+              ],
+              "hint": "train",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "était",
+                "parti"
+              ],
+              "hint": "had left",
+              "kind": "construction",
+              "reason": "Plus-que-parfait formed with the imperfect of être plus past participle; expresses an action completed before the arrival."
+            },
+            {
+              "words": [
+                "déjà"
+              ],
+              "hint": "already",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "sentence": "Elle savait que le bus serait en retard, alors elle est partie plus tôt.",
+          "translation": "She knew that the bus would be late, so she left earlier.",
+          "translation_hints": [
+            {
+              "words": [
+                "Elle"
+              ],
+              "hint": "she",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "savait"
+              ],
+              "hint": "knew",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "que"
+              ],
+              "hint": "that",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "le"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "bus"
+              ],
+              "hint": "bus",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "serait"
+              ],
+              "hint": "would be",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "en",
+                "retard"
+              ],
+              "hint": "late",
+              "kind": "idiom",
+              "reason": "en retard is a fixed expression meaning 'late', not 'in delay'."
+            },
+            {
+              "words": [
+                "alors"
+              ],
+              "hint": "so",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "elle"
+              ],
+              "hint": "she",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "est",
+                "partie"
+              ],
+              "hint": "left",
+              "kind": "construction",
+              "reason": "partir forms its passé composé with être; est partie together is the past-tense verb 'left'."
+            },
+            {
+              "words": [
+                "plus"
+              ],
+              "hint": "earlier (as part of 'plus tôt')",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "tôt"
+              ],
+              "hint": "earlier (as part of 'plus tôt')",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "sentence": "Samedi matin, mon père va au marché pour acheter du pain.",
+          "translation": "Saturday morning, my father is going to the market to buy some bread.",
+          "translation_hints": [
+            {
+              "words": [
+                "Samedi"
+              ],
+              "hint": "Saturday",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "matin"
+              ],
+              "hint": "morning",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "mon"
+              ],
+              "hint": "my (masculine singular)",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "père"
+              ],
+              "hint": "father",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "va"
+              ],
+              "hint": "goes / is going",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "au"
+              ],
+              "hint": "to the (à + le)",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "marché"
+              ],
+              "hint": "market",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "pour"
+              ],
+              "hint": "in order to / to",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "acheter"
+              ],
+              "hint": "buy",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "du"
+              ],
+              "hint": "some (partitive article, masculine)",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "pain"
+              ],
+              "hint": "bread",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "sentence": "Après le travail, je rentre chez moi et je prépare le dîner.",
+          "translation": "After work, I go home and I make dinner.",
+          "translation_hints": [
+            {
+              "words": [
+                "Après"
+              ],
+              "hint": "after",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "le"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "travail"
+              ],
+              "hint": "work",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "je"
+              ],
+              "hint": "I",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "rentre"
+              ],
+              "hint": "go back / return (home)",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "chez",
+                "moi"
+              ],
+              "hint": "home / to my place",
+              "kind": "idiom",
+              "reason": "chez + stressed pronoun is a fixed construction meaning 'at/to someone's home'; here 'chez moi' = home"
+            },
+            {
+              "words": [
+                "et"
+              ],
+              "hint": "and",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "je"
+              ],
+              "hint": "I",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "prépare"
+              ],
+              "hint": "prepare / make",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "le"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "dîner"
+              ],
+              "hint": "dinner",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "sentence": "Si tu veux venir avec nous, tu dois être prêt à huit heures.",
+          "translation": "If you want to come with us, you have to be ready at eight o'clock.",
+          "translation_hints": [
+            {
+              "words": [
+                "Si"
+              ],
+              "hint": "if",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "tu"
+              ],
+              "hint": "you",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "veux"
+              ],
+              "hint": "want",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "venir"
+              ],
+              "hint": "to come",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "avec"
+              ],
+              "hint": "with",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "nous"
+              ],
+              "hint": "us",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "tu"
+              ],
+              "hint": "you",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "dois"
+              ],
+              "hint": "have to / must",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "être"
+              ],
+              "hint": "be",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "prêt"
+              ],
+              "hint": "ready",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "à"
+              ],
+              "hint": "at",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "huit",
+                "heures"
+              ],
+              "hint": "eight o'clock",
+              "kind": "construction",
+              "reason": "Time expression: 'huit heures' means eight o'clock, not eight hours."
+            }
+          ]
+        }
+      ],
+      "top_words": [
+        {
+          "word": "acheter",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "avoir",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "marché",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "pain",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "rentrer",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "retard",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "savoir",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "train",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "tôt",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "venir",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "être",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        }
+      ],
+      "enrichment_stage": "completed",
+      "error_message": null
+    },
+    "accepted": true,
+    "calls": [
+      {
+        "task": "metadata",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 896,
+        "cost_usd": 0.000186,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "metadata_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1018,
+        "cost_usd": 0.000224,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "filter",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 979,
+        "cost_usd": 0.00034,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1508,
+        "cost_usd": 0.000564,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1438,
+        "cost_usd": 0.00049,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2762,
+        "cost_usd": 0.001269,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2003,
+        "cost_usd": 0.000679,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2559,
+        "cost_usd": 0.000927,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2456,
+        "cost_usd": 0.000914,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "practice",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1379,
+        "cost_usd": 0.000366,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "practice_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2284,
+        "cost_usd": 0.00078,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1437,
+        "cost_usd": 0.000499,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2444,
+        "cost_usd": 0.000933,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1513,
+        "cost_usd": 0.00058,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2673,
+        "cost_usd": 0.001146,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1428,
+        "cost_usd": 0.000495,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2400,
+        "cost_usd": 0.000849,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1445,
+        "cost_usd": 0.000511,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2491,
+        "cost_usd": 0.000965,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1463,
+        "cost_usd": 0.00053,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2481,
+        "cost_usd": 0.000936,
+        "returned_model": "deepseek-flash"
+      }
+    ],
+    "responses": [
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 779,
+          "completion_tokens": 117,
+          "total_tokens": 896,
+          "prompt_tokens_details": {
+            "cached_tokens": 640
+          },
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 139
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_Q3aZsGJyV6ggWTtKX4Ov3766",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"title\": \"Deux phrases d'exemple : conditionnel passé et marché\", \"language\": \"French\", \"author\": null, \"category\": \"Grammar example sentences\", \"difficulty_level\": \"B1\"}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 900,
+          "completion_tokens": 118,
+          "total_tokens": 1018,
+          "prompt_tokens_details": {
+            "cached_tokens": 640
+          },
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 260
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_3HyytX2myaCn6a2yVvmh5963",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [\"Two short sentences give limited evidence; B1 is plausible (third conditional plus routine narration), though A2/B2 could be argued at the boundary.\", \"The title and category are descriptive editorial labels rather than claims requiring external evidence.\"]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 803,
+          "completion_tokens": 176,
+          "total_tokens": 979,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 419
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_sIeaT4vpRxfObOtx5A1K3573",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"words\": [{\"word\": \"train\", \"count\": 1}, {\"word\": \"retard\", \"count\": 1}, {\"word\": \"marché\", \"count\": 1}, {\"word\": \"acheter\", \"count\": 1}, {\"word\": \"pain\", \"count\": 1}, {\"word\": \"rentrer\", \"count\": 1}, {\"word\": \"avoir\", \"count\": 1}, {\"word\": \"savoir\", \"count\": 1}, {\"word\": \"être\", \"count\": 1}, {\"word\": \"venir\", \"count\": 1}, {\"word\": \"tôt\", \"count\": 1}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1092,
+          "completion_tokens": 416,
+          "total_tokens": 1508,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 196
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_BQ60feejfDT8pTNTXPlz6383",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"If I had known that the train was late, I would have come earlier.\", \"translation_hints\": [{\"words\": [\"Si\"], \"hint\": \"If\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"j'avais\", \"su\"], \"hint\": \"I had known\", \"kind\": \"construction\", \"reason\": \"The pluperfect auxiliary and past participle together form the counterfactual past condition; splitting them would distort tense.\"}, {\"words\": [\"que\"], \"hint\": \"that\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"le\"], \"hint\": \"the\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"train\"], \"hint\": \"train\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"était\"], \"hint\": \"was\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"en\", \"retard\"], \"hint\": \"late\", \"kind\": \"idiom\", \"reason\": \"‘en retard’ is a fixed expression meaning late, not literally ‘in delay’.\"}, {\"words\": [\"je\"], \"hint\": \"I\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"serais\", \"venu\"], \"hint\": \"would have come\", \"kind\": \"construction\", \"reason\": \"Conditional auxiliary plus past participle forms the past conditional, expressing a counterfactual result.\"}, {\"words\": [\"plus\"], \"hint\": \"earlier\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"tôt\"], \"hint\": \"earlier\", \"kind\": \"word\", \"reason\": null}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1855,
+          "completion_tokens": 907,
+          "total_tokens": 2762,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 575
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_caiZHVCopM1dtuG5Eyzn3767",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": false, \"issues\": [{\"item_index\": 0, \"dimension\": \"hints\", \"explanation\": \"Hints 9 and 10 are split inconsistently: 'plus tôt' is a single comparative expression meaning 'earlier'. Hint 10 glosses 'tôt' alone as \\\"earlier\\\", which is inaccurate ('tôt' = early); the two hints duplicate the same gloss and mislead about the correspondence.\", \"hint_index\": 10}, {\"item_index\": 0, \"dimension\": \"hints\", \"explanation\": \"Hint 9 assigns \\\"earlier\\\" to 'plus' alone; 'plus' alone means 'more', and only the combination 'plus tôt' means 'earlier'. Splitting this group produces a misleading gloss.\", \"hint_index\": 9}], \"uncertainties\": [\"Reasonable to treat 'plus tôt' as a multiword unit that should have been grouped; whether this is blocking could be debated, but the standalone glosses are individually inaccurate.\"], \"source_meaning\": \"If I had known that the train was late, I would have come earlier. (Counterfactual past condition: speaker did not know, did not come earlier.)\", \"translation_supported\": true, \"english_hints_supported\": false, \"chunk_checks\": [{\"hint_index\": 1, \"judgment\": \"minimal\", \"explanation\": \"Auxiliary 'avais' + past participle 'su' jointly form the past perfect 'had known'; splitting would misrepresent the tense, so keeping them together is correct.\"}, {\"hint_index\": 6, \"judgment\": \"minimal\", \"explanation\": \"'en retard' is a fixed prepositional expression meaning 'late'; the components do not mean 'late' separately, so the group is minimal.\"}, {\"hint_index\": 8, \"judgment\": \"minimal\", \"explanation\": \"Conditional auxiliary 'serais' + participle 'venu' jointly form 'would have come' (passé du conditionnel); splitting misleads about tense/participants.\"}], \"hint_checks\": [{\"hint_index\": 0, \"english_meaning\": \"if\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 1, \"english_meaning\": \"I had known\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 2, \"english_meaning\": \"that\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 3, \"english_meaning\": \"the\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 4, \"english_meaning\": \"train\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 5, \"english_meaning\": \"was\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 6, \"english_meaning\": \"late\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 7, \"english_meaning\": \"I\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 8, \"english_meaning\": \"would have come\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 9, \"english_meaning\": \"more (used with 'tôt' to mean 'earlier')\", \"language\": \"english\", \"meaning_supported\": false}, {\"hint_index\": 10, \"english_meaning\": \"early\", \"language\": \"english\", \"meaning_supported\": false}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1582,
+          "completion_tokens": 421,
+          "total_tokens": 2003,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 558
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_oiPbKZVKzsc06sfRNXYr3466",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"If I had known that the train was late, I would have come earlier.\", \"translation_hints\": [{\"words\": [\"Si\"], \"hint\": \"If\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"j'avais\", \"su\"], \"hint\": \"I had known\", \"kind\": \"construction\", \"reason\": \"The pluperfect (avoir in the imperfect + past participle) forms the past conditional's si-clause; splitting would obscure the compound tense.\"}, {\"words\": [\"que\"], \"hint\": \"that\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"le\"], \"hint\": \"the\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"train\"], \"hint\": \"train\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"était\"], \"hint\": \"was\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"en\", \"retard\"], \"hint\": \"late\", \"kind\": \"idiom\", \"reason\": \"'en retard' is a fixed adverbial expression meaning 'late'.\"}, {\"words\": [\"je\"], \"hint\": \"I\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"serais\", \"venu\"], \"hint\": \"would have come\", \"kind\": \"construction\", \"reason\": \"The past conditional (conditional of être + past participle) expresses a hypothetical past result.\"}, {\"words\": [\"plus\", \"tôt\"], \"hint\": \"earlier\", \"kind\": \"idiom\", \"reason\": \"'plus tôt' is a comparative adverbial expression meaning 'earlier', not 'more' + 'early' separately.\"}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1839,
+          "completion_tokens": 720,
+          "total_tokens": 2559,
+          "prompt_tokens_details": {
+            "cached_tokens": 1664
+          },
+          "prompt_cache_hit_tokens": 1664,
+          "prompt_cache_miss_tokens": 175
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_m9oz5eOWf0fMUS6f3h287562",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [], \"source_meaning\": \"If I had known that the train was late (delayed), I would have come earlier. Counterfactual past condition, first-person speaker.\", \"translation_supported\": true, \"english_hints_supported\": true, \"chunk_checks\": [{\"hint_index\": 1, \"judgment\": \"minimal\", \"explanation\": \"j'avais + past participle su forms the French past perfect; the auxiliary supplies 'had' only together with the participle, so keeping them as one unit is appropriate.\"}, {\"hint_index\": 6, \"judgment\": \"minimal\", \"explanation\": \"en retard is a fixed French expression meaning 'late/delayed'; splitting 'en' and 'retard' would mislead since neither carries the meaning alone.\"}, {\"hint_index\": 8, \"judgment\": \"minimal\", \"explanation\": \"serais + venu is the passé du conditionnel (conditionnel passé) forming the counterfactual consequent 'would have come'; the auxiliary and participle must stay together.\"}, {\"hint_index\": 9, \"judgment\": \"minimal\", \"explanation\": \"plus tôt is a comparative temporal adverb meaning 'earlier'; treated as a unit it correctly conveys the meaning.\"}], \"hint_checks\": [{\"hint_index\": 0, \"english_meaning\": \"if (conditional conjunction)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 1, \"english_meaning\": \"I had known\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 2, \"english_meaning\": \"that (complementizer)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 3, \"english_meaning\": \"the (definite article)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 4, \"english_meaning\": \"train\", \"language\": \"shared_form\", \"meaning_supported\": true}, {\"hint_index\": 5, \"english_meaning\": \"was (imperfect of être)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 6, \"english_meaning\": \"late / delayed\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 7, \"english_meaning\": \"I\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 8, \"english_meaning\": \"would have come\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 9, \"english_meaning\": \"earlier\", \"language\": \"english\", \"meaning_supported\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1081,
+          "completion_tokens": 357,
+          "total_tokens": 1438,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 185
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_R4GX0LudPlWqorKtUsrW0658",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"At the market, she buys some bread, then she goes home.\", \"translation_hints\": [{\"words\": [\"Au\"], \"hint\": \"at the (contraction of à + le)\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"marché\"], \"hint\": \"market\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"elle\"], \"hint\": \"she\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"achète\"], \"hint\": \"buys\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"du\"], \"hint\": \"some (partitive article)\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"pain\"], \"hint\": \"bread\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"puis\"], \"hint\": \"then\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"elle\"], \"hint\": \"she\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"rentre\"], \"hint\": \"goes back / returns\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"chez\", \"elle\"], \"hint\": \"home (to her own place)\", \"kind\": \"idiom\", \"reason\": \"chez elle conventionally means 'at/to her home', not 'at her' literally\"}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1842,
+          "completion_tokens": 614,
+          "total_tokens": 2456,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 562
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_lWAJn5EfSirtVK8Lzjyc1862",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [\"'rentre' could be glossed more specifically as 'goes back/returns home'; 'goes home' is acceptable but slightly less explicit about returning.\"], \"source_meaning\": \"At the market, she buys (some) bread, and then she returns/goes home (to her own place). Present tense, third-person singular feminine subject, sequential actions.\", \"translation_supported\": true, \"english_hints_supported\": true, \"chunk_checks\": [{\"hint_index\": 9, \"judgment\": \"minimal\", \"explanation\": \"'chez elle' is a fixed prepositional phrase meaning 'at/to her own place'; splitting 'chez' and 'elle' would lose the idiomatic 'her own home' meaning, so treating it as one unit is appropriate.\"}], \"hint_checks\": [{\"hint_index\": 0, \"english_meaning\": \"at the (contraction of à + le)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 1, \"english_meaning\": \"market\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 2, \"english_meaning\": \"she\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 3, \"english_meaning\": \"buys\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 4, \"english_meaning\": \"some (partitive article)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 5, \"english_meaning\": \"bread\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 6, \"english_meaning\": \"then\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 7, \"english_meaning\": \"she\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 8, \"english_meaning\": \"goes back / returns\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 9, \"english_meaning\": \"home (to her own place)\", \"language\": \"english\", \"meaning_supported\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1223,
+          "completion_tokens": 156,
+          "total_tokens": 1379,
+          "prompt_tokens_details": {
+            "cached_tokens": 640
+          },
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 583
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_hC8vuuAAiyGDUE8fEuwy3560",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"sentences\": [{\"sentence\": \"Nous sommes arrivés à la gare, mais le train était déjà parti.\"}, {\"sentence\": \"Elle savait que le bus serait en retard, alors elle est partie plus tôt.\"}, {\"sentence\": \"Samedi matin, mon père va au marché pour acheter du pain.\"}, {\"sentence\": \"Après le travail, je rentre chez moi et je prépare le dîner.\"}, {\"sentence\": \"Si tu veux venir avec nous, tu dois être prêt à huit heures.\"}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1845,
+          "completion_tokens": 439,
+          "total_tokens": 2284,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 821
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_R4D5hbDnwNSDx8IgQd7H3557",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [\"Item 1 uses a conditional in the past ('serait en retard') within indirect speech, and item 4 uses a real conditional with an imperative-like 'tu dois'; both sit near the B1 boundary but are standard narrative/reported structures.\", \"Item 5 relies on a fairly simple si-clause plus 'devoir'; its reading load is slightly lighter than the source's plus-que-parfait conditional, which is acceptable variation at B1.\"], \"item_assessments\": [{\"item_index\": 0, \"literal_meaning\": \"We arrived at the station, but the train had already left.\", \"plausible\": true, \"level_fit\": true, \"meaningful_variation\": true}, {\"item_index\": 1, \"literal_meaning\": \"She knew that the bus would be late, so she left earlier.\", \"plausible\": true, \"level_fit\": true, \"meaningful_variation\": true}, {\"item_index\": 2, \"literal_meaning\": \"Saturday morning, my father goes to the market to buy some bread.\", \"plausible\": true, \"level_fit\": true, \"meaningful_variation\": true}, {\"item_index\": 3, \"literal_meaning\": \"After work, I go home (to my own place) and I prepare dinner.\", \"plausible\": true, \"level_fit\": true, \"meaningful_variation\": true}, {\"item_index\": 4, \"literal_meaning\": \"If you want to come with us, you have to be ready at eight o'clock.\", \"plausible\": true, \"level_fit\": true, \"meaningful_variation\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1069,
+          "completion_tokens": 368,
+          "total_tokens": 1437,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 173
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_m9MVJLqtkwodbppNPfmW6534",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"We arrived at the station, but the train had already left.\", \"translation_hints\": [{\"words\": [\"Nous\"], \"hint\": \"we\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"sommes\", \"arrivés\"], \"hint\": \"arrived\", \"kind\": \"construction\", \"reason\": \"Passé composé formed with être plus past participle; the auxiliary and participle jointly express the past event.\"}, {\"words\": [\"à\"], \"hint\": \"at\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"la\"], \"hint\": \"the\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"gare\"], \"hint\": \"station\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"mais\"], \"hint\": \"but\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"le\"], \"hint\": \"the\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"train\"], \"hint\": \"train\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"était\", \"parti\"], \"hint\": \"had left\", \"kind\": \"construction\", \"reason\": \"Plus-que-parfait formed with the imperfect of être plus past participle; expresses an action completed before the arrival.\"}, {\"words\": [\"déjà\"], \"hint\": \"already\", \"kind\": \"word\", \"reason\": null}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1804,
+          "completion_tokens": 640,
+          "total_tokens": 2444,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 524
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_AI6WS7TzjD9bNXByQuA77207",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [], \"source_meaning\": \"We (plural, first person) arrived at the station, but the train had already departed by then (past perfect: departure preceded the arrival).\", \"translation_supported\": true, \"english_hints_supported\": true, \"chunk_checks\": [{\"hint_index\": 1, \"judgment\": \"minimal\", \"explanation\": \"The passé composé 'sommes arrivés' functions as one verbal unit; splitting 'sommes' (are) and 'arrivés' (arrived) would mislead, so 'arrived' is a proper minimal gloss.\"}, {\"hint_index\": 8, \"judgment\": \"minimal\", \"explanation\": \"Plus-que-parfait 'était parti' is a single compound verb meaning 'had left'; separate glosses ('was' + 'left') would lose the anterior tense and mislead.\"}], \"hint_checks\": [{\"hint_index\": 0, \"english_meaning\": \"we\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 1, \"english_meaning\": \"arrived (first-person plural, passé composé)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 2, \"english_meaning\": \"at\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 3, \"english_meaning\": \"the (feminine singular)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 4, \"english_meaning\": \"station\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 5, \"english_meaning\": \"but\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 6, \"english_meaning\": \"the (masculine singular)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 7, \"english_meaning\": \"train\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 8, \"english_meaning\": \"had left (plus-que-parfait)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 9, \"english_meaning\": \"already\", \"language\": \"english\", \"meaning_supported\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1081,
+          "completion_tokens": 432,
+          "total_tokens": 1513,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 185
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_x1ZncRNB748pwtAn942s3307",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"She knew that the bus would be late, so she left earlier.\", \"translation_hints\": [{\"words\": [\"Elle\"], \"hint\": \"she\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"savait\"], \"hint\": \"knew\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"que\"], \"hint\": \"that\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"le\"], \"hint\": \"the\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"bus\"], \"hint\": \"bus\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"serait\"], \"hint\": \"would be\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"en\", \"retard\"], \"hint\": \"late\", \"kind\": \"idiom\", \"reason\": \"en retard is a fixed expression meaning 'late', not 'in delay'.\"}, {\"words\": [\"alors\"], \"hint\": \"so\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"elle\"], \"hint\": \"she\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"est\", \"partie\"], \"hint\": \"left\", \"kind\": \"construction\", \"reason\": \"partir forms its passé composé with être; est partie together is the past-tense verb 'left'.\"}, {\"words\": [\"plus\"], \"hint\": \"earlier (as part of 'plus tôt')\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"tôt\"], \"hint\": \"earlier (as part of 'plus tôt')\", \"kind\": \"word\", \"reason\": null}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1873,
+          "completion_tokens": 800,
+          "total_tokens": 2673,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 593
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_StMvkrWVkfQ1ut4Db0608671",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [\"Hint 5 'would be' renders serait (être) plus the future-in-the-past; the compound is acceptable but the copula alone is 'be'.\", \"Hints 10 and 11 each gloss 'plus tôt' as 'earlier', slightly overgrouping a compositional adverb phrase; not blocking.\"], \"source_meaning\": \"She knew that the bus would be late, so she left earlier (than she otherwise would have). Past-tense knowledge with a future-in-the-past state, followed by a consequence: her earlier departure.\", \"translation_supported\": true, \"english_hints_supported\": true, \"chunk_checks\": [{\"hint_index\": 6, \"judgment\": \"minimal\", \"explanation\": \"'en retard' is a fixed prepositional expression meaning 'late'; splitting 'en' ('in') and 'retard' ('delay') would mislead, so the group is a minimal unit.\"}, {\"hint_index\": 9, \"judgment\": \"minimal\", \"explanation\": \"'est partie' is passé composé of partir; auxiliary plus past participle must stay together to convey 'left' rather than 'is' and 'left/gone' separately.\"}], \"hint_checks\": [{\"hint_index\": 0, \"english_meaning\": \"she (subject pronoun)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 1, \"english_meaning\": \"knew (imperfect of savoir)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 2, \"english_meaning\": \"that (conjunction)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 3, \"english_meaning\": \"the (definite article)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 4, \"english_meaning\": \"bus\", \"language\": \"shared_form\", \"meaning_supported\": true}, {\"hint_index\": 5, \"english_meaning\": \"would be (conditional of être)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 6, \"english_meaning\": \"late\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 7, \"english_meaning\": \"so (consequence connector)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 8, \"english_meaning\": \"she (subject pronoun)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 9, \"english_meaning\": \"left (passé composé of partir)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 10, \"english_meaning\": \"earlier (first element of 'plus tôt', comparative)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 11, \"english_meaning\": \"earlier (second element of 'plus tôt', 'early')\", \"language\": \"english\", \"meaning_supported\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1062,
+          "completion_tokens": 366,
+          "total_tokens": 1428,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 166
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_qXxCPIoPuclOMh3eVpvt8218",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"Saturday morning, my father is going to the market to buy some bread.\", \"translation_hints\": [{\"words\": [\"Samedi\"], \"hint\": \"Saturday\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"matin\"], \"hint\": \"morning\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"mon\"], \"hint\": \"my (masculine singular)\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"père\"], \"hint\": \"father\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"va\"], \"hint\": \"goes / is going\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"au\"], \"hint\": \"to the (à + le)\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"marché\"], \"hint\": \"market\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"pour\"], \"hint\": \"in order to / to\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"acheter\"], \"hint\": \"buy\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"du\"], \"hint\": \"some (partitive article, masculine)\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"pain\"], \"hint\": \"bread\", \"kind\": \"word\", \"reason\": null}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1839,
+          "completion_tokens": 561,
+          "total_tokens": 2400,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 559
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_IvaOImQDbuoRqYjdwjrI5566",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [\"'Saturday morning' as a bare adverbial is slightly telegraphic; 'On Saturday morning' would be more idiomatic, but the given form is acceptable.\"], \"source_meaning\": \"On Saturday morning, my father goes / is going to the market in order to buy some bread.\", \"translation_supported\": true, \"english_hints_supported\": true, \"chunk_checks\": [], \"hint_checks\": [{\"hint_index\": 0, \"english_meaning\": \"Saturday\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 1, \"english_meaning\": \"morning\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 2, \"english_meaning\": \"my (masculine singular)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 3, \"english_meaning\": \"father\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 4, \"english_meaning\": \"goes / is going\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 5, \"english_meaning\": \"to the (à + le)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 6, \"english_meaning\": \"market\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 7, \"english_meaning\": \"in order to / to\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 8, \"english_meaning\": \"buy\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 9, \"english_meaning\": \"some (partitive article, masculine)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 10, \"english_meaning\": \"bread\", \"language\": \"english\", \"meaning_supported\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1067,
+          "completion_tokens": 378,
+          "total_tokens": 1445,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 171
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_UyZb8Q2pw9QR3CwPo9dC3321",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"After work, I go home and I make dinner.\", \"translation_hints\": [{\"words\": [\"Après\"], \"hint\": \"after\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"le\"], \"hint\": \"the\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"travail\"], \"hint\": \"work\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"je\"], \"hint\": \"I\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"rentre\"], \"hint\": \"go back / return (home)\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"chez\", \"moi\"], \"hint\": \"home / to my place\", \"kind\": \"idiom\", \"reason\": \"chez + stressed pronoun is a fixed construction meaning 'at/to someone's home'; here 'chez moi' = home\"}, {\"words\": [\"et\"], \"hint\": \"and\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"je\"], \"hint\": \"I\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"prépare\"], \"hint\": \"prepare / make\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"le\"], \"hint\": \"the\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"dîner\"], \"hint\": \"dinner\", \"kind\": \"word\", \"reason\": null}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1832,
+          "completion_tokens": 659,
+          "total_tokens": 2491,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 552
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_1uaJhjbI20Q1HfBCALoz3922",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [\"'Après le travail' drops the definite article; the English 'After work' is idiomatic and equivalent.\", \"'rentre' glossed as 'go back / return' while the translation uses 'go home'; the homeward-return sense is preserved, so this is acceptable.\"], \"source_meaning\": \"After work, I return/go home and I prepare dinner (present-tense habitual/narrative statement, first person singular, both clauses affirmative).\", \"translation_supported\": true, \"english_hints_supported\": true, \"chunk_checks\": [{\"hint_index\": 5, \"judgment\": \"minimal\", \"explanation\": \"'chez moi' is a prepositional phrase meaning 'at/to my place'; splitting it would mislead since 'chez' alone means 'at the house of' and 'moi' alone means 'me'. Kept as one unit is appropriate (minimal).\"}], \"hint_checks\": [{\"hint_index\": 0, \"english_meaning\": \"after\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 1, \"english_meaning\": \"the\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 2, \"english_meaning\": \"work\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 3, \"english_meaning\": \"I\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 4, \"english_meaning\": \"return / go back (home)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 5, \"english_meaning\": \"home / to my place\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 6, \"english_meaning\": \"and\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 7, \"english_meaning\": \"I\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 8, \"english_meaning\": \"prepare / make\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 9, \"english_meaning\": \"the\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 10, \"english_meaning\": \"dinner\", \"language\": \"english\", \"meaning_supported\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1070,
+          "completion_tokens": 393,
+          "total_tokens": 1463,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 174
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_v6ZDoP56Y8JuYzm7EASk6696",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"If you want to come with us, you have to be ready at eight o'clock.\", \"translation_hints\": [{\"words\": [\"Si\"], \"hint\": \"if\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"tu\"], \"hint\": \"you\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"veux\"], \"hint\": \"want\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"venir\"], \"hint\": \"to come\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"avec\"], \"hint\": \"with\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"nous\"], \"hint\": \"us\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"tu\"], \"hint\": \"you\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"dois\"], \"hint\": \"have to / must\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"être\"], \"hint\": \"be\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"prêt\"], \"hint\": \"ready\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"à\"], \"hint\": \"at\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"huit\", \"heures\"], \"hint\": \"eight o'clock\", \"kind\": \"construction\", \"reason\": \"Time expression: 'huit heures' means eight o'clock, not eight hours.\"}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1850,
+          "completion_tokens": 631,
+          "total_tokens": 2481,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 570
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_kR2cVP59lCukyf2cV9mc6690",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [], \"source_meaning\": \"If you (informal singular) want to come with us, you must be ready at eight o'clock.\", \"translation_supported\": true, \"english_hints_supported\": true, \"chunk_checks\": [{\"hint_index\": 11, \"judgment\": \"minimal\", \"explanation\": \"French 'huit heures' expresses the clock time as a unit; splitting into 'eight' + 'hours' would mislead, since 'hours' alone isn't the contextual meaning.\"}], \"hint_checks\": [{\"hint_index\": 0, \"english_meaning\": \"if (conditional)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 1, \"english_meaning\": \"you (informal singular)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 2, \"english_meaning\": \"want (2nd person singular)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 3, \"english_meaning\": \"to come\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 4, \"english_meaning\": \"with\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 5, \"english_meaning\": \"us\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 6, \"english_meaning\": \"you (informal singular)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 7, \"english_meaning\": \"must / have to (2nd person singular)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 8, \"english_meaning\": \"be (infinitive)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 9, \"english_meaning\": \"ready (masculine singular)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 10, \"english_meaning\": \"at (time)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 11, \"english_meaning\": \"eight o'clock\", \"language\": \"english\", \"meaning_supported\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      }
+    ],
+    "seconds": 57.92
+  },
+  {
+    "language": "Italian",
+    "source": "Non vedo l’ora di rivederti. Quando arrivi alla stazione, chiamami prima di comprare il biglietto.",
+    "sample_set": "frozen",
+    "model": "deepseek:deepseek-flash",
+    "saved": {
+      "id": 3,
+      "source_text": "Non vedo l’ora di rivederti. Quando arrivi alla stazione, chiamami prima di comprare il biglietto.",
+      "title": "Messaggio per l'arrivo alla stazione",
+      "status": "processed",
+      "language": "Italian",
+      "difficulty_level": "A2",
+      "author": null,
+      "category": "Everyday message",
+      "word_count": 15,
+      "completed_sentences": 0,
+      "total_sentences": 2,
+      "estimated_time_minutes": 1,
+      "completed_sentence_indices": [],
+      "original_paragraphs": [
+        {
+          "index": 0,
+          "sentences": [
+            {
+              "index": 0,
+              "text": "Non vedo l’ora di rivederti.",
+              "translation": "I can't wait to see you again.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Non",
+                    "vedo",
+                    "l'ora"
+                  ],
+                  "hint": "I can't wait (literally \"I don't see the hour\")",
+                  "kind": "idiom",
+                  "reason": "Non vedo l'ora is a fixed idiom expressing eager anticipation; splitting it would lose the idiomatic meaning, and the negation is part of the idiom rather than an independent negation."
+                },
+                {
+                  "words": [
+                    "di"
+                  ],
+                  "hint": "to",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "rivederti"
+                  ],
+                  "hint": "see you again",
+                  "kind": "word",
+                  "reason": null
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "text": "Quando arrivi alla stazione, chiamami prima di comprare il biglietto.",
+              "translation": "When you arrive at the station, call me before buying the ticket.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Quando"
+                  ],
+                  "hint": "When",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "arrivi"
+                  ],
+                  "hint": "you arrive",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "alla"
+                  ],
+                  "hint": "at the",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "stazione"
+                  ],
+                  "hint": "station",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "chiamami"
+                  ],
+                  "hint": "call me",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "prima",
+                    "di",
+                    "comprare"
+                  ],
+                  "hint": "before buying",
+                  "kind": "construction",
+                  "reason": "‘prima di’ + infinitive is a fixed construction meaning ‘before doing something’; splitting it would misrepresent the temporal relation."
+                },
+                {
+                  "words": [
+                    "il"
+                  ],
+                  "hint": "the",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "biglietto"
+                  ],
+                  "hint": "ticket",
+                  "kind": "word",
+                  "reason": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "practice_sentences": [
+        {
+          "index": 0,
+          "sentence": "Non vedo l'ora di rivedere mia cugina dopo tanti anni.",
+          "translation": "I can't wait to see my cousin again after so many years.",
+          "translation_hints": [
+            {
+              "words": [
+                "Non",
+                "vedo",
+                "l'ora"
+              ],
+              "hint": "I can't wait / I look forward eagerly",
+              "kind": "idiom",
+              "reason": "Non vedo l'ora is a fixed expression meaning to look forward to something eagerly; the negation does not literally mean not seeing the time."
+            },
+            {
+              "words": [
+                "di"
+              ],
+              "hint": "to",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "rivedere"
+              ],
+              "hint": "see again",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "mia"
+              ],
+              "hint": "my",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "cugina"
+              ],
+              "hint": "cousin (female)",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "dopo"
+              ],
+              "hint": "after",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "tanti"
+              ],
+              "hint": "so many",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "anni"
+              ],
+              "hint": "years",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "sentence": "Quando arrivi in stazione, chiamami prima di salire sul treno.",
+          "translation": "When you arrive at the station, call me before getting on the train.",
+          "translation_hints": [
+            {
+              "words": [
+                "Quando"
+              ],
+              "hint": "when",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "arrivi"
+              ],
+              "hint": "you arrive",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "in",
+                "stazione"
+              ],
+              "hint": "at the station",
+              "kind": "idiom",
+              "reason": "Italian uses 'in stazione' as a fixed place phrase where English says 'at the station'"
+            },
+            {
+              "words": [
+                "chiamami"
+              ],
+              "hint": "call me",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "prima",
+                "di"
+              ],
+              "hint": "before",
+              "kind": "construction",
+              "reason": "'prima di' plus infinitive forms the compound preposition 'before doing something'"
+            },
+            {
+              "words": [
+                "salire"
+              ],
+              "hint": "getting on",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "sul"
+              ],
+              "hint": "on the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "treno"
+              ],
+              "hint": "train",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "sentence": "Ho comprato il biglietto dell'autobus in centro.",
+          "translation": "I bought the bus ticket downtown.",
+          "translation_hints": [
+            {
+              "words": [
+                "Ho",
+                "comprato"
+              ],
+              "hint": "I bought",
+              "kind": "construction",
+              "reason": "passato prossimo formed by auxiliary 'Ho' plus past participle 'comprato'; together they convey the completed past action with first-person subject"
+            },
+            {
+              "words": [
+                "il"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "biglietto"
+              ],
+              "hint": "ticket",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "dell'autobus"
+              ],
+              "hint": "bus (of the bus)",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "in",
+                "centro"
+              ],
+              "hint": "downtown (in the city center)",
+              "kind": "idiom",
+              "reason": "locational expression 'in centro' conventionally means downtown/in the city center, not merely 'in center'"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "sentence": "A che ora parte il treno per Firenze?",
+          "translation": "At what time does the train to Florence leave?",
+          "translation_hints": [
+            {
+              "words": [
+                "A",
+                "che",
+                "ora"
+              ],
+              "hint": "At what time",
+              "kind": "construction",
+              "reason": "Fixed interrogative phrase asking about clock time; splitting would lose the idiomatic question meaning."
+            },
+            {
+              "words": [
+                "parte"
+              ],
+              "hint": "leaves / departs",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "il"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "treno"
+              ],
+              "hint": "train",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "per"
+              ],
+              "hint": "to / for",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Firenze"
+              ],
+              "hint": "Florence",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "sentence": "Prima di uscire, devo chiamare mio padre.",
+          "translation": "Before going out, I have to call my father.",
+          "translation_hints": [
+            {
+              "words": [
+                "Prima",
+                "di",
+                "uscire"
+              ],
+              "hint": "before going out",
+              "kind": "idiom",
+              "reason": "“prima di” plus infinitive is a fixed temporal construction meaning 'before doing something'; splitting it would misrepresent the relation."
+            },
+            {
+              "words": [
+                "devo"
+              ],
+              "hint": "I have to / I must",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "chiamare"
+              ],
+              "hint": "call / phone",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "mio"
+              ],
+              "hint": "my",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "padre"
+              ],
+              "hint": "father",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "top_words": [
+        {
+          "word": "arrivare",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "biglietto",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "chiamare",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "comprare",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "ora",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "prima",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "rivedere",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "stazione",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "vedere",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        }
+      ],
+      "enrichment_stage": "completed",
+      "error_message": null
+    },
+    "accepted": true,
+    "calls": [
+      {
+        "task": "metadata",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 885,
+        "cost_usd": 0.000219,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "metadata_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 936,
+        "cost_usd": 0.000135,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "filter",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 854,
+        "cost_usd": 0.000285,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1225,
+        "cost_usd": 0.000323,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1384,
+        "cost_usd": 0.000429,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2034,
+        "cost_usd": 0.000589,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2368,
+        "cost_usd": 0.000866,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "practice",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1250,
+        "cost_usd": 0.000316,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "practice_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2256,
+        "cost_usd": 0.000887,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "practice",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1456,
+        "cost_usd": 0.000264,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "practice_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2096,
+        "cost_usd": 0.000583,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1381,
+        "cost_usd": 0.000438,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2304,
+        "cost_usd": 0.000795,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1377,
+        "cost_usd": 0.000437,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2348,
+        "cost_usd": 0.000855,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1294,
+        "cost_usd": 0.000359,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2189,
+        "cost_usd": 0.000734,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1279,
+        "cost_usd": 0.000343,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2141,
+        "cost_usd": 0.000666,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1270,
+        "cost_usd": 0.00033,
+        "returned_model": "deepseek-flash"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2082,
+        "cost_usd": 0.00061,
+        "returned_model": "deepseek-flash"
+      }
+    ],
+    "responses": [
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 770,
+          "completion_tokens": 115,
+          "total_tokens": 885,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 258
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_QGxU4PuRQwdbrU72Qsun0483",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"title\": \"Messaggio per l'arrivo alla stazione\", \"language\": \"Italian\", \"author\": null, \"category\": \"Everyday message\", \"difficulty_level\": \"A2\"}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 889,
+          "completion_tokens": 47,
+          "total_tokens": 936,
+          "prompt_tokens_details": {
+            "cached_tokens": 640
+          },
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 249
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\"approved\": true, \"issues\": [], \"uncertainties\": [\"A2 is plausible for this short two-sentence message; a boundary judgment between A1+ and A2 would not be material given the limited sample.\"]}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 697,
+          "completion_tokens": 157,
+          "total_tokens": 854,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 313
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_XO5Bx9rI1zdQQ0TWZSgK6993",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"words\": [{\"word\": \"vedere\", \"count\": 1}, {\"word\": \"rivedere\", \"count\": 1}, {\"word\": \"arrivare\", \"count\": 1}, {\"word\": \"stazione\", \"count\": 1}, {\"word\": \"chiamare\", \"count\": 1}, {\"word\": \"comprare\", \"count\": 1}, {\"word\": \"biglietto\", \"count\": 1}, {\"word\": \"ora\", \"count\": 1}, {\"word\": \"prima\", \"count\": 1}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1024,
+          "completion_tokens": 201,
+          "total_tokens": 1225,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 256
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_k8kpoQnceQPwWuWk7vrF7299",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"I can't wait to see you again.\", \"translation_hints\": [{\"words\": [\"Non\", \"vedo\", \"l'ora\"], \"hint\": \"I can't wait (literally \\\"I don't see the hour\\\")\", \"kind\": \"idiom\", \"reason\": \"Non vedo l'ora is a fixed idiom expressing eager anticipation; splitting it would lose the idiomatic meaning, and the negation is part of the idiom rather than an independent negation.\"}, {\"words\": [\"di\"], \"hint\": \"to\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"rivederti\"], \"hint\": \"see you again\", \"kind\": \"word\", \"reason\": null}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1640,
+          "completion_tokens": 394,
+          "total_tokens": 2034,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 360
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_2kHSB1Pu0WVSDhibMJea3127",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [], \"source_meaning\": \"Idiomatic expression: the speaker eagerly awaits seeing the addressee again (\\\"I can't wait to see you again\\\"). First person singular, present tense, positive anticipation; the negation is part of the idiom, not a real negative proposition.\", \"translation_supported\": true, \"english_hints_supported\": true, \"chunk_checks\": [{\"hint_index\": 0, \"judgment\": \"minimal\", \"explanation\": \"Non vedo l'ora is a fixed idiomatic unit meaning 'I can't wait'; splitting it into literal parts would mislead, since the negation and 'hour' do not carry their literal meanings.\"}], \"hint_checks\": [{\"hint_index\": 0, \"english_meaning\": \"I can't wait / I'm eager (idiom, literally 'I don't see the hour')\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 1, \"english_meaning\": \"to (infinitive marker before the complement)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 2, \"english_meaning\": \"see you again\", \"language\": \"english\", \"meaning_supported\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1077,
+          "completion_tokens": 307,
+          "total_tokens": 1384,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 181
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_svU6Usg6vCRRbBwkd8Qg9945",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"When you arrive at the station, call me before buying the ticket.\", \"translation_hints\": [{\"words\": [\"Quando\"], \"hint\": \"When\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"arrivi\"], \"hint\": \"you arrive\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"alla\"], \"hint\": \"at the\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"stazione\"], \"hint\": \"station\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"chiamami\"], \"hint\": \"call me\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"prima\", \"di\", \"comprare\"], \"hint\": \"before buying\", \"kind\": \"construction\", \"reason\": \"‘prima di’ + infinitive is a fixed construction meaning ‘before doing something’; splitting it would misrepresent the temporal relation.\"}, {\"words\": [\"il\"], \"hint\": \"the\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"biglietto\"], \"hint\": \"ticket\", \"kind\": \"word\", \"reason\": null}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1777,
+          "completion_tokens": 591,
+          "total_tokens": 2368,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 497
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_eANvdovNRZUbPRpUpIn90981",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [\"'before buying' leaves the buyer implicit; English allows this and the subject is recoverable as the listener, so it is not a meaning change.\", \"Whether the ticket is a specific, already-mentioned ticket ('the ticket') is not fully determined by the source; the definite article in Italian is generic here, but the English rendering is acceptable.\"], \"source_meaning\": \"At the time you arrive at the station, telephone me before you buy the ticket (imperative/addressed to 'you', present-time arrival, with the call preceding the purchase).\", \"translation_supported\": true, \"english_hints_supported\": true, \"chunk_checks\": [{\"hint_index\": 5, \"judgment\": \"minimal\", \"explanation\": \"The prepositional infinitive 'prima di comprare' means 'before buying' and functions as a single temporal-prepositional unit; splitting 'prima' from 'di comprare' would mislead, since 'prima' alone would read as 'first/earlier'. Keep together.\"}], \"hint_checks\": [{\"hint_index\": 0, \"english_meaning\": \"When\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 1, \"english_meaning\": \"you arrive\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 2, \"english_meaning\": \"at the\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 3, \"english_meaning\": \"station\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 4, \"english_meaning\": \"call me\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 5, \"english_meaning\": \"before buying\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 6, \"english_meaning\": \"the\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 7, \"english_meaning\": \"ticket\", \"language\": \"english\", \"meaning_supported\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1107,
+          "completion_tokens": 143,
+          "total_tokens": 1250,
+          "prompt_tokens_details": {
+            "cached_tokens": 640
+          },
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 467
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_DEqe9wJAUFuWFOF6F9F80380",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"sentences\": [{\"sentence\": \"Non vedo l'ora di rivedere i miei amici a Roma.\"}, {\"sentence\": \"Quando arrivi alla stazione, chiamami prima di comprare il biglietto.\"}, {\"sentence\": \"Ogni ora passa un treno per Milano.\"}, {\"sentence\": \"Prima vado in banca, poi compro il pane.\"}, {\"sentence\": \"Ho chiamato mia sorella per sapere a che ora arriva.\"}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1688,
+          "completion_tokens": 568,
+          "total_tokens": 2256,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 664
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_tBqJ1NomjpXRcAL7nSgc5203",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": false, \"issues\": [{\"item_index\": 1, \"dimension\": \"task_fit\", \"explanation\": \"Item 1 reproduces the original passage sentence verbatim, so it provides no new context and no transfer beyond recognizing the source text. This is the one exercise that adds nothing.\"}], \"uncertainties\": [\"Item 0 uses \\\"rivedere\\\" where the source used the clitic form \\\"rivederti\\\"; this is a natural, well-controlled variation at A2.\", \"Item 2's \\\"Ogni ora\\\" (every hour) is a frequency reading rather than a clock-time reading of \\\"ora\\\"; both senses are common and appropriate at A2.\", \"Overall reading load is consistent with A2: short main clauses with common connectors (quando, prima di, poi), with item 3 being the densest due to the embedded question 'a che ora arriva'.\", \"Items 3 and 4 reuse core items (comprare, chiamare, ora, arrivare) in new scenarios; item 4 adds 'sapere' and an indirect question, which is slightly above the bare A2 core but within adjacent range.\"], \"item_assessments\": [{\"item_index\": 0, \"literal_meaning\": \"I can't wait to see my friends again in Rome.\", \"plausible\": true, \"level_fit\": true, \"meaningful_variation\": true}, {\"item_index\": 1, \"literal_meaning\": \"When you arrive at the station, call me before buying the ticket.\", \"plausible\": true, \"level_fit\": true, \"meaningful_variation\": false}, {\"item_index\": 2, \"literal_meaning\": \"Every hour a train to Milan passes (goes by).\", \"plausible\": true, \"level_fit\": true, \"meaningful_variation\": true}, {\"item_index\": 3, \"literal_meaning\": \"First I go to the bank, then I buy the bread.\", \"plausible\": true, \"level_fit\": true, \"meaningful_variation\": true}, {\"item_index\": 4, \"literal_meaning\": \"I called my sister to find out at what time she arrives.\", \"plausible\": true, \"level_fit\": true, \"meaningful_variation\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1314,
+          "completion_tokens": 142,
+          "total_tokens": 1456,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 290
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_w9mecHngotiCdU1vuBWs6648",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"sentences\": [{\"sentence\": \"Non vedo l'ora di rivedere mia cugina dopo tanti anni.\"}, {\"sentence\": \"Quando arrivi in stazione, chiamami prima di salire sul treno.\"}, {\"sentence\": \"Ho comprato il biglietto dell'autobus in centro.\"}, {\"sentence\": \"A che ora parte il treno per Firenze?\"}, {\"sentence\": \"Prima di uscire, devo chiamare mio padre.\"}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1687,
+          "completion_tokens": 409,
+          "total_tokens": 2096,
+          "prompt_tokens_details": {
+            "cached_tokens": 1408
+          },
+          "prompt_cache_hit_tokens": 1408,
+          "prompt_cache_miss_tokens": 279
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_Ohwxar5d5JRWT3uvgSLE0358",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [\"Item 2 uses \\\"in stazione\\\" rather than the source's \\\"alla stazione\\\"; both are idiomatic, so this is noted only as a variant, not a defect.\", \"Items 3-5 are simple A2-level sentences that reuse only one or two seed words each; this is acceptable controlled reuse, though item 4 tests \\\"ora\\\" only in a time expression.\"], \"item_assessments\": [{\"item_index\": 0, \"literal_meaning\": \"I can't wait to see my cousin again after many years.\", \"plausible\": true, \"level_fit\": true, \"meaningful_variation\": true}, {\"item_index\": 1, \"literal_meaning\": \"When you arrive at the station, call me before getting on the train.\", \"plausible\": true, \"level_fit\": true, \"meaningful_variation\": true}, {\"item_index\": 2, \"literal_meaning\": \"I bought the bus ticket in the city center.\", \"plausible\": true, \"level_fit\": true, \"meaningful_variation\": true}, {\"item_index\": 3, \"literal_meaning\": \"What time does the train to Florence leave?\", \"plausible\": true, \"level_fit\": true, \"meaningful_variation\": true}, {\"item_index\": 4, \"literal_meaning\": \"Before going out, I have to call my father.\", \"plausible\": true, \"level_fit\": true, \"meaningful_variation\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1062,
+          "completion_tokens": 319,
+          "total_tokens": 1381,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 166
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_VXZQYTqOgf8BCxkWwDlL9841",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"I can't wait to see my cousin again after so many years.\", \"translation_hints\": [{\"words\": [\"Non\", \"vedo\", \"l'ora\"], \"hint\": \"I can't wait / I look forward eagerly\", \"kind\": \"idiom\", \"reason\": \"Non vedo l'ora is a fixed expression meaning to look forward to something eagerly; the negation does not literally mean not seeing the time.\"}, {\"words\": [\"di\"], \"hint\": \"to\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"rivedere\"], \"hint\": \"see again\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"mia\"], \"hint\": \"my\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"cugina\"], \"hint\": \"cousin (female)\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"dopo\"], \"hint\": \"after\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"tanti\"], \"hint\": \"so many\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"anni\"], \"hint\": \"years\", \"kind\": \"word\", \"reason\": null}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1771,
+          "completion_tokens": 533,
+          "total_tokens": 2304,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 491
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_UH8eHPoAyxevrMiLxpHi9230",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [\"Hint 6 renders 'tanti' as 'so many'; 'many' alone would also be defensible, but 'so many' is idiomatic and compatible.\"], \"source_meaning\": \"The speaker expresses eager anticipation about seeing their female cousin again after many years.\", \"translation_supported\": true, \"english_hints_supported\": true, \"chunk_checks\": [{\"hint_index\": 0, \"judgment\": \"minimal\", \"explanation\": \"'Non vedo l'ora' is an idiomatic unit meaning 'I can't wait / look forward eagerly'; splitting 'non' or 'l'ora' would mislead, since the negation is not literal.\"}], \"hint_checks\": [{\"hint_index\": 0, \"english_meaning\": \"I can't wait / I look forward eagerly\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 1, \"english_meaning\": \"to (infinitive marker)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 2, \"english_meaning\": \"to see again\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 3, \"english_meaning\": \"my\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 4, \"english_meaning\": \"cousin (female)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 5, \"english_meaning\": \"after\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 6, \"english_meaning\": \"so many / many\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 7, \"english_meaning\": \"years\", \"language\": \"english\", \"meaning_supported\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1058,
+          "completion_tokens": 319,
+          "total_tokens": 1377,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 162
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_6ZASjpjBZYVCAKo6ecs93615",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"When you arrive at the station, call me before getting on the train.\", \"translation_hints\": [{\"words\": [\"Quando\"], \"hint\": \"when\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"arrivi\"], \"hint\": \"you arrive\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"in\", \"stazione\"], \"hint\": \"at the station\", \"kind\": \"idiom\", \"reason\": \"Italian uses 'in stazione' as a fixed place phrase where English says 'at the station'\"}, {\"words\": [\"chiamami\"], \"hint\": \"call me\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"prima\", \"di\"], \"hint\": \"before\", \"kind\": \"construction\", \"reason\": \"'prima di' plus infinitive forms the compound preposition 'before doing something'\"}, {\"words\": [\"salire\"], \"hint\": \"getting on\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"sul\"], \"hint\": \"on the\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"treno\"], \"hint\": \"train\", \"kind\": \"word\", \"reason\": null}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1763,
+          "completion_tokens": 585,
+          "total_tokens": 2348,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 483
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_QtMNRND2qww80wjpBrRg5556",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [\"The hint for 'salire' renders it as gerund 'getting on' while the Italian is infinitive; this is a natural English rendering after 'before' and not a meaning defect.\"], \"source_meaning\": \"When you arrive at the station, call me before you get on the train.\", \"translation_supported\": true, \"english_hints_supported\": true, \"chunk_checks\": [{\"hint_index\": 2, \"judgment\": \"minimal\", \"explanation\": \"'in stazione' is a prepositional place phrase meaning 'at the station'; components 'in' and 'stazione' only carry this locative sense together, and no smaller split is idiomatic in English.\"}, {\"hint_index\": 4, \"judgment\": \"minimal\", \"explanation\": \"'prima di' is a fixed compound preposition meaning 'before' followed by infinitive; splitting into 'first' + 'of' would mislead, so keeping them together is correct.\"}], \"hint_checks\": [{\"hint_index\": 0, \"english_meaning\": \"when\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 1, \"english_meaning\": \"you arrive\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 2, \"english_meaning\": \"at the station\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 3, \"english_meaning\": \"call me\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 4, \"english_meaning\": \"before\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 5, \"english_meaning\": \"getting on / boarding\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 6, \"english_meaning\": \"on the\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 7, \"english_meaning\": \"train\", \"language\": \"english\", \"meaning_supported\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1034,
+          "completion_tokens": 260,
+          "total_tokens": 1294,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 138
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_4hc2JiP2KbKMTQAyoUfc9186",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"I bought the bus ticket downtown.\", \"translation_hints\": [{\"words\": [\"Ho\", \"comprato\"], \"hint\": \"I bought\", \"kind\": \"construction\", \"reason\": \"passato prossimo formed by auxiliary 'Ho' plus past participle 'comprato'; together they convey the completed past action with first-person subject\"}, {\"words\": [\"il\"], \"hint\": \"the\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"biglietto\"], \"hint\": \"ticket\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"dell'autobus\"], \"hint\": \"bus (of the bus)\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"in\", \"centro\"], \"hint\": \"downtown (in the city center)\", \"kind\": \"idiom\", \"reason\": \"locational expression 'in centro' conventionally means downtown/in the city center, not merely 'in center'\"}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1685,
+          "completion_tokens": 504,
+          "total_tokens": 2189,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 405
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_GMP5xcbzoLwcQb4L6hft5544",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"source_meaning\": \"The speaker bought the bus ticket in the city centre/downtown.\", \"translation_supported\": true, \"english_hints_supported\": true, \"approved\": true, \"issues\": [], \"uncertainties\": [\"'in centro' rendered as 'downtown' is acceptable AmE; 'in the city centre' is an equally valid alternative.\"], \"chunk_checks\": [{\"hint_index\": 0, \"judgment\": \"minimal\", \"explanation\": \"Italian passato prossimo 'ho comprato' is a single verb unit whose English equivalent 'I bought' must be split as one unit; separating 'ho' and 'comprato' would mislead.\"}, {\"hint_index\": 4, \"judgment\": \"minimal\", \"explanation\": \"'in centro' functions as a locative adverbial meaning 'downtown / in the city center'; keeping them together is reasonable since 'in' alone would be ambiguous.\"}], \"hint_checks\": [{\"hint_index\": 0, \"english_meaning\": \"I bought (first-person past of 'buy')\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 1, \"english_meaning\": \"the (definite article)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 2, \"english_meaning\": \"ticket\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 3, \"english_meaning\": \"of the bus / bus (attributive)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 4, \"english_meaning\": \"downtown / in the city centre\", \"language\": \"english\", \"meaning_supported\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1032,
+          "completion_tokens": 247,
+          "total_tokens": 1279,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 136
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_l3CBYIZPdibX1kw7gJli9904",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"At what time does the train to Florence leave?\", \"translation_hints\": [{\"words\": [\"A\", \"che\", \"ora\"], \"hint\": \"At what time\", \"kind\": \"construction\", \"reason\": \"Fixed interrogative phrase asking about clock time; splitting would lose the idiomatic question meaning.\"}, {\"words\": [\"parte\"], \"hint\": \"leaves / departs\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"il\"], \"hint\": \"the\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"treno\"], \"hint\": \"train\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"per\"], \"hint\": \"to / for\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"Firenze\"], \"hint\": \"Florence\", \"kind\": \"word\", \"reason\": null}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1697,
+          "completion_tokens": 444,
+          "total_tokens": 2141,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 417
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_mZ45PUmtcq0A4gPdtUSH3025",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [], \"source_meaning\": \"Asking the time at which the train to Florence departs (\\\"At what time does the train for Florence leave?\\\").\", \"translation_supported\": true, \"english_hints_supported\": true, \"chunk_checks\": [{\"hint_index\": 0, \"judgment\": \"minimal\", \"explanation\": \"Italian \\\"a che ora\\\" functions as a single time question phrase; splitting it would lose the interrogative-time unit. \\\"At what time\\\" is a faithful equivalent.\"}], \"hint_checks\": [{\"hint_index\": 0, \"english_meaning\": \"At what time (interrogative time phrase)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 1, \"english_meaning\": \"leaves / departs\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 2, \"english_meaning\": \"the (definite article)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 3, \"english_meaning\": \"train\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 4, \"english_meaning\": \"to / for (destination)\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 5, \"english_meaning\": \"Florence (city name)\", \"language\": \"english\", \"meaning_supported\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1034,
+          "completion_tokens": 236,
+          "total_tokens": 1270,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 138
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_0mpkTx4s93m5EOuseDow3361",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"translation\": \"Before going out, I have to call my father.\", \"translation_hints\": [{\"words\": [\"Prima\", \"di\", \"uscire\"], \"hint\": \"before going out\", \"kind\": \"idiom\", \"reason\": \"“prima di” plus infinitive is a fixed temporal construction meaning 'before doing something'; splitting it would misrepresent the relation.\"}, {\"words\": [\"devo\"], \"hint\": \"I have to / I must\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"chiamare\"], \"hint\": \"call / phone\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"mio\"], \"hint\": \"my\", \"kind\": \"word\", \"reason\": null}, {\"words\": [\"padre\"], \"hint\": \"father\", \"kind\": \"word\", \"reason\": null}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "deepseek-flash",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 1681,
+          "completion_tokens": 401,
+          "total_tokens": 2082,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 401
+        },
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "content": "",
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_00_un5Rz7Ec9oEUnVTXB0v44589",
+                "type": "function",
+                "function": {
+                  "name": "final_result",
+                  "arguments": "{\"approved\": true, \"issues\": [], \"uncertainties\": [], \"source_meaning\": \"Before leaving/going out, I must (it is necessary for me to) call my father.\", \"translation_supported\": true, \"english_hints_supported\": true, \"chunk_checks\": [{\"hint_index\": 0, \"judgment\": \"minimal\", \"explanation\": \"Prima di uscire is a prepositional infinitive phrase meaning 'before going out'; splitting it would lose the temporal relation, so keeping it as one unit is appropriate.\"}], \"hint_checks\": [{\"hint_index\": 0, \"english_meaning\": \"before going out / before leaving\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 1, \"english_meaning\": \"I have to / I must\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 2, \"english_meaning\": \"to call / to phone\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 3, \"english_meaning\": \"my\", \"language\": \"english\", \"meaning_supported\": true}, {\"hint_index\": 4, \"english_meaning\": \"father\", \"language\": \"english\", \"meaning_supported\": true}]}"
+                }
+              }
+            ]
+          }
+        ],
+        "error": null
+      }
+    ],
+    "seconds": 57.85
+  }
+]

@@ -1,0 +1,126 @@
+{
+  "summary": "The two original items are accurate and well chunked. The exercises generally preserve meaning but increase reading difficulty. Revisions should address G1's awkward cup/drinking reference, two oversized hint chunks, and G4's context and English punctuation.",
+  "languages": [
+    {
+      "language": "German",
+      "source_cefr_range": "A1–A2",
+      "source_cefr_confidence": "medium",
+      "assigned_cefr_assessment": "The passage uses common household and family vocabulary in two short main clauses. The imperative, directional accusative, separable zurückkommen and temporal erst add modest demands. A1 is defensible, particularly with hints; A1–A2 is a more cautious reading estimate for this short sample.",
+      "exercise_set_assessment": "Vocabulary reinforcement is strong, but every exercise introduces subordinate clauses and several add modal constructions or longer coordination. The set therefore shifts toward A2, with some A2–B1 demands, rather than maintaining the source's A1 profile. G1 and G2 retain much of O1, and G3 repeats O2 before adding a reason; these provide scaffolded practice but limited independent variation. G4 and G5 offer more recombination. For greater variety, replace one close expansion with a new simple situation using the same vocabulary. The target entry Morgen should be checked: the passage contains the adverb morgen ('tomorrow'), whereas capitalized Morgen ordinarily denotes the noun 'morning'.",
+      "items": [
+        {
+          "id": "DE-O1",
+          "verdict": "pass",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "DE-O2",
+          "verdict": "pass",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "DE-G1",
+          "verdict": "revise",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "exercise_naturalness",
+              "severity": "major",
+              "excerpt": "die Tasse … damit ich sie später trinken kann",
+              "explanation": "The pronoun refers to the cup, making the literal purpose drinking the cup. A container-for-contents interpretation is possible, but this standalone example is awkward and teaches an unreliable object relationship. The English translation faithfully reproduces the problem.",
+              "proposal": "Change the purpose clause to 'damit ich später daraus trinken kann' and translate it as 'so that I can drink from it later'; update the affected hints.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "auf den Tisch",
+              "explanation": "This ordinary prepositional phrase does not require a single hint. Grouping it hides independently useful words.",
+              "proposal": "Split into 'auf' → 'on/onto', 'den' → 'the (masculine accusative article)', and 'Tisch' → 'table'.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "DE-G2",
+          "verdict": "pass",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "DE-G3",
+          "verdict": "revise",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "arbeiten muss",
+              "explanation": "The modal and infinitive are compositionally interpretable; they do not need a combined hint. Separate glosses preserve the meaning and expose reusable vocabulary.",
+              "proposal": "Split into 'arbeiten' → 'work' and 'muss' → 'must/has to'.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "hint_meaning",
+              "severity": "minor",
+              "excerpt": "erst",
+              "explanation": "'Only' is a possible gloss, but it leaves the temporal meaning less clear than the contextual hint used in O2. Here erst means that the return will not occur before tomorrow.",
+              "proposal": "Use 'not until' for 'erst', consistently with DE-O2. The full translation is an acceptable alternative and need not be changed.",
+              "confidence": "medium"
+            }
+          ]
+        },
+        {
+          "id": "DE-G4",
+          "verdict": "revise",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "exercise_naturalness",
+              "severity": "minor",
+              "excerpt": "die Schwester",
+              "explanation": "The definite noun phrase is grammatical with an established referent, but the isolated exercise does not establish whose sister is meant. Its literal English rendering, 'the sister', is correspondingly awkward.",
+              "proposal": "For a standalone family situation, use 'meine Schwester' or 'unsere Schwester' and update the translation and possessive hint accordingly.",
+              "confidence": "medium"
+            },
+            {
+              "dimension": "translation_accuracy",
+              "severity": "minor",
+              "excerpt": "We wait until the sister comes back, then we can eat together.",
+              "explanation": "The meaning is preserved, but the English joins two independent clauses with only a comma. The German punctuation does not require correction on this basis.",
+              "proposal": "Replace the English comma before 'then' with a semicolon or period.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "DE-G5",
+          "verdict": "pass",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": []
+        }
+      ]
+    }
+  ],
+  "prioritized_recommendations": [
+    "Repair G1's drinking reference and synchronize its translation and hints.",
+    "Split 'auf den Tisch' in G1 and 'arbeiten muss' in G3; clarify the temporal hint for 'erst'.",
+    "Decide whether the exercises are intended as harder extensions. If they must remain near A1, reduce subordinate clauses and sentence length across the set.",
+    "Improve G4's standalone referent and English punctuation.",
+    "Check the target entry 'Morgen' against the actual source occurrence 'morgen', and diversify one of the exercises that closely repeats the source."
+  ],
+  "requires_independent_verification": [
+    "A German teaching reviewer should calibrate the A1 versus A2 boundary for the complete passage and the intended curriculum; this short sample cannot establish an exact CEFR level.",
+    "A native German reviewer should confirm how acceptable the container-for-contents reading in G1 is in the intended context; the proposed revision avoids that ambiguity.",
+    "Confirm whether exercises are shown independently or with the source passage, since this affects the acceptability of 'die Schwester' in G4."
+  ]
+}

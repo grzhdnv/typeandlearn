@@ -1,0 +1,510 @@
+{
+  "languages": [
+    {
+      "language": "German",
+      "source_text": "Bitte stell die Tasse neben den Teller. Meine Schwester kommt erst morgen zurück.",
+      "assigned_text_cefr": "A1",
+      "original_items": [
+        {
+          "id": "DE-O1",
+          "source": "Bitte stell die Tasse neben den Teller.",
+          "translation": "Please place the cup next to the plate.",
+          "hints": [
+            {
+              "words": [
+                "Bitte"
+              ],
+              "hint": "please"
+            },
+            {
+              "words": [
+                "stell"
+              ],
+              "hint": "place (imperative)"
+            },
+            {
+              "words": [
+                "die"
+              ],
+              "hint": "the (feminine accusative article)"
+            },
+            {
+              "words": [
+                "Tasse"
+              ],
+              "hint": "cup"
+            },
+            {
+              "words": [
+                "neben"
+              ],
+              "hint": "next to"
+            },
+            {
+              "words": [
+                "den"
+              ],
+              "hint": "the (masculine accusative article)"
+            },
+            {
+              "words": [
+                "Teller"
+              ],
+              "hint": "plate"
+            }
+          ]
+        },
+        {
+          "id": "DE-O2",
+          "source": "Meine Schwester kommt erst morgen zurück.",
+          "translation": "My sister won't be back until tomorrow.",
+          "hints": [
+            {
+              "words": [
+                "Meine"
+              ],
+              "hint": "my"
+            },
+            {
+              "words": [
+                "Schwester"
+              ],
+              "hint": "sister"
+            },
+            {
+              "words": [
+                "kommt",
+                "zurück"
+              ],
+              "hint": "returns"
+            },
+            {
+              "words": [
+                "erst"
+              ],
+              "hint": "not until"
+            },
+            {
+              "words": [
+                "morgen"
+              ],
+              "hint": "tomorrow"
+            }
+          ]
+        }
+      ],
+      "generated_exercises": [
+        {
+          "id": "DE-G1",
+          "source": "Bitte stell die Tasse auf den Tisch, damit ich sie später trinken kann.",
+          "translation": "Please put the cup on the table so that I can drink it later.",
+          "hints": [
+            {
+              "words": [
+                "Bitte"
+              ],
+              "hint": "please"
+            },
+            {
+              "words": [
+                "stell"
+              ],
+              "hint": "put"
+            },
+            {
+              "words": [
+                "die"
+              ],
+              "hint": "the"
+            },
+            {
+              "words": [
+                "Tasse"
+              ],
+              "hint": "cup"
+            },
+            {
+              "words": [
+                "auf",
+                "den",
+                "Tisch"
+              ],
+              "hint": "on the table"
+            },
+            {
+              "words": [
+                "damit"
+              ],
+              "hint": "so that"
+            },
+            {
+              "words": [
+                "ich"
+              ],
+              "hint": "I"
+            },
+            {
+              "words": [
+                "sie"
+              ],
+              "hint": "it"
+            },
+            {
+              "words": [
+                "später"
+              ],
+              "hint": "later"
+            },
+            {
+              "words": [
+                "trinken"
+              ],
+              "hint": "drink"
+            },
+            {
+              "words": [
+                "kann"
+              ],
+              "hint": "can"
+            }
+          ]
+        },
+        {
+          "id": "DE-G2",
+          "source": "Kannst du die Tasse neben den Teller stellen, bevor das Frühstück beginnt?",
+          "translation": "Can you put the cup next to the plate before breakfast starts?",
+          "hints": [
+            {
+              "words": [
+                "Kannst"
+              ],
+              "hint": "can"
+            },
+            {
+              "words": [
+                "du"
+              ],
+              "hint": "you"
+            },
+            {
+              "words": [
+                "die"
+              ],
+              "hint": "the"
+            },
+            {
+              "words": [
+                "Tasse"
+              ],
+              "hint": "cup"
+            },
+            {
+              "words": [
+                "neben"
+              ],
+              "hint": "next to"
+            },
+            {
+              "words": [
+                "den"
+              ],
+              "hint": "the"
+            },
+            {
+              "words": [
+                "Teller"
+              ],
+              "hint": "plate"
+            },
+            {
+              "words": [
+                "stellen"
+              ],
+              "hint": "put"
+            },
+            {
+              "words": [
+                "bevor"
+              ],
+              "hint": "before"
+            },
+            {
+              "words": [
+                "das"
+              ],
+              "hint": "the"
+            },
+            {
+              "words": [
+                "Frühstück"
+              ],
+              "hint": "breakfast"
+            },
+            {
+              "words": [
+                "beginnt"
+              ],
+              "hint": "starts"
+            }
+          ]
+        },
+        {
+          "id": "DE-G3",
+          "source": "Meine Schwester kommt erst morgen zurück, weil sie heute noch arbeiten muss.",
+          "translation": "My sister will only be back tomorrow because she still has to work today.",
+          "hints": [
+            {
+              "words": [
+                "Meine"
+              ],
+              "hint": "my"
+            },
+            {
+              "words": [
+                "Schwester"
+              ],
+              "hint": "sister"
+            },
+            {
+              "words": [
+                "kommt",
+                "zurück"
+              ],
+              "hint": "returns"
+            },
+            {
+              "words": [
+                "erst"
+              ],
+              "hint": "only"
+            },
+            {
+              "words": [
+                "morgen"
+              ],
+              "hint": "tomorrow"
+            },
+            {
+              "words": [
+                "weil"
+              ],
+              "hint": "because"
+            },
+            {
+              "words": [
+                "sie"
+              ],
+              "hint": "she"
+            },
+            {
+              "words": [
+                "heute"
+              ],
+              "hint": "today"
+            },
+            {
+              "words": [
+                "noch"
+              ],
+              "hint": "still"
+            },
+            {
+              "words": [
+                "arbeiten",
+                "muss"
+              ],
+              "hint": "has to work"
+            }
+          ]
+        },
+        {
+          "id": "DE-G4",
+          "source": "Wir warten, bis die Schwester zurückkommt, dann können wir gemeinsam essen.",
+          "translation": "We wait until the sister comes back, then we can eat together.",
+          "hints": [
+            {
+              "words": [
+                "Wir"
+              ],
+              "hint": "we"
+            },
+            {
+              "words": [
+                "warten"
+              ],
+              "hint": "wait"
+            },
+            {
+              "words": [
+                "bis"
+              ],
+              "hint": "until"
+            },
+            {
+              "words": [
+                "die"
+              ],
+              "hint": "the"
+            },
+            {
+              "words": [
+                "Schwester"
+              ],
+              "hint": "sister"
+            },
+            {
+              "words": [
+                "zurückkommt"
+              ],
+              "hint": "comes back"
+            },
+            {
+              "words": [
+                "dann"
+              ],
+              "hint": "then"
+            },
+            {
+              "words": [
+                "können"
+              ],
+              "hint": "can"
+            },
+            {
+              "words": [
+                "wir"
+              ],
+              "hint": "we"
+            },
+            {
+              "words": [
+                "gemeinsam"
+              ],
+              "hint": "together"
+            },
+            {
+              "words": [
+                "essen"
+              ],
+              "hint": "eat"
+            }
+          ]
+        },
+        {
+          "id": "DE-G5",
+          "source": "Bitte bring die Tasse zurück, wenn du fertig bist, und stell sie wieder auf den Teller.",
+          "translation": "Please bring the cup back when you are finished, and put it back on the plate.",
+          "hints": [
+            {
+              "words": [
+                "Bitte"
+              ],
+              "hint": "please"
+            },
+            {
+              "words": [
+                "bring"
+              ],
+              "hint": "bring"
+            },
+            {
+              "words": [
+                "die"
+              ],
+              "hint": "the"
+            },
+            {
+              "words": [
+                "Tasse"
+              ],
+              "hint": "cup"
+            },
+            {
+              "words": [
+                "zurück"
+              ],
+              "hint": "back"
+            },
+            {
+              "words": [
+                "wenn"
+              ],
+              "hint": "when"
+            },
+            {
+              "words": [
+                "du"
+              ],
+              "hint": "you"
+            },
+            {
+              "words": [
+                "fertig"
+              ],
+              "hint": "finished"
+            },
+            {
+              "words": [
+                "bist"
+              ],
+              "hint": "are"
+            },
+            {
+              "words": [
+                "und"
+              ],
+              "hint": "and"
+            },
+            {
+              "words": [
+                "stell"
+              ],
+              "hint": "put"
+            },
+            {
+              "words": [
+                "sie"
+              ],
+              "hint": "it"
+            },
+            {
+              "words": [
+                "wieder"
+              ],
+              "hint": "again"
+            },
+            {
+              "words": [
+                "auf"
+              ],
+              "hint": "on"
+            },
+            {
+              "words": [
+                "den"
+              ],
+              "hint": "the"
+            },
+            {
+              "words": [
+                "Teller"
+              ],
+              "hint": "plate"
+            }
+          ]
+        }
+      ],
+      "target_vocabulary": [
+        "Bitte",
+        "Morgen",
+        "Schwester",
+        "Tasse",
+        "Teller",
+        "erst",
+        "kommen",
+        "stellen",
+        "zurück"
+      ]
+    }
+  ]
+}

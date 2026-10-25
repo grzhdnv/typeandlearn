@@ -1,0 +1,92 @@
+{
+  "started_at_utc": "2026-10-22T19:04:24.323597+00:00",
+  "model": "deepseek:deepseek-flash",
+  "authorization": "User authorized lifting free test limits; existing approved DeepSeek spending caps remain $0.50/day and $5/month. Explicit paid primary, no fallback.",
+  "paid_primary_opt_in": true,
+  "paid_fallback": false,
+  "normal_app_config_unchanged": true,
+  "test_daily_token_limit": 1000000000,
+  "policy": "semantic-review-v4",
+  "code_sha256": {
+    "apps/backend/services/llm_service.py": "b800c8e0e2b80bd7c9787e0e635d5fb7a0394d62c4f43a165a6f0a33333f981e",
+    "apps/backend/services/provider_errors.py": "98fe103a40e6a4165e8a5a6db32d939ac5a37b3f5484fd79c30507dbb7db9d5e",
+    "apps/backend/services/provider_governor.py": "244805ef9d9f368993d35b0b7b1eab4b3b3a85282e6bb2b1b4c0eb1765f74a05",
+    "apps/backend/services/text_service.py": "fc0b4d8be5190f0f7306cfe9b8f98a51b30001c504a85d2d2a7c386e811f4346",
+    "apps/backend/services/hint_validation.py": "89edc5e10c6635b44d256d9a57ee40dc530f52124db68af352b409ec1870b86e",
+    "apps/backend/schemas/quality.py": "4c3ef20a624c9f82bb26556e8c6b9a51460d5e0a812cb134ff05edcdd64c4bcc",
+    "apps/backend/core/settings.py": "3b0c2326db6bb7668c514afeb8792449bdc00efaaaf1d1562093bec840f4dac1",
+    "apps/backend/prompts/analyze_source.md": "2d8ab512ce9640cf57b259d37b46f80f824c9bc3334e6871343fa48c0c82af3f",
+    "apps/backend/prompts/review_learning.md": "9279e35afbfac820f4a06dbe2c833fa5dec8afba8c6bf88fdbfdead9f2abaaa4",
+    "apps/backend/prompts/review_translation.md": "8412b39b59000251051bebf130696f1e63584e39c2ae6773d93b7ca652d8d278",
+    "apps/backend/prompts/review_practice.md": "a5d7cc419bd02f292b21c7b42eb634914f8280b9f3ad19bd8a5b126c45bb57d4",
+    "apps/backend/prompts/review_metadata.md": "1a469b0fc5fe17e60d9a053d39e28edec61adeeb28a08c2cbbedc38241dedbf9",
+    "apps/backend/prompts/translate_sentence.md": "f112a99d7808328bb2b64342a52e7998af31ed5c8f2fb6e19d4d497d3f6738e1",
+    "apps/backend/prompts/generate_practice.md": "fc548245eeb91d7da1afbabd7a06364b434d5ed16a74d3c4bbae3790a67c7cab",
+    "scripts/accept_minimax.py": "6da5d7818cc0f9c37d000a5c80feafb368ae0395122caffc0e3f2b478b64d48a",
+    "scripts/evaluate_learning_review.py": "b09cca20a70b8f0915f89eab517c372fa33e04e4878be39d1823a8e10b9ecf63"
+  },
+  "runs": [
+    {
+      "kind": "calibration",
+      "exit_code": 0,
+      "seconds": 201.34,
+      "argv": [
+        ".venv/bin/python",
+        "scripts/evaluate_learning_review.py",
+        "--model",
+        "deepseek:deepseek-flash",
+        "--allow-paid",
+        "--dataset",
+        "/private/tmp/typeandlearn-combined-review-cases.json",
+        "--output",
+        "/private/tmp/typeandlearn-source-evidence-final-2026-10-22/calibration.json"
+      ]
+    },
+    {
+      "kind": "held-out",
+      "exit_code": 1,
+      "seconds": 225.04,
+      "argv": [
+        ".venv/bin/python",
+        "scripts/accept_minimax.py",
+        "--model",
+        "deepseek:deepseek-flash",
+        "--allow-paid",
+        "--sample-set",
+        "held-out",
+        "--language",
+        "German",
+        "--language",
+        "French",
+        "--language",
+        "Italian",
+        "--output",
+        "/private/tmp/typeandlearn-source-evidence-final-2026-10-22/held-out.json"
+      ]
+    },
+    {
+      "kind": "frozen",
+      "exit_code": 0,
+      "seconds": 266.55,
+      "argv": [
+        ".venv/bin/python",
+        "scripts/accept_minimax.py",
+        "--model",
+        "deepseek:deepseek-flash",
+        "--allow-paid",
+        "--sample-set",
+        "frozen",
+        "--language",
+        "German",
+        "--language",
+        "French",
+        "--language",
+        "Italian",
+        "--output",
+        "/private/tmp/typeandlearn-source-evidence-final-2026-10-22/frozen.json"
+      ]
+    }
+  ],
+  "ended_at_utc": "2026-10-22T19:15:57.261176+00:00",
+  "code_unchanged": true
+}

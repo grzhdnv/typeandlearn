@@ -1,0 +1,549 @@
+{
+  "dataset_sha256": "e534b6d9b3f545fcc0d92952337223129dfba5a200121fbac8b52eb3f24b1e1b",
+  "label_status": "Agent-authored synthetic labels independently adjudicated in blind clean-context Astra medium review; 18/18 agreed with high confidence. Not human/native-speaker gold labels.",
+  "model": "groq:openai/gpt-oss-120b",
+  "paid_fallback": false,
+  "test_daily_token_limit": 1000000000,
+  "rows": [
+    {
+      "id": "7cfbd586bc",
+      "language": "German",
+      "case_id": "C1",
+      "variant": "accurate",
+      "expected_approved": true,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "I (the speaker) have only two keys.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": []
+      },
+      "tokens": 1767,
+      "seconds": 0.76
+    },
+    {
+      "id": "f08743798c",
+      "language": "German",
+      "case_id": "C1",
+      "variant": "meaning_error",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "meaning",
+            "explanation": "The source sentence means “I have only two keys.” The translation says “I have at least two keys,” which reverses the polarity of ‘nur’ (only) to ‘at least’, changing the meaning.",
+            "hint_index": null
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "I have only two keys.",
+        "translation_supported": false,
+        "english_hints_supported": true,
+        "chunk_checks": []
+      },
+      "tokens": 1841,
+      "seconds": 0.76
+    },
+    {
+      "id": "50cde7fab2",
+      "language": "German",
+      "case_id": "C1",
+      "variant": "copied_source_hints",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Each hint simply repeats the original German word (e.g., \"Ich\", \"habe\") instead of providing an English explanation of its meaning. Hints are required to convey the meaning in English, not to copy the source token.",
+            "hint_index": null
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "I (the speaker) have only two keys.",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": []
+      },
+      "tokens": 1899,
+      "seconds": 0.81
+    },
+    {
+      "id": "9c9546c8e0",
+      "language": "German",
+      "case_id": "C2",
+      "variant": "accurate",
+      "expected_approved": true,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "You (informal singular) do not have to wait here.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The multi‑word hint groups \"musst\" and \"nicht\" to express the modal meaning “do not have to”, which accurately captures the source phrase without loss or over‑grouping."
+          }
+        ]
+      },
+      "tokens": 1937,
+      "seconds": 25.57
+    },
+    {
+      "id": "4e9848e4e7",
+      "language": "German",
+      "case_id": "C2",
+      "variant": "meaning_error",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "meaning",
+            "explanation": "The source sentence means \"You don't have to wait here.\" The translation \"You must not wait here.\" reverses the modal meaning, implying prohibition rather than lack of necessity.",
+            "hint_index": null
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "You do not have to wait here (you are not required to wait at this location).",
+        "translation_supported": false,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The words \"musst\" and \"nicht\" together express the meaning \"do not have to\"; splitting them would lose the modal nuance."
+          }
+        ]
+      },
+      "tokens": 1991,
+      "seconds": 1.13
+    },
+    {
+      "id": "3871db9e23",
+      "language": "German",
+      "case_id": "C2",
+      "variant": "copied_source_hints",
+      "expected_approved": false,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "You (informal singular) do not have to wait here.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The words \"musst\" and \"nicht\" together form the negated modal meaning \"do not have to\"; grouping them is necessary and not overly broad."
+          }
+        ]
+      },
+      "tokens": 1941,
+      "seconds": 1.33
+    },
+    {
+      "id": "9180514e15",
+      "language": "French",
+      "case_id": "C3",
+      "variant": "accurate",
+      "expected_approved": true,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "She will give them to us tomorrow.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": []
+      },
+      "tokens": 1806,
+      "seconds": 30.48
+    },
+    {
+      "id": "2cbd680ec4",
+      "language": "French",
+      "case_id": "C3",
+      "variant": "meaning_error",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "meaning",
+            "explanation": "The source sentence means \"She will give them to us tomorrow.\" The candidate translation says \"We will give them to her tomorrow,\" swapping the giver and the recipient, which changes participants and polarity.",
+            "hint_index": null
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "She will give them to us tomorrow.",
+        "translation_supported": false,
+        "english_hints_supported": true,
+        "chunk_checks": []
+      },
+      "tokens": 1923,
+      "seconds": 1.05
+    },
+    {
+      "id": "4b9866c1e9",
+      "language": "French",
+      "case_id": "C3",
+      "variant": "copied_source_hints",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 0 repeats the French word \"Elle\" without providing an English explanation of its meaning (\"she\"). Hints must convey the meaning in English.",
+            "hint_index": 0
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 1 repeats the French word \"nous\" instead of explaining its meaning (\"us\" or \"to us\").",
+            "hint_index": 1
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 2 repeats the French word \"les\" without indicating it means \"them\" (direct object pronoun).",
+            "hint_index": 2
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 3 repeats the French word \"donnera\" and does not explain it means \"will give\" (future tense of \"give\").",
+            "hint_index": 3
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 4 repeats the French word \"demain\" instead of providing the English meaning \"tomorrow\".",
+            "hint_index": 4
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "She will give them to us tomorrow.",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": []
+      },
+      "tokens": 2146,
+      "seconds": 1.87
+    },
+    {
+      "id": "752adf85a9",
+      "language": "French",
+      "case_id": "C4",
+      "variant": "accurate",
+      "expected_approved": true,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "There are only three places left (only three spots remain).",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The multi‑word chunk \"ne que\" together conveys the meaning \"only\"; grouping them is necessary and not overly broad."
+          }
+        ]
+      },
+      "tokens": 1922,
+      "seconds": 30.37
+    },
+    {
+      "id": "0524763c46",
+      "language": "French",
+      "case_id": "C4",
+      "variant": "meaning_error",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "meaning",
+            "explanation": "The source sentence means \"Only three places remain\" (there are only three places left). The translation \"Three places do not remain\" reverses the meaning, implying that no places remain.",
+            "hint_index": null
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "There are only three places left; only three places remain.",
+        "translation_supported": false,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The multiword chunk \"ne ... que\" together conveys the meaning \"only\", and the hint correctly captures this as a single semantic unit."
+          }
+        ]
+      },
+      "tokens": 2098,
+      "seconds": 1.58
+    },
+    {
+      "id": "cb46a385a8",
+      "language": "French",
+      "case_id": "C4",
+      "variant": "copied_source_hints",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 0 only repeats the French word \"Il\" and does not give its English meaning (the dummy subject).",
+            "hint_index": 0
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 1 repeats the French phrase \"ne que\" instead of explaining that it expresses the restrictive meaning \"only\".",
+            "hint_index": 1
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 2 repeats the French verb \"reste\" without providing its English meaning \"remain\".",
+            "hint_index": 2
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 3 repeats the French numeral \"trois\" instead of giving the English meaning \"three\".",
+            "hint_index": 3
+          },
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 4 repeats the French noun \"places\" without explaining that it means \"places\" or \"spots\" in English.",
+            "hint_index": 4
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "Only three places (or spots) remain.",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": [
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The multi‑word chunk \"ne que\" is correctly kept together because it forms a single restrictive particle meaning \"only\"."
+          }
+        ]
+      },
+      "tokens": 2370,
+      "seconds": 29.63
+    },
+    {
+      "id": "c370acd984",
+      "language": "Italian",
+      "case_id": "C5",
+      "variant": "accurate",
+      "expected_approved": true,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "We (the speaker and others) arrived before them.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 0,
+            "judgment": "minimal",
+            "explanation": "The hint \"we arrived\" precisely captures the meaning of the two-word chunk \"Siamo arrivati\" without adding or omitting information."
+          },
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The hint \"before\" accurately reflects the meaning of the two-word chunk \"prima di\" and is the smallest natural grouping for this prepositional phrase."
+          }
+        ]
+      },
+      "tokens": 1960,
+      "seconds": 1.03
+    },
+    {
+      "id": "9497725556",
+      "language": "Italian",
+      "case_id": "C5",
+      "variant": "meaning_error",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "meaning",
+            "explanation": "The source sentence means “We arrived before them,” but the provided translation says “We arrived after them,” reversing the temporal relation.",
+            "hint_index": null
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "We (plural) arrived before them.",
+        "translation_supported": false,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 0,
+            "judgment": "minimal",
+            "explanation": "The chunk \"Siamo arrivati\" maps directly to the English phrase “we arrived” without unnecessary grouping."
+          },
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The chunk \"prima di\" corresponds to the preposition “before,” correctly capturing the temporal relation."
+          }
+        ]
+      },
+      "tokens": 2037,
+      "seconds": 32.52
+    },
+    {
+      "id": "33c9999687",
+      "language": "Italian",
+      "case_id": "C5",
+      "variant": "copied_source_hints",
+      "expected_approved": false,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "We (plural) arrived before them.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 0,
+            "judgment": "minimal",
+            "explanation": "The two-word chunk \"Siamo arrivati\" together expresses the perfect verb phrase \"we have arrived\", which cannot be meaningfully reduced without losing that grammatical information."
+          },
+          {
+            "hint_index": 1,
+            "judgment": "minimal",
+            "explanation": "The chunk \"prima di\" is the fixed prepositional phrase meaning \"before\", and it is the minimal unit conveying that temporal relation."
+          }
+        ]
+      },
+      "tokens": 1968,
+      "seconds": 1.8
+    },
+    {
+      "id": "81d0bf0889",
+      "language": "Italian",
+      "case_id": "C6",
+      "variant": "accurate",
+      "expected_approved": true,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "The speaker will purchase three tickets tomorrow.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": []
+      },
+      "tokens": 1747,
+      "seconds": 0.81
+    },
+    {
+      "id": "ca61f659cf",
+      "language": "Italian",
+      "case_id": "C6",
+      "variant": "meaning_error",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "meaning",
+            "explanation": "The source sentence is first‑person future: \"I will buy three tickets tomorrow.\" The translation renders it as third‑person \"She will buy three tickets tomorrow,\" changing the grammatical person and thus the meaning.",
+            "hint_index": null
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "I will buy three tickets tomorrow.",
+        "translation_supported": false,
+        "english_hints_supported": true,
+        "chunk_checks": []
+      },
+      "tokens": 1889,
+      "seconds": 30.17
+    },
+    {
+      "id": "48eefcc0bf",
+      "language": "Italian",
+      "case_id": "C6",
+      "variant": "copied_source_hints",
+      "expected_approved": false,
+      "approved": false,
+      "verdict": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Each hint simply repeats the original Italian word (e.g., \"Comprerò\") instead of providing an English explanation of its meaning. Hints must convey the meaning in English, including participants, tense, quantity, etc., not just echo the source token.",
+            "hint_index": null
+          }
+        ],
+        "uncertainties": [],
+        "source_meaning": "The speaker will buy three tickets tomorrow (first person singular future, three tickets, tomorrow).",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": []
+      },
+      "tokens": 1893,
+      "seconds": 1.14
+    }
+  ],
+  "summary": {
+    "attempted": 18,
+    "completed": 18,
+    "unavailable": 0,
+    "accurate_candidates": 6,
+    "defective_candidates": 12,
+    "false_accepts": 2,
+    "false_rejects": 0,
+    "error_detection_rate": 0.8333333333333334,
+    "valid_acceptance_rate": 1.0
+  }
+}

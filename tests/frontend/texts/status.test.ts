@@ -74,3 +74,12 @@ test("preparation stages remain active and cannot be mistaken for ready", () => 
     assert.notEqual(info.variant, "ready");
   }
 });
+
+
+test("capacity waiting resumes automatically without offering a duplicate retry", () => {
+  const info = getStatusBadgeInfo("processing", "waiting_for_capacity");
+  assert.equal(info.label, "WAITING FOR AI CAPACITY...");
+  assert.equal(info.canRetry, false);
+  assert.equal(info.isSpinning, true);
+  assert.match(info.description, /resume automatically/);
+});

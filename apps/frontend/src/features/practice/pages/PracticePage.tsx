@@ -387,7 +387,9 @@ const PracticePage: Component = () => {
           <div class="p-4 mb-6 bg-amber-50 border border-amber-300 dark:bg-amber-950/30 dark:border-amber-800 text-amber-900 dark:text-amber-200 font-mono-label flex items-center gap-3">
             <span class="material-symbols-outlined animate-spin text-[20px]">autorenew</span>
             <span>
-              {storyData()?.enrichment_stage === "translating"
+              {storyData()?.enrichment_stage === "waiting_for_capacity"
+                ? "Waiting for AI capacity; enrichment will resume automatically... "
+                : storyData()?.enrichment_stage === "translating"
                 ? "Translating sentences and hints with AI... "
                 : storyData()?.enrichment_stage === "generating_practice"
                 ? "Extracting vocabulary and generating practice drills... "

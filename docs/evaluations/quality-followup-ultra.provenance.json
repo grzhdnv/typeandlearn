@@ -1,0 +1,11 @@
+{
+  "started_at_utc": "2026-10-22T19:22:28.900454+00:00",
+  "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "paid_fallback": false,
+  "paid_primary": false,
+  "test_only_free_limit_override": true,
+  "dataset_sha256": "751afe9976e4be9e2d5eeeb80a838ee3d43ad5ada40d60f40e8095eafa07470f",
+  "scope": "Observed defects only; no valid-candidate acceptance estimate. Same production source-analysis and review path.",
+  "accepted": false,
+  "ended_at_utc": "2026-10-22T19:30:05.080860+00:00"
+}

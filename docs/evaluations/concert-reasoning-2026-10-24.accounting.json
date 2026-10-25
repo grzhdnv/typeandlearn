@@ -1,0 +1,35 @@
+{
+  "recorded_at": "2026-10-24T14:03:24.121500+00:00",
+  "verified_system_prompts": 82,
+  "groq_batch_ceiling": 100000,
+  "providers": [
+    {
+      "provider": "groq",
+      "calls": 32,
+      "quota_accounted_tokens": 95391,
+      "unknown_reserved_tokens": 46157,
+      "cost_microusd": 0
+    },
+    {
+      "provider": "openrouter",
+      "calls": 50,
+      "quota_accounted_tokens": 75114,
+      "unknown_reserved_tokens": 4422,
+      "cost_microusd": 0
+    }
+  ],
+  "http_statuses": [
+    {
+      "status_code": 200,
+      "calls": 71
+    },
+    {
+      "status_code": 400,
+      "calls": 10
+    },
+    {
+      "status_code": 502,
+      "calls": 1
+    }
+  ]
+}

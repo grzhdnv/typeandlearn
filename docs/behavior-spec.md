@@ -215,3 +215,97 @@ SQLite serialization and PostgreSQL row locks/cascades protect audit updates
 against deletion; late responses cannot recreate deleted records. Logs otherwise
 remain in the local database. The additive migration retains history on a
 compatibility rollback to the previous app, and re-upgrade adopts it.
+
+## 12. Composition key ownership and final input
+
+While a composition is active, Backspace, Enter, brackets and restart shortcuts
+belong to the IME. The input and global handlers also honor `isComposing` and
+legacy key code 229. Interim text does not become typing keystrokes; only the
+`compositionend` payload commits through the reducer, normalized to NFC. Empty
+composition cancellation leaves committed progress intact.
+
+A final composition-specific input or same-turn input echo must not commit twice.
+An ordinary following key resumes normal input, including another identical letter.
+Five browser regressions cover these cases, including Chromium's real IME path.
+Actual macOS accent-panel acceptance remains open; this section does not establish
+hold-and-number replacement behavior. See `ime-input-acceptance-2026-10-21.md`.
+
+## 13. Minimal meaningful hint chunks
+
+Word hints default to one source word and its contextual English meaning. Several
+English words may explain a single source word. Combine source words only when
+an idiom, separable verb or grammatical construction would become misleading if
+split, and include no surrounding material that can stand on its own. There is
+no fixed two-word limit: `in spite of` may be one minimal chunk; an ordinary
+phrase such as `im großen Garten` remains three word hints.
+
+New multiword groups carry `kind` (`separable_verb`, `idiom`, `construction`) and
+`reason` identifying the construction and explaining why a smaller split misleads.
+Single words default to `kind: word`, `reason: null`. Exact source-occurrence
+coverage, a permitted kind and nonempty justification are validated before new
+LLM output is accepted or cached output reused. Invalid output enters the existing
+bounded repair/fallback flow. Validation does not independently prove the model's
+linguistic justification; labeled learning-quality review remains necessary.
+Legacy saved groups remain readable. Prompt/cache default: `v4-minimal-hints`.
+
+
+## Reviewed learning content (22 October 2026)
+
+New AI metadata, translations and exercises must pass a fresh semantic review after
+structural validation. Review material defects, allow one full revision, then stop
+with an actionable error if defects remain; uncertainty alone is nonblocking.
+Preserve saved work on failure. Keep all calls within existing quotas and logs.
+Exercise generation receives source meaning, reading-level guidance and lexical
+units. Review source-only drafts for plausible varied practice; annotate each
+approved exercise through the original-text translation/hint path. A failed
+annotation cannot publish a partial set. Source/excerpt word sequences also reject
+copied source sentences during bounded draft validation; a model's approval does
+not bypass that rule.
+
+Translation review first obtains candidate-blind source evidence in a separate
+request: lemmas, grammatical roles, contextual contributions, linked constructions
+and unresolved references. The critic then sees this evidence and the actual
+candidate, checking every hint's English meaning/language and all multiword groups.
+The analysis does not see generator rationales or candidate content, remains
+fallible, and must not override the original source. Complete occurrence coverage
+and valid relation indices are mandatory. Analysis calls use the same governor,
+usage accounting and logical run as generation/review. Do not equate same-model
+agreement with linguistic acceptance.
+Reviewed cache reuse requires the current policy plus the same case-sensitive NFC
+source, context and title. Existing saved content is not retroactively reviewed.
+Current policy is `semantic-review-v6-indexed`, with prompt default `v11-indexed-hints`.
+Generation uses wire-only source occurrence IDs rather than asking the model to
+copy source strings or enumerate source-word objects. Local binding reconstructs
+stored/public hint words and rejects duplicate, missing or invalid positions.
+Source evidence and reviewer audits use required occurrence-keyed objects; local
+decoding supplies audit indices and relation-to-hint links. Public hint/API shapes
+remain unchanged. Cross-hint polarity, restriction, auxiliaries and participants
+are audited against linked source relations. A correct full translation does not
+rescue unsupported hints. Compatible pronouns and natural English ellipsis remain
+acceptable. Technical grammatical commentary is excluded from learner hints.
+
+Source evidence is reused across the one semantic revision, while each critic sees
+a fresh candidate with original task input and no earlier verdict or rationale.
+Format repairs retain original inputs and concise validation feedback but omit
+replayed invalid answers/reasoning; full transport logs preserve the original
+response. Required coverage proves completeness, not linguistic correctness.
+
+Provider `json_validate_failed` repair shares the existing one-repair SDK budget;
+unknown billing retains its conservative reservation. Ordinary bad requests do
+not become repair attempts. See `learning-quality-followup-2026-10-22.md` for costs,
+evidence and limitations; the earlier systematic report is historical.
+
+
+## Leading metadata and practice-body boundaries (23 October 2026)
+
+New uploads preserve the complete source and checkpoint a separate practice-body
+start before publishing sentences. Clear labeled metadata, dated bylines and known
+title/author pairs can be recognized locally. Ambiguous short opening blocks need
+metadata confirmation; unconfirmed opening verse remains content. Confirmed headers
+must match complete leading source lines and their title/byline roles, leaving a
+nonempty body. Later narrative mentions and movement headings are retained.
+
+Sentence preparation, vocabulary and exercise-source context use the body. The
+boundary is frozen with preparation; retries and metadata edits do not resegment
+saved sentences or shift completion. Existing imports do not receive this policy
+retroactively. See `intake-headers-2026-10-23.md` for acceptance and limits.

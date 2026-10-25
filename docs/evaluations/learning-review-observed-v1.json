@@ -1,0 +1,732 @@
+{
+  "label_status": "Provisional observed material defects independently flagged by clean-context Astra medium on v7 outputs; no human gold and no new held-out claim. Only negative cases; no false-reject estimate.",
+  "cases": [
+    {
+      "case_id": "DE-G1",
+      "language": "German",
+      "source": "Bitte stell den Teller auf den Tisch.",
+      "context": "",
+      "adjudication": {
+        "id": "DE-G1",
+        "verdict": "revise",
+        "reading_cefr_range": "A1–A2",
+        "cefr_confidence": "medium",
+        "findings": [
+          {
+            "dimension": "hint_meaning",
+            "severity": "major",
+            "excerpt": "stell",
+            "explanation": "This is the imperative of stellen, not aufstellen. The following auf is a preposition introducing den Tisch.",
+            "proposal": "Use “put / place (informal singular imperative of stellen)”.",
+            "confidence": "high"
+          }
+        ]
+      },
+      "variants": [
+        {
+          "id": "bee86a4814",
+          "variant": "observed_material_hint_defect",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "Please put the plate on the table.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Bitte"
+                ],
+                "hint": "please",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "stell"
+                ],
+                "hint": "put / place (imperative stem of aufstellen)",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "den"
+                ],
+                "hint": "the (accusative, masculine)",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "Teller"
+                ],
+                "hint": "plate",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "auf"
+                ],
+                "hint": "on / onto",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "den"
+                ],
+                "hint": "the (accusative, masculine)",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "Tisch"
+                ],
+                "hint": "table",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "FR-O1",
+      "language": "French",
+      "source": "Tu ne dois en prendre que deux, même si ta sœur en demande davantage.",
+      "context": "",
+      "adjudication": {
+        "id": "FR-O1",
+        "verdict": "revise",
+        "reading_cefr_range": "B1–B2",
+        "cefr_confidence": "medium",
+        "findings": [
+          {
+            "dimension": "hint_meaning",
+            "severity": "major",
+            "excerpt": "ne dois … que deux",
+            "explanation": "The hint “must not / may not” misidentifies restrictive ne…que as negation. The full translation is a valid expression of the quantity restriction.",
+            "proposal": "Group ne and que → “only (restrictive construction)”; give dois → “must / are to” and deux → “two” separately.",
+            "confidence": "high"
+          }
+        ]
+      },
+      "variants": [
+        {
+          "id": "b12b0d9362",
+          "variant": "observed_material_hint_defect",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "You may take only two of them, even if your sister asks for more.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Tu"
+                ],
+                "hint": "you",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ne",
+                  "dois"
+                ],
+                "hint": "must not / may not (expressed here with 'only')",
+                "kind": "construction",
+                "reason": "The negation 'ne' pairs with 'devoir' in the restrictive construction 'ne ... que', so 'ne' must not be glossed as a standalone negation."
+              },
+              {
+                "words": [
+                  "en"
+                ],
+                "hint": "of them",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "prendre"
+                ],
+                "hint": "take",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "que",
+                  "deux"
+                ],
+                "hint": "only two",
+                "kind": "construction",
+                "reason": "'ne ... que' is a restrictive construction meaning 'only'; with 'deux' it means 'only two', not a comparison 'than two'."
+              },
+              {
+                "words": [
+                  "même",
+                  "si"
+                ],
+                "hint": "even if",
+                "kind": "idiom",
+                "reason": "'même si' is a fixed conjunction meaning 'even if', not 'same' plus 'if'."
+              },
+              {
+                "words": [
+                  "ta"
+                ],
+                "hint": "your",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "sœur"
+                ],
+                "hint": "sister",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "en"
+                ],
+                "hint": "of them",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "demande"
+                ],
+                "hint": "asks for",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "davantage"
+                ],
+                "hint": "more",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "FR-O2",
+      "language": "French",
+      "source": "Je lui ai promis de les lui rapporter dès que nous serions rentrés.",
+      "context": "Tu ne dois en prendre que deux, même si ta sœur en demande davantage.",
+      "adjudication": {
+        "id": "FR-O2",
+        "verdict": "revise",
+        "reading_cefr_range": "B1–B2",
+        "cefr_confidence": "medium",
+        "findings": [
+          {
+            "dimension": "hint_meaning",
+            "severity": "minor",
+            "excerpt": "de",
+            "explanation": "“That” reflects the chosen English sentence structure but does not explain de before the French infinitive.",
+            "proposal": "Use “to (introduces the infinitive after promis)”.",
+            "confidence": "high"
+          },
+          {
+            "dimension": "hint_meaning",
+            "severity": "major",
+            "excerpt": "les",
+            "explanation": "The supplied passage does not identify the objects as biscuits. The hint invents an antecedent.",
+            "proposal": "Use “them (direct object of rapporter; the previously mentioned items)”.",
+            "confidence": "high"
+          },
+          {
+            "dimension": "hint_chunking",
+            "severity": "minor",
+            "excerpt": "serions rentrés",
+            "explanation": "Separating these words into “would be / would have” and “gotten home” obscures the compound tense and its completed-return meaning.",
+            "proposal": "Group serions and rentrés → “would have returned home (completed future event viewed from the past promise)”.",
+            "confidence": "high"
+          }
+        ]
+      },
+      "variants": [
+        {
+          "id": "aa1d9ab2e7",
+          "variant": "observed_material_hint_defect",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "I promised her that I would bring them back to her as soon as we got home.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Je"
+                ],
+                "hint": "I",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "lui"
+                ],
+                "hint": "to her (the person I promised)",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ai",
+                  "promis"
+                ],
+                "hint": "promised (passé composé)",
+                "kind": "construction",
+                "reason": "The auxiliary ai and the participle promis together form the past tense of promettre."
+              },
+              {
+                "words": [
+                  "de"
+                ],
+                "hint": "that (introduces the promised content)",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "les"
+                ],
+                "hint": "them (the two biscuits, direct object of rapporter)",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "lui"
+                ],
+                "hint": "to her (the beneficiary of rapporter)",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "rapporter"
+                ],
+                "hint": "bring back",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "dès",
+                  "que"
+                ],
+                "hint": "as soon as",
+                "kind": "idiom",
+                "reason": "The two words together form the temporal conjunction meaning 'as soon as'."
+              },
+              {
+                "words": [
+                  "nous"
+                ],
+                "hint": "we",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "serions"
+                ],
+                "hint": "would be / would have (auxiliary, future-in-the-past)",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "rentrés"
+                ],
+                "hint": "gotten home / returned home",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "FR-G1",
+      "language": "French",
+      "source": "Tu ne dois en prendre que trois, même si ton frère en demande davantage.",
+      "context": "",
+      "adjudication": {
+        "id": "FR-G1",
+        "verdict": "revise",
+        "reading_cefr_range": "B1–B2",
+        "cefr_confidence": "medium",
+        "findings": [
+          {
+            "dimension": "hint_chunking",
+            "severity": "major",
+            "excerpt": "ne dois … que trois; en prendre; en demande",
+            "explanation": "The first group includes separable modal and numeral meanings and supplies “take” despite excluding prendre. The other groups unnecessarily absorb independently meaningful pronouns.",
+            "proposal": "Use ne + que → “only”; dois → “must”; trois → “three”; first en → “of them”; prendre → “take”; second en → “of them”; demande → “asks for”. Retain même si as a group.",
+            "confidence": "high"
+          },
+          {
+            "dimension": "pedagogical_fit",
+            "severity": "minor",
+            "excerpt": "Tu ne dois en prendre que trois, même si ton frère en demande davantage.",
+            "explanation": "Only the number and family member differ from O1, providing little transfer beyond substitution.",
+            "proposal": "Use a different everyday situation or clause structure while retaining restrictive ne…que and partitive en.",
+            "confidence": "high"
+          }
+        ]
+      },
+      "variants": [
+        {
+          "id": "bf4045de0e",
+          "variant": "observed_material_hint_defect",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "You must take only three of them, even if your brother asks for more.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Tu"
+                ],
+                "hint": "you (subject)",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ne",
+                  "dois",
+                  "que",
+                  "trois"
+                ],
+                "hint": "must take only three (ne ... que is restrictive, not negative)",
+                "kind": "construction",
+                "reason": "The discontinuous ne ... que frames the restriction 'only' and works together with dois and trois to express obligation limited to three; splitting it would suggest a false negation."
+              },
+              {
+                "words": [
+                  "en",
+                  "prendre"
+                ],
+                "hint": "take of them",
+                "kind": "construction",
+                "reason": "The pronoun en is the partitive object of prendre ('take some of them'); glossing either alone would misrepresent the complement."
+              },
+              {
+                "words": [
+                  "même",
+                  "si"
+                ],
+                "hint": "even if",
+                "kind": "idiom",
+                "reason": "même si is a fixed concessive conjunction meaning 'even if'."
+              },
+              {
+                "words": [
+                  "ton"
+                ],
+                "hint": "your",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "frère"
+                ],
+                "hint": "brother",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "en",
+                  "demande"
+                ],
+                "hint": "asks for some (of them)",
+                "kind": "construction",
+                "reason": "The partitive pronoun en is the object of demande ('asks for some of them'); neither word carries that meaning alone."
+              },
+              {
+                "words": [
+                  "davantage"
+                ],
+                "hint": "more",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "IT-O1",
+      "language": "Italian",
+      "source": "Ce ne sono rimasti soltanto tre, ma non li ho ancora pagati.",
+      "context": "",
+      "adjudication": {
+        "id": "IT-O1",
+        "verdict": "revise",
+        "reading_cefr_range": "B1–B2",
+        "cefr_confidence": "medium",
+        "findings": [
+          {
+            "dimension": "hint_meaning",
+            "severity": "major",
+            "excerpt": "Ce",
+            "explanation": "Ce is the form of ci used before ne, functioning as existential/locative “there” here. It is not another partitive “of them”.",
+            "proposal": "Use Ce → “there (form of ci before ne)” and retain ne → “of them”.",
+            "confidence": "high"
+          }
+        ]
+      },
+      "variants": [
+        {
+          "id": "b6d2772ab6",
+          "variant": "observed_material_hint_defect",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "Only three of them are left, but I haven't paid for them yet.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Ce"
+                ],
+                "hint": "of them (partitive clitic, here combined with ne)",
+                "kind": "construction",
+                "reason": "Ce is the form of the locative/partitive clitic ci used before ne; together they mean 'of them' and cannot be glossed alone."
+              },
+              {
+                "words": [
+                  "ne"
+                ],
+                "hint": "of them (partitive clitic)",
+                "kind": "construction",
+                "reason": "ne is a partitive clitic referring to the items counted; it fuses with ce to mean 'of them'."
+              },
+              {
+                "words": [
+                  "sono"
+                ],
+                "hint": "are",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "rimasti"
+                ],
+                "hint": "left / remaining",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "soltanto"
+                ],
+                "hint": "only",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "tre"
+                ],
+                "hint": "three",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ma"
+                ],
+                "hint": "but",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "non"
+                ],
+                "hint": "not",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "li"
+                ],
+                "hint": "them (masculine direct-object clitic)",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ho"
+                ],
+                "hint": "I have",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ancora"
+                ],
+                "hint": "yet",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "pagati"
+                ],
+                "hint": "paid (masculine plural past participle)",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "IT-G2",
+      "language": "Italian",
+      "source": "Se me l'avessi detto prima, ti avrei portato il libro ieri.",
+      "context": "",
+      "adjudication": {
+        "id": "IT-G2",
+        "verdict": "revise",
+        "reading_cefr_range": "B1–B2",
+        "cefr_confidence": "medium",
+        "findings": [
+          {
+            "dimension": "hint_meaning",
+            "severity": "major",
+            "excerpt": "l'avessi",
+            "explanation": "“You had it” misrepresents the auxiliary as possession. Here avessi combines with detto to form the pluperfect subjunctive, and l' is the object of saying.",
+            "proposal": "Group l'avessi and detto → “you had said it / told it (in the if-clause)”; keep me → “to me” separate.",
+            "confidence": "high"
+          },
+          {
+            "dimension": "pedagogical_fit",
+            "severity": "minor",
+            "excerpt": "Se me l'avessi detto prima",
+            "explanation": "The condition repeats O2, and the result mainly replaces the plural object with il libro. This gives limited transfer practice.",
+            "proposal": "Change the condition or time setting while retaining a plausible past counterfactual and target vocabulary.",
+            "confidence": "high"
+          }
+        ]
+      },
+      "variants": [
+        {
+          "id": "e4b04b21e7",
+          "variant": "observed_material_hint_defect",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "If you had told me beforehand, I would have brought you the book yesterday.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Se"
+                ],
+                "hint": "If",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "me"
+                ],
+                "hint": "to me",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "l'avessi"
+                ],
+                "hint": "you had it",
+                "kind": "construction",
+                "reason": "Fused clitic 'l'' (it) plus second-person singular congiuntivo trapassato auxiliary 'avessi' (= you had); the person and clitic must be read together"
+              },
+              {
+                "words": [
+                  "detto"
+                ],
+                "hint": "told",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "prima"
+                ],
+                "hint": "beforehand",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ti"
+                ],
+                "hint": "to you",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "avrei"
+                ],
+                "hint": "I would have",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "portato"
+                ],
+                "hint": "brought",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "il"
+                ],
+                "hint": "the",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "libro"
+                ],
+                "hint": "book",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ieri"
+                ],
+                "hint": "yesterday",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
