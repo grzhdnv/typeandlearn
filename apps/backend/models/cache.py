@@ -1,6 +1,8 @@
 """Database models for translation caching and token usage tracking."""
 
 import hashlib
+import json
+import unicodedata
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional
 
@@ -17,6 +19,12 @@ def compute_sentence_hash(sentence: str) -> str:
     """Generate deterministic sha256 hash from trimmed, lowercased sentence."""
     normalized = sentence.strip().lower()
     return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+
+
+def compute_translation_hash(sentence: str, context: str, title: str) -> str:
+    """Bind reviewed meaning to its complete, case-sensitive translation inputs."""
+    values = [unicodedata.normalize("NFC", value) for value in (sentence, context, title)]
+    return hashlib.sha256(json.dumps(values, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
 class TranslationCacheRecord(SQLModel, table=True):

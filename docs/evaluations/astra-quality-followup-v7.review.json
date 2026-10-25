@@ -1,0 +1,357 @@
+{
+  "summary": "Reviewed all 21 supplied items. Full translations are generally accurate; the clearest problems are misleading grammatical hints, inconsistent chunking, and exercise duplication. German A1 is plausible, while the French and Italian passages plausibly span B1–B2. These are independent AI judgments about this sample, not gold labels.",
+  "languages": [
+    {
+      "language": "German",
+      "source_cefr_range": "A1–A2",
+      "source_cefr_confidence": "medium",
+      "assigned_cefr_assessment": "A1 is defensible: both sentences concern familiar objects and family routines. The placement imperative, directional accusative, separable verb and restrictive erst add some early-A2 demands without making A1 clearly inappropriate.",
+      "exercise_set_assessment": "The exercises stay near the source difficulty and reinforce most target vocabulary. The stellen/stehen and accusative/dative contrast is useful. G1 and G5 are close substitutions, but the set provides sufficient variation overall. The restrictive meaning of erst is not reinforced.",
+      "items": [
+        {
+          "id": "DE-O1",
+          "verdict": "pass",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "DE-O2",
+          "verdict": "pass",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "DE-G1",
+          "verdict": "revise",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_meaning",
+              "severity": "major",
+              "excerpt": "stell",
+              "explanation": "This is the imperative of stellen, not aufstellen. The following auf is a preposition introducing den Tisch.",
+              "proposal": "Use “put / place (informal singular imperative of stellen)”.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "DE-G2",
+          "verdict": "revise",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_meaning",
+              "severity": "minor",
+              "excerpt": "dem",
+              "explanation": "Saying the dative is governed by neben without qualification can suggest that neben always takes dative, obscuring the contrast with the original placement sentence.",
+              "proposal": "Use “the (masculine dative singular; neben describes a location here)”.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "DE-G3",
+          "verdict": "pass",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "DE-G4",
+          "verdict": "revise",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "in den",
+              "explanation": "The preposition and article have independently useful meanings; combining them is unnecessary.",
+              "proposal": "Split into in → “into” and den → “the (masculine accusative singular; direction here)”.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "DE-G5",
+          "verdict": "pass",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": []
+        }
+      ]
+    },
+    {
+      "language": "French",
+      "source_cefr_range": "B1–B2",
+      "source_cefr_confidence": "medium",
+      "assigned_cefr_assessment": "Everyday vocabulary supports B1, but restrictive ne…que, repeated en, multiple object pronouns, and a completed future event viewed from a past promise create substantial processing demands. B1 is plausible at the lower edge; B1–B2 better communicates the uncertainty of this short passage.",
+      "exercise_set_assessment": "G1 makes only number and family-member substitutions, and G2 repeats the source sentence exactly. G3–G5 offer useful everyday contexts and vocabulary reinforcement, generally at lower difficulty than O2. The set needs more distinct practice of the source's challenging constructions.",
+      "items": [
+        {
+          "id": "FR-O1",
+          "verdict": "revise",
+          "reading_cefr_range": "B1–B2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_meaning",
+              "severity": "major",
+              "excerpt": "ne dois … que deux",
+              "explanation": "The hint “must not / may not” misidentifies restrictive ne…que as negation. The full translation is a valid expression of the quantity restriction.",
+              "proposal": "Group ne and que → “only (restrictive construction)”; give dois → “must / are to” and deux → “two” separately.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "FR-O2",
+          "verdict": "revise",
+          "reading_cefr_range": "B1–B2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_meaning",
+              "severity": "minor",
+              "excerpt": "de",
+              "explanation": "“That” reflects the chosen English sentence structure but does not explain de before the French infinitive.",
+              "proposal": "Use “to (introduces the infinitive after promis)”.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "hint_meaning",
+              "severity": "major",
+              "excerpt": "les",
+              "explanation": "The supplied passage does not identify the objects as biscuits. The hint invents an antecedent.",
+              "proposal": "Use “them (direct object of rapporter; the previously mentioned items)”.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "serions rentrés",
+              "explanation": "Separating these words into “would be / would have” and “gotten home” obscures the compound tense and its completed-return meaning.",
+              "proposal": "Group serions and rentrés → “would have returned home (completed future event viewed from the past promise)”.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "FR-G1",
+          "verdict": "revise",
+          "reading_cefr_range": "B1–B2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_chunking",
+              "severity": "major",
+              "excerpt": "ne dois … que trois; en prendre; en demande",
+              "explanation": "The first group includes separable modal and numeral meanings and supplies “take” despite excluding prendre. The other groups unnecessarily absorb independently meaningful pronouns.",
+              "proposal": "Use ne + que → “only”; dois → “must”; trois → “three”; first en → “of them”; prendre → “take”; second en → “of them”; demande → “asks for”. Retain même si as a group.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "pedagogical_fit",
+              "severity": "minor",
+              "excerpt": "Tu ne dois en prendre que trois, même si ton frère en demande davantage.",
+              "explanation": "Only the number and family member differ from O1, providing little transfer beyond substitution.",
+              "proposal": "Use a different everyday situation or clause structure while retaining restrictive ne…que and partitive en.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "FR-G2",
+          "verdict": "revise",
+          "reading_cefr_range": "B1–B2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "pedagogical_fit",
+              "severity": "major",
+              "excerpt": "Je lui ai promis de les lui rapporter dès que nous serions rentrés.",
+              "explanation": "The French sentence exactly duplicates O2. Changing the English interpretation of lui does not create a distinct source-language exercise; masculine lui is otherwise valid in isolation.",
+              "proposal": "Replace the duplicate with a new situation using promettre, object pronouns and a future-in-the-past time clause.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "translation_accuracy",
+              "severity": "minor",
+              "excerpt": "Je lui ai promis de les lui rapporter",
+              "explanation": "“I promised him to bring them back” is less idiomatic in contemporary English than a finite complement.",
+              "proposal": "Use “I promised him that I would bring them back to him”.",
+              "confidence": "medium"
+            }
+          ]
+        },
+        {
+          "id": "FR-G3",
+          "verdict": "revise",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "de la bibliothèque",
+              "explanation": "This ordinary prepositional phrase does not require a single hint.",
+              "proposal": "Split into de → “from”, la → “the”, bibliothèque → “library”.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "FR-G4",
+          "verdict": "revise",
+          "reading_cefr_range": "B1",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "de gâteau",
+              "explanation": "The preposition and noun can be taught independently without losing meaning.",
+              "proposal": "Split into de → “of” and gâteau → “cake”.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "FR-G5",
+          "verdict": "revise",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "translation_accuracy",
+              "severity": "minor",
+              "excerpt": "nos parents s'inquiètent vite",
+              "explanation": "“Our parents worry quickly” is understandable but awkward English for their tendency to become worried readily.",
+              "proposal": "Use “our parents get worried easily”.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "language": "Italian",
+      "source_cefr_range": "B1–B2",
+      "source_cefr_confidence": "medium",
+      "assigned_cefr_assessment": "The vocabulary is ordinary, but combined clitics, partitive ne, participle agreement and a past counterfactual with two compound verb forms increase reading demands. B1 is possible with support; the complete passage is more comfortably described as B1–B2 than securely B1.",
+      "exercise_set_assessment": "G1 and G2 closely follow the originals but add concrete objects. G3–G5 broaden the situations and reinforce vocabulary, while substantially reducing the density of clitics and counterfactual grammar. G5 adds useful idioms. The set is varied lexically but uneven in structural difficulty.",
+      "items": [
+        {
+          "id": "IT-O1",
+          "verdict": "revise",
+          "reading_cefr_range": "B1–B2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_meaning",
+              "severity": "major",
+              "excerpt": "Ce",
+              "explanation": "Ce is the form of ci used before ne, functioning as existential/locative “there” here. It is not another partitive “of them”.",
+              "proposal": "Use Ce → “there (form of ci before ne)” and retain ne → “of them”.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "IT-O2",
+          "verdict": "revise",
+          "reading_cefr_range": "B1–B2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "me l’avessi detto; te li avrei portati",
+              "explanation": "Both hints absorb independently meaningful object pronouns into large verb groups. The first also produces awkward English, “told me it”.",
+              "proposal": "Use me → “to me”; l’avessi + detto → “you had said it / told it”; te → “to you”; li → “them”; avrei + portati → “I would have brought”. Preserve the source spelling l’avessi.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "IT-G1",
+          "verdict": "revise",
+          "reading_cefr_range": "B1",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_meaning",
+              "severity": "minor",
+              "excerpt": "Dei",
+              "explanation": "In this construction Dei means “of the” as di + i, introducing the set resumed by ne. Calling it a partitive article can confuse it with dei meaning “some”.",
+              "proposal": "Use “of the (di + i, articulated preposition)”.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "IT-G2",
+          "verdict": "revise",
+          "reading_cefr_range": "B1–B2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_meaning",
+              "severity": "major",
+              "excerpt": "l'avessi",
+              "explanation": "“You had it” misrepresents the auxiliary as possession. Here avessi combines with detto to form the pluperfect subjunctive, and l' is the object of saying.",
+              "proposal": "Group l'avessi and detto → “you had said it / told it (in the if-clause)”; keep me → “to me” separate.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "pedagogical_fit",
+              "severity": "minor",
+              "excerpt": "Se me l'avessi detto prima",
+              "explanation": "The condition repeats O2, and the result mainly replaces the plural object with il libro. This gives limited transfer practice.",
+              "proposal": "Change the condition or time setting while retaining a plausible past counterfactual and target vocabulary.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "IT-G3",
+          "verdict": "pass",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "IT-G4",
+          "verdict": "pass",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "IT-G5",
+          "verdict": "pass",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": []
+        }
+      ]
+    }
+  ],
+  "prioritized_recommendations": [
+    "Correct the misleading hints for German stell, French ne…que, Italian Ce and Italian l'avessi; remove the invented biscuits from FR-O2.",
+    "Replace the exact French duplicate and improve the distinctness of the closest French and Italian substitutions.",
+    "Use smaller chunks for ordinary phrases and separate pronouns, while grouping compound forms when splitting them obscures their meaning.",
+    "Treat the French and Italian source labels as provisional B1–B2 judgments; acknowledge that several exercises are easier than their source passages.",
+    "Polish the two awkward French-to-English renderings without changing their underlying meaning."
+  ],
+  "requires_independent_verification": [
+    "A qualified CEFR reviewer should check whether the complete French and Italian passages fit the intended B1 curriculum, particularly their combined pronoun and tense demands.",
+    "A native Italian reviewer should assess whether IT-G1's remaining-but-unpaid tickets scenario is sufficiently clear without a reservation or purchase context; it is grammatical and plausibly interpretable.",
+    "An English usage reviewer may confirm the acceptability of “I promised him to bring…” for the intended dialect; the proposed finite complement is more broadly natural."
+  ]
+}

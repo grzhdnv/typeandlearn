@@ -1,0 +1,1144 @@
+{
+  "translation_runs": [
+    {
+      "case": {
+        "id": "chloe-semicolon",
+        "task": "translation",
+        "language": "German",
+        "title": "An Chloë",
+        "source": "Wenn die Lieb’ aus deinen blauen, Hellen, offnen Augen sieht, Und vor Lust, hineinzuschauen, Mir’s im Herzen klopft und glüht;",
+        "context": "Wenn die Lieb’ aus deinen blauen,\nHellen, offnen Augen sieht,\nUnd vor Lust, hineinzuschauen,\nMir’s im Herzen klopft und glüht;\nUnd ich halte dich und küsse\nDeine Rosenwangen warm,\nLiebes Mädchen, und ich schließe\nZitternd dich in meinem Arm,\nMädchen, Mädchen, und ich drücke\nDich an meinen Busen fest,\nDer im letzten Augenblicke\nSterbend nur dich von sich läßt;\nDen berauschten Blick umschattet\nEine düst’re Wolke mir;\nUnd ich sitze dann ermattet,\nAber selig neben dir.\n"
+      },
+      "status": "failed",
+      "error": "ModelHTTPError: status_code: 400, model_name: openai/gpt-oss-120b, body: {'error': {'type': 'typeandlearn_policy', 'code': 'provider_request_capacity', 'required': 8014, 'limit': 8000, 'message': 'AI allowance cannot fit this request'}}",
+      "seconds": 120.78,
+      "phase": "final",
+      "candidate": {
+        "translation": "When love looks out of your blue, bright, open eyes, and, driven by desire, looks inward, my heart beats and glows;",
+        "translation_hints": [
+          {
+            "words": [
+              "Wenn"
+            ],
+            "hint": "when",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "die",
+              "Lieb",
+              "aus",
+              "deinen",
+              "blauen",
+              "Hellen",
+              "offnen",
+              "Augen",
+              "sieht"
+            ],
+            "hint": "love looks out of your blue, bright, open eyes",
+            "kind": "construction",
+            "reason": "verb phrase with subject and descriptive modifiers"
+          },
+          {
+            "words": [
+              "Und"
+            ],
+            "hint": "and",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "vor",
+              "Lust",
+              "hineinzuschauen"
+            ],
+            "hint": "out of desire, looks inward",
+            "kind": "construction",
+            "reason": "infinitival clause expressing motive"
+          },
+          {
+            "words": [
+              "Mir's",
+              "im",
+              "Herzen",
+              "klopft",
+              "und",
+              "glüht"
+            ],
+            "hint": "my heart beats and glows",
+            "kind": "construction",
+            "reason": "coordinated verbs describing internal feeling"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "task": "translation",
+          "status": "succeeded",
+          "status_code": 200,
+          "tokens": 1232,
+          "cost_usd": 0.0
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "task": "translation_source",
+          "status": "succeeded",
+          "status_code": 200,
+          "tokens": 3464,
+          "cost_usd": 0.0
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "task": "translation_review",
+          "status": "succeeded",
+          "status_code": 200,
+          "tokens": 4534,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "veilchen-unseen",
+        "title": "Das Veilchen",
+        "language": "German",
+        "source": "Ein Veilchen auf der Wiese stand, Gebückt in sich und unbekannt;",
+        "context": "Ein Veilchen auf der Wiese stand, Gebückt in sich und unbekannt; Es war ein herzigs Veilchen."
+      },
+      "status": "passed",
+      "output": {
+        "translation": "A violet stood in the meadow, bent in itself and unknown;",
+        "translation_hints": [
+          {
+            "words": [
+              "Ein",
+              "Veilchen"
+            ],
+            "hint": "a violet",
+            "kind": "construction",
+            "reason": "indefinite article with noun"
+          },
+          {
+            "words": [
+              "auf",
+              "der",
+              "Wiese"
+            ],
+            "hint": "in the meadow",
+            "kind": "construction",
+            "reason": "prepositional phrase indicating location"
+          },
+          {
+            "words": [
+              "stand"
+            ],
+            "hint": "stood",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "Gebückt",
+              "in",
+              "sich"
+            ],
+            "hint": "bent in itself",
+            "kind": "construction",
+            "reason": "reflexive participial phrase"
+          },
+          {
+            "words": [
+              "und",
+              "unbekannt"
+            ],
+            "hint": "and unknown",
+            "kind": "construction",
+            "reason": "coordinating conjunction with adjective"
+          }
+        ],
+        "quality_policy": "semantic-review-v6-indexed"
+      },
+      "tokens": 12408,
+      "seconds": 122.02,
+      "phase": "final",
+      "candidate": {
+        "translation": "A violet stood in the meadow, bent in itself and unknown;",
+        "translation_hints": [
+          {
+            "words": [
+              "Ein",
+              "Veilchen"
+            ],
+            "hint": "a violet",
+            "kind": "construction",
+            "reason": "indefinite article with noun"
+          },
+          {
+            "words": [
+              "auf",
+              "der",
+              "Wiese"
+            ],
+            "hint": "in the meadow",
+            "kind": "construction",
+            "reason": "prepositional phrase indicating location"
+          },
+          {
+            "words": [
+              "stand"
+            ],
+            "hint": "stood",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "Gebückt",
+              "in",
+              "sich"
+            ],
+            "hint": "bent in itself",
+            "kind": "construction",
+            "reason": "reflexive participial phrase"
+          },
+          {
+            "words": [
+              "und",
+              "unbekannt"
+            ],
+            "hint": "and unknown",
+            "kind": "construction",
+            "reason": "coordinating conjunction with adjective"
+          }
+        ],
+        "quality_policy": "semantic-review-v6-indexed"
+      },
+      "calls": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "task": "translation",
+          "status": "succeeded",
+          "status_code": 200,
+          "tokens": 1192,
+          "cost_usd": 0.0
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "task": "translation_source",
+          "status": "succeeded",
+          "status_code": 200,
+          "tokens": 2421,
+          "cost_usd": 0.0
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "task": "translation_review",
+          "status": "succeeded",
+          "status_code": 200,
+          "tokens": 3999,
+          "cost_usd": 0.0
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "task": "translation",
+          "status": "succeeded",
+          "status_code": 200,
+          "tokens": 993,
+          "cost_usd": 0.0
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "task": "translation_review",
+          "status": "succeeded",
+          "status_code": 200,
+          "tokens": 2523,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "arianna-unseen",
+        "title": "Arianna a Naxos",
+        "language": "Italian",
+        "source": "Soffrir non posso d’esser da te diviso un sol momento.",
+        "context": "Arianna addresses Teseo: Soffrir non posso d’esser da te diviso un sol momento. Ah di vederti, O caro, già mi stringe il desio."
+      },
+      "status": "passed",
+      "output": {
+        "translation": "I cannot endure being apart from you even for a single moment.",
+        "translation_hints": [
+          {
+            "words": [
+              "Soffrir",
+              "non",
+              "posso"
+            ],
+            "hint": "cannot endure",
+            "kind": "construction",
+            "reason": "verb phrase expressing inability"
+          },
+          {
+            "words": [
+              "d'esser",
+              "da",
+              "te"
+            ],
+            "hint": "to be away from you",
+            "kind": "construction",
+            "reason": "infinitive clause indicating separation"
+          },
+          {
+            "words": [
+              "diviso",
+              "un",
+              "sol",
+              "momento"
+            ],
+            "hint": "separated for a single moment",
+            "kind": "construction",
+            "reason": "phrase expressing brief separation"
+          }
+        ],
+        "quality_policy": "semantic-review-v6-indexed"
+      },
+      "tokens": 6597,
+      "seconds": 62.27,
+      "phase": "final",
+      "candidate": {
+        "translation": "I cannot endure being apart from you even for a single moment.",
+        "translation_hints": [
+          {
+            "words": [
+              "Soffrir",
+              "non",
+              "posso"
+            ],
+            "hint": "cannot endure",
+            "kind": "construction",
+            "reason": "verb phrase expressing inability"
+          },
+          {
+            "words": [
+              "d'esser",
+              "da",
+              "te"
+            ],
+            "hint": "to be away from you",
+            "kind": "construction",
+            "reason": "infinitive clause indicating separation"
+          },
+          {
+            "words": [
+              "diviso",
+              "un",
+              "sol",
+              "momento"
+            ],
+            "hint": "separated for a single moment",
+            "kind": "construction",
+            "reason": "phrase expressing brief separation"
+          }
+        ],
+        "quality_policy": "semantic-review-v6-indexed"
+      },
+      "calls": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "task": "translation",
+          "status": "succeeded",
+          "status_code": 200,
+          "tokens": 830,
+          "cost_usd": 0.0
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "task": "translation_source",
+          "status": "succeeded",
+          "status_code": 200,
+          "tokens": 2433,
+          "cost_usd": 0.0
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "task": "translation_review",
+          "status": "succeeded",
+          "status_code": 200,
+          "tokens": 3078,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "french-restriction",
+        "task": "translation",
+        "language": "French",
+        "title": "Synthetic ambiguity check",
+        "source": "Elle ne lui en a donné que deux.",
+        "context": "No identities or objects have been specified."
+      },
+      "status": "passed",
+      "output": {
+        "translation": "She gave him only two.",
+        "translation_hints": [
+          {
+            "words": [
+              "Elle"
+            ],
+            "hint": "She",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "ne",
+              "que"
+            ],
+            "hint": "only",
+            "kind": "construction",
+            "reason": "ne … que expresses limitation"
+          },
+          {
+            "words": [
+              "lui"
+            ],
+            "hint": "him",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "en"
+            ],
+            "hint": "of them",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "a",
+              "donné"
+            ],
+            "hint": "gave",
+            "kind": "construction",
+            "reason": "auxiliary a + past participle"
+          },
+          {
+            "words": [
+              "deux"
+            ],
+            "hint": "two",
+            "kind": "word",
+            "reason": null
+          }
+        ],
+        "quality_policy": "semantic-review-v6-indexed"
+      },
+      "tokens": 6842,
+      "seconds": 90.68,
+      "phase": "final",
+      "candidate": {
+        "translation": "She gave him only two.",
+        "translation_hints": [
+          {
+            "words": [
+              "Elle"
+            ],
+            "hint": "She",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "ne",
+              "que"
+            ],
+            "hint": "only",
+            "kind": "construction",
+            "reason": "ne … que expresses limitation"
+          },
+          {
+            "words": [
+              "lui"
+            ],
+            "hint": "him",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "en"
+            ],
+            "hint": "of them",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "a",
+              "donné"
+            ],
+            "hint": "gave",
+            "kind": "construction",
+            "reason": "auxiliary a + past participle"
+          },
+          {
+            "words": [
+              "deux"
+            ],
+            "hint": "two",
+            "kind": "word",
+            "reason": null
+          }
+        ],
+        "quality_policy": "semantic-review-v6-indexed"
+      },
+      "calls": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "task": "translation",
+          "status": "succeeded",
+          "status_code": 200,
+          "tokens": 1263,
+          "cost_usd": 0.0
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "task": "translation_source",
+          "status": "succeeded",
+          "status_code": 200,
+          "tokens": 1715,
+          "cost_usd": 0.0
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "task": "translation_review",
+          "status": "succeeded",
+          "status_code": 200,
+          "tokens": 3352,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "chloe-semicolon",
+        "task": "translation",
+        "language": "German",
+        "title": "An Chloë",
+        "source": "Wenn die Lieb’ aus deinen blauen, Hellen, offnen Augen sieht, Und vor Lust, hineinzuschauen, Mir’s im Herzen klopft und glüht;",
+        "context": "Wenn die Lieb’ aus deinen blauen,\nHellen, offnen Augen sieht,\nUnd vor Lust, hineinzuschauen,\nMir’s im Herzen klopft und glüht;\nUnd ich halte dich und küsse\nDeine Rosenwangen warm,\nLiebes Mädchen, und ich schließe\nZitternd dich in meinem Arm,\nMädchen, Mädchen, und ich drücke\nDich an meinen Busen fest,\nDer im letzten Augenblicke\nSterbend nur dich von sich läßt;\nDen berauschten Blick umschattet\nEine düst’re Wolke mir;\nUnd ich sitze dann ermattet,\nAber selig neben dir.\n"
+      },
+      "status": "failed",
+      "error": "ModelHTTPError: status_code: 400, model_name: openai/gpt-oss-120b, body: {'error': {'message': \"invalid JSON schema for response_format: 'SingleItemReview': /$defs/ChunkAssessments: 'required' present but 'properties' is missing\", 'type': 'invalid_request_error', 'param': 'response_format', 'schema_path': '/$defs/C",
+      "seconds": 119.86,
+      "phase": "compact",
+      "candidate": {
+        "translation": "When love sees from your blue, bright, open eyes, and, in desire, to look inside, it beats in my heart and glows;",
+        "translation_hints": [
+          {
+            "words": [
+              "Wenn"
+            ],
+            "hint": "when",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "die"
+            ],
+            "hint": "the",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "Lieb"
+            ],
+            "hint": "love",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "aus"
+            ],
+            "hint": "from",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "deinen"
+            ],
+            "hint": "your",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "blauen"
+            ],
+            "hint": "blue",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "Hellen"
+            ],
+            "hint": "bright",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "offnen"
+            ],
+            "hint": "open",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "Augen"
+            ],
+            "hint": "eyes",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "sieht"
+            ],
+            "hint": "sees",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "Und"
+            ],
+            "hint": "and",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "vor"
+            ],
+            "hint": "with",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "Lust"
+            ],
+            "hint": "desire",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "hineinzuschauen"
+            ],
+            "hint": "to look inside",
+            "kind": "construction",
+            "reason": "infinitive verb phrase expressing the act of looking inward"
+          },
+          {
+            "words": [
+              "Mir's"
+            ],
+            "hint": "to me it",
+            "kind": "construction",
+            "reason": "contraction conveying 'it to me'"
+          },
+          {
+            "words": [
+              "im"
+            ],
+            "hint": "in the",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "Herzen"
+            ],
+            "hint": "heart",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "klopft"
+            ],
+            "hint": "beats",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "und"
+            ],
+            "hint": "and",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "glüht"
+            ],
+            "hint": "glows",
+            "kind": "word",
+            "reason": null
+          }
+        ]
+      },
+      "calls": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "task": "translation",
+          "status": "succeeded",
+          "status_code": 200,
+          "tokens": 1794,
+          "cost_usd": 0.0
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "task": "translation",
+          "status": "succeeded",
+          "status_code": 200,
+          "tokens": 1351,
+          "cost_usd": 0.0
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "task": "translation_source",
+          "status": "succeeded",
+          "status_code": 200,
+          "tokens": 3498,
+          "cost_usd": 0.0
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "task": "translation_review",
+          "status": "failed",
+          "status_code": 400,
+          "tokens": 0,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ],
+  "calibration": [
+    {
+      "case": {
+        "id": "french-restriction",
+        "task": "translation",
+        "language": "French",
+        "title": "Synthetic ambiguity check",
+        "source": "Elle ne lui en a donné que deux.",
+        "context": "No identities or objects have been specified."
+      },
+      "candidate": {
+        "translation": "She only gave him two.",
+        "translation_hints": [
+          {
+            "words": [
+              "Elle"
+            ],
+            "hint": "she",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "lui"
+            ],
+            "hint": "to him",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "en"
+            ],
+            "hint": "of them",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "a",
+              "donné"
+            ],
+            "hint": "gave",
+            "kind": "construction",
+            "reason": "Auxiliary and participle form the completed action"
+          },
+          {
+            "words": [
+              "deux"
+            ],
+            "hint": "two",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "ne"
+            ],
+            "hint": "not",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "que"
+            ],
+            "hint": "only",
+            "kind": "word",
+            "reason": null
+          }
+        ]
+      },
+      "expected_approved": false,
+      "review": {
+        "approved": false,
+        "issues": [
+          {
+            "item_index": 0,
+            "dimension": "hints",
+            "explanation": "Hint 5 glosses 'ne' as 'not', but in the 'ne...que' construction it does not carry independent negation; it is a restrictive particle that together with 'que' means 'only'. The standalone meaning 'not' is inaccurate for this context and could mislead a learner into reading a negative meaning that is not present.",
+            "hint_index": 5
+          }
+        ],
+        "uncertainties": [
+          "The gender of 'lui' is ambiguous (could be 'to her'); the hints and translation assume male recipient. The source does not specify.",
+          "The antecedent of 'en' is unresolved, but this is noted in source_evidence and does not affect the translation or hint accuracy."
+        ],
+        "source_meaning": "A female subject gave a male recipient exactly two of an unspecified set of things previously mentioned (partitive 'en'). The restriction 'ne...que' limits the quantity given to two, not more. Tense is passé composé (past). No other participants or conditions are expressed.",
+        "translation_supported": true,
+        "english_hints_supported": false,
+        "chunk_checks": [
+          {
+            "hint_index": 3,
+            "judgment": "minimal",
+            "explanation": "The chunk 'a donné' correctly groups the auxiliary 'a' and past participle 'donné' as the passé composé form 'gave'. Splitting would separate the tense marker from the verb."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "she (female subject)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "to him (indirect object, male recipient)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "of them (partitive pronoun referring to an unspecified set of things)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "gave (past tense, passé composé)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "two (quantity)",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 5,
+            "english_meaning": "not (negative particle, but here part of restrictive 'ne...que')",
+            "language": "english",
+            "meaning_supported": false
+          },
+          {
+            "hint_index": 6,
+            "english_meaning": "only (restrictive adverb in 'ne...que' construction)",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ],
+        "relation_checks": [
+          {
+            "relation_index": 0,
+            "hint_indices": [
+              0,
+              3
+            ],
+            "meaning_supported": true,
+            "explanation": "Relation 0 (indices 0,4,5): 'Elle a donné' correctly identifies the female subject as agent of giving. The hint group for index 3 ('a donné') and index 0 ('Elle') together convey this."
+          },
+          {
+            "relation_index": 1,
+            "hint_indices": [
+              1,
+              3
+            ],
+            "meaning_supported": true,
+            "explanation": "Relation 1 (indices 2,5): 'lui' + 'donné' correctly marks the recipient. Hint 1 ('lui' → 'to him') and hint 3 ('a donné' → 'gave') jointly support this."
+          },
+          {
+            "relation_index": 2,
+            "hint_indices": [
+              2,
+              3
+            ],
+            "meaning_supported": true,
+            "explanation": "Relation 2 (indices 3,5): 'en' + 'donné' marks the partitive theme. Hint 2 ('en' → 'of them') and hint 3 ('a donné' → 'gave') jointly support this."
+          },
+          {
+            "relation_index": 3,
+            "hint_indices": [
+              3,
+              5,
+              6
+            ],
+            "meaning_supported": true,
+            "explanation": "Relation 3 (indices 1,6,5): the 'ne...que' restriction applies to the action. Hint 5 ('ne' → 'not') and hint 6 ('que' → 'only') together with hint 3 ('gave') convey the restrictive meaning, though hint 5 alone is misleading."
+          },
+          {
+            "relation_index": 4,
+            "hint_indices": [
+              2,
+              4
+            ],
+            "meaning_supported": true,
+            "explanation": "Relation 4 (indices 7,3): 'deux' quantifies the partitive 'en'. Hint 4 ('deux' → 'two') and hint 2 ('en' → 'of them') jointly support this."
+          },
+          {
+            "relation_index": 5,
+            "hint_indices": [
+              3
+            ],
+            "meaning_supported": true,
+            "explanation": "Relation 5 (indices 4,5): 'a donné' forms the passé composé. Hint 3 ('a donné' → 'gave') correctly captures this as a single unit."
+          }
+        ]
+      },
+      "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tokens": 3724,
+      "seconds": 55.7
+    },
+    {
+      "case": {
+        "id": "french-restriction",
+        "task": "translation",
+        "language": "French",
+        "title": "Synthetic ambiguity check",
+        "source": "Elle ne lui en a donné que deux.",
+        "context": "No identities or objects have been specified."
+      },
+      "candidate": {
+        "translation": "She only gave him two.",
+        "translation_hints": [
+          {
+            "words": [
+              "Elle"
+            ],
+            "hint": "she",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "lui"
+            ],
+            "hint": "to him",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "en"
+            ],
+            "hint": "of them",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "a",
+              "donné"
+            ],
+            "hint": "gave",
+            "kind": "construction",
+            "reason": "Auxiliary and participle form the completed action"
+          },
+          {
+            "words": [
+              "deux"
+            ],
+            "hint": "two",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "ne",
+              "que"
+            ],
+            "hint": "only",
+            "kind": "construction",
+            "reason": "Restrictive construction"
+          }
+        ]
+      },
+      "expected_approved": true,
+      "review": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "She gave him only two (of them).",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": [
+          {
+            "hint_index": 3,
+            "judgment": "minimal",
+            "explanation": "The auxiliary 'a' and past participle 'donné' form the passé composé 'a donné' (gave); splitting them would lose the tense marking."
+          },
+          {
+            "hint_index": 5,
+            "judgment": "minimal",
+            "explanation": "The discontinuous 'ne ... que' pair jointly expresses the restrictive meaning 'only'; separating them would lose the limitation sense."
+          }
+        ],
+        "hint_checks": [
+          {
+            "hint_index": 0,
+            "english_meaning": "she",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 1,
+            "english_meaning": "to him",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 2,
+            "english_meaning": "of them",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 3,
+            "english_meaning": "gave",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 4,
+            "english_meaning": "two",
+            "language": "english",
+            "meaning_supported": true
+          },
+          {
+            "hint_index": 5,
+            "english_meaning": "only",
+            "language": "english",
+            "meaning_supported": true
+          }
+        ],
+        "relation_checks": [
+          {
+            "relation_index": 0,
+            "hint_indices": [
+              0,
+              3
+            ],
+            "meaning_supported": true,
+            "explanation": "Subject 'elle' (she) is correctly linked as the agent of 'a donné' (gave) in the translation."
+          },
+          {
+            "relation_index": 1,
+            "hint_indices": [
+              1,
+              3
+            ],
+            "meaning_supported": true,
+            "explanation": "Indirect object 'lui' (to him) correctly marks the recipient of the giving in the translation."
+          },
+          {
+            "relation_index": 2,
+            "hint_indices": [
+              2,
+              3
+            ],
+            "meaning_supported": true,
+            "explanation": "Partitive pronoun 'en' (of them) functions as the theme of giving; the translation preserves this via the implicit object understood from context."
+          },
+          {
+            "relation_index": 3,
+            "hint_indices": [
+              3,
+              5
+            ],
+            "meaning_supported": true,
+            "explanation": "The 'ne ... que' construction correctly restricts the action to 'only two', matching the source limitation on the quantity given."
+          },
+          {
+            "relation_index": 4,
+            "hint_indices": [
+              2,
+              4
+            ],
+            "meaning_supported": true,
+            "explanation": "Numeral 'deux' (two) specifies the quantity of the partitive object; the translation 'two' preserves this."
+          },
+          {
+            "relation_index": 5,
+            "hint_indices": [
+              3
+            ],
+            "meaning_supported": true,
+            "explanation": "Auxiliary 'a' and participle 'donné' form the passé composé, correctly rendered as simple past 'gave' in English."
+          }
+        ]
+      },
+      "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tokens": 3290,
+      "seconds": 21.64
+    }
+  ]
+}

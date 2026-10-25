@@ -1,0 +1,287 @@
+[
+  {
+    "file": "quality-followup-v1.held-out.json",
+    "sha256": "bdc3bccff85ba1f8752bb1c81c518ac4c81c8999da4b077a4c1b583510bad80c",
+    "source": "/private/tmp/typeandlearn-quality-authorized-2026-10-22/held-out.json"
+  },
+  {
+    "file": "quality-followup-v1.german-for-review.json",
+    "sha256": "265b5f269c015553cd87134b182cc883f27beca3bb81c72dc5d1f2af969a04a6",
+    "source": "/private/tmp/typeandlearn-quality-authorized-2026-10-22/german-for-review.json"
+  },
+  {
+    "file": "quality-followup-v1.provenance.json",
+    "sha256": "aea2d3dfe1d268ffc8be9266177ed5a03e2623e475d4de32973322e99b5c9f39",
+    "source": "/private/tmp/typeandlearn-quality-authorized-2026-10-22/provenance.json"
+  },
+  {
+    "file": "quality-followup-v1.held-out.preflight.json",
+    "sha256": "f23bff8fce706c36a2f4336f3e2cda5723dfe544c9c442522f4a7d684c194ac3",
+    "source": "/private/tmp/typeandlearn-quality-authorized-2026-10-22/held-out.preflight.json"
+  },
+  {
+    "file": "quality-followup-v2.provenance.json",
+    "sha256": "d22c5823d116bcba28a9cf3cca145eb4cfe92a8c03db4cac5c824838a89c5e3d",
+    "source": "/private/tmp/typeandlearn-audited-quality-2026-10-22/provenance.json"
+  },
+  {
+    "file": "quality-followup-v2.calibration.json",
+    "sha256": "1b9e99f3a26bf7ee48a568c24c4b5389cd191bc709af91d8a02629cc24f31a6a",
+    "source": "/private/tmp/typeandlearn-audited-quality-2026-10-22/calibration.json"
+  },
+  {
+    "file": "quality-followup-v3.provenance.json",
+    "sha256": "c416d110de864873e803a8fda3666b63f98c745896747d35c6b0c75fe6cac93b",
+    "source": "/private/tmp/typeandlearn-audited-quality-rerun-2026-10-22/provenance.json"
+  },
+  {
+    "file": "quality-followup-v3.calibration.json",
+    "sha256": "adf2ddfa222800c5e9955d38098e8ed0c8baa9c1d12b62541e9b29255623b97b",
+    "source": "/private/tmp/typeandlearn-audited-quality-rerun-2026-10-22/calibration.json"
+  },
+  {
+    "file": "quality-followup-v4.provenance.json",
+    "sha256": "d3876ed7753ecc115427951b15debd7d33233fb82097aa4571b82911703920b6",
+    "source": "/private/tmp/typeandlearn-audited-quality-final-2026-10-22/provenance.json"
+  },
+  {
+    "file": "quality-followup-v4.calibration.json",
+    "sha256": "d8bb42f9e864dfd8d7ebfbcc92b7c61fc9cfe6bd714c2c2742b9e6f77fe0c97d",
+    "source": "/private/tmp/typeandlearn-audited-quality-final-2026-10-22/calibration.json"
+  },
+  {
+    "file": "quality-followup-v4.held-out.preflight.json",
+    "sha256": "bd57eb94246352be75a20c3e5a230750f4930533ab214aa2dbb2348f089b1a7e",
+    "source": "/private/tmp/typeandlearn-audited-quality-final-2026-10-22/held-out.preflight.json"
+  },
+  {
+    "file": "quality-followup-v5.held-out.json",
+    "sha256": "ef6191a2147d510bbe4248a74fd9cf9974d9fe92d5e57be3ee69c25d2efc67f3",
+    "source": "/private/tmp/typeandlearn-hint-audited-quality-2026-10-22/held-out.json"
+  },
+  {
+    "file": "quality-followup-v5.provenance.json",
+    "sha256": "e6278bdff8ae1786ef58005443da8e0d5ee26af500a723450c1b1159453396fd",
+    "source": "/private/tmp/typeandlearn-hint-audited-quality-2026-10-22/provenance.json"
+  },
+  {
+    "file": "quality-followup-v5.frozen.json",
+    "sha256": "13c490d6939852237a05323c4726bb99e439f0f959a2268987cde5e876dc389c",
+    "source": "/private/tmp/typeandlearn-hint-audited-quality-2026-10-22/frozen.json"
+  },
+  {
+    "file": "quality-followup-v5.calibration.json",
+    "sha256": "6733cb5fdd7d3d6f4b817e88a6af8d7ec38d972c53abb66cb4505782c2063341",
+    "source": "/private/tmp/typeandlearn-hint-audited-quality-2026-10-22/calibration.json"
+  },
+  {
+    "file": "quality-followup-v5.frozen.preflight.json",
+    "sha256": "bd57eb94246352be75a20c3e5a230750f4930533ab214aa2dbb2348f089b1a7e",
+    "source": "/private/tmp/typeandlearn-hint-audited-quality-2026-10-22/frozen.preflight.json"
+  },
+  {
+    "file": "quality-followup-v5.generation-code-snapshot.json",
+    "sha256": "2d7da715d609a16ae049b2f1c5b6a76b9b421a15163b8f74dff30e10bee424c9",
+    "source": "/private/tmp/typeandlearn-hint-audited-quality-2026-10-22/generation-code-snapshot.json"
+  },
+  {
+    "file": "quality-followup-v5.held-out.preflight.json",
+    "sha256": "bd57eb94246352be75a20c3e5a230750f4930533ab214aa2dbb2348f089b1a7e",
+    "source": "/private/tmp/typeandlearn-hint-audited-quality-2026-10-22/held-out.preflight.json"
+  },
+  {
+    "file": "quality-followup-v6.provenance.json",
+    "sha256": "c644ab6991755bc5bd0f45873a55388f234d294175f77e0031654b6c38c3d470",
+    "source": "/private/tmp/typeandlearn-scoped-quality-final-2026-10-22/provenance.json"
+  },
+  {
+    "file": "quality-followup-v6.calibration.json",
+    "sha256": "2ca787ad8349c6924f2e2696bbfb6968aa22f2586695d85df3a3d4dfe6a2bd2b",
+    "source": "/private/tmp/typeandlearn-scoped-quality-final-2026-10-22/calibration.json"
+  },
+  {
+    "file": "astra-quality-followup-german-2026-10-22.review.json",
+    "sha256": "8ee658f91b5e86fd4ede70d3c8868c96f59f59d002c06146866cb395a3cfc6e7",
+    "source": "/private/tmp/typeandlearn-astra-authorized-german/run-o1020a29/review.json"
+  },
+  {
+    "file": "astra-quality-followup-german-2026-10-22.metadata.json",
+    "sha256": "7fdece1ff7af9212371f1cf530442dbd355e6816856a41c6520a3d144f7cd702",
+    "source": "/private/tmp/typeandlearn-astra-authorized-german/run-o1020a29/metadata.json"
+  },
+  {
+    "file": "astra-quality-followup-german-2026-10-22.packet.json",
+    "sha256": "5bdeac1e4f383fdcba647223a9d77b36f788932159638f9fe600ed8ebd2015eb",
+    "source": "/private/tmp/typeandlearn-astra-authorized-german/run-o1020a29/packet.json"
+  },
+  {
+    "file": "quality-followup-v7.held-out.json",
+    "sha256": "cb8ce67dcb9ebb91dec2ed6d47095388f0dc20ff23af2b19b194ce665b239cd7",
+    "source": "/private/tmp/typeandlearn-scoped-quality-confirm-2026-10-22/held-out.json"
+  },
+  {
+    "file": "quality-followup-v7.provenance.json",
+    "sha256": "c77df3b6d6d4b335d6b87a7c6446c33793f7390943ef846552f5e03743c4af4c",
+    "source": "/private/tmp/typeandlearn-scoped-quality-confirm-2026-10-22/provenance.json"
+  },
+  {
+    "file": "quality-followup-v7.frozen.json",
+    "sha256": "1554e3d98e2b157c5b734e718e265855b67a5981ac215b7d55af0e3a6c218e5d",
+    "source": "/private/tmp/typeandlearn-scoped-quality-confirm-2026-10-22/frozen.json"
+  },
+  {
+    "file": "quality-followup-v7.calibration.json",
+    "sha256": "1808a48fd3a8d0359a1f6d41fe798134beecdf2b50cf83266a9ece0ef43f03ae",
+    "source": "/private/tmp/typeandlearn-scoped-quality-confirm-2026-10-22/calibration.json"
+  },
+  {
+    "file": "quality-followup-v7.frozen.preflight.json",
+    "sha256": "fa233c8c31917e5eabec1e8ed21b9d668b66bbe8cc578928f5c40b0b7fd94a74",
+    "source": "/private/tmp/typeandlearn-scoped-quality-confirm-2026-10-22/frozen.preflight.json"
+  },
+  {
+    "file": "quality-followup-v7.held-out.preflight.json",
+    "sha256": "fa233c8c31917e5eabec1e8ed21b9d668b66bbe8cc578928f5c40b0b7fd94a74",
+    "source": "/private/tmp/typeandlearn-scoped-quality-confirm-2026-10-22/held-out.preflight.json"
+  },
+  {
+    "file": "astra-quality-followup-v7.packet.json",
+    "sha256": "e90e78450bc2654c64fbcada6080f1ebf77bf2e5a81c891ba4e20370abe95516",
+    "source": "/private/tmp/typeandlearn-astra-confirm-heldout/run-nx9_c915/packet.json"
+  },
+  {
+    "file": "astra-quality-followup-v7.metadata.json",
+    "sha256": "87c29c3631f4db21f16bf5d77d9e94100992b8f7a0b4246b2f4ce8bd336a492a",
+    "source": "/private/tmp/typeandlearn-astra-confirm-heldout/run-nx9_c915/metadata.json"
+  },
+  {
+    "file": "astra-quality-followup-v7.sample.json",
+    "sha256": "cb8ce67dcb9ebb91dec2ed6d47095388f0dc20ff23af2b19b194ce665b239cd7",
+    "source": "/private/tmp/typeandlearn-astra-confirm-heldout/run-nx9_c915/sample.json"
+  },
+  {
+    "file": "astra-quality-followup-v7.review.json",
+    "sha256": "a249601473cbb540bb5a0f10a89cfa4f144ded81bf746a4f4dfd3a838cea1088",
+    "source": "/private/tmp/typeandlearn-astra-confirm-heldout/run-nx9_c915/review.json"
+  },
+  {
+    "file": "quality-followup-v8.held-out.json",
+    "sha256": "bea9c52e293fe05b7751ba9db9ca7199b0bdb35573d621729df567f50504b4b8",
+    "source": "/private/tmp/typeandlearn-source-evidence-final-2026-10-22/held-out.json"
+  },
+  {
+    "file": "quality-followup-v8.provenance.json",
+    "sha256": "56d121cfe363a763b0e29decc6273e0e0a03b0ea2bc93ced8e1de03f42192d9d",
+    "source": "/private/tmp/typeandlearn-source-evidence-final-2026-10-22/provenance.json"
+  },
+  {
+    "file": "quality-followup-v8.frozen.json",
+    "sha256": "4ae393d44a0a3e9183900cd035a6bc756aae45903ef14f45aa3a353b29864079",
+    "source": "/private/tmp/typeandlearn-source-evidence-final-2026-10-22/frozen.json"
+  },
+  {
+    "file": "quality-followup-v8.calibration.json",
+    "sha256": "4592d804d30362c5c16771df1f79604ece92347d7e81d053e846eac5d4170c75",
+    "source": "/private/tmp/typeandlearn-source-evidence-final-2026-10-22/calibration.json"
+  },
+  {
+    "file": "quality-followup-v8.frozen.preflight.json",
+    "sha256": "977c895780991de17724757952d8df8fe6b394a2c7c5ac5440148c9273d2c32b",
+    "source": "/private/tmp/typeandlearn-source-evidence-final-2026-10-22/frozen.preflight.json"
+  },
+  {
+    "file": "quality-followup-v8.held-out.preflight.json",
+    "sha256": "977c895780991de17724757952d8df8fe6b394a2c7c5ac5440148c9273d2c32b",
+    "source": "/private/tmp/typeandlearn-source-evidence-final-2026-10-22/held-out.preflight.json"
+  },
+  {
+    "file": "astra-boundary-draft.packet.json",
+    "sha256": "9ce6472378c782a544e8b61e74c29f7cb7ad231b403f4c085fa9f13a60ae1683",
+    "source": "/private/tmp/typeandlearn-astra-boundaries/run-ly894cls/packet.json"
+  },
+  {
+    "file": "astra-boundary-draft.metadata.json",
+    "sha256": "a64367b93388696cdde3c38906633946bf56d340b03fe07e2135fd77a20de37b",
+    "source": "/private/tmp/typeandlearn-astra-boundaries/run-ly894cls/metadata.json"
+  },
+  {
+    "file": "astra-boundary-draft.sample.json",
+    "sha256": "0c22d2b5c37c6b841cca397a1901cb3913613e26c2a17b6fc0e827f97e1f1eac",
+    "source": "/private/tmp/typeandlearn-astra-boundaries/run-ly894cls/sample.json"
+  },
+  {
+    "file": "astra-boundary-draft.review.json",
+    "sha256": "270a22055694148e973de0d33163ec169ea9d7d32499da74f0ec6d94e2354048",
+    "source": "/private/tmp/typeandlearn-astra-boundaries/run-ly894cls/review.json"
+  },
+  {
+    "file": "astra-boundary-confirm.packet.json",
+    "sha256": "8670d0c826e0db68c67b518c445926312ab022c1c0a4e829399c8102c672fc45",
+    "source": "/private/tmp/typeandlearn-astra-boundaries-confirm/run-dyn6up4d/packet.json"
+  },
+  {
+    "file": "astra-boundary-confirm.metadata.json",
+    "sha256": "de9bd4a2e642ba780dc9385c04fa1a8dd42dd90bfd0e3ba11987a962692c3c00",
+    "source": "/private/tmp/typeandlearn-astra-boundaries-confirm/run-dyn6up4d/metadata.json"
+  },
+  {
+    "file": "astra-boundary-confirm.sample.json",
+    "sha256": "4edc16163c5683b118d7b84c87164a51ba6908fb902dd221e03727da8978f793",
+    "source": "/private/tmp/typeandlearn-astra-boundaries-confirm/run-dyn6up4d/sample.json"
+  },
+  {
+    "file": "astra-boundary-confirm.review.json",
+    "sha256": "2280f45cbb953a30636d944f9484cecf1c45bd449c4fb1b266f269a40ed63965",
+    "source": "/private/tmp/typeandlearn-astra-boundaries-confirm/run-dyn6up4d/review.json"
+  },
+  {
+    "file": "quality-followup-final.held-out.json",
+    "sha256": "eb68955745118532d974ec002332991d80970aeb6b0c22be7c69fc2b58f99824",
+    "source": "/private/tmp/typeandlearn-materiality-final-2026-10-22/held-out.json"
+  },
+  {
+    "file": "quality-followup-final.provenance.json",
+    "sha256": "0091e2ca16adcd8a00cc881c4183a9ed84e77386324b37a94ecd49372c9b15c3",
+    "source": "/private/tmp/typeandlearn-materiality-final-2026-10-22/provenance.json"
+  },
+  {
+    "file": "quality-followup-final.calibration.json",
+    "sha256": "40634ceeae0069c5d4c60fe1f28968bc6d8faa52e5394dbeb397e829c497c0ee",
+    "source": "/private/tmp/typeandlearn-materiality-final-2026-10-22/calibration.json"
+  },
+  {
+    "file": "quality-followup-final.held-out.preflight.json",
+    "sha256": "9b2792d2e45e8b35574fb9b8eaf5cc45a9948fb9a1360f72e6f47f9193f9b391",
+    "source": "/private/tmp/typeandlearn-materiality-final-2026-10-22/held-out.preflight.json"
+  },
+  {
+    "file": "quality-followup-ultra.calibration.preflight.json",
+    "sha256": "11b65e19c63770180365d79616d41dca847bfd49c5f7a00d8fe1295455991d21",
+    "source": "/private/tmp/typeandlearn-independent-reviewer-2026-10-22/calibration.preflight.json"
+  },
+  {
+    "file": "quality-followup-ultra.provenance.json",
+    "sha256": "08574cc8d8aba5fb74e5ef4538e448d1979c4c7270b3f047c3fdec0c7eeedba8",
+    "source": "/private/tmp/typeandlearn-independent-reviewer-2026-10-22/provenance.json"
+  },
+  {
+    "file": "quality-followup-ultra.calibration.json",
+    "sha256": "081cc65c20f2c1e3f5347a53ee12f11d4d6356b6d37a9c2700b0b1081a189b7a",
+    "source": "/private/tmp/typeandlearn-independent-reviewer-2026-10-22/calibration.json"
+  },
+  {
+    "file": "learning-review-final-regressions-2026-10-22.json",
+    "sha256": "048d24399822283bb6594c9342e1e56d74d70f95c9420b1d9f722c112bd7a781",
+    "source": "/private/tmp/typeandlearn-final-review-cases.json"
+  },
+  {
+    "file": "quality-followup-final.accounting.json",
+    "sha256": "6b641fedeba5d8ec0f5cf4f2e14d79d03a66e734199821cc4b13767d78ec29b4",
+    "source": "Final scoped accounting/verification"
+  },
+  {
+    "file": "quality-followup-final.verification.json",
+    "sha256": "59b8fe3ddc0f6049225f0e98b2b05c966988dbd6d98312ae494500cb49aba117",
+    "source": "Final scoped accounting/verification"
+  }
+]

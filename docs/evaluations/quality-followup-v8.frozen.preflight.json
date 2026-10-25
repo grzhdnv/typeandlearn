@@ -1,0 +1,13 @@
+{
+  "model": "deepseek:deepseek-flash",
+  "paid_fallback": false,
+  "paid_primary_opt_in": true,
+  "deepseek_daily_usd": 0.5,
+  "deepseek_monthly_usd": 5.0,
+  "daily_token_limit": 1000000000,
+  "groq_rpm": 24,
+  "groq_tpm": 1000000000,
+  "groq_rpd": 800,
+  "groq_tpd": 1000000000,
+  "prompt_version": "v8-source-evidence"
+}

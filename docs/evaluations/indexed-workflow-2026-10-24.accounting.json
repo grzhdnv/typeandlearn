@@ -1,0 +1,38 @@
+{
+  "calls": 44,
+  "reported_tokens": 108691,
+  "held_tokens": 3765,
+  "quota_tokens": 112456,
+  "http_429": 0,
+  "cost_usd": 0.0,
+  "by_provider": {
+    "groq": {
+      "calls": 41,
+      "quota_tokens": 101677,
+      "reported_tokens": 101677,
+      "held_tokens": 0
+    },
+    "openrouter": {
+      "calls": 3,
+      "quota_tokens": 10779,
+      "reported_tokens": 7014,
+      "held_tokens": 3765
+    }
+  },
+  "interrupted_calls": [
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "task": "translation",
+      "status": "succeeded",
+      "tokens": 1772
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "task": "translation_source",
+      "status": "unknown",
+      "tokens": 3765
+    }
+  ]
+}

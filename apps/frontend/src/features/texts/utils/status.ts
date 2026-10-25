@@ -31,6 +31,16 @@ export function getStatusBadgeInfo(
     };
   }
 
+  if (normStage === "waiting_for_capacity") {
+    return {
+      label: "WAITING FOR AI CAPACITY...",
+      variant: "queue",
+      isSpinning: true,
+      canRetry: false,
+      description: "Enrichment will resume automatically when the provider allowance resets. Your source and saved results are preserved.",
+    };
+  }
+
   if (["preprocessing", "analyzing_metadata", "filtering_words"].includes(normStage)) {
     return {
       label: normStage === "preprocessing" ? "PREPARING TEXT..." : normStage === "analyzing_metadata" ? "READING METADATA..." : "FILTERING WORDS...",

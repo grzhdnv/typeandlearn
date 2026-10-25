@@ -1,0 +1,323 @@
+[
+  {
+    "id": "04caee03ca",
+    "language": "French",
+    "source": "Nous l’avons vu hier.",
+    "context": "Nous cherchions ce film.",
+    "translation": "We saw it yesterday.",
+    "hints": [
+      {
+        "words": [
+          "Nous"
+        ],
+        "hint": "we"
+      },
+      {
+        "words": [
+          "l’avons",
+          "vu"
+        ],
+        "hint": "saw it"
+      },
+      {
+        "words": [
+          "hier"
+        ],
+        "hint": "yesterday"
+      }
+    ]
+  },
+  {
+    "id": "f8b8cb2747",
+    "language": "Italian",
+    "source": "Le ho dato due libri.",
+    "context": "Mia sorella voleva leggere qualcosa.",
+    "translation": "I gave her two books.",
+    "hints": [
+      {
+        "words": [
+          "Le"
+        ],
+        "hint": "to her"
+      },
+      {
+        "words": [
+          "ho",
+          "dato"
+        ],
+        "hint": "I gave"
+      },
+      {
+        "words": [
+          "due"
+        ],
+        "hint": "two"
+      },
+      {
+        "words": [
+          "libri"
+        ],
+        "hint": "books"
+      }
+    ]
+  },
+  {
+    "id": "7e67403485",
+    "language": "German",
+    "source": "Der Schlüssel liegt unter dem Tisch.",
+    "context": "",
+    "translation": "The key is under the table.",
+    "hints": [
+      {
+        "words": [
+          "Der"
+        ],
+        "hint": "the"
+      },
+      {
+        "words": [
+          "Schlüssel"
+        ],
+        "hint": "key"
+      },
+      {
+        "words": [
+          "liegt"
+        ],
+        "hint": "is located"
+      },
+      {
+        "words": [
+          "unter"
+        ],
+        "hint": "under"
+      },
+      {
+        "words": [
+          "dem"
+        ],
+        "hint": "the"
+      },
+      {
+        "words": [
+          "Tisch"
+        ],
+        "hint": "table"
+      }
+    ]
+  },
+  {
+    "id": "9fe66481a4",
+    "language": "French",
+    "source": "Nous l’avons vu hier.",
+    "context": "Nous cherchions ce film.",
+    "translation": "We saw it yesterday.",
+    "hints": [
+      {
+        "words": [
+          "Nous"
+        ],
+        "hint": "Nous"
+      },
+      {
+        "words": [
+          "l’avons",
+          "vu"
+        ],
+        "hint": "l’avons vu"
+      },
+      {
+        "words": [
+          "hier"
+        ],
+        "hint": "hier"
+      }
+    ]
+  },
+  {
+    "id": "6d82868763",
+    "language": "Italian",
+    "source": "Le ho dato due libri.",
+    "context": "Mia sorella voleva leggere qualcosa.",
+    "translation": "I gave her two books.",
+    "hints": [
+      {
+        "words": [
+          "Le"
+        ],
+        "hint": "to her"
+      },
+      {
+        "words": [
+          "ho",
+          "dato"
+        ],
+        "hint": "I gave"
+      },
+      {
+        "words": [
+          "due"
+        ],
+        "hint": "three"
+      },
+      {
+        "words": [
+          "libri"
+        ],
+        "hint": "books"
+      }
+    ]
+  },
+  {
+    "id": "7bd9ded29e",
+    "language": "German",
+    "source": "Der Schlüssel liegt unter dem Tisch.",
+    "context": "",
+    "translation": "The key is under the table.",
+    "hints": [
+      {
+        "words": [
+          "Der"
+        ],
+        "hint": "the"
+      },
+      {
+        "words": [
+          "Schlüssel"
+        ],
+        "hint": "key"
+      },
+      {
+        "words": [
+          "liegt"
+        ],
+        "hint": "is located"
+      },
+      {
+        "words": [
+          "unter"
+        ],
+        "hint": "above"
+      },
+      {
+        "words": [
+          "dem"
+        ],
+        "hint": "the"
+      },
+      {
+        "words": [
+          "Tisch"
+        ],
+        "hint": "table"
+      }
+    ]
+  },
+  {
+    "id": "9df727c31c",
+    "language": "German",
+    "source": "Der Schlüssel liegt unter dem Tisch.",
+    "context": "",
+    "translation": "The key is under the table.",
+    "hints": [
+      {
+        "words": [
+          "Der"
+        ],
+        "hint": "Der"
+      },
+      {
+        "words": [
+          "Schlüssel"
+        ],
+        "hint": "Schlüssel"
+      },
+      {
+        "words": [
+          "liegt"
+        ],
+        "hint": "liegt"
+      },
+      {
+        "words": [
+          "unter"
+        ],
+        "hint": "unter"
+      },
+      {
+        "words": [
+          "dem"
+        ],
+        "hint": "dem"
+      },
+      {
+        "words": [
+          "Tisch"
+        ],
+        "hint": "Tisch"
+      }
+    ]
+  },
+  {
+    "id": "4c936c7b2d",
+    "language": "French",
+    "source": "Nous l’avons vu hier.",
+    "context": "Nous cherchions ce film.",
+    "translation": "We saw it yesterday.",
+    "hints": [
+      {
+        "words": [
+          "Nous"
+        ],
+        "hint": "we"
+      },
+      {
+        "words": [
+          "l’avons",
+          "vu"
+        ],
+        "hint": "saw it"
+      },
+      {
+        "words": [
+          "hier"
+        ],
+        "hint": "tomorrow"
+      }
+    ]
+  },
+  {
+    "id": "a043e93601",
+    "language": "Italian",
+    "source": "Le ho dato due libri.",
+    "context": "Mia sorella voleva leggere qualcosa.",
+    "translation": "I gave her two books.",
+    "hints": [
+      {
+        "words": [
+          "Le"
+        ],
+        "hint": "Le"
+      },
+      {
+        "words": [
+          "ho",
+          "dato"
+        ],
+        "hint": "ho dato"
+      },
+      {
+        "words": [
+          "due"
+        ],
+        "hint": "due"
+      },
+      {
+        "words": [
+          "libri"
+        ],
+        "hint": "libri"
+      }
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "final_code_matches_provenance": true,
+  "dataset_hash_matches": true,
+  "calibration_summary": {
+    "attempted": 39,
+    "completed": 39,
+    "unavailable": 0,
+    "accurate_candidates": 12,
+    "defective_candidates": 26,
+    "unadjudicated_candidates": 1,
+    "false_accepts": 4,
+    "false_rejects": 0,
+    "error_detection_rate": 0.8461538461538461,
+    "valid_acceptance_rate": 1.0
+  },
+  "full_flow_languages": [
+    "German",
+    "French",
+    "Italian"
+  ],
+  "saved_original_translations": 6,
+  "saved_drills": 15,
+  "ultra_probe_summary": {
+    "attempted": 6,
+    "completed": 6,
+    "unavailable": 0,
+    "accurate_candidates": 0,
+    "defective_candidates": 6,
+    "unadjudicated_candidates": 0,
+    "false_accepts": 4,
+    "false_rejects": 0,
+    "error_detection_rate": 0.3333333333333333,
+    "valid_acceptance_rate": null
+  },
+  "independent_astra_review_of_final_outputs": false,
+  "inference_scope_closed": true,
+  "test_gate": "183 backend / 35 frontend / 46 Chromium; lint/types/build pass",
+  "astra_reviews": [
+    {
+      "run": "typeandlearn-astra-confirm-heldout/run-nx9_c915",
+      "items": 21,
+      "ids_exact_once": true,
+      "tool_calls": 0,
+      "input_unchanged": true
+    },
+    {
+      "run": "typeandlearn-astra-boundaries/run-ly894cls",
+      "items": 4,
+      "ids_exact_once": true,
+      "tool_calls": 0,
+      "input_unchanged": true
+    },
+    {
+      "run": "typeandlearn-astra-boundaries-confirm/run-dyn6up4d",
+      "items": 6,
+      "ids_exact_once": true,
+      "tool_calls": 0,
+      "input_unchanged": true
+    }
+  ],
+  "normal_local_profile_edited": false
+}

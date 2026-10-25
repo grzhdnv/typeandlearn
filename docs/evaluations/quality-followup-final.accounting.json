@@ -1,0 +1,43 @@
+{
+  "owner_id": "minimax-acceptance-2026-10-20",
+  "since_utc": "2026-10-22T17:17:25.605561+00:00",
+  "captured_at_utc": "2026-10-22T19:32:29.012449+00:00",
+  "meaning": "Governor estimates, not an invoice. Successful HTTP calls can still fail linguistic/schema validation. Unknown and reserved usage remains retained.",
+  "by_provider_status": [
+    {
+      "provider": "deepseek",
+      "status": "succeeded",
+      "attempts": 571,
+      "tokens": 1190744,
+      "estimated_cost_usd": 0.437903
+    },
+    {
+      "provider": "deepseek",
+      "status": "unknown",
+      "attempts": 1,
+      "tokens": 8538,
+      "estimated_cost_usd": 0.004405
+    },
+    {
+      "provider": "groq",
+      "status": "failed",
+      "attempts": 2,
+      "tokens": 0,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "provider": "groq",
+      "status": "succeeded",
+      "attempts": 149,
+      "tokens": 201740,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "provider": "openrouter",
+      "status": "succeeded",
+      "attempts": 16,
+      "tokens": 47839,
+      "estimated_cost_usd": 0.0
+    }
+  ]
+}

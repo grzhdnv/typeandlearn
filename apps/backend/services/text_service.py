@@ -2,19 +2,23 @@
 
 import concurrent.futures
 import logging
+import threading
 import unicodedata
 from itertools import groupby
 from typing import Callable, Optional
 
 from core.metadata import normalize_optional_metadata
-from models.cache import compute_sentence_hash
+from models.cache import compute_translation_hash
 from models.texts import PracticeSentenceRecord, SentenceRecord, TextRecord, WordFrequencyRecord
 from repositories.cache_repository import CacheRepository, DailyBudgetExceededError
 from repositories.job_repository import JobRepository, LeaseLostError
 from repositories.text_repository import TextRepository
 from schemas.texts import HintGroup, Paragraph, PracticeSentence, Sentence, TextData, TextTitle, TextUpdateRequest, TopWord
-from core.llm_context import llm_text_id
+from core.llm_context import llm_text_id, llm_capacity_wait
 from services.enrichment_errors import enrichment_failure_message
+from services.hint_validation import normalize_hints
+from services.intake_headers import HEADER_POLICY, local_headers, confirmed_headers, could_have_headers
+from schemas.quality import QUALITY_POLICY_VERSION
 from services.dictionary_service import DictionaryService
 from services.llm_service import LlmService
 from services.preprocessing_service import PreprocessingService
@@ -229,6 +233,9 @@ class TextService:
             source_text=text,
             intake_options={
                 "prepared": False,
+                "header_policy": HEADER_POLICY,
+                "intake_title": title,
+                "intake_author": author,
                 "metadata_done": not missing,
                 "missing_metadata": missing,
                 "filtering_method": filtering_method,
@@ -251,6 +258,13 @@ class TextService:
         )
         return record
 
+    @staticmethod
+    def _practice_source(record: TextRecord) -> str:
+        source = record.source_text or ""
+        options = record.intake_options or {}
+        offset = options.get("practice_body_start", 0) if options.get("header_policy") == HEADER_POLICY else 0
+        return source[offset:] if type(offset) is int and 0 <= offset < len(source) else source
+
     def _prepare_intake(
         self, record: TextRecord, check_lease: Callable[[], None]
     ) -> TextRecord:
@@ -269,13 +283,20 @@ class TextService:
             for name in ("German", "French", "Italian", "Spanish", "English")
         }
 
+        header_policy = options.get("header_policy") == HEADER_POLICY
+        local = local_headers(source, options.get("intake_title"), options.get("intake_author")) if header_policy else local_headers("")
+        body_start = options.get("practice_body_start", local.body_start) if header_policy else 0
+        defer_for_headers = (header_policy and not options.get("prepared") and not options.get("headers_checked")
+                             and not body_start and could_have_headers(source) and not options.get("metadata_done")
+                             and getattr(self._llm, "is_configured", True) is not False)
+
         def prepare(current: TextRecord) -> TextRecord:
             check_lease()
             current = self._repository.update_processing_state(
                 text_id, owner_id, "processing", "preprocessing"
             )
             paragraphs, words = self._preprocessing.process_text(
-                source,
+                source[body_start:],
                 current.language,
                 (current.intake_options or {}).get("filtering_method", "spacy"),
             )
@@ -308,10 +329,11 @@ class TextService:
                 sentences=sentences,
                 words_pending=(current.intake_options or {}).get("filtering_method")
                 == "llm",
+                practice_body_start=body_start if header_policy else None,
             )
 
         # Explicit language enables original practice before optional metadata waits.
-        if not options.get("prepared") and record.language.lower() in languages:
+        if not options.get("prepared") and record.language.lower() in languages and not defer_for_headers:
             record = prepare(record)
         options = record.intake_options or {}
         if not options.get("metadata_done"):
@@ -343,8 +365,19 @@ class TextService:
                     "Language detection was unavailable. " + (metadata_failure + " " if metadata_failure else "")
                     + "Choose German, French, Italian, Spanish, or English in the text metadata, then retry enrichment. Your source is saved."
                 )
+            if header_policy:
+                # Clear local bylines are source evidence, including when optional AI fails.
+                if local.title:
+                    values["title"] = local.title
+                if local.author:
+                    values["author"] = local.author
+                if not (latest.intake_options or {}).get("prepared") and not (latest.intake_options or {}).get("headers_checked"):
+                    if not body_start:
+                        boundary = confirmed_headers(source, values.get("title"), values.get("author"), values.get("header_lines", []))
+                        body_start = boundary.body_start
             record = self._repository.apply_metadata(
-                text_id, owner_id, values, inferred=True
+                text_id, owner_id, values, inferred=True,
+                practice_body_start=body_start if header_policy else None,
             )
         if record.language.lower() not in languages:
             raise ValueError(
@@ -358,7 +391,7 @@ class TextService:
                 text_id, owner_id, "processing", "filtering_words"
             )
             method = (record.intake_options or {}).get("filtering_method", "spacy")
-            _, words = self._preprocessing.process_text(source, record.language, method)
+            _, words = self._preprocessing.process_text(source[body_start:], record.language, method)
             if method == "llm":
                 try:
                     result = self._llm.filter_meaningful_words(
@@ -372,7 +405,7 @@ class TextService:
                             + (enrichment_failure_message(error) or "Your previous vocabulary is saved.")
                         ) from error
                     _, words = self._preprocessing.process_text(
-                        source, record.language, "spacy"
+                        source[body_start:], record.language, "spacy"
                     )
             check_lease()
             record = self._repository.save_preparation(
@@ -480,9 +513,33 @@ class TextService:
     def process_pending_text(self, text_id: int, owner_id: str, *, ensure_lease: Callable[[], None] | None = None) -> None:
         """Associate every preparation/translation/drill request with its source."""
         token = llm_text_id.set(text_id)
+        wait_lock = threading.Lock()
+        waiters = 0
+        resume_stage = "translating"
+
+        def capacity_wait(waiting: bool) -> None:
+            nonlocal waiters, resume_stage
+            with wait_lock:
+                if ensure_lease:
+                    ensure_lease()
+                current = self._repository.load_one_text(text_id, owner_id)
+                if current is None or current.status != "processing":
+                    return
+                if waiting:
+                    if waiters == 0:
+                        resume_stage = current.enrichment_stage or "translating"
+                        self._repository.update_processing_state(text_id, owner_id, "processing", "waiting_for_capacity")
+                    waiters += 1
+                else:
+                    waiters = max(0, waiters - 1)
+                    if waiters == 0 and current.enrichment_stage == "waiting_for_capacity":
+                        self._repository.update_processing_state(text_id, owner_id, "processing", resume_stage)
+
+        wait_token = llm_capacity_wait.set(capacity_wait)
         try:
             self._process_pending_text(text_id, owner_id, ensure_lease=ensure_lease)
         finally:
+            llm_capacity_wait.reset(wait_token)
             llm_text_id.reset(token)
 
     def _process_pending_text(self, text_id: int, owner_id: str, *, ensure_lease: Callable[[], None] | None = None) -> None:
@@ -530,7 +587,8 @@ class TextService:
                     if s.status != "pending":
                         return
 
-                    sentence_hash = compute_sentence_hash(s.original_text)
+                    context = get_previous_sentence_context(s)
+                    sentence_hash = compute_translation_hash(s.original_text, context, record.title)
 
                     # Check translation cache before invoking LLM
                     if self._cache_repository:
@@ -542,19 +600,26 @@ class TextService:
                             prompt_version=self._prompt_version,
                         )
                         if cached:
-                            s.translation = cached.translation
-                            hints = cached.translation_hints
-                            if isinstance(hints, dict) and "hints" in hints:
-                                s.translation_hints = hints["hints"]
-                            elif isinstance(hints, list):
-                                s.translation_hints = hints
+                            cache_body = cached.translation_hints
+                            hints = cache_body.get("hints", []) if isinstance(cache_body, dict) else []
+                            try:
+                                if not isinstance(cache_body, dict) or cache_body.get("quality_policy") != QUALITY_POLICY_VERSION:
+                                    raise ValueError("Cache predates the current quality policy")
+                                if not isinstance(hints, list) or not cached.translation.strip():
+                                    raise ValueError("Invalid cached translation")
+                                validated_hints = normalize_hints(
+                                    s.original_text, [HintGroup.model_validate(h) for h in hints]
+                                )
+                            except (ValueError, TypeError):
+                                logger.info("Ignoring invalid translation cache for sentence %s.", s.id)
                             else:
-                                s.translation_hints = []
-                            s.status = "processed"
-                            check_lease()
-                            await asyncio.to_thread(self._repository.update_sentence, s)
-                            logger.info(f"Translation cache hit for sentence {s.id}.")
-                            return
+                                s.translation = cached.translation
+                                s.translation_hints = [h.model_dump() for h in validated_hints]
+                                s.status = "processed"
+                                check_lease()
+                                await asyncio.to_thread(self._repository.update_sentence, s)
+                                logger.info(f"Translation cache hit for sentence {s.id}.")
+                                return
 
                     # Check daily budget before invoking LLM on cache miss
                     if self._cache_repository:
@@ -570,8 +635,6 @@ class TextService:
                             )
                         
                     logger.info(f"Translating sentence {s.id}.")
-                    context = get_previous_sentence_context(s)
-                    
                     async with sem:
                         check_lease()
                         try:
@@ -599,7 +662,8 @@ class TextService:
                                     target_language="English",
                                     sentence_hash=sentence_hash,
                                     translation=result.translation,
-                                    translation_hints=s.translation_hints,
+                                    translation_hints={"hints": s.translation_hints,
+                                                       "quality_policy": getattr(result, "quality_policy", None)},
                                     prompt_version=self._prompt_version,
                                 )
 
@@ -662,7 +726,28 @@ class TextService:
                 logger.info(f"Generating drills for text {text_id} using {len(top_words)} seed words.")
                 try:
                     import asyncio
-                    practice_result = asyncio.run(self._llm.generate_practice_sentences_async(top_words, owner_id=owner_id, source_language=record.language))
+                    lexical_units = []
+                    other_units = []
+                    seen_units = set()
+                    seed_forms = {unicodedata.normalize("NFC", word).casefold() for word in top_words}
+                    for sentence in s_records:
+                        for hint in sentence.translation_hints or []:
+                            words = hint.get("words", [])
+                            meaning = hint.get("hint", "")
+                            key = (tuple(words), meaning)
+                            if words and meaning and key not in seen_units:
+                                seen_units.add(key)
+                                unit = {"words": words, "meaning": meaning}
+                                relevant = len(words) > 1 or any(unicodedata.normalize("NFC", word).casefold() in seed_forms for word in words)
+                                (lexical_units if relevant else other_units).append(unit)
+                    lexical_units.extend(other_units)
+                    learning_context = {
+                        "source": LlmService._source_sample(self._practice_source(record) or " ".join(s.original_text for s in s_records), 4000),
+                        "target_reading_level": record.difficulty_level,
+                        "lexical_units": lexical_units[:20],
+                    }
+                    practice_result = asyncio.run(self._llm.generate_practice_sentences_async(
+                        top_words, owner_id=owner_id, source_language=record.language, learning_context=learning_context))
                     practice_usage = getattr(practice_result, "usage", None)
 
                     check_lease()

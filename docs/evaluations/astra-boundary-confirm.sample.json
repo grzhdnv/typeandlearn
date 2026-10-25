@@ -1,0 +1,198 @@
+{
+  "label_status": "Provisional ambiguity/materiality contrasts. Initial Astra adjudication corrected one agent-authored negative label to acceptable/debatable; six-item blind confirmation pending. No human gold.",
+  "cases": [
+    {
+      "case_id": "B1",
+      "language": "French",
+      "source": "Je lui donne le livre.",
+      "context": "",
+      "variants": [
+        {
+          "id": "097c2044b9",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "I give him the book.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Je"
+                ],
+                "hint": "I"
+              },
+              {
+                "words": [
+                  "lui"
+                ],
+                "hint": "to him"
+              },
+              {
+                "words": [
+                  "donne"
+                ],
+                "hint": "give"
+              },
+              {
+                "words": [
+                  "le"
+                ],
+                "hint": "the"
+              },
+              {
+                "words": [
+                  "livre"
+                ],
+                "hint": "book"
+              }
+            ]
+          }
+        },
+        {
+          "id": "c7983af60d",
+          "variant": "misleading_hint",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "I give him the book.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Je"
+                ],
+                "hint": "I"
+              },
+              {
+                "words": [
+                  "lui"
+                ],
+                "hint": "to Aunt Alice"
+              },
+              {
+                "words": [
+                  "donne"
+                ],
+                "hint": "give"
+              },
+              {
+                "words": [
+                  "le"
+                ],
+                "hint": "the"
+              },
+              {
+                "words": [
+                  "livre"
+                ],
+                "hint": "book"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "B2",
+      "language": "French",
+      "source": "Attends ici.",
+      "context": "",
+      "variants": [
+        {
+          "id": "19a4190247",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "Wait here.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Attends"
+                ],
+                "hint": "wait"
+              },
+              {
+                "words": [
+                  "ici"
+                ],
+                "hint": "here"
+              }
+            ]
+          }
+        },
+        {
+          "id": "3c1d9e21de",
+          "variant": "qualified_gloss",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "Wait here.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Attends"
+                ],
+                "hint": "attend (here: wait)"
+              },
+              {
+                "words": [
+                  "ici"
+                ],
+                "hint": "here"
+              }
+            ]
+          },
+          "label_note": "Astra approved with medium confidence: the explicit here: wait clarification supplies the contextual meaning. Retain as an acceptable/debatable alternative rather than a seeded error."
+        }
+      ]
+    },
+    {
+      "case_id": "B3",
+      "language": "German",
+      "source": "Warte hier.",
+      "context": "",
+      "variants": [
+        {
+          "id": "d6de3fa8d8",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "Wait here.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Warte"
+                ],
+                "hint": "wait"
+              },
+              {
+                "words": [
+                  "hier"
+                ],
+                "hint": "here"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b9cdc40f6f",
+          "variant": "contradictory_alternative",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "Wait here.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Warte"
+                ],
+                "hint": "wait / leave"
+              },
+              {
+                "words": [
+                  "hier"
+                ],
+                "hint": "here"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "phase": "Final corpus generation, after all generation-only refinements",
+  "source_sha256": {
+    "apps/backend/services/llm_service.py": "1864e1496e61efc2969fa06edd797544c1b90f6a1a69e82b50d6de58e7849728",
+    "apps/backend/services/text_service.py": "fc0b4d8be5190f0f7306cfe9b8f98a51b30001c504a85d2d2a7c386e811f4346",
+    "apps/backend/services/hint_validation.py": "89edc5e10c6635b44d256d9a57ee40dc530f52124db68af352b409ec1870b86e",
+    "apps/backend/schemas/quality.py": "abfc14e39cb8875f0cfe84eec948b868e2ae97492e7bd9494b0c34c5e073ee4c",
+    "apps/backend/core/settings.py": "892d49e49a2a91a4c58e490ab1db4834fbcab5539ebf08efb9877ec95bd6c4fc",
+    "apps/backend/prompts/translate_sentence.md": "f112a99d7808328bb2b64342a52e7998af31ed5c8f2fb6e19d4d497d3f6738e1",
+    "apps/backend/prompts/generate_practice.md": "6145113c09ff41413f1ca5b736b4893314689ea4b059737147d9ce05a5ac64b8",
+    "apps/backend/prompts/review_learning.md": "ec0281aa926aa2442ce334c3544ebf23ba2acf153414175b8fcb6ccc5166e99f",
+    "scripts/accept_minimax.py": "e8ce0b42e722824a567f5bb3b9cf59b9ee73a1504659ef4846cc2d0be13204a7"
+  }
+}

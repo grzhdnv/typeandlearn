@@ -1,0 +1,2661 @@
+[
+  {
+    "language": "German",
+    "source": "„Ich stehe früh auf“, sagt Anna. Am Bahnhof wartet sie, bis der Zug um sieben Uhr abfährt.",
+    "saved": {
+      "id": 1,
+      "source_text": "„Ich stehe früh auf“, sagt Anna. Am Bahnhof wartet sie, bis der Zug um sieben Uhr abfährt.",
+      "title": "Am Bahnhof",
+      "status": "processed",
+      "language": "German",
+      "difficulty_level": "A2",
+      "author": null,
+      "category": "Short Story",
+      "word_count": 17,
+      "completed_sentences": 0,
+      "total_sentences": 2,
+      "estimated_time_minutes": 1,
+      "completed_sentence_indices": [],
+      "original_paragraphs": [
+        {
+          "index": 0,
+          "sentences": [
+            {
+              "index": 0,
+              "text": "\"Ich stehe früh auf\", sagt Anna.",
+              "translation": "\"I get up early,\" says Anna.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Ich"
+                  ],
+                  "hint": "I",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "stehe",
+                    "auf"
+                  ],
+                  "hint": "get up",
+                  "kind": "separable_verb",
+                  "reason": "auf is the separated prefix of aufstehen; neither part alone means get up."
+                },
+                {
+                  "words": [
+                    "früh"
+                  ],
+                  "hint": "early",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "sagt"
+                  ],
+                  "hint": "says",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "Anna"
+                  ],
+                  "hint": "Anna",
+                  "kind": "word",
+                  "reason": null
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "text": "Am Bahnhof wartet sie, bis der Zug um sieben Uhr abfährt.",
+              "translation": "At the station, she waits until the train departs at seven o'clock.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Am"
+                  ],
+                  "hint": "at the",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "Bahnhof"
+                  ],
+                  "hint": "station",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "wartet"
+                  ],
+                  "hint": "waits",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "sie"
+                  ],
+                  "hint": "she",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "bis"
+                  ],
+                  "hint": "until",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "der"
+                  ],
+                  "hint": "the",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "Zug"
+                  ],
+                  "hint": "train",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "um"
+                  ],
+                  "hint": "at",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "sieben"
+                  ],
+                  "hint": "seven",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "Uhr"
+                  ],
+                  "hint": "o'clock",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "abfährt"
+                  ],
+                  "hint": "departs",
+                  "kind": "word",
+                  "reason": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "practice_sentences": [
+        {
+          "index": 0,
+          "sentence": "Anna sagt: „Der Zug soll am Bahnhof früh abfahren.“",
+          "translation": "Anna says: “The train is supposed to depart from the station early.”",
+          "translation_hints": [
+            {
+              "words": [
+                "Anna"
+              ],
+              "hint": "Anna",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "sagt"
+              ],
+              "hint": "says",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Der"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Zug"
+              ],
+              "hint": "train",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "soll"
+              ],
+              "hint": "is supposed to",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "am"
+              ],
+              "hint": "at the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Bahnhof"
+              ],
+              "hint": "station",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "früh"
+              ],
+              "hint": "early",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "abfahren"
+              ],
+              "hint": "depart",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "sentence": "Wir warten am Bahnhof, weil der Zug um acht Uhr abfahren soll.",
+          "translation": "We are waiting at the station because the train is supposed to depart at eight o’clock.",
+          "translation_hints": [
+            {
+              "words": [
+                "Wir"
+              ],
+              "hint": "we",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "warten"
+              ],
+              "hint": "are waiting",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "am"
+              ],
+              "hint": "at the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Bahnhof"
+              ],
+              "hint": "station",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "weil"
+              ],
+              "hint": "because",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "der"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Zug"
+              ],
+              "hint": "train",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "um",
+                "acht",
+                "Uhr"
+              ],
+              "hint": "at eight o’clock",
+              "kind": "construction",
+              "reason": "The words form a complete German clock-time construction; translating them separately would not convey the time expression clearly."
+            },
+            {
+              "words": [
+                "abfahren"
+              ],
+              "hint": "depart",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "soll"
+              ],
+              "hint": "is supposed to",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "sentence": "Der Zug steht um halb neun Uhr am Bahnhof.",
+          "translation": "The train is standing at the station at half past nine.",
+          "translation_hints": [
+            {
+              "words": [
+                "Der"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Zug"
+              ],
+              "hint": "train",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "steht"
+              ],
+              "hint": "is standing",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "um",
+                "halb",
+                "neun",
+                "Uhr"
+              ],
+              "hint": "at half past nine",
+              "kind": "construction",
+              "reason": "The words jointly form a German clock-time construction; the smaller chunks “halb neun” and “Uhr” would not independently express the full time."
+            },
+            {
+              "words": [
+                "am"
+              ],
+              "hint": "at the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Bahnhof"
+              ],
+              "hint": "station",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "sentence": "Anna wartet früh auf den Zug, und ich stehe neben ihr.",
+          "translation": "Anna waits for the train early, and I am standing next to her.",
+          "translation_hints": [
+            {
+              "words": [
+                "Anna"
+              ],
+              "hint": "Anna",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "wartet"
+              ],
+              "hint": "waits",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "früh"
+              ],
+              "hint": "early",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "auf"
+              ],
+              "hint": "for",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "den"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Zug"
+              ],
+              "hint": "train",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "und"
+              ],
+              "hint": "and",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "ich"
+              ],
+              "hint": "I",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "stehe"
+              ],
+              "hint": "am standing",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "neben"
+              ],
+              "hint": "next to",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "ihr"
+              ],
+              "hint": "her",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "sentence": "Ich sage Anna, dass wir am Bahnhof warten sollen, weil der Zug bald abfährt.",
+          "translation": "I tell Anna that we should wait at the station because the train will depart soon.",
+          "translation_hints": [
+            {
+              "words": [
+                "Ich"
+              ],
+              "hint": "I",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "sage"
+              ],
+              "hint": "tell",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Anna"
+              ],
+              "hint": "Anna",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "dass"
+              ],
+              "hint": "that",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "wir"
+              ],
+              "hint": "we",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "am"
+              ],
+              "hint": "at the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Bahnhof"
+              ],
+              "hint": "station",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "warten"
+              ],
+              "hint": "wait",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "sollen"
+              ],
+              "hint": "should",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "weil"
+              ],
+              "hint": "because",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "der"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Zug"
+              ],
+              "hint": "train",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "bald"
+              ],
+              "hint": "soon",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "abfährt"
+              ],
+              "hint": "departs",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "top_words": [
+        {
+          "word": "Anna",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "Bahnhof",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "Uhr",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "Zug",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "abfahren",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "früh",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "sagen",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "stehen",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "warten",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        }
+      ],
+      "enrichment_stage": "completed",
+      "error_message": null
+    },
+    "accepted": true,
+    "calls": [
+      {
+        "task": "metadata",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 657,
+        "cost_usd": 0.0,
+        "returned_model": "minimax/minimax-m3.1-flash:free"
+      },
+      {
+        "task": "filter",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 976,
+        "cost_usd": 0.0,
+        "returned_model": "minimax/minimax-m3.1-flash:free"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1862,
+        "cost_usd": 0.0,
+        "returned_model": "minimax/minimax-m3.1-flash:free"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2169,
+        "cost_usd": 0.0,
+        "returned_model": "minimax/minimax-m3.1-flash:free"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2698,
+        "cost_usd": 0.0,
+        "returned_model": "minimax/minimax-m3.1-flash:free"
+      },
+      {
+        "task": "practice",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 4240,
+        "cost_usd": 0.0,
+        "returned_model": "minimax/minimax-m3.1-flash:free"
+      }
+    ],
+    "responses": [
+      {
+        "status_code": 200,
+        "model": "minimax/minimax-m3.1-flash:free",
+        "provider": "Minimax",
+        "usage": {
+          "prompt_tokens": 595,
+          "completion_tokens": 62,
+          "total_tokens": 657,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 190,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 31,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\"title\":\"Am Bahnhof\",\"difficulty_level\":\"A2\",\"language\":\"German\",\"author\":null,\"category\":\"Short Story\"}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "minimax/minimax-m3.1-flash:free",
+        "provider": "Minimax",
+        "usage": {
+          "prompt_tokens": 732,
+          "completion_tokens": 244,
+          "total_tokens": 976,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 186,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 152,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\"words\":[{\"word\":\"stehen\",\"count\":1},{\"word\":\"früh\",\"count\":1},{\"word\":\"sagen\",\"count\":1},{\"word\":\"Anna\",\"count\":1},{\"word\":\"Bahnhof\",\"count\":1},{\"word\":\"warten\",\"count\":1},{\"word\":\"Zug\",\"count\":1},{\"word\":\"Uhr\",\"count\":1},{\"word\":\"abfahren\",\"count\":1}]}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "minimax/minimax-m3.1-flash:free",
+        "provider": "Minimax",
+        "usage": {
+          "prompt_tokens": 1596,
+          "completion_tokens": 266,
+          "total_tokens": 1862,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 1560,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 141,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\"translation\":\"\\\"I get up early,\\\" says Anna.\",\"translation_hints\":[{\"words\":[\"Ich\"],\"hint\":\"I\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"stehe\",\"auf\"],\"hint\":\"get up\",\"kind\":\"separable_verb\",\"reason\":\"auf is the separated prefix of aufstehen; neither part alone means get up.\"},{\"words\":[\"früh\"],\"hint\":\"early\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"sagt\"],\"hint\":\"says\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"Anna\"],\"hint\":\"Anna\",\"kind\":\"word\",\"reason\":null}]}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "minimax/minimax-m3.1-flash:free",
+        "provider": "Minimax",
+        "usage": {
+          "prompt_tokens": 1614,
+          "completion_tokens": 555,
+          "total_tokens": 2169,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 1560,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 149,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"At the station, she waits until the train departs at seven o'clock.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Am\"],\n      \"hint\": \"at the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"Bahnhof\"],\n      \"hint\": \"station\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"wartet\"],\n      \"hint\": \"waits\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"sie\"],\n      \"hint\": \"she\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"bis\"],\n      \"hint\": \"until\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"der\"],\n      \"hint\": \"the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"Zug\"],\n      \"hint\": \"train\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"um\"],\n      \"hint\": \"at\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"sieben\"],\n      \"hint\": \"seven\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"Uhr\"],\n      \"hint\": \"o'clock\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"fährt\", \"ab\"],\n      \"hint\": \"departs\",\n      \"kind\": \"separable_verb\",\n      \"reason\": \"ab is the separated prefix of abfahren; fährt ab means departs.\"\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "minimax/minimax-m3.1-flash:free",
+        "provider": "Minimax",
+        "usage": {
+          "prompt_tokens": 2242,
+          "completion_tokens": 456,
+          "total_tokens": 2698,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 1564,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 71,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"At the station, she waits until the train departs at seven o'clock.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Am\"],\n      \"hint\": \"at the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"Bahnhof\"],\n      \"hint\": \"station\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"wartet\"],\n      \"hint\": \"waits\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"sie\"],\n      \"hint\": \"she\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"bis\"],\n      \"hint\": \"until\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"der\"],\n      \"hint\": \"the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"Zug\"],\n      \"hint\": \"train\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"um\"],\n      \"hint\": \"at\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"sieben\"],\n      \"hint\": \"seven\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"Uhr\"],\n      \"hint\": \"o'clock\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"abfährt\"],\n      \"hint\": \"departs\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "minimax/minimax-m3.1-flash:free",
+        "provider": "Minimax",
+        "usage": {
+          "prompt_tokens": 1443,
+          "completion_tokens": 2797,
+          "total_tokens": 4240,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 1397,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1512,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\"sentences\":[{\"sentence\":\"Anna sagt: „Der Zug soll am Bahnhof früh abfahren.“\",\"translation\":\"Anna says: “The train is supposed to depart from the station early.”\",\"translation_hints\":[{\"words\":[\"Anna\"],\"hint\":\"Anna\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"sagt\"],\"hint\":\"says\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"Der\"],\"hint\":\"the\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"Zug\"],\"hint\":\"train\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"soll\"],\"hint\":\"is supposed to\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"am\"],\"hint\":\"at the\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"Bahnhof\"],\"hint\":\"station\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"früh\"],\"hint\":\"early\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"abfahren\"],\"hint\":\"depart\",\"kind\":\"word\",\"reason\":null}],\"translation_hints_type_note\":\"Each whitespace-separated source word is represented once in first-occurrence order.\"},{\"sentence\":\"Wir warten am Bahnhof, weil der Zug um acht Uhr abfahren soll.\",\"translation\":\"We are waiting at the station because the train is supposed to depart at eight o’clock.\",\"translation_hints\":[{\"words\":[\"Wir\"],\"hint\":\"we\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"warten\"],\"hint\":\"are waiting\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"am\"],\"hint\":\"at the\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"Bahnhof\"],\"hint\":\"station\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"weil\"],\"hint\":\"because\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"der\"],\"hint\":\"the\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"Zug\"],\"hint\":\"train\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"um\",\"acht\",\"Uhr\"],\"hint\":\"at eight o’clock\",\"kind\":\"construction\",\"reason\":\"The words form a complete German clock-time construction; translating them separately would not convey the time expression clearly.\"},{\"words\":[\"abfahren\"],\"hint\":\"depart\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"soll\"],\"hint\":\"is supposed to\",\"kind\":\"word\",\"reason\":null}],\"translation_hints_type_note\":\"Each whitespace-separated source word is represented once in first-occurrence order.\"},{\"sentence\":\"Der Zug steht um halb neun Uhr am Bahnhof.\",\"translation\":\"The train is standing at the station at half past nine.\",\"translation_hints\":[{\"words\":[\"Der\"],\"hint\":\"the\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"Zug\"],\"hint\":\"train\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"steht\"],\"hint\":\"is standing\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"um\",\"halb\",\"neun\",\"Uhr\"],\"hint\":\"at half past nine\",\"kind\":\"construction\",\"reason\":\"The words jointly form a German clock-time construction; the smaller chunks “halb neun” and “Uhr” would not independently express the full time.\"},{\"words\":[\"am\"],\"hint\":\"at the\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"Bahnhof\"],\"hint\":\"station\",\"kind\":\"word\",\"reason\":null}],\"translation_hints_type_note\":\"Each whitespace-separated source word is represented once in first-occurrence order.\"},{\"sentence\":\"Anna wartet früh auf den Zug, und ich stehe neben ihr.\",\"translation\":\"Anna waits for the train early, and I am standing next to her.\",\"translation_hints\":[{\"words\":[\"Anna\"],\"hint\":\"Anna\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"wartet\"],\"hint\":\"waits\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"früh\"],\"hint\":\"early\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"auf\"],\"hint\":\"for\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"den\"],\"hint\":\"the\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"Zug\"],\"hint\":\"train\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"und\"],\"hint\":\"and\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"ich\"],\"hint\":\"I\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"stehe\"],\"hint\":\"am standing\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"neben\"],\"hint\":\"next to\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"ihr\"],\"hint\":\"her\",\"kind\":\"word\",\"reason\":null}],\"translation_hints_type_note\":\"Each whitespace-separated source word is represented once in first-occurrence order.\"},{\"sentence\":\"Ich sage Anna, dass wir am Bahnhof warten sollen, weil der Zug bald abfährt.\",\"translation\":\"I tell Anna that we should wait at the station because the train will depart soon.\",\"translation_hints\":[{\"words\":[\"Ich\"],\"hint\":\"I\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"sage\"],\"hint\":\"tell\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"Anna\"],\"hint\":\"Anna\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"dass\"],\"hint\":\"that\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"wir\"],\"hint\":\"we\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"am\"],\"hint\":\"at the\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"Bahnhof\"],\"hint\":\"station\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"warten\"],\"hint\":\"wait\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"sollen\"],\"hint\":\"should\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"weil\"],\"hint\":\"because\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"der\"],\"hint\":\"the\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"Zug\"],\"hint\":\"train\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"bald\"],\"hint\":\"soon\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"abfährt\"],\"hint\":\"departs\",\"kind\":\"word\",\"reason\":null}],\"translation_hints_type_note\":\"Each whitespace-separated source word is represented once in first-occurrence order.\"}]}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      }
+    ],
+    "seconds": 33.76
+  },
+  {
+    "language": "French",
+    "source": "Si j’avais su que le train était en retard, je serais venu plus tôt. Au marché, elle achète du pain, puis elle rentre chez elle.",
+    "saved": {
+      "id": 2,
+      "source_text": "Si j’avais su que le train était en retard, je serais venu plus tôt. Au marché, elle achète du pain, puis elle rentre chez elle.",
+      "title": "Le train en retard et le retour du marché",
+      "status": "processed",
+      "language": "French",
+      "difficulty_level": "A2",
+      "author": null,
+      "category": "Everyday Life",
+      "word_count": 25,
+      "completed_sentences": 0,
+      "total_sentences": 2,
+      "estimated_time_minutes": 1,
+      "completed_sentence_indices": [],
+      "original_paragraphs": [
+        {
+          "index": 0,
+          "sentences": [
+            {
+              "index": 0,
+              "text": "Si j’avais su que le train était en retard, je serais venu plus tôt.",
+              "translation": "If I had known that the train was delayed, I would have come earlier.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Si"
+                  ],
+                  "hint": "if",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "j'avais"
+                  ],
+                  "hint": "had",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "su"
+                  ],
+                  "hint": "known",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "que"
+                  ],
+                  "hint": "that",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "le"
+                  ],
+                  "hint": "the",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "train"
+                  ],
+                  "hint": "train",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "était"
+                  ],
+                  "hint": "was",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "en",
+                    "retard"
+                  ],
+                  "hint": "delayed",
+                  "kind": "construction",
+                  "reason": "en retard is a fixed expression meaning delayed."
+                },
+                {
+                  "words": [
+                    "je"
+                  ],
+                  "hint": "I",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "serais"
+                  ],
+                  "hint": "would have",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "venu"
+                  ],
+                  "hint": "come",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "plus",
+                    "tôt"
+                  ],
+                  "hint": "earlier",
+                  "kind": "idiom",
+                  "reason": "plus tôt is a fixed expression meaning earlier."
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "text": "Au marché, elle achète du pain, puis elle rentre chez elle.",
+              "translation": "At the market, she buys some bread, then she goes home.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Au"
+                  ],
+                  "hint": "At the",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "marché"
+                  ],
+                  "hint": "market",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "elle"
+                  ],
+                  "hint": "she",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "achète"
+                  ],
+                  "hint": "buys",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "du"
+                  ],
+                  "hint": "some",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "pain"
+                  ],
+                  "hint": "bread",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "puis"
+                  ],
+                  "hint": "then",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "elle"
+                  ],
+                  "hint": "she",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "rentre"
+                  ],
+                  "hint": "goes",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "chez"
+                  ],
+                  "hint": "home",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "elle"
+                  ],
+                  "hint": "herself",
+                  "kind": "word",
+                  "reason": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "practice_sentences": [
+        {
+          "index": 0,
+          "sentence": "Je vais au marché pour acheter du pain.",
+          "translation": "I am going to the market to buy some bread.",
+          "translation_hints": [
+            {
+              "words": [
+                "Je"
+              ],
+              "hint": "I",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "vais"
+              ],
+              "hint": "am going",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "au"
+              ],
+              "hint": "to the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "marché"
+              ],
+              "hint": "market",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "pour"
+              ],
+              "hint": "in order to",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "acheter"
+              ],
+              "hint": "to buy",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "du"
+              ],
+              "hint": "some",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "pain"
+              ],
+              "hint": "bread",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "sentence": "Mon train a du retard aujourd'hui.",
+          "translation": "My train is late today.",
+          "translation_hints": [
+            {
+              "words": [
+                "Mon"
+              ],
+              "hint": "My",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "train"
+              ],
+              "hint": "train",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "a"
+              ],
+              "hint": "has",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "du"
+              ],
+              "hint": "some",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "retard"
+              ],
+              "hint": "delay",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "aujourd'hui"
+              ],
+              "hint": "today",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "sentence": "Elle doit savoir quand son ami viendra plus tôt.",
+          "translation": "She must know when her friend will come earlier.",
+          "translation_hints": [
+            {
+              "words": [
+                "Elle"
+              ],
+              "hint": "She",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "doit"
+              ],
+              "hint": "must",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "savoir"
+              ],
+              "hint": "know",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "quand"
+              ],
+              "hint": "when",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "son"
+              ],
+              "hint": "her",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "ami"
+              ],
+              "hint": "friend",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "viendra"
+              ],
+              "hint": "will come",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "plus",
+                "tôt"
+              ],
+              "hint": "earlier",
+              "kind": "construction",
+              "reason": "“plus tôt” is a comparative temporal expression meaning “earlier,” so translating the words separately would not convey the intended meaning."
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "sentence": "Après le marché, je vais rentrer, puis je préparerai le dîner.",
+          "translation": "After the market, I am going to come home, and then I will prepare dinner.",
+          "translation_hints": [
+            {
+              "words": [
+                "Après"
+              ],
+              "hint": "After",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "le"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "marché"
+              ],
+              "hint": "market",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "je"
+              ],
+              "hint": "I",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "vais"
+              ],
+              "hint": "am going",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "rentrer"
+              ],
+              "hint": "come home",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "puis"
+              ],
+              "hint": "then",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "je"
+              ],
+              "hint": "I",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "préparerai"
+              ],
+              "hint": "will prepare",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "le"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "dîner"
+              ],
+              "hint": "dinner",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "sentence": "Nous sommes dans le train, et nous avons beaucoup de temps pour parler.",
+          "translation": "We are on the train, and we have a lot of time to talk.",
+          "translation_hints": [
+            {
+              "words": [
+                "Nous"
+              ],
+              "hint": "We",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "sommes"
+              ],
+              "hint": "are",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "dans"
+              ],
+              "hint": "on",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "le"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "train"
+              ],
+              "hint": "train",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "et"
+              ],
+              "hint": "and",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "nous"
+              ],
+              "hint": "we",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "avons"
+              ],
+              "hint": "have",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "beaucoup"
+              ],
+              "hint": "a lot of",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "de"
+              ],
+              "hint": "of",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "temps"
+              ],
+              "hint": "time",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "pour"
+              ],
+              "hint": "to",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "parler"
+              ],
+              "hint": "talk",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "top_words": [
+        {
+          "word": "être",
+          "translation": "Synthetic dictionary fixture",
+          "count": 2,
+          "language_count": 2
+        },
+        {
+          "word": "acheter",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "avoir",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "marché",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "pain",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "plus",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "puis",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "rentrer",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "retard",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "savoir",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "train",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "tôt",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "venir",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        }
+      ],
+      "enrichment_stage": "completed",
+      "error_message": null
+    },
+    "accepted": true,
+    "calls": [
+      {
+        "task": "metadata",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 663,
+        "cost_usd": 0.0,
+        "returned_model": "minimax/minimax-m3.1-flash:free"
+      },
+      {
+        "task": "filter",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1214,
+        "cost_usd": 0.0,
+        "returned_model": "minimax/minimax-m3.1-flash:free"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2364,
+        "cost_usd": 0.0,
+        "returned_model": "minimax/minimax-m3.1-flash:free"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2066,
+        "cost_usd": 0.0,
+        "returned_model": "minimax/minimax-m3.1-flash:free"
+      },
+      {
+        "task": "practice",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2838,
+        "cost_usd": 0.0,
+        "returned_model": "minimax/minimax-m3.1-flash:free"
+      }
+    ],
+    "responses": [
+      {
+        "status_code": 200,
+        "model": "minimax/minimax-m3.1-flash:free",
+        "provider": "Minimax",
+        "usage": {
+          "prompt_tokens": 598,
+          "completion_tokens": 65,
+          "total_tokens": 663,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 186,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 31,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\"title\":\"Le train en retard et le retour du marché\",\"difficulty_level\":\"A2\",\"language\":\"French\",\"author\":null,\"category\":\"Everyday Life\"}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "minimax/minimax-m3.1-flash:free",
+        "provider": "Minimax",
+        "usage": {
+          "prompt_tokens": 802,
+          "completion_tokens": 412,
+          "total_tokens": 1214,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 128,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 280,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\"words\":[{\"word\":\"être\",\"count\":2},{\"word\":\"avoir\",\"count\":1},{\"word\":\"savoir\",\"count\":1},{\"word\":\"train\",\"count\":1},{\"word\":\"retard\",\"count\":1},{\"word\":\"venir\",\"count\":1},{\"word\":\"plus\",\"count\":1},{\"word\":\"tôt\",\"count\":1},{\"word\":\"marché\",\"count\":1},{\"word\":\"acheter\",\"count\":1},{\"word\":\"pain\",\"count\":1},{\"word\":\"puis\",\"count\":1},{\"word\":\"rentrer\",\"count\":1}]}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "minimax/minimax-m3.1-flash:free",
+        "provider": "Minimax",
+        "usage": {
+          "prompt_tokens": 1622,
+          "completion_tokens": 444,
+          "total_tokens": 2066,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 1560,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 131,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"At the market, she buys some bread, then she goes home.\",\n  \"translation_hints\": [\n    { \"words\": [\"Au\"], \"hint\": \"At the\", \"kind\": \"word\", \"reason\": null },\n    { \"words\": [\"marché\"], \"hint\": \"market\", \"kind\": \"word\", \"reason\": null },\n    { \"words\": [\"elle\"], \"hint\": \"she\", \"kind\": \"word\", \"reason\": null },\n    { \"words\": [\"achète\"], \"hint\": \"buys\", \"kind\": \"word\", \"reason\": null },\n    { \"words\": [\"du\"], \"hint\": \"some\", \"kind\": \"word\", \"reason\": null },\n    { \"words\": [\"pain\"], \"hint\": \"bread\", \"kind\": \"word\", \"reason\": null },\n    { \"words\": [\"puis\"], \"hint\": \"then\", \"kind\": \"word\", \"reason\": null },\n    { \"words\": [\"elle\"], \"hint\": \"she\", \"kind\": \"word\", \"reason\": null },\n    { \"words\": [\"rentre\"], \"hint\": \"goes\", \"kind\": \"word\", \"reason\": null },\n    { \"words\": [\"chez\"], \"hint\": \"home\", \"kind\": \"word\", \"reason\": null },\n    { \"words\": [\"elle\"], \"hint\": \"herself\", \"kind\": \"word\", \"reason\": null }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "minimax/minimax-m3.1-flash:free",
+        "provider": "Minimax",
+        "usage": {
+          "prompt_tokens": 1608,
+          "completion_tokens": 756,
+          "total_tokens": 2364,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 1560,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 321,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"If I had known that the train was delayed, I would have come earlier.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Si\"],\n      \"hint\": \"if\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"j’avais\"],\n      \"hint\": \"had\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"su\"],\n      \"hint\": \"known\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"que\"],\n      \"hint\": \"that\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"le\"],\n      \"hint\": \"the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"train\"],\n      \"hint\": \"train\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"était\"],\n      \"hint\": \"was\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"en\", \"retard\"],\n      \"hint\": \"delayed\",\n      \"kind\": \"construction\",\n      \"reason\": \"en retard is a fixed expression meaning delayed.\"\n    },\n    {\n      \"words\": [\"je\"],\n      \"hint\": \"I\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"serais\"],\n      \"hint\": \"would have\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"venu\"],\n      \"hint\": \"come\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"plus\", \"tôt\"],\n      \"hint\": \"earlier\",\n      \"kind\": \"idiom\",\n      \"reason\": \"plus tôt is a fixed expression meaning earlier.\"\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "minimax/minimax-m3.1-flash:free",
+        "provider": "Minimax",
+        "usage": {
+          "prompt_tokens": 1456,
+          "completion_tokens": 1382,
+          "total_tokens": 2838,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 184,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 374,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\"sentences\":[{\"sentence\":\"Je vais au marché pour acheter du pain.\",\"translation\":\"I am going to the market to buy some bread.\",\"translation_hints\":[{\"words\":[\"Je\"],\"hint\":\"I\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"vais\"],\"hint\":\"am going\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"au\"],\"hint\":\"to the\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"marché\"],\"hint\":\"market\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"pour\"],\"hint\":\"in order to\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"acheter\"],\"hint\":\"to buy\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"du\"],\"hint\":\"some\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"pain\"],\"hint\":\"bread\",\"kind\":\"word\",\"reason\":null}]},{\"sentence\":\"Mon train a du retard aujourd'hui.\",\"translation\":\"My train is late today.\",\"translation_hints\":[{\"words\":[\"Mon\"],\"hint\":\"My\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"train\"],\"hint\":\"train\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"a\"],\"hint\":\"has\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"du\"],\"hint\":\"some\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"retard\"],\"hint\":\"delay\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"aujourd'hui\"],\"hint\":\"today\",\"kind\":\"word\",\"reason\":null}]},{\"sentence\":\"Elle doit savoir quand son ami viendra plus tôt.\",\"translation\":\"She must know when her friend will come earlier.\",\"translation_hints\":[{\"words\":[\"Elle\"],\"hint\":\"She\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"doit\"],\"hint\":\"must\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"savoir\"],\"hint\":\"know\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"quand\"],\"hint\":\"when\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"son\"],\"hint\":\"her\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"ami\"],\"hint\":\"friend\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"viendra\"],\"hint\":\"will come\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"plus\",\"tôt\"],\"hint\":\"earlier\",\"kind\":\"construction\",\"reason\":\"“plus tôt” is a comparative temporal expression meaning “earlier,” so translating the words separately would not convey the intended meaning.\"}]},{\"sentence\":\"Après le marché, je vais rentrer, puis je préparerai le dîner.\",\"translation\":\"After the market, I am going to come home, and then I will prepare dinner.\",\"translation_hints\":[{\"words\":[\"Après\"],\"hint\":\"After\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"le\"],\"hint\":\"the\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"marché\"],\"hint\":\"market\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"je\"],\"hint\":\"I\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"vais\"],\"hint\":\"am going\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"rentrer\"],\"hint\":\"come home\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"puis\"],\"hint\":\"then\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"je\"],\"hint\":\"I\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"préparerai\"],\"hint\":\"will prepare\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"le\"],\"hint\":\"the\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"dîner\"],\"hint\":\"dinner\",\"kind\":\"word\",\"reason\":null}]},{\"sentence\":\"Nous sommes dans le train, et nous avons beaucoup de temps pour parler.\",\"translation\":\"We are on the train, and we have a lot of time to talk.\",\"translation_hints\":[{\"words\":[\"Nous\"],\"hint\":\"We\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"sommes\"],\"hint\":\"are\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"dans\"],\"hint\":\"on\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"le\"],\"hint\":\"the\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"train\"],\"hint\":\"train\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"et\"],\"hint\":\"and\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"nous\"],\"hint\":\"we\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"avons\"],\"hint\":\"have\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"beaucoup\"],\"hint\":\"a lot of\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"de\"],\"hint\":\"of\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"temps\"],\"hint\":\"time\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"pour\"],\"hint\":\"to\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"parler\"],\"hint\":\"talk\",\"kind\":\"word\",\"reason\":null}]}]}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      }
+    ],
+    "seconds": 28.67
+  },
+  {
+    "language": "Italian",
+    "source": "Non vedo l’ora di rivederti. Quando arrivi alla stazione, chiamami prima di comprare il biglietto.",
+    "saved": {
+      "id": 3,
+      "source_text": "Non vedo l’ora di rivederti. Quando arrivi alla stazione, chiamami prima di comprare il biglietto.",
+      "title": "Rivedersi alla stazione",
+      "status": "processed",
+      "language": "Italian",
+      "difficulty_level": "A2",
+      "author": null,
+      "category": "Personal message",
+      "word_count": 15,
+      "completed_sentences": 0,
+      "total_sentences": 2,
+      "estimated_time_minutes": 1,
+      "completed_sentence_indices": [],
+      "original_paragraphs": [
+        {
+          "index": 0,
+          "sentences": [
+            {
+              "index": 0,
+              "text": "Non vedo l’ora di rivederti.",
+              "translation": "I can't wait to see you again.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Non",
+                    "vedo",
+                    "l'ora",
+                    "di"
+                  ],
+                  "hint": "can't wait to",
+                  "kind": "idiom",
+                  "reason": "The construction 'non vedo l'ora di' expresses eager anticipation."
+                },
+                {
+                  "words": [
+                    "rivederti"
+                  ],
+                  "hint": "see you again",
+                  "kind": "word",
+                  "reason": null
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "text": "Quando arrivi alla stazione, chiamami prima di comprare il biglietto.",
+              "translation": "When you arrive at the station, call me before buying the ticket.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Quando"
+                  ],
+                  "hint": "When",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "arrivi"
+                  ],
+                  "hint": "you arrive",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "alla"
+                  ],
+                  "hint": "at the",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "stazione"
+                  ],
+                  "hint": "station",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "chiamami"
+                  ],
+                  "hint": "call me",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "prima",
+                    "di"
+                  ],
+                  "hint": "before",
+                  "kind": "construction",
+                  "reason": "The words 'prima di' form the fixed construction meaning 'before' and should be translated together."
+                },
+                {
+                  "words": [
+                    "comprare"
+                  ],
+                  "hint": "buying",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "il"
+                  ],
+                  "hint": "the",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "biglietto"
+                  ],
+                  "hint": "ticket",
+                  "kind": "word",
+                  "reason": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "practice_sentences": [
+        {
+          "index": 0,
+          "sentence": "È ora di rivedere la stazione vicina.",
+          "translation": "It is time to see the nearby station again.",
+          "translation_hints": [
+            {
+              "words": [
+                "È",
+                "ora",
+                "di"
+              ],
+              "hint": "It is time to",
+              "kind": "construction",
+              "reason": "È ora di is a fixed construction meaning it is time to; translating the words separately would obscure the infinitive construction."
+            },
+            {
+              "words": [
+                "rivedere"
+              ],
+              "hint": "to see again",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "la"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "stazione"
+              ],
+              "hint": "station",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "vicina"
+              ],
+              "hint": "nearby",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "sentence": "Prima di arrivare, devo comprare il biglietto alla stazione.",
+          "translation": "Before arriving, I have to buy the ticket at the station.",
+          "translation_hints": [
+            {
+              "words": [
+                "Prima",
+                "di"
+              ],
+              "hint": "before",
+              "kind": "construction",
+              "reason": "Prima di jointly introduces the action that happens before another one."
+            },
+            {
+              "words": [
+                "arrivare"
+              ],
+              "hint": "to arrive",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "devo"
+              ],
+              "hint": "I have to",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "comprare"
+              ],
+              "hint": "to buy",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "il"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "biglietto"
+              ],
+              "hint": "ticket",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "alla"
+              ],
+              "hint": "at the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "stazione"
+              ],
+              "hint": "station",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "sentence": "Non vedo l'ora di rivedere i miei amici.",
+          "translation": "I cannot wait to see my friends again.",
+          "translation_hints": [
+            {
+              "words": [
+                "Non",
+                "vedo",
+                "l'ora"
+              ],
+              "hint": "I cannot wait",
+              "kind": "idiom",
+              "reason": "Non vedo l'ora is a fixed expression meaning I cannot wait; its meaning cannot be conveyed by translating the words separately."
+            },
+            {
+              "words": [
+                "di"
+              ],
+              "hint": "to",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "rivedere"
+              ],
+              "hint": "to see again",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "i"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "miei"
+              ],
+              "hint": "my",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "amici"
+              ],
+              "hint": "friends",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "sentence": "Devo chiamare Marta prima di vedere il treno alla stazione.",
+          "translation": "I have to call Marta before seeing the train at the station.",
+          "translation_hints": [
+            {
+              "words": [
+                "Devo"
+              ],
+              "hint": "I have to",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "chiamare"
+              ],
+              "hint": "to call",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Marta"
+              ],
+              "hint": "Marta",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "prima",
+                "di"
+              ],
+              "hint": "before",
+              "kind": "construction",
+              "reason": "Prima di jointly introduces the action that happens before another one."
+            },
+            {
+              "words": [
+                "vedere"
+              ],
+              "hint": "to see",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "il"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "treno"
+              ],
+              "hint": "train",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "alla"
+              ],
+              "hint": "at the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "stazione"
+              ],
+              "hint": "station",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "sentence": "Prima di arrivare alla stazione, possiamo vedere il cartello e comprare il biglietto.",
+          "translation": "Before arriving at the station, we can see the sign and buy the ticket.",
+          "translation_hints": [
+            {
+              "words": [
+                "Prima",
+                "di"
+              ],
+              "hint": "before",
+              "kind": "construction",
+              "reason": "Prima di jointly introduces the action that happens before another one."
+            },
+            {
+              "words": [
+                "arrivare"
+              ],
+              "hint": "to arrive",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "alla"
+              ],
+              "hint": "at the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "stazione"
+              ],
+              "hint": "station",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "possiamo"
+              ],
+              "hint": "we can",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "vedere"
+              ],
+              "hint": "to see",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "il"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "cartello"
+              ],
+              "hint": "sign",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "e"
+              ],
+              "hint": "and",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "comprare"
+              ],
+              "hint": "to buy",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "il"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "biglietto"
+              ],
+              "hint": "ticket",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "top_words": [
+        {
+          "word": "arrivare",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "biglietto",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "chiamare",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "comprare",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "ora",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "prima",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "rivedere",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "stazione",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "vedere",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        }
+      ],
+      "enrichment_stage": "completed",
+      "error_message": null
+    },
+    "accepted": true,
+    "calls": [
+      {
+        "task": "metadata",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 711,
+        "cost_usd": 0.0,
+        "returned_model": "minimax/minimax-m3.1-flash:free"
+      },
+      {
+        "task": "filter",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1038,
+        "cost_usd": 0.0,
+        "returned_model": "minimax/minimax-m3.1-flash:free"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1829,
+        "cost_usd": 0.0,
+        "returned_model": "minimax/minimax-m3.1-flash:free"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2121,
+        "cost_usd": 0.0,
+        "returned_model": "minimax/minimax-m3.1-flash:free"
+      },
+      {
+        "task": "practice",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 3637,
+        "cost_usd": 0.0,
+        "returned_model": "minimax/minimax-m3.1-flash:free"
+      }
+    ],
+    "responses": [
+      {
+        "status_code": 200,
+        "model": "minimax/minimax-m3.1-flash:free",
+        "provider": "Minimax",
+        "usage": {
+          "prompt_tokens": 594,
+          "completion_tokens": 117,
+          "total_tokens": 711,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 512,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 86,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\"title\":\"Rivedersi alla stazione\",\"difficulty_level\":\"A2\",\"language\":\"Italian\",\"author\":null,\"category\":\"Personal message\"}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "minimax/minimax-m3.1-flash:free",
+        "provider": "Minimax",
+        "usage": {
+          "prompt_tokens": 696,
+          "completion_tokens": 342,
+          "total_tokens": 1038,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 186,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 246,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\"words\":[{\"word\":\"ora\",\"count\":1},{\"word\":\"vedere\",\"count\":1},{\"word\":\"rivedere\",\"count\":1},{\"word\":\"arrivare\",\"count\":1},{\"word\":\"stazione\",\"count\":1},{\"word\":\"chiamare\",\"count\":1},{\"word\":\"prima\",\"count\":1},{\"word\":\"comprare\",\"count\":1},{\"word\":\"biglietto\",\"count\":1}]}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "minimax/minimax-m3.1-flash:free",
+        "provider": "Minimax",
+        "usage": {
+          "prompt_tokens": 1598,
+          "completion_tokens": 231,
+          "total_tokens": 1829,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 1560,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 113,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"I can't wait to see you again.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Non\", \"vedo\", \"l’ora\", \"di\"],\n      \"hint\": \"can't wait to\",\n      \"kind\": \"idiom\",\n      \"reason\": \"The construction 'non vedo l'ora di' expresses eager anticipation.\"\n    },\n    {\n      \"words\": [\"rivederti\"],\n      \"hint\": \"see you again\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "minimax/minimax-m3.1-flash:free",
+        "provider": "Minimax",
+        "usage": {
+          "prompt_tokens": 1615,
+          "completion_tokens": 506,
+          "total_tokens": 2121,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 184,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 162,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"When you arrive at the station, call me before buying the ticket.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Quando\"],\n      \"hint\": \"When\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"arrivi\"],\n      \"hint\": \"you arrive\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"alla\"],\n      \"hint\": \"at the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"stazione\"],\n      \"hint\": \"station\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"chiamami\"],\n      \"hint\": \"call me\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"prima\", \"di\"],\n      \"hint\": \"before\",\n      \"kind\": \"construction\",\n      \"reason\": \"The words 'prima di' form the fixed construction meaning 'before' and should be translated together.\"\n    },\n    {\n      \"words\": [\"comprare\"],\n      \"hint\": \"buying\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"il\"],\n      \"hint\": \"the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"biglietto\"],\n      \"hint\": \"ticket\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "minimax/minimax-m3.1-flash:free",
+        "provider": "Minimax",
+        "usage": {
+          "prompt_tokens": 1447,
+          "completion_tokens": 2190,
+          "total_tokens": 3637,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 184,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1159,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\"sentences\":[{\"sentence\":\"È ora di rivedere la stazione vicina.\",\"translation\":\"It is time to see the nearby station again.\",\"translation_hints\":[{\"words\":[\"È\",\"ora\",\"di\"],\"hint\":\"It is time to\",\"kind\":\"construction\",\"reason\":\"È ora di is a fixed construction meaning it is time to; translating the words separately would obscure the infinitive construction.\"},{\"words\":[\"rivedere\"],\"hint\":\"to see again\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"la\"],\"hint\":\"the\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"stazione\"],\"hint\":\"station\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"vicina\"],\"hint\":\"nearby\",\"kind\":\"word\",\"reason\":null}]},{\"sentence\":\"Prima di arrivare, devo comprare il biglietto alla stazione.\",\"translation\":\"Before arriving, I have to buy the ticket at the station.\",\"translation_hints\":[{\"words\":[\"Prima\",\"di\"],\"hint\":\"before\",\"kind\":\"construction\",\"reason\":\"Prima di jointly introduces the action that happens before another one.\"},{\"words\":[\"arrivare\"],\"hint\":\"to arrive\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"devo\"],\"hint\":\"I have to\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"comprare\"],\"hint\":\"to buy\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"il\"],\"hint\":\"the\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"biglietto\"],\"hint\":\"ticket\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"alla\"],\"hint\":\"at the\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"stazione\"],\"hint\":\"station\",\"kind\":\"word\",\"reason\":null}]},{\"sentence\":\"Non vedo l'ora di rivedere i miei amici.\",\"translation\":\"I cannot wait to see my friends again.\",\"translation_hints\":[{\"words\":[\"Non\",\"vedo\",\"l'ora\"],\"hint\":\"I cannot wait\",\"kind\":\"idiom\",\"reason\":\"Non vedo l'ora is a fixed expression meaning I cannot wait; its meaning cannot be conveyed by translating the words separately.\"},{\"words\":[\"di\"],\"hint\":\"to\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"rivedere\"],\"hint\":\"to see again\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"i\"],\"hint\":\"the\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"miei\"],\"hint\":\"my\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"amici\"],\"hint\":\"friends\",\"kind\":\"word\",\"reason\":null}]},{\"sentence\":\"Devo chiamare Marta prima di vedere il treno alla stazione.\",\"translation\":\"I have to call Marta before seeing the train at the station.\",\"translation_hints\":[{\"words\":[\"Devo\"],\"hint\":\"I have to\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"chiamare\"],\"hint\":\"to call\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"Marta\"],\"hint\":\"Marta\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"Prima\",\"di\"],\"hint\":\"before\",\"kind\":\"construction\",\"reason\":\"Prima di jointly introduces the action that happens before another one.\"},{\"words\":[\"vedere\"],\"hint\":\"to see\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"il\"],\"hint\":\"the\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"treno\"],\"hint\":\"train\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"alla\"],\"hint\":\"at the\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"stazione\"],\"hint\":\"station\",\"kind\":\"word\",\"reason\":null}]},{\"sentence\":\"Prima di arrivare alla stazione, possiamo vedere il cartello e comprare il biglietto.\",\"translation\":\"Before arriving at the station, we can see the sign and buy the ticket.\",\"translation_hints\":[{\"words\":[\"Prima\",\"di\"],\"hint\":\"before\",\"kind\":\"construction\",\"reason\":\"Prima di jointly introduces the action that happens before another one.\"},{\"words\":[\"arrivare\"],\"hint\":\"to arrive\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"alla\"],\"hint\":\"at the\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"stazione\"],\"hint\":\"station\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"possiamo\"],\"hint\":\"we can\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"vedere\"],\"hint\":\"to see\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"il\"],\"hint\":\"the\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"cartello\"],\"hint\":\"sign\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"e\"],\"hint\":\"and\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"comprare\"],\"hint\":\"to buy\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"il\"],\"hint\":\"the\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"biglietto\"],\"hint\":\"ticket\",\"kind\":\"word\",\"reason\":null}]}]}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      }
+    ],
+    "seconds": 30.91
+  }
+]

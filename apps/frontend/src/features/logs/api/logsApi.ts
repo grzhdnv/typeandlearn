@@ -9,7 +9,7 @@ export type RequestLog = {
   total_tokens: number | null; cached_tokens: number | null; estimated_cost_usd: number | null;
 };
 export type RequestDetail = RequestLog & { request_body: string; response_body: string | null };
-export type Usage = { used: number; pending: number; limit: number; remaining: number; resets_at: string };
+export type Usage = { used: number; pending: number; limit: number | null; remaining: number | null; resets_at: string };
 export const fetchUsage = () => getJson<Usage>("/api/llm-logs/usage");
 export const fetchLogs = (query: { offset: number; text: string; status: string }) => {
   const params = new URLSearchParams({ offset: String(query.offset), limit: "25" });

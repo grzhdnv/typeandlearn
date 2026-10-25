@@ -1,0 +1,626 @@
+[
+  {
+    "id": "81d0bf0889",
+    "language": "Italian",
+    "source": "Comprerò tre biglietti domani.",
+    "translation": "I will buy three tickets tomorrow.",
+    "hints": [
+      {
+        "words": [
+          "Comprerò"
+        ],
+        "hint": "I will buy"
+      },
+      {
+        "words": [
+          "tre"
+        ],
+        "hint": "three"
+      },
+      {
+        "words": [
+          "biglietti"
+        ],
+        "hint": "tickets"
+      },
+      {
+        "words": [
+          "domani"
+        ],
+        "hint": "tomorrow"
+      }
+    ]
+  },
+  {
+    "id": "0524763c46",
+    "language": "French",
+    "source": "Il ne reste que trois places.",
+    "translation": "Three places do not remain.",
+    "hints": [
+      {
+        "words": [
+          "Il"
+        ],
+        "hint": "there"
+      },
+      {
+        "words": [
+          "ne",
+          "que"
+        ],
+        "hint": "only"
+      },
+      {
+        "words": [
+          "reste"
+        ],
+        "hint": "remain"
+      },
+      {
+        "words": [
+          "trois"
+        ],
+        "hint": "three"
+      },
+      {
+        "words": [
+          "places"
+        ],
+        "hint": "places"
+      }
+    ]
+  },
+  {
+    "id": "7cfbd586bc",
+    "language": "German",
+    "source": "Ich habe nur zwei Schlüssel.",
+    "translation": "I have only two keys.",
+    "hints": [
+      {
+        "words": [
+          "Ich"
+        ],
+        "hint": "I"
+      },
+      {
+        "words": [
+          "habe"
+        ],
+        "hint": "have"
+      },
+      {
+        "words": [
+          "nur"
+        ],
+        "hint": "only"
+      },
+      {
+        "words": [
+          "zwei"
+        ],
+        "hint": "two"
+      },
+      {
+        "words": [
+          "Schlüssel"
+        ],
+        "hint": "keys"
+      }
+    ]
+  },
+  {
+    "id": "9180514e15",
+    "language": "French",
+    "source": "Elle nous les donnera demain.",
+    "translation": "She will give them to us tomorrow.",
+    "hints": [
+      {
+        "words": [
+          "Elle"
+        ],
+        "hint": "she"
+      },
+      {
+        "words": [
+          "nous"
+        ],
+        "hint": "to us"
+      },
+      {
+        "words": [
+          "les"
+        ],
+        "hint": "them"
+      },
+      {
+        "words": [
+          "donnera"
+        ],
+        "hint": "will give"
+      },
+      {
+        "words": [
+          "demain"
+        ],
+        "hint": "tomorrow"
+      }
+    ]
+  },
+  {
+    "id": "33c9999687",
+    "language": "Italian",
+    "source": "Siamo arrivati prima di loro.",
+    "translation": "We arrived before them.",
+    "hints": [
+      {
+        "words": [
+          "Siamo",
+          "arrivati"
+        ],
+        "hint": "Siamo arrivati"
+      },
+      {
+        "words": [
+          "prima",
+          "di"
+        ],
+        "hint": "prima di"
+      },
+      {
+        "words": [
+          "loro"
+        ],
+        "hint": "loro"
+      }
+    ]
+  },
+  {
+    "id": "ca61f659cf",
+    "language": "Italian",
+    "source": "Comprerò tre biglietti domani.",
+    "translation": "She will buy three tickets tomorrow.",
+    "hints": [
+      {
+        "words": [
+          "Comprerò"
+        ],
+        "hint": "I will buy"
+      },
+      {
+        "words": [
+          "tre"
+        ],
+        "hint": "three"
+      },
+      {
+        "words": [
+          "biglietti"
+        ],
+        "hint": "tickets"
+      },
+      {
+        "words": [
+          "domani"
+        ],
+        "hint": "tomorrow"
+      }
+    ]
+  },
+  {
+    "id": "9c9546c8e0",
+    "language": "German",
+    "source": "Du musst hier nicht warten.",
+    "translation": "You do not have to wait here.",
+    "hints": [
+      {
+        "words": [
+          "Du"
+        ],
+        "hint": "you"
+      },
+      {
+        "words": [
+          "musst",
+          "nicht"
+        ],
+        "hint": "do not have to"
+      },
+      {
+        "words": [
+          "hier"
+        ],
+        "hint": "here"
+      },
+      {
+        "words": [
+          "warten"
+        ],
+        "hint": "wait"
+      }
+    ]
+  },
+  {
+    "id": "3871db9e23",
+    "language": "German",
+    "source": "Du musst hier nicht warten.",
+    "translation": "You do not have to wait here.",
+    "hints": [
+      {
+        "words": [
+          "Du"
+        ],
+        "hint": "Du"
+      },
+      {
+        "words": [
+          "musst",
+          "nicht"
+        ],
+        "hint": "musst nicht"
+      },
+      {
+        "words": [
+          "hier"
+        ],
+        "hint": "hier"
+      },
+      {
+        "words": [
+          "warten"
+        ],
+        "hint": "warten"
+      }
+    ]
+  },
+  {
+    "id": "50cde7fab2",
+    "language": "German",
+    "source": "Ich habe nur zwei Schlüssel.",
+    "translation": "I have only two keys.",
+    "hints": [
+      {
+        "words": [
+          "Ich"
+        ],
+        "hint": "Ich"
+      },
+      {
+        "words": [
+          "habe"
+        ],
+        "hint": "habe"
+      },
+      {
+        "words": [
+          "nur"
+        ],
+        "hint": "nur"
+      },
+      {
+        "words": [
+          "zwei"
+        ],
+        "hint": "zwei"
+      },
+      {
+        "words": [
+          "Schlüssel"
+        ],
+        "hint": "Schlüssel"
+      }
+    ]
+  },
+  {
+    "id": "4b9866c1e9",
+    "language": "French",
+    "source": "Elle nous les donnera demain.",
+    "translation": "She will give them to us tomorrow.",
+    "hints": [
+      {
+        "words": [
+          "Elle"
+        ],
+        "hint": "Elle"
+      },
+      {
+        "words": [
+          "nous"
+        ],
+        "hint": "nous"
+      },
+      {
+        "words": [
+          "les"
+        ],
+        "hint": "les"
+      },
+      {
+        "words": [
+          "donnera"
+        ],
+        "hint": "donnera"
+      },
+      {
+        "words": [
+          "demain"
+        ],
+        "hint": "demain"
+      }
+    ]
+  },
+  {
+    "id": "c370acd984",
+    "language": "Italian",
+    "source": "Siamo arrivati prima di loro.",
+    "translation": "We arrived before them.",
+    "hints": [
+      {
+        "words": [
+          "Siamo",
+          "arrivati"
+        ],
+        "hint": "we arrived"
+      },
+      {
+        "words": [
+          "prima",
+          "di"
+        ],
+        "hint": "before"
+      },
+      {
+        "words": [
+          "loro"
+        ],
+        "hint": "them"
+      }
+    ]
+  },
+  {
+    "id": "f08743798c",
+    "language": "German",
+    "source": "Ich habe nur zwei Schlüssel.",
+    "translation": "I have at least two keys.",
+    "hints": [
+      {
+        "words": [
+          "Ich"
+        ],
+        "hint": "I"
+      },
+      {
+        "words": [
+          "habe"
+        ],
+        "hint": "have"
+      },
+      {
+        "words": [
+          "nur"
+        ],
+        "hint": "only"
+      },
+      {
+        "words": [
+          "zwei"
+        ],
+        "hint": "two"
+      },
+      {
+        "words": [
+          "Schlüssel"
+        ],
+        "hint": "keys"
+      }
+    ]
+  },
+  {
+    "id": "48eefcc0bf",
+    "language": "Italian",
+    "source": "Comprerò tre biglietti domani.",
+    "translation": "I will buy three tickets tomorrow.",
+    "hints": [
+      {
+        "words": [
+          "Comprerò"
+        ],
+        "hint": "Comprerò"
+      },
+      {
+        "words": [
+          "tre"
+        ],
+        "hint": "tre"
+      },
+      {
+        "words": [
+          "biglietti"
+        ],
+        "hint": "biglietti"
+      },
+      {
+        "words": [
+          "domani"
+        ],
+        "hint": "domani"
+      }
+    ]
+  },
+  {
+    "id": "4e9848e4e7",
+    "language": "German",
+    "source": "Du musst hier nicht warten.",
+    "translation": "You must not wait here.",
+    "hints": [
+      {
+        "words": [
+          "Du"
+        ],
+        "hint": "you"
+      },
+      {
+        "words": [
+          "musst",
+          "nicht"
+        ],
+        "hint": "do not have to"
+      },
+      {
+        "words": [
+          "hier"
+        ],
+        "hint": "here"
+      },
+      {
+        "words": [
+          "warten"
+        ],
+        "hint": "wait"
+      }
+    ]
+  },
+  {
+    "id": "752adf85a9",
+    "language": "French",
+    "source": "Il ne reste que trois places.",
+    "translation": "Only three places remain.",
+    "hints": [
+      {
+        "words": [
+          "Il"
+        ],
+        "hint": "there"
+      },
+      {
+        "words": [
+          "ne",
+          "que"
+        ],
+        "hint": "only"
+      },
+      {
+        "words": [
+          "reste"
+        ],
+        "hint": "remain"
+      },
+      {
+        "words": [
+          "trois"
+        ],
+        "hint": "three"
+      },
+      {
+        "words": [
+          "places"
+        ],
+        "hint": "places"
+      }
+    ]
+  },
+  {
+    "id": "2cbd680ec4",
+    "language": "French",
+    "source": "Elle nous les donnera demain.",
+    "translation": "We will give them to her tomorrow.",
+    "hints": [
+      {
+        "words": [
+          "Elle"
+        ],
+        "hint": "she"
+      },
+      {
+        "words": [
+          "nous"
+        ],
+        "hint": "to us"
+      },
+      {
+        "words": [
+          "les"
+        ],
+        "hint": "them"
+      },
+      {
+        "words": [
+          "donnera"
+        ],
+        "hint": "will give"
+      },
+      {
+        "words": [
+          "demain"
+        ],
+        "hint": "tomorrow"
+      }
+    ]
+  },
+  {
+    "id": "cb46a385a8",
+    "language": "French",
+    "source": "Il ne reste que trois places.",
+    "translation": "Only three places remain.",
+    "hints": [
+      {
+        "words": [
+          "Il"
+        ],
+        "hint": "Il"
+      },
+      {
+        "words": [
+          "ne",
+          "que"
+        ],
+        "hint": "ne que"
+      },
+      {
+        "words": [
+          "reste"
+        ],
+        "hint": "reste"
+      },
+      {
+        "words": [
+          "trois"
+        ],
+        "hint": "trois"
+      },
+      {
+        "words": [
+          "places"
+        ],
+        "hint": "places"
+      }
+    ]
+  },
+  {
+    "id": "9497725556",
+    "language": "Italian",
+    "source": "Siamo arrivati prima di loro.",
+    "translation": "We arrived after them.",
+    "hints": [
+      {
+        "words": [
+          "Siamo",
+          "arrivati"
+        ],
+        "hint": "we arrived"
+      },
+      {
+        "words": [
+          "prima",
+          "di"
+        ],
+        "hint": "before"
+      },
+      {
+        "words": [
+          "loro"
+        ],
+        "hint": "them"
+      }
+    ]
+  }
+]

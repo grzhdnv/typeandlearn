@@ -1,17 +1,20 @@
 """Pydantic models for text domain and API payloads."""
 
-from typing import List, Optional
+from typing import List, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
 
 from core.metadata import OptionalMetadata
 
 
 class HintGroup(BaseModel):
-    """A group of words and their combined translation hint."""
+    """A minimal meaningful source chunk and its contextual English hint."""
 
     words: List[str]
     hint: str
+    kind: Literal["word", "separable_verb", "idiom", "construction"] = "word"
+    reason: Optional[str] = None
+    _source_indices: list[int] | None = PrivateAttr(default=None)
 
 
 class Sentence(BaseModel):
@@ -100,6 +103,7 @@ class GeneratedMetadata(BaseModel):
     language: str = "Unknown"
     author: OptionalMetadata = None
     category: OptionalMetadata = None
+    header_lines: list[str] = Field(default_factory=list, max_length=4)
 
 
 class FilteredWordsResponse(BaseModel):

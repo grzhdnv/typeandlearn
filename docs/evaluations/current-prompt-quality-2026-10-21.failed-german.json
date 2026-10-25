@@ -1,0 +1,151 @@
+{
+  "language": "German",
+  "source": "„Ich stehe früh auf“, sagt Anna. Am Bahnhof wartet sie, bis der Zug um sieben Uhr abfährt.",
+  "accepted": false,
+  "error": "RuntimeError: Some sentences could not be translated. Could not connect to the AI provider. Check the connection and retry enrichment. Your source and completed translations are saved; original-text practice is available.",
+  "calls": [
+    {
+      "task": "metadata",
+      "status": "succeeded",
+      "status_code": 200,
+      "tokens": 693,
+      "cost_usd": 0.0,
+      "returned_model": "minimax/minimax-m3.1-flash:free"
+    },
+    {
+      "task": "filter",
+      "status": "succeeded",
+      "status_code": 200,
+      "tokens": 1023,
+      "cost_usd": 0.0,
+      "returned_model": "minimax/minimax-m3.1-flash:free"
+    },
+    {
+      "task": "translation",
+      "status": "succeeded",
+      "status_code": 200,
+      "tokens": 1771,
+      "cost_usd": 0.0,
+      "returned_model": "minimax/minimax-m3.1-flash:free"
+    },
+    {
+      "task": "translation",
+      "status": "unknown",
+      "status_code": null,
+      "tokens": 4371,
+      "cost_usd": 0.0,
+      "returned_model": null
+    }
+  ],
+  "responses": [
+    {
+      "status_code": 200,
+      "model": "minimax/minimax-m3.1-flash:free",
+      "provider": "Minimax",
+      "usage": {
+        "prompt_tokens": 595,
+        "completion_tokens": 98,
+        "total_tokens": 693,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 128,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 66,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "content": "{\"title\":\"Anna wartet am Bahnhof\",\"difficulty_level\":\"A1\",\"language\":\"German\",\"author\":null,\"category\":\"Alltag\"}",
+          "tool_calls": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "status_code": 200,
+      "model": "minimax/minimax-m3.1-flash:free",
+      "provider": "Minimax",
+      "usage": {
+        "prompt_tokens": 732,
+        "completion_tokens": 291,
+        "total_tokens": 1023,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 184,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 199,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "content": "{\"words\":[{\"word\":\"stehen\",\"count\":1},{\"word\":\"früh\",\"count\":1},{\"word\":\"sagen\",\"count\":1},{\"word\":\"Anna\",\"count\":1},{\"word\":\"Bahnhof\",\"count\":1},{\"word\":\"warten\",\"count\":1},{\"word\":\"Zug\",\"count\":1},{\"word\":\"Uhr\",\"count\":1},{\"word\":\"abfahren\",\"count\":1}]}",
+          "tool_calls": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "status_code": 200,
+      "model": "minimax/minimax-m3.1-flash:free",
+      "provider": "Minimax",
+      "usage": {
+        "prompt_tokens": 1599,
+        "completion_tokens": 172,
+        "total_tokens": 1771,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 184,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 41,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "content": "{\"translation\":\"\\\"I get up early,\\\" says Anna.\",\"translation_hints\":[{\"words\":[\"Ich\"],\"hint\":\"I\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"stehe\",\"auf\"],\"hint\":\"get up\",\"kind\":\"separable_verb\",\"reason\":\"'auf' is the separated prefix of 'aufstehen'; the two words together mean 'get up'.\"},{\"words\":[\"früh\"],\"hint\":\"early\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"sagt\"],\"hint\":\"says\",\"kind\":\"word\",\"reason\":null},{\"words\":[\"Anna\"],\"hint\":\"Anna\",\"kind\":\"word\",\"reason\":null}]}",
+          "tool_calls": null
+        }
+      ],
+      "error": null
+    }
+  ],
+  "seconds": 38.25
+}

@@ -1,0 +1,3 @@
+Review metadata only against the supplied source. Verify language, title and author evidence; never infer a famous author from style. Judge reading comprehension of all excerpts using vocabulary, relationships, syntax, discourse density and inference together. CEFR is approximate; adjacent boundaries and short-sample uncertainty are nonblocking. Unrated is valid for inadequate evidence.
+
+header_lines must be exact complete leading title/byline lines before the body, separated by a blank line. Opening verse, epigraphs, movement headings and body mentions are content. An inferred title does not create a header; ambiguous boundaries require [].

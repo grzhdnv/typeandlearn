@@ -1,0 +1,445 @@
+{
+  "summary": "Reviewed all 23 items in the supplied sample only. The main problems are misleading French and Italian hints, untranslated frozen-German hints, duplicated French exercises, and difficulty increases in the frozen German exercise set. Most full-sentence translations are acceptable. CEFR judgments are provisional reading ranges, not gold labels.",
+  "languages": [
+    {
+      "language": "German — new synthetic input",
+      "source_cefr_range": "A1–A2",
+      "source_cefr_confidence": "medium",
+      "assigned_cefr_assessment": "A1 is defensible. The concrete household vocabulary and short clauses are accessible; the placement imperative, directional accusative, separable verb and temporal erst place some demands near the A1–A2 boundary.",
+      "exercise_set_assessment": "The exercises are grammatical, plausible and broadly level-aligned. They cover the target vocabulary, although H-DE-G4 changes only the subject of the original. The formal imperative adds useful variation. Two hint repairs are needed.",
+      "items": [
+        {
+          "id": "H-DE-O1",
+          "verdict": "pass",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "H-DE-O2",
+          "verdict": "pass",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "H-DE-G1",
+          "verdict": "revise",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_meaning",
+              "severity": "minor",
+              "excerpt": "stellen Sie",
+              "explanation": "The hints omit Sie, leaving the formal form of address unexplained.",
+              "proposal": "Add Sie → 'you (formal; used here in a polite command)'.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "H-DE-G2",
+          "verdict": "pass",
+          "reading_cefr_range": "A1",
+          "cefr_confidence": "high",
+          "findings": []
+        },
+        {
+          "id": "H-DE-G3",
+          "verdict": "revise",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "nach Hause",
+              "explanation": "This fixed directional expression is better taught as a unit. Separate glosses suggest an ordinary combination of 'to' and a standalone word meaning 'home'.",
+              "proposal": "Group nach Hause → 'home (toward home)'.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "H-DE-G4",
+          "verdict": "revise",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "pedagogical_fit",
+              "severity": "minor",
+              "excerpt": "Wir kommen erst morgen zurück.",
+              "explanation": "Only the subject changes from H-DE-O2, so this provides little transfer beyond person agreement.",
+              "proposal": "If varied practice is intended, change the situation as well, for example: 'Kommt ihr erst morgen zurück?' Retain the current sentence only as an explicit person-substitution drill.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "H-DE-G5",
+          "verdict": "pass",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": []
+        }
+      ]
+    },
+    {
+      "language": "French — new synthetic input",
+      "source_cefr_range": "B1–B2",
+      "source_cefr_confidence": "medium",
+      "assigned_cefr_assessment": "B1 is plausible at the lower edge, especially with support. Everyday vocabulary helps, but restrictive ne…que, repeated en, stacked object pronouns and a completed future-in-the-past event make the complete passage demanding for independent B1 reading.",
+      "exercise_set_assessment": "G1 and G2 exactly repeat the source sentences and therefore add no new contextual application. G3 and G4 provide useful recombination; G5 offers a useful contrast between an intended obligation and an actual necessity. Difficulty remains broadly B1–B2, with G2 the most demanding. Incorrect hints undermine otherwise usable material.",
+      "items": [
+        {
+          "id": "H-FR-O1",
+          "verdict": "revise",
+          "reading_cefr_range": "B1–B2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_chunking",
+              "severity": "major",
+              "excerpt": "ne dois en prendre que deux",
+              "explanation": "Grouping ne with dois and glossing it as 'must (not)' misrepresents restrictive ne…que as negation. Grouping que with deux also hides the construction.",
+              "proposal": "Link the source occurrences ne … que → 'only'; use dois → 'must / should' and deux → 'two', leaving en and prendre separately glossed.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "hint_meaning",
+              "severity": "major",
+              "excerpt": "ta sœur en demande davantage",
+              "explanation": "The second en does not mean 'for more'. It refers back to the things being requested; davantage supplies 'more'.",
+              "proposal": "Change the second en hint to 'of them / of it'; retain davantage → 'more'.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "H-FR-O2",
+          "verdict": "revise",
+          "reading_cefr_range": "B1–B2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "translation_accuracy",
+              "severity": "minor",
+              "excerpt": "Je lui ai promis de les lui rapporter",
+              "explanation": "'I promised her to give them back to her' is awkward English, and 'bring back' more directly expresses rapporter.",
+              "proposal": "Use 'I promised her I would bring them back to her as soon as we got back.'",
+              "confidence": "high"
+            },
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "dès que",
+              "explanation": "The conjunction is split into two hints each claiming the meaning of the complete expression.",
+              "proposal": "Group dès que → 'as soon as'.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "hint_meaning",
+              "severity": "major",
+              "excerpt": "serions rentrés",
+              "explanation": "Serions is conditional present, not imperfect subjunctive. Together with rentrés it forms the conditional perfect, expressing a return completed before the promised action in a past reporting frame.",
+              "proposal": "Group serions rentrés → 'would have returned / would be back (completed future in the past)'. Remove the imperfect-subjunctive label.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "H-FR-G1",
+          "verdict": "revise",
+          "reading_cefr_range": "B1–B2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_chunking",
+              "severity": "major",
+              "excerpt": "ne dois en prendre que deux",
+              "explanation": "'Must not' incorrectly introduces prohibition into a restrictive ne…que construction.",
+              "proposal": "Link ne … que → 'only'; gloss dois → 'must / should' and deux → 'two' separately.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "hint_meaning",
+              "severity": "minor",
+              "excerpt": "ta sœur en demande davantage",
+              "explanation": "'For some' does not clearly identify en's partitive reference and combines poorly with the separate 'more' hint.",
+              "proposal": "Change the second en to 'of them / of it'.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "pedagogical_fit",
+              "severity": "major",
+              "excerpt": "Tu ne dois en prendre que deux, même si ta sœur en demande davantage.",
+              "explanation": "The exercise repeats H-FR-O1 verbatim.",
+              "proposal": "Create a different situation using the same restriction and partitive pronoun, for example: 'Nous ne pouvons en acheter que trois, même si les enfants en demandent davantage.'",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "H-FR-G2",
+          "verdict": "revise",
+          "reading_cefr_range": "B1–B2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "translation_accuracy",
+              "severity": "minor",
+              "excerpt": "Je lui ai promis de les lui rapporter",
+              "explanation": "'I promised her to bring them back to her' is awkward as a learner-facing English model.",
+              "proposal": "Use 'I promised her I would bring them back to her as soon as we got back.'",
+              "confidence": "high"
+            },
+            {
+              "dimension": "hint_meaning",
+              "severity": "minor",
+              "excerpt": "les lui rapporter",
+              "explanation": "The second lui means 'to her'; the meaning 'back' belongs to rapporter.",
+              "proposal": "Change the second lui hint to 'to her'.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "serions rentrés",
+              "explanation": "The separate 'would be' and 'back/returned' hints permit a useful paraphrase but obscure the compound tense and completed return.",
+              "proposal": "Group serions rentrés → 'would have returned / would be back (completed future in the past)'.",
+              "confidence": "medium"
+            },
+            {
+              "dimension": "pedagogical_fit",
+              "severity": "major",
+              "excerpt": "Je lui ai promis de les lui rapporter dès que nous serions rentrés.",
+              "explanation": "The exercise repeats H-FR-O2 verbatim.",
+              "proposal": "Replace it with a new context retaining promettre, object pronouns and a future-in-the-past relationship; for example, use a promise to return someone's keys after finishing work.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "H-FR-G3",
+          "verdict": "pass",
+          "reading_cefr_range": "B1–B2",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "H-FR-G4",
+          "verdict": "revise",
+          "reading_cefr_range": "B1",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_chunking",
+              "severity": "major",
+              "excerpt": "ne prendre que",
+              "explanation": "Ne is not an independent 'not' here. The restrictive construction means 'only'.",
+              "proposal": "Link ne … que → 'only', retaining prendre → 'take'.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "ce qui",
+              "explanation": "Separate 'what' and 'that' glosses create a misleading sequence. The two words jointly introduce 'what / that which' as the subject of était.",
+              "proposal": "Group ce qui → 'what / that which'.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "H-FR-G5",
+          "verdict": "revise",
+          "reading_cefr_range": "B1",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "avons dû",
+              "explanation": "The separate glosses 'have' and 'had to' suggest the malformed English sequence 'have had to' as a literal reconstruction and do not explain the French compound tense.",
+              "proposal": "Group avons dû → 'had to'.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "pedagogical_fit",
+              "severity": "minor",
+              "excerpt": "Nous devions rentrer tôt, mais nous avons dû rester davantage.",
+              "explanation": "The translation is defensible, but using 'had to' twice obscures the useful contextual contrast between the original plan or obligation and what became necessary.",
+              "proposal": "Prefer 'We were supposed to get back early, but we had to stay longer'; give devions the contextual hint 'were supposed to / were meant to'.",
+              "confidence": "medium"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "language": "Italian — new synthetic input",
+      "source_cefr_range": "B1–B2",
+      "source_cefr_confidence": "medium",
+      "assigned_cefr_assessment": "B1 is a lower-edge label. The vocabulary is everyday, but existential and partitive clitics, multiple object-pronoun combinations, participle agreement and a past counterfactual together make B2 a plausible independent-reading placement. The second sentence is the main source of difficulty.",
+      "exercise_set_assessment": "No exercises were supplied, so exercise variety, reinforcement and difficulty alignment cannot be assessed.",
+      "items": [
+        {
+          "id": "H-IT-O1",
+          "verdict": "revise",
+          "reading_cefr_range": "B1–B2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_meaning",
+              "severity": "minor",
+              "excerpt": "Ce ne sono rimasti",
+              "explanation": "The hint 'there (of them)' assigns partitive meaning to Ce even though ne supplies 'of them'.",
+              "proposal": "Change Ce to 'there (existential ci in the form used before ne)' and retain ne → 'of them'.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "H-IT-O2",
+          "verdict": "revise",
+          "reading_cefr_range": "B1–B2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_meaning",
+              "severity": "major",
+              "excerpt": "l’avessi detto",
+              "explanation": "'Had it' misrepresents the object clitic and auxiliary as possession and fails to convey the counterfactual pluperfect. The supplied hint also uses a different apostrophe from the source.",
+              "proposal": "Preserve l’avessi exactly and gloss it as 'you had … it (auxiliary plus object; with detto)', retaining detto → 'told'; alternatively group l’avessi detto → 'you had told it'.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "language": "German — frozen source and source-only exercise drafts",
+      "source_cefr_range": "A1–A2",
+      "source_cefr_confidence": "medium",
+      "assigned_cefr_assessment": "A1 is plausible for supported gist reading, but A2 is safer for independent reading of the complete passage. Familiar routine and travel vocabulary keep it accessible, while direct-speech framing, separable verbs and the bis subordinate clause add structural demands.",
+      "exercise_set_assessment": "All five drafts were assessed only as source text. D1–D3 are natural and accessible; D2 and D3 provide closely controlled practice rather than much contextual novelty. D4 rises toward A2–B1 through modal and purpose constructions. D5 introduces an unresolved temporal framing issue. The set reinforces most targets, but stehen in D1 does not teach the source meaning of aufstehen. Target-list lemma selection should distinguish those verbs.",
+      "items": [
+        {
+          "id": "F-DE-O1",
+          "verdict": "revise",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_meaning",
+              "severity": "major",
+              "excerpt": "Ich stehe früh auf",
+              "explanation": "The lexical hints repeat German rather than supplying English meanings. Anna can appropriately remain unchanged, but the other hints do not support translation.",
+              "proposal": "Use Ich → 'I', früh → 'early', sagt → 'says'; repair stehe … auf as a single linked construction.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "hint_chunking",
+              "severity": "major",
+              "excerpt": "stehe … auf",
+              "explanation": "The separable verb aufstehen means 'get up'. Treating its parts independently risks teaching the wrong action.",
+              "proposal": "Link the source occurrences stehe and auf → 'get up', leaving früh separate.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "F-DE-O2",
+          "verdict": "revise",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_meaning",
+              "severity": "major",
+              "excerpt": "Am Bahnhof; wartet sie; bis der Zug um sieben Uhr abfährt",
+              "explanation": "All hints repeat the German source rather than explaining its meaning in English.",
+              "proposal": "Supply English meanings after rechunking: Am → 'at the', Bahnhof → 'station', wartet → 'waits', sie → 'she', bis → 'until', der → 'the', Zug → 'train', um → 'at', sieben → 'seven', Uhr → 'o’clock', abfährt → 'departs'.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "hint_chunking",
+              "severity": "major",
+              "excerpt": "bis der Zug um sieben Uhr abfährt",
+              "explanation": "An entire ordinary subordinate clause is bundled into one hint. The other groups also unnecessarily combine independently meaningful words.",
+              "proposal": "Split the three existing groups into the individual source words; retain the contracted word Am intact.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "F-DE-D1",
+          "verdict": "pass",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "F-DE-D2",
+          "verdict": "pass",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "F-DE-D3",
+          "verdict": "pass",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "F-DE-D4",
+          "verdict": "revise",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "cefr",
+              "severity": "minor",
+              "excerpt": "Ich muss früh aufstehen, um den Zug nicht zu verpassen.",
+              "explanation": "The sentence is natural, but the combined modal construction, purpose infinitive, negation and verpassen make it a substantial step above the assigned A1 passage.",
+              "proposal": "Mark it as supported extension practice, or simplify the quoted content to 'Ich muss früh aufstehen. Mein Zug fährt um sieben Uhr ab.'",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "F-DE-D5",
+          "verdict": "revise",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "exercise_naturalness",
+              "severity": "minor",
+              "excerpt": "Als der Zug abfährt, geht Anna schnell zum Ausgang.",
+              "explanation": "Als normally frames a single past event, while both verbs here are present. A historical-present narrative can license this, but the isolated beginner exercise supplies no such framing.",
+              "proposal": "For present-time practice, use 'Wenn der Zug abfährt, geht Anna schnell zum Ausgang.' For a single past event, use 'Als der Zug abfuhr, ging Anna schnell zum Ausgang.' The present-time option better limits the difficulty increase.",
+              "confidence": "medium"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prioritized_recommendations": [
+    "Correct meaning-changing hints first: French ne…que, the second en in H-FR-O1, serions rentrés, and Italian l’avessi.",
+    "Replace the frozen German source's German-only hints with English meanings, link stehe … auf, and split ordinary clause-sized groups.",
+    "Replace the two verbatim French exercise duplicates with new contexts; decide whether H-DE-G4 is intentionally a substitution drill.",
+    "Calibrate labels for complete-passage reading: German A1–A2 and French/Italian B1–B2 are plausible ranges. Scaffold or simplify frozen-German D4 and resolve D5's temporal framing.",
+    "Finish smaller hint repairs, including Sie coverage, nach Hause, dès que, ce qui, Italian Ce, and the contextual French tense contrast."
+  ],
+  "requires_independent_verification": [
+    "A German native reviewer should judge whether F-DE-D5 has sufficient narrative framing to support historical-present als; the isolated sample does not establish it.",
+    "Teaching-level reviewers should calibrate independent versus supported reading expectations for the short French and Italian B1–B2 passages and the frozen German A1–A2 passage.",
+    "A French native reviewer could assess the contextual preference for rester davantage versus rester plus longtemps in H-FR-G5; the supplied wording is grammatical and was not treated as a clear error."
+  ]
+}

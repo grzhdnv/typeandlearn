@@ -1,0 +1,77 @@
+{
+  "generator_model": "openrouter:minimax/minimax-m3.1-flash:free",
+  "prompt_version": "v4-minimal-hints",
+  "source_hashes": {
+    "apps/backend/prompts/translate_sentence.md": "2660d67d6148cd742a8ddaf4e17ac329b988ee04f53725fea910b00ee45d3c19",
+    "apps/backend/prompts/generate_practice.md": "6bfa2a4c68f5b2bfcbcae4a76b323aae2aebdbabc434f4dc327d8dd5848a0b39",
+    "apps/backend/prompts/metadata_prompt.txt": "c0619c461daf98cbacc6d6fbc5f56bd5e04012dba118970c4fe35eed6cc5581d",
+    "apps/backend/prompts/filter_words_prompt.txt": "7d2134388c590461e219b83678a0df6c5febc4f2fcb242e7c325ed6bac01d1b2",
+    "apps/backend/schemas/texts.py": "d876110c5a615f784136f849ed5b85583eba947c92a0e22f0972a1bfdbcd2570",
+    "apps/backend/services/hint_validation.py": "b7c72fc666d7a6137ec5cd650dd120158c96d664670d69259265b8e93f73c80c",
+    "scripts/accept_minimax.py": "66f90a3283e118be7cdcce09475c0f7d94d7fdda5810d8b31ba6f17df8b99976"
+  },
+  "same_original_sources_as_baseline": true,
+  "paid_fallback": false,
+  "learning_storage": "temporary SQLite; removed by acceptance runner",
+  "quota_accounting": "real shared ledger, existing limits unchanged; unknown reservation retained",
+  "generation": {
+    "attempts_including_failed_run": 20,
+    "http_statuses": {
+      "200": 19,
+      "None": 1
+    },
+    "returned_tokens": 34570,
+    "unknown_reserved_tokens": 4371,
+    "reported_cost_usd": 0.0,
+    "accepted_sample_attempts": 16,
+    "languages_complete": 3,
+    "items": 21
+  },
+  "first_run_duration_seconds": 99.88,
+  "german_retry_duration_seconds": 33.76,
+  "generation_source_files_unchanged": true,
+  "reviewer_model": "gpt-6-astra",
+  "reviewer_reasoning_effort": "medium",
+  "reviewer_cli_version": "0.163.0-alpha.10.2",
+  "review_context": "fresh ephemeral exec; no prior findings or provider identity supplied; labels visible; tools not used",
+  "review_duration_seconds": 94.49,
+  "review_validation": {
+    "items": 21,
+    "all_expected_ids_once": true,
+    "agent_tool_calls": 0,
+    "source_unchanged": true,
+    "verdicts": {
+      "pass": 9,
+      "revise": 12
+    },
+    "finding_severities": {
+      "minor": 16,
+      "major": 4
+    },
+    "finding_dimensions": {
+      "hint_chunking": 5,
+      "translation_accuracy": 1,
+      "hint_meaning": 6,
+      "cefr": 1,
+      "pedagogical_fit": 2,
+      "exercise_naturalness": 5
+    },
+    "usage": {
+      "input_tokens": 22294,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3933,
+      "reasoning_output_tokens": 133
+    },
+    "review_sha256": "69a72fdd8bb7a823dd0f8ca25cf2ce87e83fe1b3afcdfd3f89e960c7a893946c"
+  },
+  "packet_sha256": "1a7dca79017d4adb69292e57ac1041b9b8f92b4643e08da7c00a8a53906068b7",
+  "prompt_sha256": "66d9e949283a6f8d4794cab2d21d135faed334ae93d056b72aa33d381af3ed09",
+  "sample_sha256": "695d494d768eaf789930d98e89f38cde4515419a4b433ede9c0f21e2bdf7aa4f",
+  "limitations": [
+    "Single stochastic generation/review per accepted sample; German connection retry preserved.",
+    "Generated exercises differ between runs; item IDs do not imply matched exercise content.",
+    "AI reviewer flags and CEFR ranges are not human gold labels.",
+    "No code/prompt changes made during this comparison."
+  ]
+}

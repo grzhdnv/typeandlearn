@@ -1,0 +1,592 @@
+[
+  {
+    "language": "German",
+    "source": "„Ich stehe früh auf“, sagt Anna. Am Bahnhof wartet sie, bis der Zug um sieben Uhr abfährt.",
+    "sample_set": "frozen",
+    "model": "openrouter:dots-studio/dots-3-note-preview:free",
+    "accepted": false,
+    "error": "RuntimeError: Practice drills could not be generated. The AI response failed format or complete word-hint validation after a repair attempt. Retry enrichment; repeated failures require reviewing the model output. Your source and completed translations are saved; original-text practice is available.",
+    "saved": {
+      "id": 1,
+      "source_text": "„Ich stehe früh auf“, sagt Anna. Am Bahnhof wartet sie, bis der Zug um sieben Uhr abfährt.",
+      "title": "Anna am Bahnhof",
+      "status": "failed",
+      "language": "German",
+      "difficulty_level": "A1",
+      "author": null,
+      "category": "Gespräch / Alltag",
+      "word_count": 17,
+      "completed_sentences": 0,
+      "total_sentences": 2,
+      "estimated_time_minutes": 1,
+      "completed_sentence_indices": [],
+      "original_paragraphs": [
+        {
+          "index": 0,
+          "sentences": [
+            {
+              "index": 0,
+              "text": "\"Ich stehe früh auf\", sagt Anna.",
+              "translation": "\"I get up early,\" says Anna.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Ich"
+                  ],
+                  "hint": "Ich",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "stehe"
+                  ],
+                  "hint": "stehe",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "früh"
+                  ],
+                  "hint": "früh",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "auf"
+                  ],
+                  "hint": "auf",
+                  "kind": "separable_verb",
+                  "reason": "Part of the separable verb 'aufstehen', meaning 'to get up'. The verb splits with 'auf' moving to the end in main clauses, but here it's in a subordinate clause or quoted speech, so it stays together in infinitive form in translation."
+                },
+                {
+                  "words": [
+                    "sagt"
+                  ],
+                  "hint": "sagt",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "Anna"
+                  ],
+                  "hint": "Anna",
+                  "kind": "word",
+                  "reason": null
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "text": "Am Bahnhof wartet sie, bis der Zug um sieben Uhr abfährt.",
+              "translation": "At the station, she waits until the train departs at seven o'clock.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Am",
+                    "Bahnhof"
+                  ],
+                  "hint": "Am Bahnhof",
+                  "kind": "construction",
+                  "reason": "Prepositional phrase indicating location; 'am' is a contraction of 'an dem', meaning 'at the'."
+                },
+                {
+                  "words": [
+                    "wartet",
+                    "sie"
+                  ],
+                  "hint": "wartet sie",
+                  "kind": "separable_verb",
+                  "reason": "Verb 'wartet' (waits) with subject 'sie' (she); verb is in second position due to main clause structure."
+                },
+                {
+                  "words": [
+                    "bis",
+                    "der",
+                    "Zug",
+                    "um",
+                    "sieben",
+                    "Uhr",
+                    "abfährt"
+                  ],
+                  "hint": "bis der Zug um sieben Uhr abfährt",
+                  "kind": "construction",
+                  "reason": "Temporal subordinate clause introduced by 'bis' (until); 'der Zug' is subject, 'abfährt' is verb (departs), 'um sieven Uhr' is time expression."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "practice_sentences": [],
+      "top_words": [
+        {
+          "word": "Anna",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "Bahnhof",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "Uhr",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "Zug",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "abfahren",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "früh",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "sagen",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "sieben",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "stehen",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "warten",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        }
+      ],
+      "enrichment_stage": "failed",
+      "error_message": "Practice drills could not be generated. The AI response failed format or complete word-hint validation after a repair attempt. Retry enrichment; repeated failures require reviewing the model output. Your source and completed translations are saved; original-text practice is available."
+    },
+    "calls": [
+      {
+        "task": "metadata",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 478,
+        "cost_usd": 0.0,
+        "returned_model": "dots-studio/dots-3-note-preview:free"
+      },
+      {
+        "task": "metadata_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 682,
+        "cost_usd": 0.0,
+        "returned_model": "dots-studio/dots-3-note-preview:free"
+      },
+      {
+        "task": "filter",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 538,
+        "cost_usd": 0.0,
+        "returned_model": "dots-studio/dots-3-note-preview:free"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 784,
+        "cost_usd": 0.0,
+        "returned_model": "dots-studio/dots-3-note-preview:free"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 775,
+        "cost_usd": 0.0,
+        "returned_model": "dots-studio/dots-3-note-preview:free"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 693,
+        "cost_usd": 0.0,
+        "returned_model": "dots-studio/dots-3-note-preview:free"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 723,
+        "cost_usd": 0.0,
+        "returned_model": "dots-studio/dots-3-note-preview:free"
+      },
+      {
+        "task": "practice",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1133,
+        "cost_usd": 0.0,
+        "returned_model": "dots-studio/dots-3-note-preview:free"
+      },
+      {
+        "task": "practice",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1989,
+        "cost_usd": 0.0,
+        "returned_model": "dots-studio/dots-3-note-preview:free"
+      }
+    ],
+    "responses": [
+      {
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 429,
+          "completion_tokens": 49,
+          "total_tokens": 478,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"author\": null,\n  \"category\": \"Gespräch / Alltag\",\n  \"difficulty_level\": \"A1\",\n  \"language\": \"German\",\n  \"title\": \"Anna am Bahnhof\"\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 643,
+          "completion_tokens": 39,
+          "total_tokens": 682,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\"approved\": true, \"issues\": [] , \"uncertainties\": [\"The author field is null in both source and candidate; this is not a defect but a data absence.\"]}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 402,
+          "completion_tokens": 136,
+          "total_tokens": 538,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\"words\": [{\"count\": 1, \"word\": \"stehen\"}, {\"count\": 1, \"word\": \"sagen\"}, {\"count\": 1, \"word\": \"Anna\"}, {\"count\": 1, \"word\": \"Bahnhof\"}, {\"count\": 1, \"word\": \"warten\"}, {\"count\": 1, \"word\": \"Zug\"}, {\"count\": 1, \"word\": \"abfahren\"}, {\"count\": 1, \"word\": \"Uhr\"}, {\"count\": 1, \"word\": \"sieben\"}, {\"count\": 1, \"word\": \"früh\"}]}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 468,
+          "completion_tokens": 316,
+          "total_tokens": 784,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"\\\"I get up early,\\\" says Anna.\",\n  \"translation_hints\": [\n    {\n      \"hint\": \"Ich\",\n      \"kind\": \"word\",\n      \"reason\": null\n    ,\n      \"words\": [\n        \"Ich\"\n      ]\n    },\n    {\n      \"hint\": \"stehe\",\n      \"kind\": \"word\",\n      \"reason\": null\n    ,\n      \"words\": [\n        \"stehe\"\n      ]\n    },\n    {\n      \"hint\": \"früh\",\n      \"kind\": \"word\",\n      \"reason\": null\n    ,\n      \"words\": [\n        \"früh\"\n      ]\n    },\n    {\n      \"hint\": \"auf\",\n      \"kind\": \"separable_verb\",\n      \"reason\": \"Part of the separable verb 'aufstehen', meaning 'to get up'. The verb splits with 'auf' moving to the end in main clauses, but here it's in a subordinate clause or quoted speech, so it stays together in infinitive form in translation.\"\n    ,\n      \"words\": [\n        \"auf\"\n      ]\n    },\n    {\n      \"hint\": \"sagt\",\n      \"kind\": \"word\",\n      \"reason\": null\n    ,\n      \"words\": [\n        \"sagt\"\n      ]\n    },\n    {\n      \"hint\": \"Anna\",\n      \"kind\": \"word\",\n      \"reason\": null\n    ,\n      \"words\": [\n        \"Anna\"\n      ]\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 486,
+          "completion_tokens": 289,
+          "total_tokens": 775,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"At the station, she waits until the train departs at seven o'clock.\",\n  \"translation_hints\": [\n    {\n      \"hint\": \"Am Bahnhof\",\n      \"kind\": \"construction\",\n      \"reason\": \"Prepositional phrase indicating location; 'am' is a contraction of 'an dem', meaning 'at the'.\"\n   ,\n      \"words\": [\n        \"Am\",\n        \"Bahnhof\"\n      ]\n    },\n    {\n      \"hint\": \"wartet sie\",\n      \"kind\": \"separable_verb\",\n      \"reason\": \"Verb 'wartet' (waits) with subject 'sie' (she); verb is in second position due to main clause structure.\"\n    ,\n      \"words\": [\n        \"wartet\",\n        \"sie\"\n      ]\n    },\n    {\n      \"hint\": \"bis der Zug um sieben Uhr abfährt\",\n      \"kind\": \"construction\",\n      \"reason\": \"Temporal subordinate clause introduced by 'bis' (until); 'der Zug' is subject, 'abfährt' is verb (departs), 'um sieven Uhr' is time expression.\"\n    ,\n      \"words\": [\n        \"bis\",\n        \"der\",\n        \"Zug\",\n        \"um\",\n        \"sieben\",\n        \"Uhr\",\n        \"abfährt\"\n      ]\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 675,
+          "completion_tokens": 18,
+          "total_tokens": 693,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\"approved\": true, \"issues\": [] , \"uncertainties\": []}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 705,
+          "completion_tokens": 18,
+          "total_tokens": 723,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\"approved\": true, \"issues\": [] , \"uncertainties\": []}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 737,
+          "completion_tokens": 396,
+          "total_tokens": 1133,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"sentences\": [\n    {\n      \"sentence\": \"Anna sagt: „Ich stehe früh auf!“\",\n      \"translation\": \"Anna says: \\\"I get up early!\\\"\",\n      \"translation_hints\": [\n        {\n          \"hint\": \"sagt\",\n          \"kind\": \"word\",\n          \"reason\": null\n       ,\n        \"words\": [\"Anna\"]\n      },\n      {\n        \"hint\": \"stehen\",\n        \"kind\": \"word\",\n        \"reason\": null\n      ,\n        \"words\": [\"früh\"]\n    },\n    {\n      \"hint\": \"auf\",\n      \"kind\": \"separable_verb\",\n      \"reason\": \"Part of the separable verb 'stehen auf', meaning 'to get up'.\"\n    ,\n        \"words\": [\"auf\"]\n  },\n  {\n    \"hint\": \"Am Bahnhof wartet sie, bis der Zug um sieben Uhr abfährt.\",\n    \"kind\": \"word\",\n    \"reason\": null\n  ,\n    \"words\": [\"Am\", \"Bahnhof\"]\n  },\n  {\n    \"hint\": \"wartet\",\n    \"kind\": \"word\",\n    \"reason\": null\n  ,\n    \"words\": [\"sie\"]\n  },\n  {\n    \"hint\": \"bis\",\n    \"kind\": \"word\",\n    \"reason\": null\n  ,\n    \"words\": [\"der\", \"Zug\"]\n  },\n  {\n    \"hint\": \"um\",\n    \"kind\": \"word\",\n    \"reason\": null\n  ,\n    \"words\": [\"sieben\", \"Uhr\"]\n  },\n  {\n    \"hint\": \"abfährt\",\n    \"kind\": \"separable_verb\",\n    \"reason\": \"Part of the separable verb 'abfahren', meaning 'to depart'.\"\n  ,\n    \"words\": [\"abfahren\"]\n  }\n  ]\n  }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 1157,
+          "completion_tokens": 832,
+          "total_tokens": 1989,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"sentences\": [\n    {\n      \"sentence\": \"Anna sagt, dass sie früh am Bahnhof wartet.\",\n      \"translation\": \"Anna says that she waits early at the train station.\",\n      \"translation_hints\": [\n        {\n          \"hint\": \"sagt\",\n          \"kind\": \"word\",\n          \"reason\": null,\n          \"words\": [\"sagt\"]\n        },\n        {\n          \"hint\": \"Anna\",\n          \"kind\": \"word\",\n          \"reason\": null,\n          \"words\": [\"Anna\"]\n        }\n      ]\n    },\n    {\n      \"sentence\": \"Der Zug fährt um sieben Uhr ab.\",\n      \"translation\": \"The train departs at seven o'clock.\",\n      \"translation_hints\": [\n        {\n          \"hint\": \"Der Zug\",\n          \"kind\": \"word\",\n          \"reason\": null,\n          \"words\": [\"Der\", \"Zug\"]\n        },\n        {\n          \"hint\": \"fährt ab\",\n          \"kind\": \"separable_verb\",\n          \"reason\": \"Separable verb meaning 'departs'\",\n          \"words\": [\"abfahren\"]\n        },\n        {\n          \"hint\": \"um sieben Uhr\",\n          \"kind\": \"idiom\",\n          \"reason\": \"Time expression meaning 'at seven o'clock'\",\n          \"words\": [\"um\", \"sieben\", \"Uhr\"]\n        }\n      ]\n    },\n    {\n      \"sentence\": \"Ich stehe um sechs Uhr auf.\",\n      \"translation\": \"I get up at six o'clock.\",\n      \"translation_hints\": [\n        {\n          \"hint\": \"stehe ... auf\",\n          \"kind\": \"separable_verb\",\n          \"reason\": \"Separable verb meaning 'to get up'\",\n          \"words\": [\"stehen\", \"auf\"]\n        },\n        {\n          \"hint\": \"um sechs Uhr\",\n          \"kind\": \"idiom\",\n          \"reason\": \"Time expression meaning 'at six o'clock'\",\n          \"words\": [\"um\", \"sechs\", \"Uhr\"]\n        }\n      ]\n    },\n    {\n      \"sentence\": \"Sie wartet am Bahnhof auf den Zug.\",\n      \"translation\": \"She waits at the train station for the train.\",\n      \"translation_hints\": [\n        {\n          \"hint\": \"Sie\",\n          \"kind\": \"word\",\n          \"reason\": null,\n          \"words\": [\"Sie\"]\n        },\n        {\n          \"hint\": \"wartet\",\n          \"kind\": \"word\",\n          \"reason\": null,\n          \"words\": [\"wartet\"]\n        },\n        {\n          \"hint\": \"am Bahnhof\",\n          \"kind\": \"idiom\",\n          \"reason\": \"Prepositional phrase meaning 'at the train station'\",\n          \"words\": [\"am\", \"Bahnhof\"]\n        },\n        {\n          \"hint\": \"auf den Zug\",\n          \"kind\": \"idiom\",\n          \"reason\": \"Prepositional phrase meaning 'for the train'\",\n          \"words\": [\"auf\", \"den\", \"Zug\"]\n        }\n      ]\n    },\n    {\n      \"sentence\": \"Anna sagt, der Zug fährt früh ab.\",\n      \"translation\": \"Anna says the train departs early.\",\n      \"translation_hints\": [\n        {\n          \"hint\": \"sagt\",\n          \"kind\": \"word\",\n          \"reason\": null,\n          \"words\": [\"sagt\"]\n        },\n        {\n          \"hint\": \"der Zug\",\n          \"kind\": \"word\",\n          \"reason\": null,\n          \"words\": [\"der\", \"Zug\"]\n        },\n        {\n          \"hint\": \"fährt ab\",\n          \"kind\": \"separable_verb\",\n          \"reason\": \"Separable verb meaning 'departs'\",\n          \"words\": [\"abfahren\"]\n        },\n        {\n          \"hint\": \"früh\",\n          \"kind\": \"word\",\n          \"reason\": null,\n          \"words\": [\"früh\"]\n        }\n      ]\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      }
+    ],
+    "seconds": 27.26
+  }
+]

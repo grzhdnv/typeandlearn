@@ -1,0 +1,22 @@
+{
+  "model": "groq:openai/gpt-oss-120b",
+  "review": {
+    "approved": true,
+    "issues": [],
+    "uncertainties": [],
+    "source_meaning": "A greeting",
+    "translation_supported": true,
+    "english_hints_supported": true,
+    "chunk_checks": [],
+    "hint_checks": [
+      {
+        "hint_index": 0,
+        "english_meaning": "hello",
+        "language": "english",
+        "meaning_supported": true
+      }
+    ],
+    "relation_checks": []
+  },
+  "tokens": 1340
+}

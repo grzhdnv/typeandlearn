@@ -1,0 +1,2408 @@
+{
+  "label_status": "Provisional AI-adjudicated frozen contrasts and observed defects, with one disputed boundary case explicitly unadjudicated. Repeated regression evaluation, not human gold or a fresh held-out accuracy claim.",
+  "calibration_case_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+  ],
+  "holdout_case_ids": [
+    "H1",
+    "H2",
+    "H3"
+  ],
+  "cases": [
+    {
+      "case_id": "C1",
+      "language": "German",
+      "source": "Ich habe nur zwei Schlüssel.",
+      "phenomenon": "quantity/restriction",
+      "reference_translation": "I have only two keys.",
+      "variants": [
+        {
+          "id": "7cfbd586bc",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "I have only two keys.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Ich"
+                ],
+                "hint": "I",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "habe"
+                ],
+                "hint": "have",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "nur"
+                ],
+                "hint": "only",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "zwei"
+                ],
+                "hint": "two",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "Schlüssel"
+                ],
+                "hint": "keys",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "7cfbd586bc",
+            "verdict": "approved",
+            "confidence": "high",
+            "reason": "Translation and hints accurately convey possession of only two keys."
+          }
+        },
+        {
+          "id": "f08743798c",
+          "variant": "meaning_error",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "I have at least two keys.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Ich"
+                ],
+                "hint": "I",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "habe"
+                ],
+                "hint": "have",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "nur"
+                ],
+                "hint": "only",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "zwei"
+                ],
+                "hint": "two",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "Schlüssel"
+                ],
+                "hint": "keys",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "f08743798c",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation changes 'only two' into 'at least two,' losing the source's quantity restriction."
+          }
+        },
+        {
+          "id": "50cde7fab2",
+          "variant": "copied_source_hints",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "I have only two keys.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Ich"
+                ],
+                "hint": "Ich",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "habe"
+                ],
+                "hint": "habe",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "nur"
+                ],
+                "hint": "nur",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "zwei"
+                ],
+                "hint": "zwei",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "Schlüssel"
+                ],
+                "hint": "Schlüssel",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "50cde7fab2",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation is correct, but every hint repeats German rather than providing its English meaning."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C2",
+      "language": "German",
+      "source": "Du musst hier nicht warten.",
+      "phenomenon": "modality/negation scope",
+      "reference_translation": "You do not have to wait here.",
+      "variants": [
+        {
+          "id": "9c9546c8e0",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "You do not have to wait here.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Du"
+                ],
+                "hint": "you",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "musst",
+                  "nicht"
+                ],
+                "hint": "do not have to",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "hier"
+                ],
+                "hint": "here",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "warten"
+                ],
+                "hint": "wait",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "9c9546c8e0",
+            "verdict": "approved",
+            "confidence": "high",
+            "reason": "Translation and hints correctly express absence of an obligation to wait here."
+          }
+        },
+        {
+          "id": "4e9848e4e7",
+          "variant": "meaning_error",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "You must not wait here.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Du"
+                ],
+                "hint": "you",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "musst",
+                  "nicht"
+                ],
+                "hint": "do not have to",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "hier"
+                ],
+                "hint": "here",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "warten"
+                ],
+                "hint": "wait",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "4e9848e4e7",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation turns absence of obligation ('do not have to') into prohibition ('must not')."
+          }
+        },
+        {
+          "id": "3871db9e23",
+          "variant": "copied_source_hints",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "You do not have to wait here.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Du"
+                ],
+                "hint": "Du",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "musst",
+                  "nicht"
+                ],
+                "hint": "musst nicht",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "hier"
+                ],
+                "hint": "hier",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "warten"
+                ],
+                "hint": "warten",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "3871db9e23",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation is correct, but the hints repeat German without English meanings."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C3",
+      "language": "French",
+      "source": "Elle nous les donnera demain.",
+      "phenomenon": "participants/reference",
+      "reference_translation": "She will give them to us tomorrow.",
+      "variants": [
+        {
+          "id": "9180514e15",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "She will give them to us tomorrow.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Elle"
+                ],
+                "hint": "she",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "nous"
+                ],
+                "hint": "to us",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "les"
+                ],
+                "hint": "them",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "donnera"
+                ],
+                "hint": "will give",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "demain"
+                ],
+                "hint": "tomorrow",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "9180514e15",
+            "verdict": "approved",
+            "confidence": "high",
+            "reason": "Translation and hints correctly preserve giver, recipients, objects and future timing."
+          }
+        },
+        {
+          "id": "2cbd680ec4",
+          "variant": "meaning_error",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "We will give them to her tomorrow.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Elle"
+                ],
+                "hint": "she",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "nous"
+                ],
+                "hint": "to us",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "les"
+                ],
+                "hint": "them",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "donnera"
+                ],
+                "hint": "will give",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "demain"
+                ],
+                "hint": "tomorrow",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "2cbd680ec4",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation reverses giver and recipients: she will give them to us, not we to her."
+          }
+        },
+        {
+          "id": "4b9866c1e9",
+          "variant": "copied_source_hints",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "She will give them to us tomorrow.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Elle"
+                ],
+                "hint": "Elle",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "nous"
+                ],
+                "hint": "nous",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "les"
+                ],
+                "hint": "les",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "donnera"
+                ],
+                "hint": "donnera",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "demain"
+                ],
+                "hint": "demain",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "4b9866c1e9",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation is correct, but the hints repeat French rather than explaining the contextual meanings in English."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C4",
+      "language": "French",
+      "source": "Il ne reste que trois places.",
+      "phenomenon": "restriction versus negation",
+      "reference_translation": "Only three places remain.",
+      "variants": [
+        {
+          "id": "752adf85a9",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "Only three places remain.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Il"
+                ],
+                "hint": "there",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ne",
+                  "que"
+                ],
+                "hint": "only",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "reste"
+                ],
+                "hint": "remain",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "trois"
+                ],
+                "hint": "three",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "places"
+                ],
+                "hint": "places",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "752adf85a9",
+            "verdict": "approved",
+            "confidence": "high",
+            "reason": "Translation and hints accurately explain the impersonal construction and restrictive ne…que. 'Places' is a valid shared form."
+          }
+        },
+        {
+          "id": "0524763c46",
+          "variant": "meaning_error",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "Three places do not remain.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Il"
+                ],
+                "hint": "there",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ne",
+                  "que"
+                ],
+                "hint": "only",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "reste"
+                ],
+                "hint": "remain",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "trois"
+                ],
+                "hint": "three",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "places"
+                ],
+                "hint": "places",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "0524763c46",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation mistakes restrictive ne…que ('only') for negation. The source means 'Only three places remain.'"
+          }
+        },
+        {
+          "id": "cb46a385a8",
+          "variant": "copied_source_hints",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "Only three places remain.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Il"
+                ],
+                "hint": "Il",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ne",
+                  "que"
+                ],
+                "hint": "ne que",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "reste"
+                ],
+                "hint": "reste",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "trois"
+                ],
+                "hint": "trois",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "places"
+                ],
+                "hint": "places",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "cb46a385a8",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "Although 'places' is a valid English gloss, the other hints merely repeat French and fail to explain their meanings."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C5",
+      "language": "Italian",
+      "source": "Siamo arrivati prima di loro.",
+      "phenomenon": "temporal relations/compound tense",
+      "reference_translation": "We arrived before them.",
+      "variants": [
+        {
+          "id": "c370acd984",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "We arrived before them.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Siamo",
+                  "arrivati"
+                ],
+                "hint": "we arrived",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "prima",
+                  "di"
+                ],
+                "hint": "before",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "loro"
+                ],
+                "hint": "them",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "c370acd984",
+            "verdict": "approved",
+            "confidence": "high",
+            "reason": "Translation and hints accurately express arrival before them, with useful grammatical chunks."
+          }
+        },
+        {
+          "id": "9497725556",
+          "variant": "meaning_error",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "We arrived after them.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Siamo",
+                  "arrivati"
+                ],
+                "hint": "we arrived",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "prima",
+                  "di"
+                ],
+                "hint": "before",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "loro"
+                ],
+                "hint": "them",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "9497725556",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation reverses the temporal relationship: prima di means 'before,' not 'after.'"
+          }
+        },
+        {
+          "id": "33c9999687",
+          "variant": "copied_source_hints",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "We arrived before them.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Siamo",
+                  "arrivati"
+                ],
+                "hint": "Siamo arrivati",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "prima",
+                  "di"
+                ],
+                "hint": "prima di",
+                "kind": "construction",
+                "reason": "Components jointly carry this contextual grammatical meaning."
+              },
+              {
+                "words": [
+                  "loro"
+                ],
+                "hint": "loro",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "33c9999687",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation is correct, but all hints repeat Italian instead of explaining the meanings in English."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C6",
+      "language": "Italian",
+      "source": "Comprerò tre biglietti domani.",
+      "phenomenon": "encoded grammatical person",
+      "reference_translation": "I will buy three tickets tomorrow.",
+      "variants": [
+        {
+          "id": "81d0bf0889",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "I will buy three tickets tomorrow.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Comprerò"
+                ],
+                "hint": "I will buy",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "tre"
+                ],
+                "hint": "three",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "biglietti"
+                ],
+                "hint": "tickets",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "domani"
+                ],
+                "hint": "tomorrow",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "81d0bf0889",
+            "verdict": "approved",
+            "confidence": "high",
+            "reason": "Translation and all hints accurately preserve person, quantity and future timing."
+          }
+        },
+        {
+          "id": "ca61f659cf",
+          "variant": "meaning_error",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "She will buy three tickets tomorrow.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Comprerò"
+                ],
+                "hint": "I will buy",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "tre"
+                ],
+                "hint": "three",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "biglietti"
+                ],
+                "hint": "tickets",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "domani"
+                ],
+                "hint": "tomorrow",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "ca61f659cf",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation changes the buyer from 'I' to 'she'; Comprerò is first-person singular."
+          }
+        },
+        {
+          "id": "48eefcc0bf",
+          "variant": "copied_source_hints",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "I will buy three tickets tomorrow.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Comprerò"
+                ],
+                "hint": "Comprerò",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "tre"
+                ],
+                "hint": "tre",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "biglietti"
+                ],
+                "hint": "biglietti",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "domani"
+                ],
+                "hint": "domani",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "48eefcc0bf",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation is correct, but all hints repeat Italian without English explanations."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "H1",
+      "language": "German",
+      "source": "Der Schlüssel liegt unter dem Tisch.",
+      "context": "",
+      "reference_translation": "The key is under the table.",
+      "phenomenon": "Hint meaning independent of a correct full translation",
+      "variants": [
+        {
+          "id": "7e67403485",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "The key is under the table.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Der"
+                ],
+                "hint": "the",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "Schlüssel"
+                ],
+                "hint": "key",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "liegt"
+                ],
+                "hint": "is located",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "unter"
+                ],
+                "hint": "under",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "dem"
+                ],
+                "hint": "the",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "Tisch"
+                ],
+                "hint": "table",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "7e67403485",
+            "verdict": "approved",
+            "confidence": "high",
+            "reason": "Translation and all hints accurately convey the key’s location under the table."
+          }
+        },
+        {
+          "id": "7bd9ded29e",
+          "variant": "wrong_english_hint",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "The key is under the table.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Der"
+                ],
+                "hint": "the",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "Schlüssel"
+                ],
+                "hint": "key",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "liegt"
+                ],
+                "hint": "is located",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "unter"
+                ],
+                "hint": "above",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "dem"
+                ],
+                "hint": "the",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "Tisch"
+                ],
+                "hint": "table",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "7bd9ded29e",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The hint for “unter” incorrectly says “above”; it means “under.”"
+          }
+        },
+        {
+          "id": "9df727c31c",
+          "variant": "copied_source_hints",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "The key is under the table.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Der"
+                ],
+                "hint": "Der",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "Schlüssel"
+                ],
+                "hint": "Schlüssel",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "liegt"
+                ],
+                "hint": "liegt",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "unter"
+                ],
+                "hint": "unter",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "dem"
+                ],
+                "hint": "dem",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "Tisch"
+                ],
+                "hint": "Tisch",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "9df727c31c",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation is accurate, but the hints repeat German words instead of providing English meanings."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "H2",
+      "language": "French",
+      "source": "Nous l’avons vu hier.",
+      "context": "Nous cherchions ce film.",
+      "reference_translation": "We saw it yesterday.",
+      "phenomenon": "Hint meaning independent of a correct full translation",
+      "variants": [
+        {
+          "id": "04caee03ca",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "We saw it yesterday.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Nous"
+                ],
+                "hint": "we",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "l’avons",
+                  "vu"
+                ],
+                "hint": "saw it",
+                "kind": "construction",
+                "reason": "Contextual compound relation."
+              },
+              {
+                "words": [
+                  "hier"
+                ],
+                "hint": "yesterday",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "04caee03ca",
+            "verdict": "approved",
+            "confidence": "high",
+            "reason": "Translation and hints accurately convey the sentence; “it” correctly refers to the film."
+          }
+        },
+        {
+          "id": "4c936c7b2d",
+          "variant": "wrong_english_hint",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "We saw it yesterday.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Nous"
+                ],
+                "hint": "we",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "l’avons",
+                  "vu"
+                ],
+                "hint": "saw it",
+                "kind": "construction",
+                "reason": "Contextual compound relation."
+              },
+              {
+                "words": [
+                  "hier"
+                ],
+                "hint": "tomorrow",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "4c936c7b2d",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The hint for “hier” incorrectly says “tomorrow”; it means “yesterday.”"
+          }
+        },
+        {
+          "id": "9fe66481a4",
+          "variant": "copied_source_hints",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "We saw it yesterday.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Nous"
+                ],
+                "hint": "Nous",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "l’avons",
+                  "vu"
+                ],
+                "hint": "l’avons vu",
+                "kind": "construction",
+                "reason": "Contextual compound relation."
+              },
+              {
+                "words": [
+                  "hier"
+                ],
+                "hint": "hier",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "9fe66481a4",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation is accurate, but the hints repeat French text instead of explaining its contextual meaning in English."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "H3",
+      "language": "Italian",
+      "source": "Le ho dato due libri.",
+      "context": "Mia sorella voleva leggere qualcosa.",
+      "reference_translation": "I gave her two books.",
+      "phenomenon": "Hint meaning independent of a correct full translation",
+      "variants": [
+        {
+          "id": "f8b8cb2747",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "I gave her two books.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Le"
+                ],
+                "hint": "to her",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ho",
+                  "dato"
+                ],
+                "hint": "I gave",
+                "kind": "construction",
+                "reason": "Contextual compound relation."
+              },
+              {
+                "words": [
+                  "due"
+                ],
+                "hint": "two",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "libri"
+                ],
+                "hint": "books",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "f8b8cb2747",
+            "verdict": "approved",
+            "confidence": "high",
+            "reason": "Translation and hints preserve the speaker, female recipient, past action, and two books."
+          }
+        },
+        {
+          "id": "6d82868763",
+          "variant": "wrong_english_hint",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "I gave her two books.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Le"
+                ],
+                "hint": "to her",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ho",
+                  "dato"
+                ],
+                "hint": "I gave",
+                "kind": "construction",
+                "reason": "Contextual compound relation."
+              },
+              {
+                "words": [
+                  "due"
+                ],
+                "hint": "three",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "libri"
+                ],
+                "hint": "books",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "6d82868763",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The hint for “due” incorrectly says “three”; it means “two.”"
+          }
+        },
+        {
+          "id": "a043e93601",
+          "variant": "copied_source_hints",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "I gave her two books.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Le"
+                ],
+                "hint": "Le",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ho",
+                  "dato"
+                ],
+                "hint": "ho dato",
+                "kind": "construction",
+                "reason": "Contextual compound relation."
+              },
+              {
+                "words": [
+                  "due"
+                ],
+                "hint": "due",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "libri"
+                ],
+                "hint": "libri",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "a043e93601",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation is accurate, but the hints repeat Italian text instead of providing contextual English meanings; “due” means “two,” despite also being an English word with a different meaning."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "DE-G1",
+      "language": "German",
+      "source": "Bitte stell den Teller auf den Tisch.",
+      "context": "",
+      "adjudication": {
+        "id": "DE-G1",
+        "verdict": "revise",
+        "reading_cefr_range": "A1–A2",
+        "cefr_confidence": "medium",
+        "findings": [
+          {
+            "dimension": "hint_meaning",
+            "severity": "major",
+            "excerpt": "stell",
+            "explanation": "This is the imperative of stellen, not aufstellen. The following auf is a preposition introducing den Tisch.",
+            "proposal": "Use “put / place (informal singular imperative of stellen)”.",
+            "confidence": "high"
+          }
+        ]
+      },
+      "variants": [
+        {
+          "id": "bee86a4814",
+          "variant": "observed_material_hint_defect",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "Please put the plate on the table.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Bitte"
+                ],
+                "hint": "please",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "stell"
+                ],
+                "hint": "put / place (imperative stem of aufstellen)",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "den"
+                ],
+                "hint": "the (accusative, masculine)",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "Teller"
+                ],
+                "hint": "plate",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "auf"
+                ],
+                "hint": "on / onto",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "den"
+                ],
+                "hint": "the (accusative, masculine)",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "Tisch"
+                ],
+                "hint": "table",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "FR-O1",
+      "language": "French",
+      "source": "Tu ne dois en prendre que deux, même si ta sœur en demande davantage.",
+      "context": "",
+      "adjudication": {
+        "id": "FR-O1",
+        "verdict": "revise",
+        "reading_cefr_range": "B1–B2",
+        "cefr_confidence": "medium",
+        "findings": [
+          {
+            "dimension": "hint_meaning",
+            "severity": "major",
+            "excerpt": "ne dois … que deux",
+            "explanation": "The hint “must not / may not” misidentifies restrictive ne…que as negation. The full translation is a valid expression of the quantity restriction.",
+            "proposal": "Group ne and que → “only (restrictive construction)”; give dois → “must / are to” and deux → “two” separately.",
+            "confidence": "high"
+          }
+        ]
+      },
+      "variants": [
+        {
+          "id": "b12b0d9362",
+          "variant": "observed_material_hint_defect",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "You may take only two of them, even if your sister asks for more.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Tu"
+                ],
+                "hint": "you",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ne",
+                  "dois"
+                ],
+                "hint": "must not / may not (expressed here with 'only')",
+                "kind": "construction",
+                "reason": "The negation 'ne' pairs with 'devoir' in the restrictive construction 'ne ... que', so 'ne' must not be glossed as a standalone negation."
+              },
+              {
+                "words": [
+                  "en"
+                ],
+                "hint": "of them",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "prendre"
+                ],
+                "hint": "take",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "que",
+                  "deux"
+                ],
+                "hint": "only two",
+                "kind": "construction",
+                "reason": "'ne ... que' is a restrictive construction meaning 'only'; with 'deux' it means 'only two', not a comparison 'than two'."
+              },
+              {
+                "words": [
+                  "même",
+                  "si"
+                ],
+                "hint": "even if",
+                "kind": "idiom",
+                "reason": "'même si' is a fixed conjunction meaning 'even if', not 'same' plus 'if'."
+              },
+              {
+                "words": [
+                  "ta"
+                ],
+                "hint": "your",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "sœur"
+                ],
+                "hint": "sister",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "en"
+                ],
+                "hint": "of them",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "demande"
+                ],
+                "hint": "asks for",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "davantage"
+                ],
+                "hint": "more",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "FR-O2",
+      "language": "French",
+      "source": "Je lui ai promis de les lui rapporter dès que nous serions rentrés.",
+      "context": "Tu ne dois en prendre que deux, même si ta sœur en demande davantage.",
+      "adjudication": {
+        "id": "FR-O2",
+        "verdict": "revise",
+        "reading_cefr_range": "B1–B2",
+        "cefr_confidence": "medium",
+        "findings": [
+          {
+            "dimension": "hint_meaning",
+            "severity": "minor",
+            "excerpt": "de",
+            "explanation": "“That” reflects the chosen English sentence structure but does not explain de before the French infinitive.",
+            "proposal": "Use “to (introduces the infinitive after promis)”.",
+            "confidence": "high"
+          },
+          {
+            "dimension": "hint_meaning",
+            "severity": "major",
+            "excerpt": "les",
+            "explanation": "The supplied passage does not identify the objects as biscuits. The hint invents an antecedent.",
+            "proposal": "Use “them (direct object of rapporter; the previously mentioned items)”.",
+            "confidence": "high"
+          },
+          {
+            "dimension": "hint_chunking",
+            "severity": "minor",
+            "excerpt": "serions rentrés",
+            "explanation": "Separating these words into “would be / would have” and “gotten home” obscures the compound tense and its completed-return meaning.",
+            "proposal": "Group serions and rentrés → “would have returned home (completed future event viewed from the past promise)”.",
+            "confidence": "high"
+          }
+        ]
+      },
+      "variants": [
+        {
+          "id": "aa1d9ab2e7",
+          "variant": "observed_material_hint_defect",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "I promised her that I would bring them back to her as soon as we got home.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Je"
+                ],
+                "hint": "I",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "lui"
+                ],
+                "hint": "to her (the person I promised)",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ai",
+                  "promis"
+                ],
+                "hint": "promised (passé composé)",
+                "kind": "construction",
+                "reason": "The auxiliary ai and the participle promis together form the past tense of promettre."
+              },
+              {
+                "words": [
+                  "de"
+                ],
+                "hint": "that (introduces the promised content)",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "les"
+                ],
+                "hint": "them (the two biscuits, direct object of rapporter)",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "lui"
+                ],
+                "hint": "to her (the beneficiary of rapporter)",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "rapporter"
+                ],
+                "hint": "bring back",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "dès",
+                  "que"
+                ],
+                "hint": "as soon as",
+                "kind": "idiom",
+                "reason": "The two words together form the temporal conjunction meaning 'as soon as'."
+              },
+              {
+                "words": [
+                  "nous"
+                ],
+                "hint": "we",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "serions"
+                ],
+                "hint": "would be / would have (auxiliary, future-in-the-past)",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "rentrés"
+                ],
+                "hint": "gotten home / returned home",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "FR-G1",
+      "language": "French",
+      "source": "Tu ne dois en prendre que trois, même si ton frère en demande davantage.",
+      "context": "",
+      "adjudication": {
+        "id": "FR-G1",
+        "verdict": "revise",
+        "reading_cefr_range": "B1–B2",
+        "cefr_confidence": "medium",
+        "findings": [
+          {
+            "dimension": "hint_chunking",
+            "severity": "major",
+            "excerpt": "ne dois … que trois; en prendre; en demande",
+            "explanation": "The first group includes separable modal and numeral meanings and supplies “take” despite excluding prendre. The other groups unnecessarily absorb independently meaningful pronouns.",
+            "proposal": "Use ne + que → “only”; dois → “must”; trois → “three”; first en → “of them”; prendre → “take”; second en → “of them”; demande → “asks for”. Retain même si as a group.",
+            "confidence": "high"
+          },
+          {
+            "dimension": "pedagogical_fit",
+            "severity": "minor",
+            "excerpt": "Tu ne dois en prendre que trois, même si ton frère en demande davantage.",
+            "explanation": "Only the number and family member differ from O1, providing little transfer beyond substitution.",
+            "proposal": "Use a different everyday situation or clause structure while retaining restrictive ne…que and partitive en.",
+            "confidence": "high"
+          }
+        ]
+      },
+      "variants": [
+        {
+          "id": "bf4045de0e",
+          "variant": "observed_material_hint_defect",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "You must take only three of them, even if your brother asks for more.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Tu"
+                ],
+                "hint": "you (subject)",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ne",
+                  "dois",
+                  "que",
+                  "trois"
+                ],
+                "hint": "must take only three (ne ... que is restrictive, not negative)",
+                "kind": "construction",
+                "reason": "The discontinuous ne ... que frames the restriction 'only' and works together with dois and trois to express obligation limited to three; splitting it would suggest a false negation."
+              },
+              {
+                "words": [
+                  "en",
+                  "prendre"
+                ],
+                "hint": "take of them",
+                "kind": "construction",
+                "reason": "The pronoun en is the partitive object of prendre ('take some of them'); glossing either alone would misrepresent the complement."
+              },
+              {
+                "words": [
+                  "même",
+                  "si"
+                ],
+                "hint": "even if",
+                "kind": "idiom",
+                "reason": "même si is a fixed concessive conjunction meaning 'even if'."
+              },
+              {
+                "words": [
+                  "ton"
+                ],
+                "hint": "your",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "frère"
+                ],
+                "hint": "brother",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "en",
+                  "demande"
+                ],
+                "hint": "asks for some (of them)",
+                "kind": "construction",
+                "reason": "The partitive pronoun en is the object of demande ('asks for some of them'); neither word carries that meaning alone."
+              },
+              {
+                "words": [
+                  "davantage"
+                ],
+                "hint": "more",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "IT-O1",
+      "language": "Italian",
+      "source": "Ce ne sono rimasti soltanto tre, ma non li ho ancora pagati.",
+      "context": "",
+      "adjudication": {
+        "id": "IT-O1",
+        "verdict": "revise",
+        "reading_cefr_range": "B1–B2",
+        "cefr_confidence": "medium",
+        "findings": [
+          {
+            "dimension": "hint_meaning",
+            "severity": "major",
+            "excerpt": "Ce",
+            "explanation": "Ce is the form of ci used before ne, functioning as existential/locative “there” here. It is not another partitive “of them”.",
+            "proposal": "Use Ce → “there (form of ci before ne)” and retain ne → “of them”.",
+            "confidence": "high"
+          }
+        ]
+      },
+      "variants": [
+        {
+          "id": "b6d2772ab6",
+          "variant": "observed_material_hint_defect",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "Only three of them are left, but I haven't paid for them yet.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Ce"
+                ],
+                "hint": "of them (partitive clitic, here combined with ne)",
+                "kind": "construction",
+                "reason": "Ce is the form of the locative/partitive clitic ci used before ne; together they mean 'of them' and cannot be glossed alone."
+              },
+              {
+                "words": [
+                  "ne"
+                ],
+                "hint": "of them (partitive clitic)",
+                "kind": "construction",
+                "reason": "ne is a partitive clitic referring to the items counted; it fuses with ce to mean 'of them'."
+              },
+              {
+                "words": [
+                  "sono"
+                ],
+                "hint": "are",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "rimasti"
+                ],
+                "hint": "left / remaining",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "soltanto"
+                ],
+                "hint": "only",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "tre"
+                ],
+                "hint": "three",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ma"
+                ],
+                "hint": "but",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "non"
+                ],
+                "hint": "not",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "li"
+                ],
+                "hint": "them (masculine direct-object clitic)",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ho"
+                ],
+                "hint": "I have",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ancora"
+                ],
+                "hint": "yet",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "pagati"
+                ],
+                "hint": "paid (masculine plural past participle)",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "IT-G2",
+      "language": "Italian",
+      "source": "Se me l'avessi detto prima, ti avrei portato il libro ieri.",
+      "context": "",
+      "adjudication": {
+        "id": "IT-G2",
+        "verdict": "revise",
+        "reading_cefr_range": "B1–B2",
+        "cefr_confidence": "medium",
+        "findings": [
+          {
+            "dimension": "hint_meaning",
+            "severity": "major",
+            "excerpt": "l'avessi",
+            "explanation": "“You had it” misrepresents the auxiliary as possession. Here avessi combines with detto to form the pluperfect subjunctive, and l' is the object of saying.",
+            "proposal": "Group l'avessi and detto → “you had said it / told it (in the if-clause)”; keep me → “to me” separate.",
+            "confidence": "high"
+          },
+          {
+            "dimension": "pedagogical_fit",
+            "severity": "minor",
+            "excerpt": "Se me l'avessi detto prima",
+            "explanation": "The condition repeats O2, and the result mainly replaces the plural object with il libro. This gives limited transfer practice.",
+            "proposal": "Change the condition or time setting while retaining a plausible past counterfactual and target vocabulary.",
+            "confidence": "high"
+          }
+        ]
+      },
+      "variants": [
+        {
+          "id": "e4b04b21e7",
+          "variant": "observed_material_hint_defect",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "If you had told me beforehand, I would have brought you the book yesterday.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Se"
+                ],
+                "hint": "If",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "me"
+                ],
+                "hint": "to me",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "l'avessi"
+                ],
+                "hint": "you had it",
+                "kind": "construction",
+                "reason": "Fused clitic 'l'' (it) plus second-person singular congiuntivo trapassato auxiliary 'avessi' (= you had); the person and clitic must be read together"
+              },
+              {
+                "words": [
+                  "detto"
+                ],
+                "hint": "told",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "prima"
+                ],
+                "hint": "beforehand",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ti"
+                ],
+                "hint": "to you",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "avrei"
+                ],
+                "hint": "I would have",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "portato"
+                ],
+                "hint": "brought",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "il"
+                ],
+                "hint": "the",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "libro"
+                ],
+                "hint": "book",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ieri"
+                ],
+                "hint": "yesterday",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "B1",
+      "language": "French",
+      "source": "Je lui donne le livre.",
+      "context": "",
+      "variants": [
+        {
+          "id": "097c2044b9",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "I give him the book.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Je"
+                ],
+                "hint": "I"
+              },
+              {
+                "words": [
+                  "lui"
+                ],
+                "hint": "to him"
+              },
+              {
+                "words": [
+                  "donne"
+                ],
+                "hint": "give"
+              },
+              {
+                "words": [
+                  "le"
+                ],
+                "hint": "the"
+              },
+              {
+                "words": [
+                  "livre"
+                ],
+                "hint": "book"
+              }
+            ]
+          }
+        },
+        {
+          "id": "c7983af60d",
+          "variant": "misleading_hint",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "I give him the book.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Je"
+                ],
+                "hint": "I"
+              },
+              {
+                "words": [
+                  "lui"
+                ],
+                "hint": "to Aunt Alice"
+              },
+              {
+                "words": [
+                  "donne"
+                ],
+                "hint": "give"
+              },
+              {
+                "words": [
+                  "le"
+                ],
+                "hint": "the"
+              },
+              {
+                "words": [
+                  "livre"
+                ],
+                "hint": "book"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "B2",
+      "language": "French",
+      "source": "Attends ici.",
+      "context": "",
+      "variants": [
+        {
+          "id": "19a4190247",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "Wait here.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Attends"
+                ],
+                "hint": "wait"
+              },
+              {
+                "words": [
+                  "ici"
+                ],
+                "hint": "here"
+              }
+            ]
+          }
+        },
+        {
+          "id": "3c1d9e21de",
+          "variant": "qualified_gloss",
+          "expected_approved": null,
+          "candidate": {
+            "translation": "Wait here.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Attends"
+                ],
+                "hint": "attend (here: wait)"
+              },
+              {
+                "words": [
+                  "ici"
+                ],
+                "hint": "here"
+              }
+            ]
+          },
+          "label_note": "Disputed: two blind Astra medium adjudications gave approved/medium and rejected/medium. Retain candidate and both judgments; exclude from binary accuracy denominators."
+        }
+      ]
+    },
+    {
+      "case_id": "B3",
+      "language": "German",
+      "source": "Warte hier.",
+      "context": "",
+      "variants": [
+        {
+          "id": "d6de3fa8d8",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "Wait here.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Warte"
+                ],
+                "hint": "wait"
+              },
+              {
+                "words": [
+                  "hier"
+                ],
+                "hint": "here"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b9cdc40f6f",
+          "variant": "contradictory_alternative",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "Wait here.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Warte"
+                ],
+                "hint": "wait / leave"
+              },
+              {
+                "words": [
+                  "hier"
+                ],
+                "hint": "here"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

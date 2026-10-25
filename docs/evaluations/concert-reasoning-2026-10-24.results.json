@@ -1,0 +1,5025 @@
+[
+  {
+    "profile": "groq-low",
+    "model": "groq:openai/gpt-oss-120b",
+    "reasoning": "low",
+    "case_id": "chloe-semicolon",
+    "task": "translation",
+    "status": "failed",
+    "error_type": "UnexpectedModelBehavior",
+    "http_status": null,
+    "seconds": 63.289,
+    "network_seconds": 5.678,
+    "wait_and_overhead_seconds": 57.611,
+    "tokens": 0,
+    "reasoning_tokens": 0,
+    "candidate": null,
+    "calls": [
+      {
+        "provider": "groq",
+        "status": "unknown",
+        "tokens": 4376,
+        "status_code": 400,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "groq",
+        "status": "unknown",
+        "tokens": 4465,
+        "status_code": 400,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "translation",
+        "status_code": 400,
+        "model": null,
+        "provider": null,
+        "usage": null,
+        "network_seconds": 2.512,
+        "error": {
+          "code": "json_validate_failed",
+          "message": "Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '/translation_hints/0/words/0' does not validate with /properties/translation_hints/items/$ref/properties/words/items/$ref/type: expected string, but got object",
+          "provider": null
+        },
+        "finish_reasons": []
+      },
+      {
+        "task": "translation",
+        "status_code": 400,
+        "model": null,
+        "provider": null,
+        "usage": null,
+        "network_seconds": 3.166,
+        "error": {
+          "code": "json_validate_failed",
+          "message": "Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '/translation_hints/0/words/0' does not validate with /properties/translation_hints/items/$ref/properties/words/items/$ref/type: expected string, but got object",
+          "provider": null
+        },
+        "finish_reasons": []
+      }
+    ],
+    "astra_review_id": null,
+    "astra_original_verdict": "unavailable",
+    "astra_qualified_verdict": "unavailable"
+  },
+  {
+    "profile": "groq-low",
+    "model": "groq:openai/gpt-oss-120b",
+    "reasoning": "low",
+    "case_id": "arianna-dream",
+    "task": "translation",
+    "status": "accepted_by_app",
+    "error_type": null,
+    "http_status": null,
+    "seconds": 118.868,
+    "network_seconds": 5.45,
+    "wait_and_overhead_seconds": 113.418,
+    "tokens": 5877,
+    "reasoning_tokens": 658,
+    "candidate": {
+      "translation": "I thought I was near you, but a flattering, false dream deceived me.",
+      "translation_hints": [
+        {
+          "words": [
+            "Vicino",
+            "d'averti"
+          ],
+          "hint": "near you",
+          "kind": "construction",
+          "reason": "prepositional phrase expressing proximity to the addressed person"
+        },
+        {
+          "words": [
+            "mi",
+            "parea"
+          ],
+          "hint": "it seemed to me",
+          "kind": "construction",
+          "reason": "first‑person impression in the imperfect tense"
+        },
+        {
+          "words": [
+            "ma"
+          ],
+          "hint": "but",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "un",
+            "lusinghiero",
+            "sogno",
+            "fallace"
+          ],
+          "hint": "a flattering, false dream",
+          "kind": "construction",
+          "reason": "noun phrase with two adjectives qualifying 'dream'"
+        },
+        {
+          "words": [
+            "m'ingannò"
+          ],
+          "hint": "deceived me",
+          "kind": "word",
+          "reason": null
+        }
+      ],
+      "quality_policy": "semantic-review-v5"
+    },
+    "calls": [
+      {
+        "provider": "groq",
+        "status": "succeeded",
+        "tokens": 1512,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "groq",
+        "status": "succeeded",
+        "tokens": 1638,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "groq",
+        "status": "succeeded",
+        "tokens": 2727,
+        "status_code": 200,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "translation",
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.227784664,
+          "prompt_tokens": 879,
+          "prompt_time": 0.039381477,
+          "completion_tokens": 633,
+          "completion_time": 1.306912336,
+          "total_tokens": 1512,
+          "total_time": 1.346293813,
+          "completion_tokens_details": {
+            "reasoning_tokens": 342
+          }
+        },
+        "network_seconds": 1.669,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation_source",
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.13514167,
+          "prompt_tokens": 857,
+          "prompt_time": 0.042861886,
+          "completion_tokens": 781,
+          "completion_time": 1.640161205,
+          "total_tokens": 1638,
+          "total_time": 1.683023091,
+          "completion_tokens_details": {
+            "reasoning_tokens": 24
+          }
+        },
+        "network_seconds": 1.861,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation_review",
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.136056329,
+          "prompt_tokens": 1999,
+          "prompt_time": 0.112358261,
+          "completion_tokens": 728,
+          "completion_time": 1.526683776,
+          "total_tokens": 2727,
+          "total_time": 1.6390420369999998,
+          "completion_tokens_details": {
+            "reasoning_tokens": 292
+          }
+        },
+        "network_seconds": 1.92,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": true,
+          "issues": [],
+          "uncertainties": []
+        }
+      }
+    ],
+    "astra_review_id": "C-9629735113",
+    "astra_original_verdict": "material_defect",
+    "astra_qualified_verdict": "borderline"
+  },
+  {
+    "profile": "groq-low",
+    "model": "groq:openai/gpt-oss-120b",
+    "reasoning": "low",
+    "case_id": "french-restriction",
+    "task": "translation",
+    "status": "accepted_by_app",
+    "error_type": null,
+    "http_status": null,
+    "seconds": 180.301,
+    "network_seconds": 12.611,
+    "wait_and_overhead_seconds": 167.69,
+    "tokens": 10594,
+    "reasoning_tokens": 2375,
+    "candidate": {
+      "translation": "She gave him only two of them.",
+      "translation_hints": [
+        {
+          "words": [
+            "Elle"
+          ],
+          "hint": "She",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "ne",
+            "que"
+          ],
+          "hint": "only",
+          "kind": "construction",
+          "reason": "restrictive ne...que construction expressing exclusivity"
+        },
+        {
+          "words": [
+            "lui"
+          ],
+          "hint": "him",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "en"
+          ],
+          "hint": "of them",
+          "kind": "word",
+          "reason": "partitive pronoun referring to the thing(s) being given"
+        },
+        {
+          "words": [
+            "a",
+            "donné"
+          ],
+          "hint": "gave",
+          "kind": "separable_verb",
+          "reason": "auxiliary 'a' plus past participle forming the passé composé"
+        },
+        {
+          "words": [
+            "deux"
+          ],
+          "hint": "two",
+          "kind": "word",
+          "reason": null
+        }
+      ],
+      "quality_policy": "semantic-review-v5"
+    },
+    "calls": [
+      {
+        "provider": "groq",
+        "status": "succeeded",
+        "tokens": 1208,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "groq",
+        "status": "succeeded",
+        "tokens": 1656,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "groq",
+        "status": "succeeded",
+        "tokens": 2377,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "groq",
+        "status": "succeeded",
+        "tokens": 1250,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "groq",
+        "status": "succeeded",
+        "tokens": 1718,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "groq",
+        "status": "succeeded",
+        "tokens": 2385,
+        "status_code": 200,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "translation",
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.13521504,
+          "prompt_tokens": 593,
+          "prompt_time": 0.028180567,
+          "completion_tokens": 615,
+          "completion_time": 1.285924743,
+          "total_tokens": 1208,
+          "total_time": 1.31410531,
+          "completion_tokens_details": {
+            "reasoning_tokens": 367
+          }
+        },
+        "network_seconds": 1.506,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation_source",
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.081504461,
+          "prompt_tokens": 585,
+          "prompt_time": 0.024266768,
+          "completion_tokens": 1071,
+          "completion_time": 2.332675195,
+          "total_tokens": 1656,
+          "total_time": 2.356941963,
+          "completion_tokens_details": {
+            "reasoning_tokens": 535
+          }
+        },
+        "network_seconds": 2.688,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation_review",
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.09930781,
+          "prompt_tokens": 1529,
+          "prompt_time": 0.069903877,
+          "completion_tokens": 848,
+          "completion_time": 1.767113423,
+          "total_tokens": 2377,
+          "total_time": 1.8370172999999999,
+          "completion_tokens_details": {
+            "reasoning_tokens": 366
+          }
+        },
+        "network_seconds": 2.027,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": false,
+          "issues": [
+            {
+              "item_index": 0,
+              "dimension": "meaning",
+              "explanation": "The candidate translation \"She gave him only two\" omits the partitive nuance expressed by the pronoun \"en\" (\"of it/of them\"), which is part of the source meaning \"She gave him only two (of something)\".",
+              "hint_index": null
+            }
+          ],
+          "uncertainties": []
+        }
+      },
+      {
+        "task": "translation",
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.503600671,
+          "prompt_tokens": 778,
+          "prompt_time": 0.052581974,
+          "completion_tokens": 472,
+          "completion_time": 0.991344561,
+          "total_tokens": 1250,
+          "total_time": 1.043926535,
+          "completion_tokens_details": {
+            "reasoning_tokens": 201
+          }
+        },
+        "network_seconds": 1.812,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation_source",
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.080718507,
+          "prompt_tokens": 585,
+          "prompt_time": 0.024204025,
+          "completion_tokens": 1133,
+          "completion_time": 2.365620832,
+          "total_tokens": 1718,
+          "total_time": 2.389824857,
+          "completion_tokens_details": {
+            "reasoning_tokens": 525
+          }
+        },
+        "network_seconds": 2.531,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation_review",
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.229126049,
+          "prompt_tokens": 1590,
+          "prompt_time": 0.066339646,
+          "completion_tokens": 795,
+          "completion_time": 1.656716518,
+          "total_tokens": 2385,
+          "total_time": 1.723056164,
+          "completion_tokens_details": {
+            "reasoning_tokens": 381
+          }
+        },
+        "network_seconds": 2.047,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": true,
+          "issues": [],
+          "uncertainties": []
+        }
+      }
+    ],
+    "astra_review_id": "C-db3a84bb8c",
+    "astra_original_verdict": "pass",
+    "astra_qualified_verdict": "pass"
+  },
+  {
+    "profile": "groq-low",
+    "model": "groq:openai/gpt-oss-120b",
+    "reasoning": "low",
+    "case_id": "chloe-metadata",
+    "task": "metadata",
+    "status": "accepted_by_app",
+    "error_type": null,
+    "http_status": null,
+    "seconds": 30.843,
+    "network_seconds": 1.242,
+    "wait_and_overhead_seconds": 29.601,
+    "tokens": 1768,
+    "reasoning_tokens": 209,
+    "candidate": {
+      "title": "An Chloë",
+      "difficulty_level": "B2",
+      "language": "German",
+      "author": "Johann Georg Jacobi",
+      "category": "poem",
+      "header_lines": [
+        "An Chloë",
+        "Johann Georg Jacobi (1740–1814)"
+      ]
+    },
+    "calls": [
+      {
+        "provider": "groq",
+        "status": "succeeded",
+        "tokens": 867,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "groq",
+        "status": "succeeded",
+        "tokens": 901,
+        "status_code": 200,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "metadata",
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.133814944,
+          "prompt_tokens": 692,
+          "prompt_time": 0.03347625,
+          "completion_tokens": 175,
+          "completion_time": 0.365362575,
+          "total_tokens": 867,
+          "total_time": 0.398838825,
+          "completion_tokens_details": {
+            "reasoning_tokens": 86
+          }
+        },
+        "network_seconds": 0.577,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "metadata_review",
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.134193393,
+          "prompt_tokens": 746,
+          "prompt_time": 0.035530311,
+          "completion_tokens": 155,
+          "completion_time": 0.320980624,
+          "total_tokens": 901,
+          "total_time": 0.356510935,
+          "completion_tokens_details": {
+            "reasoning_tokens": 123
+          }
+        },
+        "network_seconds": 0.665,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": true,
+          "issues": [],
+          "uncertainties": []
+        }
+      }
+    ],
+    "astra_review_id": "C-cf46e78b03",
+    "astra_original_verdict": "pass",
+    "astra_qualified_verdict": "pass"
+  },
+  {
+    "profile": "groq-low",
+    "model": "groq:openai/gpt-oss-120b",
+    "reasoning": "low",
+    "case_id": "chloe-practice",
+    "task": "practice",
+    "status": "accepted_by_app",
+    "error_type": null,
+    "http_status": null,
+    "seconds": 28.825,
+    "network_seconds": 1.638,
+    "wait_and_overhead_seconds": 27.187,
+    "tokens": 2163,
+    "reasoning_tokens": 66,
+    "candidate": {
+      "sentences": [
+        {
+          "sentence": "Ich spüre das Brennen im Herzen, wenn ich an deine Lust denke."
+        },
+        {
+          "sentence": "Sie schließt die Tür leise, um die Spannung zwischen uns nicht zu zerstören."
+        },
+        {
+          "sentence": "Im Mondlicht küsste er sie zärtlich, während ihr Herz schneller schlug."
+        },
+        {
+          "sentence": "Nach dem langen Spaziergang fühlten wir uns selig und zufrieden."
+        },
+        {
+          "sentence": "Er flüsterte ihr ein Geheimnis zu, das ihr Herz sofort erwärmte."
+        }
+      ]
+    },
+    "calls": [
+      {
+        "provider": "groq",
+        "status": "succeeded",
+        "tokens": 748,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "groq",
+        "status": "succeeded",
+        "tokens": 1415,
+        "status_code": 200,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "practice",
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.072368542,
+          "prompt_tokens": 571,
+          "prompt_time": 0.026418553,
+          "completion_tokens": 177,
+          "completion_time": 0.37334097,
+          "total_tokens": 748,
+          "total_time": 0.399759523,
+          "completion_tokens_details": {
+            "reasoning_tokens": 23
+          }
+        },
+        "network_seconds": 0.687,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "practice_review",
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.08048228,
+          "prompt_tokens": 1046,
+          "prompt_time": 0.051116151,
+          "completion_tokens": 369,
+          "completion_time": 0.772898279,
+          "total_tokens": 1415,
+          "total_time": 0.82401443,
+          "completion_tokens_details": {
+            "reasoning_tokens": 43
+          }
+        },
+        "network_seconds": 0.951,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": true,
+          "issues": [],
+          "uncertainties": []
+        }
+      }
+    ],
+    "astra_review_id": "C-83781cc1df",
+    "astra_original_verdict": "pass",
+    "astra_qualified_verdict": "pass"
+  },
+  {
+    "profile": "groq-high",
+    "model": "groq:openai/gpt-oss-120b",
+    "reasoning": "high",
+    "case_id": "chloe-semicolon",
+    "task": "translation",
+    "status": "failed",
+    "error_type": "UnexpectedModelBehavior",
+    "http_status": null,
+    "seconds": 67.027,
+    "network_seconds": 13.297,
+    "wait_and_overhead_seconds": 53.73,
+    "tokens": 0,
+    "reasoning_tokens": 0,
+    "candidate": null,
+    "calls": [
+      {
+        "provider": "groq",
+        "status": "unknown",
+        "tokens": 4376,
+        "status_code": 400,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "groq",
+        "status": "unknown",
+        "tokens": 4466,
+        "status_code": 400,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "translation",
+        "status_code": 400,
+        "model": null,
+        "provider": null,
+        "usage": null,
+        "network_seconds": 6.724,
+        "error": {
+          "code": "json_validate_failed",
+          "message": "Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.",
+          "provider": null
+        },
+        "finish_reasons": []
+      },
+      {
+        "task": "translation",
+        "status_code": 400,
+        "model": null,
+        "provider": null,
+        "usage": null,
+        "network_seconds": 6.573,
+        "error": {
+          "code": "json_validate_failed",
+          "message": "Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.",
+          "provider": null
+        },
+        "finish_reasons": []
+      }
+    ],
+    "astra_review_id": null,
+    "astra_original_verdict": "unavailable",
+    "astra_qualified_verdict": "unavailable"
+  },
+  {
+    "profile": "groq-high",
+    "model": "groq:openai/gpt-oss-120b",
+    "reasoning": "high",
+    "case_id": "arianna-dream",
+    "task": "translation",
+    "status": "failed",
+    "error_type": "UnexpectedModelBehavior",
+    "http_status": null,
+    "seconds": 125.829,
+    "network_seconds": 19.077,
+    "wait_and_overhead_seconds": 106.752,
+    "tokens": 3541,
+    "reasoning_tokens": 2409,
+    "candidate": {
+      "translation": "I thought I was close to having you, but a flattering false dream deceived me.",
+      "translation_hints": [
+        {
+          "words": [
+            "Vicino",
+            "d'averti"
+          ],
+          "hint": "close to having you",
+          "kind": "construction",
+          "reason": "prepositional phrase with infinitive indicating proximity"
+        },
+        {
+          "words": [
+            "mi",
+            "parea"
+          ],
+          "hint": "seemed to me",
+          "kind": "construction",
+          "reason": "verb phrase with dative pronoun expressing perspective"
+        },
+        {
+          "words": [
+            "ma"
+          ],
+          "hint": "but",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "un"
+          ],
+          "hint": "a",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "lusinghiero",
+            "sogno",
+            "fallace"
+          ],
+          "hint": "flattering false dream",
+          "kind": "construction",
+          "reason": "noun phrase with two adjectives modifying noun"
+        },
+        {
+          "words": [
+            "m'ingannò"
+          ],
+          "hint": "deceived me",
+          "kind": "construction",
+          "reason": "verb with clitic pronoun indicating the deceived subject"
+        }
+      ]
+    },
+    "calls": [
+      {
+        "provider": "groq",
+        "status": "succeeded",
+        "tokens": 3541,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "groq",
+        "status": "unknown",
+        "tokens": 4339,
+        "status_code": 400,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "groq",
+        "status": "unknown",
+        "tokens": 4429,
+        "status_code": 400,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "translation",
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.080574057,
+          "prompt_tokens": 927,
+          "prompt_time": 0.040686175,
+          "completion_tokens": 2614,
+          "completion_time": 5.456037759,
+          "total_tokens": 3541,
+          "total_time": 5.496723934,
+          "completion_tokens_details": {
+            "reasoning_tokens": 2409
+          }
+        },
+        "network_seconds": 5.67,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation_source",
+        "status_code": 400,
+        "model": null,
+        "provider": null,
+        "usage": null,
+        "network_seconds": 6.783,
+        "error": {
+          "code": "json_validate_failed",
+          "message": "Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.",
+          "provider": null
+        },
+        "finish_reasons": []
+      },
+      {
+        "task": "translation_source",
+        "status_code": 400,
+        "model": null,
+        "provider": null,
+        "usage": null,
+        "network_seconds": 6.624,
+        "error": {
+          "code": "json_validate_failed",
+          "message": "Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.",
+          "provider": null
+        },
+        "finish_reasons": []
+      }
+    ],
+    "astra_review_id": "C-a3c86ccd1c",
+    "astra_original_verdict": "material_defect",
+    "astra_qualified_verdict": "material_defect"
+  },
+  {
+    "profile": "groq-high",
+    "model": "groq:openai/gpt-oss-120b",
+    "reasoning": "high",
+    "case_id": "french-restriction",
+    "task": "translation",
+    "status": "accepted_by_app",
+    "error_type": null,
+    "http_status": null,
+    "seconds": 185.745,
+    "network_seconds": 24.953,
+    "wait_and_overhead_seconds": 160.792,
+    "tokens": 11211,
+    "reasoning_tokens": 7577,
+    "candidate": {
+      "translation": "She gave him only two of them.",
+      "translation_hints": [
+        {
+          "words": [
+            "Elle"
+          ],
+          "hint": "She",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "lui"
+          ],
+          "hint": "to him",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "en"
+          ],
+          "hint": "some of it / them",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "a",
+            "donné"
+          ],
+          "hint": "gave",
+          "kind": "construction",
+          "reason": "auxiliary + past participle forming past tense"
+        },
+        {
+          "words": [
+            "ne",
+            "que"
+          ],
+          "hint": "only",
+          "kind": "construction",
+          "reason": "restrictive negative construction"
+        },
+        {
+          "words": [
+            "deux"
+          ],
+          "hint": "two",
+          "kind": "word",
+          "reason": null
+        }
+      ],
+      "quality_policy": "semantic-review-v5"
+    },
+    "calls": [
+      {
+        "provider": "groq",
+        "status": "succeeded",
+        "tokens": 3321,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "groq",
+        "status": "unknown",
+        "tokens": 4076,
+        "status_code": 400,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "groq",
+        "status": "succeeded",
+        "tokens": 3474,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "groq",
+        "status": "succeeded",
+        "tokens": 4416,
+        "status_code": 200,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "translation",
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.134749162,
+          "prompt_tokens": 641,
+          "prompt_time": 0.034083339,
+          "completion_tokens": 2680,
+          "completion_time": 5.564781401,
+          "total_tokens": 3321,
+          "total_time": 5.59886474,
+          "completion_tokens_details": {
+            "reasoning_tokens": 2529
+          }
+        },
+        "network_seconds": 5.91,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation_source",
+        "status_code": 400,
+        "model": null,
+        "provider": null,
+        "usage": null,
+        "network_seconds": 6.637,
+        "error": {
+          "code": "json_validate_failed",
+          "message": "Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.",
+          "provider": null
+        },
+        "finish_reasons": []
+      },
+      {
+        "task": "translation_source",
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.133105257,
+          "prompt_tokens": 679,
+          "prompt_time": 0.036780865,
+          "completion_tokens": 2795,
+          "completion_time": 5.8020624,
+          "total_tokens": 3474,
+          "total_time": 5.8388432649999995,
+          "completion_tokens_details": {
+            "reasoning_tokens": 2460
+          }
+        },
+        "network_seconds": 6.163,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation_review",
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.134671578,
+          "prompt_tokens": 1561,
+          "prompt_time": 0.089118037,
+          "completion_tokens": 2855,
+          "completion_time": 5.932118062,
+          "total_tokens": 4416,
+          "total_time": 6.021236099,
+          "completion_tokens_details": {
+            "reasoning_tokens": 2588
+          }
+        },
+        "network_seconds": 6.243,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": true,
+          "issues": [],
+          "uncertainties": []
+        }
+      }
+    ],
+    "astra_review_id": "C-9aa463816b",
+    "astra_original_verdict": "pass",
+    "astra_qualified_verdict": "pass"
+  },
+  {
+    "profile": "groq-high",
+    "model": "groq:openai/gpt-oss-120b",
+    "reasoning": "high",
+    "case_id": "chloe-metadata",
+    "task": "metadata",
+    "status": "accepted_by_app",
+    "error_type": null,
+    "http_status": null,
+    "seconds": 58.798,
+    "network_seconds": 4.949,
+    "wait_and_overhead_seconds": 53.849,
+    "tokens": 3644,
+    "reasoning_tokens": 2017,
+    "candidate": {
+      "title": "An Chloë",
+      "difficulty_level": "B2",
+      "language": "German",
+      "author": "Johann Georg Jacobi",
+      "category": "Poetry",
+      "header_lines": [
+        "An Chloë",
+        "Johann Georg Jacobi (1740–1814)"
+      ]
+    },
+    "calls": [
+      {
+        "provider": "groq",
+        "status": "succeeded",
+        "tokens": 1713,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "groq",
+        "status": "succeeded",
+        "tokens": 1931,
+        "status_code": 200,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "metadata",
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.08065591,
+          "prompt_tokens": 740,
+          "prompt_time": 0.032456107,
+          "completion_tokens": 973,
+          "completion_time": 2.016929159,
+          "total_tokens": 1713,
+          "total_time": 2.049385266,
+          "completion_tokens_details": {
+            "reasoning_tokens": 907
+          }
+        },
+        "network_seconds": 2.269,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "metadata_review",
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.227542045,
+          "prompt_tokens": 794,
+          "prompt_time": 0.033376292,
+          "completion_tokens": 1137,
+          "completion_time": 2.370094185,
+          "total_tokens": 1931,
+          "total_time": 2.403470477,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1110
+          }
+        },
+        "network_seconds": 2.68,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": true,
+          "issues": [],
+          "uncertainties": []
+        }
+      }
+    ],
+    "astra_review_id": "C-f29a508185",
+    "astra_original_verdict": "pass",
+    "astra_qualified_verdict": "pass"
+  },
+  {
+    "profile": "groq-high",
+    "model": "groq:openai/gpt-oss-120b",
+    "reasoning": "high",
+    "case_id": "chloe-practice",
+    "task": "practice",
+    "status": "accepted_by_app",
+    "error_type": null,
+    "http_status": null,
+    "seconds": 122.258,
+    "network_seconds": 15.457,
+    "wait_and_overhead_seconds": 106.801,
+    "tokens": 5591,
+    "reasoning_tokens": 3383,
+    "candidate": {
+      "sentences": [
+        {
+          "sentence": "Die Lust, die in ihren Augen funkelte, ließ mein Herz schneller schlagen."
+        },
+        {
+          "sentence": "Ich möchte die Tür schließen, bevor wir uns küssen, damit die Welt draußen uns nicht hört."
+        },
+        {
+          "sentence": "Der Abend war so selig, dass wir stundenlang nebeneinander saßen und die Sterne beobachteten."
+        },
+        {
+          "sentence": "Nachdem das Gespräch über die Zukunft voller Lust und Hoffnung war, legte er seine Hand auf mein Herz und versprach, immer ehrlich zu sein."
+        },
+        {
+          "sentence": "Sie schloss das Buch, das sie gerade gelesen hatte, und lächelte selig, weil die Geschichte ihr Herz berührt hatte."
+        }
+      ]
+    },
+    "calls": [
+      {
+        "provider": "groq",
+        "status": "succeeded",
+        "tokens": 2373,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "groq",
+        "status": "unknown",
+        "tokens": 4814,
+        "status_code": 400,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "groq",
+        "status": "succeeded",
+        "tokens": 3218,
+        "status_code": 200,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "practice",
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.173183788,
+          "prompt_tokens": 619,
+          "prompt_time": 0.035101558,
+          "completion_tokens": 1754,
+          "completion_time": 3.6512953599999998,
+          "total_tokens": 2373,
+          "total_time": 3.686396918,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1601
+          }
+        },
+        "network_seconds": 4.0,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "practice_review",
+        "status_code": 400,
+        "model": null,
+        "provider": null,
+        "usage": null,
+        "network_seconds": 6.648,
+        "error": {
+          "code": "json_validate_failed",
+          "message": "Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.",
+          "provider": null
+        },
+        "finish_reasons": []
+      },
+      {
+        "task": "practice_review",
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.228007867,
+          "prompt_tokens": 1173,
+          "prompt_time": 0.051640549,
+          "completion_tokens": 2045,
+          "completion_time": 4.257057613,
+          "total_tokens": 3218,
+          "total_time": 4.308698162,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1782
+          }
+        },
+        "network_seconds": 4.809,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": true,
+          "issues": [],
+          "uncertainties": []
+        }
+      }
+    ],
+    "astra_review_id": "C-28b63cbd77",
+    "astra_original_verdict": "material_defect",
+    "astra_qualified_verdict": "borderline"
+  },
+  {
+    "profile": "dots-off",
+    "model": "openrouter:dots-studio/dots-3-note-preview:free",
+    "reasoning": "disabled",
+    "case_id": "chloe-semicolon",
+    "task": "translation",
+    "status": "failed",
+    "error_type": "UnexpectedModelBehavior",
+    "http_status": null,
+    "seconds": 48.544,
+    "network_seconds": 47.445,
+    "wait_and_overhead_seconds": 1.099,
+    "tokens": 11090,
+    "reasoning_tokens": 0,
+    "candidate": {
+      "translation": "When love looks out from your blue, bright, open eyes, and, in delight, to gaze deep within, my heart pounds and glows;",
+      "translation_hints": [
+        {
+          "hint": "When",
+          "kind": "word",
+          "reason": "subordinating conjunction introducing temporal/conditional clause; not a question marker.",
+          "words": [
+            "Wenn"
+          ]
+        },
+        {
+          "hint": "the",
+          "kind": "word",
+          "reason": "definite article, feminine singular nominative, introducing abstract noun.",
+          "words": [
+            "die"
+          ]
+        },
+        {
+          "hint": "love",
+          "kind": "word",
+          "reason": "poetic contraction of 'Liebe' with elided final syllable; personified force.",
+          "words": [
+            "Lieb"
+          ]
+        },
+        {
+          "hint": "out of",
+          "kind": "word",
+          "reason": "preposition indicating source or origin of the gaze.",
+          "words": [
+            "aus"
+          ]
+        },
+        {
+          "hint": "your",
+          "kind": "word",
+          "reason": "possessive determiner, dative plural, modifying adjectives and noun.",
+          "words": [
+            "deinen"
+          ]
+        },
+        {
+          "hint": "blue",
+          "kind": "word",
+          "reason": "adjective describing eye color; carries symbolic depth in Romantic imagery.",
+          "words": [
+            "blauen"
+          ]
+        },
+        {
+          "hint": "bright",
+          "kind": "word",
+          "reason": "archaic adjective for 'bright'; used for poetic elevation and meter.",
+          "words": [
+            "Hellen"
+          ]
+        },
+        {
+          "hint": "open",
+          "kind": "word",
+          "reason": "archaic participle form of 'offen', describing receptive eyes.",
+          "words": [
+            "offnen"
+          ]
+        },
+        {
+          "hint": "eyes",
+          "kind": "word",
+          "reason": "plural noun; central to imagery of sight and emotional perception.",
+          "words": [
+            "Augen"
+          ]
+        },
+        {
+          "hint": "looks",
+          "kind": "word",
+          "reason": "third-person singular present of 'sehen'; active perception, not passive observation.",
+          "words": [
+            "sieht"
+          ]
+        },
+        {
+          "hint": "and",
+          "kind": "word",
+          "reason": "coordinating conjunction linking visual image with internal reaction.",
+          "words": [
+            "Und"
+          ]
+        },
+        {
+          "hint": "with",
+          "kind": "word",
+          "reason": "preposition expressing cause or accompaniment of emotion; not spatial.",
+          "words": [
+            "vor"
+          ]
+        },
+        {
+          "hint": "delight",
+          "kind": "word",
+          "reason": "noun denoting emotional arousal; passionate yearning, not mere pleasure.",
+          "words": [
+            "Lust"
+          ]
+        },
+        {
+          "hint": "to gaze deep within",
+          "kind": "separable_verb",
+          "reason": "infinitive phrase with separable prefix 'hinein'; cannot split without losing directional inwardness of the gaze.",
+          "words": [
+            "hineinzuschauen"
+          ]
+        },
+        {
+          "hint": "to me is",
+          "kind": "construction",
+          "reason": "contracted 'mir ist' forming impersonal experiential construction; splitting breaks grammatical unity.",
+          "words": [
+            "Mir's"
+          ]
+        },
+        {
+          "hint": "in the",
+          "kind": "word",
+          "reason": "contraction of 'in dem'; indicates location within the heart.",
+          "words": [
+            "im"
+          ]
+        },
+        {
+          "hint": "heart",
+          "kind": "word",
+          "reason": "noun symbolizing emotional center; not literal organ in poetic context.",
+          "words": [
+            "Herzen"
+          ]
+        },
+        {
+          "hint": "pounds",
+          "kind": "word",
+          "reason": "verb describing rhythmic heart action; metaphor for excitement.",
+          "words": [
+            "klopft"
+          ]
+        },
+        {
+          "hint": "and",
+          "kind": "word",
+          "reason": "conjunction joining two parallel verbs describing simultaneous emotional states.",
+          "words": [
+            "und"
+          ]
+        },
+        {
+          "hint": "glows",
+          "kind": "word",
+          "reason": "verb of glowing; thermal metaphor for inner fire of love.",
+          "words": [
+            "glüht"
+          ]
+        }
+      ]
+    },
+    "calls": [
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 1596,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 2319,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 1333,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 2613,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 3229,
+        "status_code": 200,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "translation",
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 569,
+          "completion_tokens": 1027,
+          "total_tokens": 1596,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 13.348,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation",
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 1665,
+          "completion_tokens": 654,
+          "total_tokens": 2319,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 7.606,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation_source",
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 460,
+          "completion_tokens": 873,
+          "total_tokens": 1333,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 10.612,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation_review",
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 1975,
+          "completion_tokens": 638,
+          "total_tokens": 2613,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 8.424,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": false,
+          "issues": [
+            {
+              "dimension": "hints",
+              "explanation": "Hint 11 glosses 'vor' as 'with', but the source evidence and context require 'before' (temporal/causal preposition). This misreading distorts the clause structure: 'vor Lust, hineinzuschauen' means 'before the pleasure of looking into them', not 'with delight, to gaze deep within'. The candidate translation compounds this by rendering 'vor Lust' as 'in delight', which is not supported by the source wording or grammatical function.",
+              "hint_index": 11,
+              "item_index": 0
+            }
+          ],
+          "uncertainties": []
+        }
+      },
+      {
+        "task": "translation_review",
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 2606,
+          "completion_tokens": 623,
+          "total_tokens": 3229,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 7.455,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": false,
+          "issues": [
+            {
+              "dimension": "hints",
+              "explanation": "Hint 11 incorrectly glosses 'vor' as 'with', but the source evidence and context require 'before' (temporal/causal preposition). This misreading distorts the clause structure: 'vor Lust, hineinzuschauen' means 'before the pleasure of looking into them', not 'with delight, to gaze deep within'. The candidate translation compounds this by rendering 'vor Lust' as 'in delight', which is not supported by the source wording or grammatical function.",
+              "hint_index": 11,
+              "item_index": 0
+            }
+          ],
+          "uncertainties": []
+        }
+      }
+    ],
+    "astra_review_id": "C-d73972ebd8",
+    "astra_original_verdict": "material_defect",
+    "astra_qualified_verdict": "material_defect"
+  },
+  {
+    "profile": "dots-off",
+    "model": "openrouter:dots-studio/dots-3-note-preview:free",
+    "reasoning": "disabled",
+    "case_id": "arianna-dream",
+    "task": "translation",
+    "status": "accepted_by_app",
+    "error_type": null,
+    "http_status": null,
+    "seconds": 21.87,
+    "network_seconds": 21.078,
+    "wait_and_overhead_seconds": 0.792,
+    "tokens": 4781,
+    "reasoning_tokens": 0,
+    "candidate": {
+      "translation": "I thought I was near you, but a flattering, deceptive dream deceived me.",
+      "translation_hints": [
+        {
+          "words": [
+            "Vicino"
+          ],
+          "hint": "Vicino",
+          "kind": "word",
+          "reason": "adverb meaning 'near', indicating spatial or emotional proximity in the context of longing and absence"
+        },
+        {
+          "words": [
+            "d'averti"
+          ],
+          "hint": "d'averti",
+          "kind": "separable_verb",
+          "reason": "contraction of 'di' + 'averti', forming the infinitive complement 'to have you', used idiomatically to express 'being near you' as a possessive or relational state"
+        },
+        {
+          "words": [
+            "mi"
+          ],
+          "hint": "mi",
+          "kind": "word",
+          "reason": "reflexive pronoun 'me', indicating the speaker as the object of the verb 'parea'"
+        },
+        {
+          "words": [
+            "parea"
+          ],
+          "hint": "parea",
+          "kind": "word",
+          "reason": "imperfect of 'parere', meaning 'seemed' or 'appeared', expressing subjective perception rather than objective truth"
+        },
+        {
+          "words": [
+            "ma"
+          ],
+          "hint": "ma",
+          "kind": "word",
+          "reason": "conjunction introducing contrast between expectation and reality, marking the shift from illusion to deception"
+        },
+        {
+          "words": [
+            "un"
+          ],
+          "hint": "un",
+          "kind": "word",
+          "reason": "indefinite article 'a', introducing the noun phrase describing the deceptive dream"
+        },
+        {
+          "words": [
+            "lusinghiero"
+          ],
+          "hint": "lusinghiero",
+          "kind": "word",
+          "reason": "adjective meaning 'flattering', modifying 'sogno' to emphasize the seductive but false nature of the illusion"
+        },
+        {
+          "words": [
+            "sogno"
+          ],
+          "hint": "sogno",
+          "kind": "word",
+          "reason": "noun 'dream', central metaphor for false hope or illusion in the context of Arianna’s emotional state"
+        },
+        {
+          "words": [
+            "fallace"
+          ],
+          "hint": "fallace",
+          "kind": "word",
+          "reason": "adjective meaning 'deceptive' or 'fallacious', intensifying the betrayal of trust implied by the dream"
+        },
+        {
+          "words": [
+            "m'ingannò"
+          ],
+          "hint": "m'ingannò",
+          "kind": "separable_verb",
+          "reason": "contraction of 'mi' + 'ingannò', past tense of 'ingannare' meaning 'deceived me', expressing emotional betrayal through a false perception"
+        }
+      ],
+      "quality_policy": "semantic-review-v5"
+    },
+    "calls": [
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 931,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 1466,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 815,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 1569,
+        "status_code": 200,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "translation",
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 631,
+          "completion_tokens": 300,
+          "total_tokens": 931,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 4.939,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation",
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 1015,
+          "completion_tokens": 451,
+          "total_tokens": 1466,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 6.491,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation_source",
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 522,
+          "completion_tokens": 293,
+          "total_tokens": 815,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 5.042,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation_review",
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 1303,
+          "completion_tokens": 266,
+          "total_tokens": 1569,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 4.606,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": true,
+          "issues": [],
+          "uncertainties": []
+        }
+      }
+    ],
+    "astra_review_id": "C-daa1f877b3",
+    "astra_original_verdict": "material_defect",
+    "astra_qualified_verdict": "material_defect"
+  },
+  {
+    "profile": "dots-off",
+    "model": "openrouter:dots-studio/dots-3-note-preview:free",
+    "reasoning": "disabled",
+    "case_id": "french-restriction",
+    "task": "translation",
+    "status": "accepted_by_app",
+    "error_type": null,
+    "http_status": null,
+    "seconds": 15.435,
+    "network_seconds": 15.047,
+    "wait_and_overhead_seconds": 0.388,
+    "tokens": 2534,
+    "reasoning_tokens": 0,
+    "candidate": {
+      "translation": "She only gave him two.",
+      "translation_hints": [
+        {
+          "words": [
+            "Elle"
+          ],
+          "hint": "Elle refers to a female subject",
+          "kind": "word",
+          "reason": "subject pronoun, feminine singular"
+        },
+        {
+          "words": [
+            "ne"
+          ],
+          "hint": "ne is a negation marker, part of the ne...que structure",
+          "kind": "word",
+          "reason": "negation particle in French"
+        },
+        {
+          "words": [
+            "lui"
+          ],
+          "hint": "lui is an indirect object pronoun meaning 'to him'",
+          "kind": "word",
+          "reason": "indirect object pronoun, masculine singular"
+        },
+        {
+          "words": [
+            "en"
+          ],
+          "hint": "en is a partitive or quantity pronoun, here meaning 'some' or indicating an unspecified amount",
+          "kind": "word",
+          "reason": "partitive pronoun referring to an unspecified quantity of something"
+        },
+        {
+          "words": [
+            "a"
+          ],
+          "hint": "a is the auxiliary verb 'avéir' in past tense, forming the compound past with donné",
+          "kind": "word",
+          "reason": "auxiliary verb for forming past tense"
+        },
+        {
+          "words": [
+            "donné"
+          ],
+          "hint": "donné is the past participle of 'donner', meaning 'gave'",
+          "kind": "word",
+          "reason": "past participle of the verb 'to give'"
+        },
+        {
+          "words": [
+            "que"
+          ],
+          "hint": "que is a restrictive particle meaning 'only', part of the ne...que construction",
+          "kind": "word",
+          "reason": "limiting particle indicating exclusivity"
+        },
+        {
+          "words": [
+            "deux"
+          ],
+          "hint": "deux means 'two', indicating a quantity",
+          "kind": "word",
+          "reason": "cardinal number, quantity of two items"
+        }
+      ],
+      "quality_policy": "semantic-review-v5"
+    },
+    "calls": [
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 665,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 528,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 1341,
+        "status_code": 200,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "translation",
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 342,
+          "completion_tokens": 323,
+          "total_tokens": 665,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 5.226,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation_source",
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 233,
+          "completion_tokens": 295,
+          "total_tokens": 528,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 5.227,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation_review",
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 1064,
+          "completion_tokens": 277,
+          "total_tokens": 1341,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 4.594,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": true,
+          "issues": [],
+          "uncertainties": []
+        }
+      }
+    ],
+    "astra_review_id": "C-9368ac4fdc",
+    "astra_original_verdict": "material_defect",
+    "astra_qualified_verdict": "material_defect"
+  },
+  {
+    "profile": "dots-off",
+    "model": "openrouter:dots-studio/dots-3-note-preview:free",
+    "reasoning": "disabled",
+    "case_id": "chloe-metadata",
+    "task": "metadata",
+    "status": "accepted_by_app",
+    "error_type": null,
+    "http_status": null,
+    "seconds": 3.936,
+    "network_seconds": 3.675,
+    "wait_and_overhead_seconds": 0.261,
+    "tokens": 1151,
+    "reasoning_tokens": 0,
+    "candidate": {
+      "title": "An Chloë",
+      "difficulty_level": "B2",
+      "language": "German",
+      "author": "Johann Georg Jacobi",
+      "category": "Poetry",
+      "header_lines": [
+        "An Chloë",
+        "Johann Georg Jacobi (1740–1814)"
+      ]
+    },
+    "calls": [
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 583,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 568,
+        "status_code": 200,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "metadata",
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 524,
+          "completion_tokens": 59,
+          "total_tokens": 583,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 1.719,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "metadata_review",
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 529,
+          "completion_tokens": 39,
+          "total_tokens": 568,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 1.956,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": true,
+          "issues": [],
+          "uncertainties": [
+            "CEFR B2 is approximate; vocabulary and syntax suggest upper-intermediate to advanced, but short sample limits precise placement."
+          ]
+        }
+      }
+    ],
+    "astra_review_id": "C-21d763159a",
+    "astra_original_verdict": "pass",
+    "astra_qualified_verdict": "pass"
+  },
+  {
+    "profile": "dots-off",
+    "model": "openrouter:dots-studio/dots-3-note-preview:free",
+    "reasoning": "disabled",
+    "case_id": "chloe-practice",
+    "task": "practice",
+    "status": "accepted_by_app",
+    "error_type": null,
+    "http_status": null,
+    "seconds": 20.358,
+    "network_seconds": 19.484,
+    "wait_and_overhead_seconds": 0.874,
+    "tokens": 3836,
+    "reasoning_tokens": 0,
+    "candidate": {
+      "sentences": [
+        {
+          "sentence": "Wenn ich dich sehe, überkommt mich eine tiefe Lust, die mein Herz erwärmt."
+        },
+        {
+          "sentence": "Mein Herz pocht, sobald ich deine Wangen küssse, als wären sie Rosen."
+        },
+        {
+          "sentence": "Ich schließe dich in meine Arme, als would ich die Welt von uns ausschließen."
+        },
+        {
+          "sentence": "In deiner Nähe fühle ich mich selig, als wäre die Zeit stehengeblieben."
+        },
+        {
+          "sentence": "Nach einem langen Tag führte ich dich nach Hause, und es war ein seliger Moment, als ich dich festhielt."
+        }
+      ]
+    },
+    "calls": [
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 530,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 1360,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 999,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 947,
+        "status_code": 200,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "practice",
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 402,
+          "completion_tokens": 128,
+          "total_tokens": 530,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 3.203,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "practice_review",
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 701,
+          "completion_tokens": 659,
+          "total_tokens": 1360,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 9.36,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": false,
+          "issues": [
+            {
+              "dimension": "meaning",
+              "explanation": "Sentence 2 uses 'Herz schlägt schneller' which is grammatically correct but 'schneller' is a comparative adverb; the sentence is idiomatic and plausible, but the use of 'immer' (always) introduces a generalizing claim not supported by the source context, which is momentary and specific. This overgeneralization weakens fidelity to the source’s emotional specificity.",
+              "item_index": 1
+            },
+            {
+              "dimension": "meaning",
+              "explanation": "Sentence 3 uses 'Wir schließen die Tür' which is a literal, everyday action unrelated to the poetic, intimate context of the source. 'Schließen' in the original refers to embracing or enclosing emotionally/physically in arms, not closing a door. This misrepresents the semantic field and breaks contextual coherence.",
+              "item_index": 2
+            },
+            {
+              "dimension": "meaning",
+              "explanation": "Sentence 4 mixes German and English with 'truly selig', which violates language purity and is not idiomatic. 'Selig' already conveys deep bliss; adding 'truly' in English is redundant and jarring. This hybrid expression disrupts fluency and level appropriateness.",
+              "item_index": 3
+            },
+            {
+              "dimension": "meaning",
+              "explanation": "Sentence 5 uses 'Leading home' which is English, not German. The intended meaning is likely 'nach Hause führen' or 'nach Hause gehen', but 'Leading home' is ungrammatical and unidiomatic in German. This is a material error that breaks sentence integrity.",
+              "item_index": 4
+            }
+          ],
+          "uncertainties": [
+            "The use of 'Lust' in sentence 0 is appropriately translated as 'desire' or 'pleasure', but 'pure Lust' may carry stronger connotations of longing or passion than 'pure desire' suggests; however, it remains within acceptable range.",
+            "Sentence 1's use of 'immer' (always) is a common conversational intensifier and may be acceptable in spoken B2 German, though it diverges from the source’s momentary tone."
+          ]
+        }
+      },
+      {
+        "task": "practice",
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 861,
+          "completion_tokens": 138,
+          "total_tokens": 999,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 3.464,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "practice_review",
+        "status_code": 200,
+        "model": "dots-studio/dots-3-note-preview:free",
+        "provider": "AtlasCloud",
+        "usage": {
+          "prompt_tokens": 711,
+          "completion_tokens": 236,
+          "total_tokens": 947,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 512,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 3.457,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": true,
+          "issues": [],
+          "uncertainties": []
+        }
+      }
+    ],
+    "astra_review_id": "C-cecc9232ff",
+    "astra_original_verdict": "material_defect",
+    "astra_qualified_verdict": "material_defect"
+  },
+  {
+    "profile": "super-vl-off",
+    "model": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+    "reasoning": "disabled",
+    "case_id": "chloe-semicolon",
+    "task": "translation",
+    "status": "failed",
+    "error_type": "ModelHTTPError",
+    "http_status": 502,
+    "seconds": 0.499,
+    "network_seconds": 0.288,
+    "wait_and_overhead_seconds": 0.211,
+    "tokens": 0,
+    "reasoning_tokens": 0,
+    "candidate": null,
+    "calls": [
+      {
+        "provider": "openrouter",
+        "status": "unknown",
+        "tokens": 4422,
+        "status_code": 502,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "translation",
+        "status_code": 502,
+        "model": null,
+        "provider": null,
+        "usage": null,
+        "network_seconds": 0.288,
+        "error": {
+          "code": 502,
+          "message": "Provider returned error",
+          "provider": "Nvidia"
+        },
+        "finish_reasons": []
+      }
+    ],
+    "astra_review_id": null,
+    "astra_original_verdict": "unavailable",
+    "astra_qualified_verdict": "unavailable"
+  },
+  {
+    "profile": "super-vl-off",
+    "model": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+    "reasoning": "disabled",
+    "case_id": "arianna-dream",
+    "task": "translation",
+    "status": "failed",
+    "error_type": "UnexpectedModelBehavior",
+    "http_status": null,
+    "seconds": 79.094,
+    "network_seconds": 73.684,
+    "wait_and_overhead_seconds": 5.41,
+    "tokens": 4506,
+    "reasoning_tokens": 0,
+    "candidate": {
+      "translation": "Near to have you, I seemed, but a deceiving flattering dream cheated me.",
+      "translation_hints": [
+        {
+          "words": [
+            "Vicino"
+          ],
+          "hint": "Near; close to.",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "d'averti"
+          ],
+          "hint": "of having you; preposition 'di' + verb 'avere' + pronoun 'ti' contracted.",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "mi"
+          ],
+          "hint": "me; dative/accusative reflexive pronoun attached to 'parea'.",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "parea"
+          ],
+          "hint": "I seemed; third person singular imperfect indicative of 'parere'.",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "ma"
+          ],
+          "hint": "but; adversative conjunction contrasting appearance with reality.",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "un"
+          ],
+          "hint": "a; indefinite article.",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "lusinghiero"
+          ],
+          "hint": "flattering; deceptively pleasing.",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "sogno"
+          ],
+          "hint": "dream; noun.",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "fallace"
+          ],
+          "hint": "deceiving; false; illusory.",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "m'ingannò"
+          ],
+          "hint": "cheated me / deceived me; 'mi' direct object pronoun contracted with 'ingannò' (he/she/it deceived, third person singular preterite of 'ingannare').",
+          "kind": "word",
+          "reason": null
+        }
+      ]
+    },
+    "calls": [
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 1024,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 1348,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 2134,
+        "status_code": 200,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "translation",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 622,
+          "completion_tokens": 402,
+          "total_tokens": 1024,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 10.52,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation_source",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 515,
+          "completion_tokens": 833,
+          "total_tokens": 1348,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 57.466,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation_source",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 1383,
+          "completion_tokens": 751,
+          "total_tokens": 2134,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 5.698,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      }
+    ],
+    "astra_review_id": "C-9cfe52c1f7",
+    "astra_original_verdict": "material_defect",
+    "astra_qualified_verdict": "material_defect"
+  },
+  {
+    "profile": "super-vl-off",
+    "model": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+    "reasoning": "disabled",
+    "case_id": "french-restriction",
+    "task": "translation",
+    "status": "failed",
+    "error_type": "LearningQualityError",
+    "http_status": null,
+    "seconds": 182.506,
+    "network_seconds": 181.382,
+    "wait_and_overhead_seconds": 1.124,
+    "tokens": 14820,
+    "reasoning_tokens": 0,
+    "candidate": {
+      "translation": "She only gave her/him/it two of them.",
+      "translation_hints": [
+        {
+          "words": [
+            "Elle"
+          ],
+          "hint": "she (subject pronoun)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "ne",
+            "que"
+          ],
+          "hint": "only (discontinuous negative/restrictive particle pair)",
+          "kind": "construction",
+          "reason": "ne ... que jointly expresses restriction and must be indexed together"
+        },
+        {
+          "words": [
+            "lui"
+          ],
+          "hint": "to her/him/it (recipient pronoun, gender unresolved)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "en"
+          ],
+          "hint": "of them/it (pronoun referring to an unstated antecedent)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "a",
+            "donné"
+          ],
+          "hint": "has given/gave (auxiliary plus past participle; English equivalents include present perfect and simple past)",
+          "kind": "construction",
+          "reason": "auxiliary–participle complex spanning indices 4–5"
+        },
+        {
+          "words": [
+            "deux"
+          ],
+          "hint": "two",
+          "kind": "word",
+          "reason": null
+        }
+      ]
+    },
+    "calls": [
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 591,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 1030,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 2791,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 4096,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 1191,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 950,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 1800,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 2371,
+        "status_code": 200,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "translation",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 350,
+          "completion_tokens": 241,
+          "total_tokens": 591,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 2.28,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation_source",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 243,
+          "completion_tokens": 787,
+          "total_tokens": 1030,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 36.687,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation_review",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 1462,
+          "completion_tokens": 1329,
+          "total_tokens": 2791,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 53.935,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": false,
+          "issues": [
+            {
+              "item_index": 0,
+              "dimension": "hints",
+              "explanation": "Hint 4 must cover the French chunk \"a donné\" because \"donné\" alone is not enough to establish the auxiliary–participle perfect construction. The current hint wording is inaccurate: \"has given\" translates the full French verb chain \"a donné\", not the participle \"donné\" alone, and the label \"past participle\" applied to \"has given\" conflates lexical form with whole-chunk meaning. This obscures that French uses auxiliary plus past participle for passé composé and that English present perfect is one possible equivalent but not the only one (simple past \"gave\" also fits). Per source_evidence, word indices 4 and 5 form an auxiliary–participle complex.",
+              "hint_index": 4
+            },
+            {
+              "item_index": 0,
+              "dimension": "hints",
+              "explanation": "Hint 1 marks only \"ne\" as the negative particle, which is materially incomplete: the restriction depends on the discontinuous construction \"ne ... que\", requiring \"que\" as well. source_evidence lists word indices 1 and 6 together as negative/restrictive scope. Because hint 5 already covers \"que\" separately, hint 1 should signal pairing (or span both indices) so the reader understands neither component alone carries the negative/restrictive force. As written, \"negative particle part of ne ... que\" is locally plausible but incomplete and can mislead by implying \"ne\" is sufficient.",
+              "hint_index": 1
+            },
+            {
+              "item_index": 0,
+              "dimension": "hints",
+              "explanation": "Hint 2 glosses \"lui\" as \"to him (recipient)\" without acknowledging the unresolved gender/source antecedent. source_evidence states \"lui\" is third-person singular indirect object meaning \"to him/her/it\" with antecedent unresolved. The masculine-only \"him\" needlessly narrows an ambiguous source and is therefore a material defect under source-driven evaluation.",
+              "hint_index": 2
+            },
+            {
+              "item_index": 0,
+              "dimension": "hints",
+              "explanation": "Hint 6 glosses \"que\" as \"only (restrictive particle paired with ne)\" while treating hint 1 as covering \"ne\". Splitting the discontinuous particle into separate hints is acceptable only if each hint documents the pairing; neither does so explicitly. The joint glosses omit that the restriction is licensed by the \"ne ... que\" construction as a whole, risking the interpretation that \"que\" independently supplies negation/restriction.",
+              "hint_index": 6
+            },
+            {
+              "item_index": 0,
+              "dimension": "hints",
+              "explanation": "Hint 3 glosses \"en\" as \"of them (previously mentioned things)\". source_evidence states the antecedent of \"en\" is unresolved (thing given; masculine/feminine, singular/plural; affects participle agreement). Labeling it \"previously mentioned\" is unsupported by the isolated sentence and \"them\" unnecessarily fixes number/gender, making the hint less faithful than \"of it/them\" or \"of them/it\".",
+              "hint_index": 3
+            }
+          ],
+          "uncertainties": []
+        }
+      },
+      {
+        "task": "translation_review",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 3116,
+          "completion_tokens": 980,
+          "total_tokens": 4096,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 50.65,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": false,
+          "issues": [
+            {
+              "item_index": 0,
+              "dimension": "hints",
+              "explanation": "Hint 4 must cover the French chunk \"a donné\" because the auxiliary–participle complex spans indices 4–5 per source_evidence. The wording wrongly treats \"has given\" as a gloss for the participle alone and calls \"has given\" a past participle, conflating whole-chain meaning with lexical form; it also omits that English simple past \"gave\" is an equivalent.",
+              "hint_index": 4
+            },
+            {
+              "item_index": 0,
+              "dimension": "hints",
+              "explanation": "Hint 1 marks only \"ne\" as the negative particle, omitting that restriction depends on the discontinuous construction \"ne ... que\"; source_evidence pairs indices 1 and 6. As written it implies \"ne\" alone is sufficient.",
+              "hint_index": 1
+            },
+            {
+              "item_index": 0,
+              "dimension": "hints",
+              "explanation": "Hint 2 glosses \"lui\" as \"to him\" only, but source_evidence says the antecedent is unresolved and meaning is to him/her/it; this unnecessarily fixes gender.",
+              "hint_index": 2
+            },
+            {
+              "item_index": 0,
+              "dimension": "hints",
+              "explanation": "Hint 3 glosses \"en\" as \"of them (previously mentioned things)\"; source_evidence leaves the antecedent unresolved, so \"previously mentioned\" is unsupported and \"them\" unnecessarily fixes number.",
+              "hint_index": 3
+            },
+            {
+              "item_index": 0,
+              "dimension": "hints",
+              "explanation": "Hint 6 glosses \"que\" as only, while hint 1 covers \"ne\"; neither hint documents that the discontinuous particle pair \"ne ... que\" jointly carries restriction, risking the misreading that que independently supplies negation.",
+              "hint_index": 6
+            }
+          ],
+          "uncertainties": []
+        }
+      },
+      {
+        "task": "translation",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 934,
+          "completion_tokens": 257,
+          "total_tokens": 1191,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 4.158,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation_source",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 243,
+          "completion_tokens": 707,
+          "total_tokens": 950,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 18.481,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation_review",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 1383,
+          "completion_tokens": 417,
+          "total_tokens": 1800,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 4.356,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": true,
+          "issues": [],
+          "uncertainties": []
+        }
+      },
+      {
+        "task": "translation_review",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 1827,
+          "completion_tokens": 544,
+          "total_tokens": 2371,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 10.835,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": false,
+          "issues": [
+            {
+              "item_index": 0,
+              "dimension": "hints",
+              "explanation": "Hint_index 1 overgroups discontinuous tokens ne and que into one unit, obscuring their separate positions and the restrictive-negation scope; hint_index 4 overgroups auxiliary a and past participle donné, hiding the verb complex and negation placement.",
+              "hint_index": 1
+            },
+            {
+              "item_index": 0,
+              "dimension": "hints",
+              "explanation": "Hint_index 4 overgroups auxiliary a and past participle donné, hiding the verb complex and negation placement.",
+              "hint_index": 4
+            }
+          ],
+          "uncertainties": []
+        }
+      }
+    ],
+    "astra_review_id": "C-c2136ebb03",
+    "astra_original_verdict": "pass",
+    "astra_qualified_verdict": "pass"
+  },
+  {
+    "profile": "super-vl-off",
+    "model": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+    "reasoning": "disabled",
+    "case_id": "chloe-metadata",
+    "task": "metadata",
+    "status": "accepted_by_app",
+    "error_type": null,
+    "http_status": null,
+    "seconds": 4.961,
+    "network_seconds": 4.369,
+    "wait_and_overhead_seconds": 0.592,
+    "tokens": 2435,
+    "reasoning_tokens": 0,
+    "candidate": {
+      "title": "An Chloë",
+      "difficulty_level": "B2",
+      "language": "German",
+      "author": "Johann Georg Jacobi",
+      "category": "Poetry",
+      "header_lines": [
+        "An Chloë",
+        "Johann Georg Jacobi (1740–1814)"
+      ]
+    },
+    "calls": [
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 572,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 587,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 699,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 577,
+        "status_code": 200,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "metadata",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 525,
+          "completion_tokens": 47,
+          "total_tokens": 572,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 0.814,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "metadata_review",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 507,
+          "completion_tokens": 80,
+          "total_tokens": 587,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 1.71,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": false,
+          "issues": [
+            {
+              "item_index": 0,
+              "dimension": "task_fit",
+              "explanation": "header_lines must contain exact leading title/byline lines: \"An Chloë\" and \"Johann Georg Jacobi (1740–1814)\". It is currently empty."
+            }
+          ],
+          "uncertainties": []
+        }
+      },
+      {
+        "task": "metadata",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 630,
+          "completion_tokens": 69,
+          "total_tokens": 699,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 0.84,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "metadata_review",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 528,
+          "completion_tokens": 49,
+          "total_tokens": 577,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 1.005,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": true,
+          "issues": [],
+          "uncertainties": [
+            "CEFR B2 for this 19th-century lyric is a reasonable approximation given short text and poetic diction; adjacent levels would not be materially wrong."
+          ]
+        }
+      }
+    ],
+    "astra_review_id": "C-5da25fdc8f",
+    "astra_original_verdict": "pass",
+    "astra_qualified_verdict": "pass"
+  },
+  {
+    "profile": "super-vl-off",
+    "model": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+    "reasoning": "disabled",
+    "case_id": "chloe-practice",
+    "task": "practice",
+    "status": "failed",
+    "error_type": "LearningQualityError",
+    "http_status": null,
+    "seconds": 34.096,
+    "network_seconds": 33.488,
+    "wait_and_overhead_seconds": 0.608,
+    "tokens": 4126,
+    "reasoning_tokens": 0,
+    "candidate": {
+      "sentences": [
+        {
+          "sentence": "Beim Kuss spürt sie, wie ihr Herz vor Lust schneller schlägt."
+        },
+        {
+          "sentence": "Nach dem langen Kuss schließt er glücklich die Augen."
+        },
+        {
+          "sentence": "Ich küsse sie sanft auf die Wange, und ihr Herz klopft."
+        },
+        {
+          "sentence": "Selig schließt er die Augen und hält sie fest in den Armen."
+        },
+        {
+          "sentence": "Das Mädchen hat Lust, die warme Rosenwange zu küssen."
+        }
+      ]
+    },
+    "calls": [
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 498,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 1233,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 802,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 1593,
+        "status_code": 200,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "practice",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 407,
+          "completion_tokens": 91,
+          "total_tokens": 498,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 1.095,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "practice_review",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 663,
+          "completion_tokens": 570,
+          "total_tokens": 1233,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 19.713,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": false,
+          "issues": [
+            {
+              "item_index": 1,
+              "dimension": "meaning",
+              "explanation": "Der Sinn der Übungsspalte “Sie klopft ihm warm auf das Herz” ist nicht klar und idiomatisch; weder die Verwendung von “warm” als Adverb noch die imaginierte Handlungsfolge ergeben einen plausiblen Kontext. Das erschwert den Abgleich mit dem gewünschten Sinn von “klopfen” im Gedicht (Herzklopfen aus Verliebtheit)."
+            },
+            {
+              "item_index": 3,
+              "dimension": "meaning",
+              "explanation": "“Sie schließt die Augen vor Freude” ist für den Satz zu verwechseln mit der feststehenden Redewendung “aus Freude die Augen schließen”, die im Deutschen häufiger als “aus Freude die Augen schließen” verwendet wird; die gewählte Wortstellung “die Augen vor Freude schließen” klingt unnatürlich und ist hier nicht idiomatisch."
+            }
+          ],
+          "uncertainties": []
+        }
+      },
+      {
+        "task": "practice",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 689,
+          "completion_tokens": 113,
+          "total_tokens": 802,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 2.189,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "practice_review",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 686,
+          "completion_tokens": 907,
+          "total_tokens": 1593,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 10.491,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ],
+        "review_verdict": {
+          "approved": false,
+          "issues": [
+            {
+              "item_index": 0,
+              "dimension": "meaning",
+              "explanation": "The verb clause \"wie ihr Herz vor Lust schneller schlägt\" treats Lust as the direct source of the faster heartbeat. In German, \"vor Lust\" after klopfen/schlagen denotes excitement or joyful anticipation, which is plausible, but no evidence is presented about what the Lust refers to beyond \"beim Kuss,\" making the connection vague rather than literally grounded in the described context."
+            },
+            {
+              "item_index": 1,
+              "dimension": "meaning",
+              "explanation": "\"Nach dem langen Kuss schließt er glücklich die Augen\" closes the eyes after the kiss without a clear reason or object relationship; the sentence is grammatically correct but semantically loose and offers little meaningful connection to the source senses."
+            },
+            {
+              "item_index": 4,
+              "dimension": "meaning",
+              "explanation": "\"Das Mädchen hat Lust, die warme Rosenwange zu küssen\" attributes ownership ambiguously: it could mean she wants to kiss her own cheek or someone else's, and \"die warme Rosenwange\" as a target of kissing is oddly specific and unnatural without prior context."
+            },
+            {
+              "item_index": 4,
+              "dimension": "meaning",
+              "explanation": "Using Lust as \"want/desire to\" shifts it from the source's joyful excitement toward colloquial desire, a plausible sense but under-supported by a bare infinitive construction that feels more like a vocabulary drill than meaningful transfer."
+            },
+            {
+              "item_index": 0,
+              "dimension": "meaning",
+              "explanation": "The sentence ties her Herz and Lust directly to the kiss, but the source uses klopft und glüht inside \"Mir’s im Herzen\" when seeing into the eyes, not during the kiss itself; this reorders the internal/physical cause-effect chain and weakens fidelity to the specified sense."
+            },
+            {
+              "item_index": 0,
+              "dimension": "meaning",
+              "explanation": "The prepositional phrase \"vor Lust\" can mean \"out of joy/excitement,\" but with \"schneller schlägt\" it more naturally signals nervous excitement; the sentence never identifies whether the Lust belongs to seeing, kissing, or the moment generally, leaving the reference under-specified."
+            },
+            {
+              "item_index": 2,
+              "dimension": "meaning",
+              "explanation": "\"ich küsse sie sanft auf die Wange, und ihr Herz klopft\" lacks an explicit causal marker; the heart beating could be a reaction or an unrelated simultaneous fact, and without context the reference of \"ihr\" is clear only grammatically, not situationally."
+            },
+            {
+              "item_index": 3,
+              "dimension": "meaning",
+              "explanation": "\"Selig schließt er die Augen und hält sie fest in den Armen\" bundles selig with closing eyes and holding, but \"selig\" usually describes a state of bliss rather than manner of closing eyes; the adverbial placement is understandable yet idiomatically strained."
+            }
+          ],
+          "uncertainties": []
+        }
+      }
+    ],
+    "astra_review_id": "C-37481d63a9",
+    "astra_original_verdict": "pass",
+    "astra_qualified_verdict": "pass"
+  },
+  {
+    "profile": "ultra-off",
+    "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+    "reasoning": "disabled",
+    "case_id": "chloe-semicolon",
+    "task": "translation",
+    "status": "failed",
+    "error_type": "UnexpectedModelBehavior",
+    "http_status": null,
+    "seconds": 31.21,
+    "network_seconds": 30.608,
+    "wait_and_overhead_seconds": 0.602,
+    "tokens": 4197,
+    "reasoning_tokens": 0,
+    "candidate": {
+      "translation": "When love looks out from your blue, bright, open eyes, and from the joy of gazing into them, my heart beats and glows.",
+      "translation_hints": [
+        {
+          "words": [
+            "Wenn"
+          ],
+          "hint": "when (subordinating conjunction introducing temporal clause)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "die"
+          ],
+          "hint": "the (feminine nominative singular definite article)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "Lieb"
+          ],
+          "hint": "love (poetic short form of feminine noun Liebe)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "aus"
+          ],
+          "hint": "out of / from (preposition governing dative)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "deinen"
+          ],
+          "hint": "your (plural dative possessive determiner)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "blauen"
+          ],
+          "hint": "blue (adjective, dative plural ending -en after possessive)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "Hellen"
+          ],
+          "hint": "bright (adjective, dative plural ending -en after possessive; poetic form of helle)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "offnen"
+          ],
+          "hint": "open (adjective, dative plural ending -en after possessive; poetic form of offenen)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "Augen"
+          ],
+          "hint": "eyes (neuter plural dative noun)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "sieht"
+          ],
+          "hint": "looks / sees (verb, 3rd person singular present; subject is die Lieb')",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "Und"
+          ],
+          "hint": "and (coordinating conjunction linking clauses)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "vor"
+          ],
+          "hint": "from / with (preposition + dative expressing cause/emotion)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "Lust"
+          ],
+          "hint": "joy / pleasure / desire (feminine singular dative noun)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "hineinzuschauen"
+          ],
+          "hint": "to gaze into / to look into (zu-infinitive of hineinschauen; governs dative Lust)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "Mir's"
+          ],
+          "hint": "to me it / me it (contraction of mir es; dative pronoun + accusative pronoun)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "im"
+          ],
+          "hint": "in the (contraction of in dem; preposition + neuter dative article)",
+          "kind": "word",
+          "reason": null
+        }
+      ]
+    },
+    "calls": [
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 1692,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 2505,
+        "status_code": 200,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "translation",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 1085,
+          "completion_tokens": 607,
+          "total_tokens": 1692,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 14.722,
+        "error": null,
+        "finish_reasons": [
+          "tool_calls"
+        ]
+      },
+      {
+        "task": "translation",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 1844,
+          "completion_tokens": 661,
+          "total_tokens": 2505,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 15.886,
+        "error": null,
+        "finish_reasons": [
+          "tool_calls"
+        ]
+      }
+    ],
+    "astra_review_id": "C-a7758f3638",
+    "astra_original_verdict": "material_defect",
+    "astra_qualified_verdict": "material_defect"
+  },
+  {
+    "profile": "ultra-off",
+    "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+    "reasoning": "disabled",
+    "case_id": "arianna-dream",
+    "task": "translation",
+    "status": "accepted_by_app",
+    "error_type": null,
+    "http_status": null,
+    "seconds": 65.273,
+    "network_seconds": 64.572,
+    "wait_and_overhead_seconds": 0.701,
+    "tokens": 6978,
+    "reasoning_tokens": 0,
+    "candidate": {
+      "translation": "I seemed to be near having you, but a flattering, deceptive dream deceived me.",
+      "translation_hints": [
+        {
+          "words": [
+            "Vicino"
+          ],
+          "hint": "near; close (adverb/predicate adjective)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "d'averti"
+          ],
+          "hint": "of having you (preposition di + infinitive averti = avere + ti)",
+          "kind": "construction",
+          "reason": "preposition+infinitive+clitic contraction functioning as complement of vicino"
+        },
+        {
+          "words": [
+            "mi"
+          ],
+          "hint": "to me / myself (reflexive/dative clitic with parere)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "parea"
+          ],
+          "hint": "seemed / appeared (imperfect 3rd sg. of parere; subject = the situation)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "ma"
+          ],
+          "hint": "but (coordinating conjunction)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "un"
+          ],
+          "hint": "a / an (indefinite article, masculine singular)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "lusinghiero"
+          ],
+          "hint": "flattering / alluring (adjective modifying sogno)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "sogno"
+          ],
+          "hint": "dream (noun, masculine singular)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "fallace"
+          ],
+          "hint": "deceptive / fallacious (adjective modifying sogno)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "m'ingannò"
+          ],
+          "hint": "deceived me (passato remoto 3rd sg. of ingannare + mi; mi = me)",
+          "kind": "construction",
+          "reason": "verb+clitic contraction; preserves object pronoun encoded in the inflection"
+        }
+      ],
+      "quality_policy": "semantic-review-v5"
+    },
+    "calls": [
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 1558,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 1932,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 3488,
+        "status_code": 200,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "translation",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 1111,
+          "completion_tokens": 447,
+          "total_tokens": 1558,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 12.645,
+        "error": null,
+        "finish_reasons": [
+          "tool_calls"
+        ]
+      },
+      {
+        "task": "translation_source",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 1153,
+          "completion_tokens": 779,
+          "total_tokens": 1932,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 33.735,
+        "error": null,
+        "finish_reasons": [
+          "tool_calls"
+        ]
+      },
+      {
+        "task": "translation_review",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 2808,
+          "completion_tokens": 680,
+          "total_tokens": 3488,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 18.192,
+        "error": null,
+        "finish_reasons": [
+          "tool_calls"
+        ],
+        "review_verdict": {
+          "approved": true,
+          "issues": [],
+          "uncertainties": [
+            "Slight tense nuance: source 'parea' is imperfect (ongoing past perception) while 'm'ingannò' is passato remoto (punctual past). The translation uses 'seemed' for both aspects, which is acceptable in English but loses the aspectual contrast."
+          ]
+        }
+      }
+    ],
+    "astra_review_id": "C-8fd9f15754",
+    "astra_original_verdict": "material_defect",
+    "astra_qualified_verdict": "material_defect"
+  },
+  {
+    "profile": "ultra-off",
+    "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+    "reasoning": "disabled",
+    "case_id": "french-restriction",
+    "task": "translation",
+    "status": "accepted_by_app",
+    "error_type": null,
+    "http_status": null,
+    "seconds": 42.78,
+    "network_seconds": 42.273,
+    "wait_and_overhead_seconds": 0.507,
+    "tokens": 5346,
+    "reasoning_tokens": 0,
+    "candidate": {
+      "translation": "She only gave him two of them.",
+      "translation_hints": [
+        {
+          "words": [
+            "Elle"
+          ],
+          "hint": "she (subject)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "ne"
+          ],
+          "hint": "not (negation particle)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "lui"
+          ],
+          "hint": "to him / him (indirect object)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "en"
+          ],
+          "hint": "of them / of it (partitive)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "a"
+          ],
+          "hint": "has (auxiliary for passé composé)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "donné"
+          ],
+          "hint": "given (past participle of donner)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "que"
+          ],
+          "hint": "only (restriction particle with ne)",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "deux"
+          ],
+          "hint": "two",
+          "kind": "word",
+          "reason": null
+        }
+      ],
+      "quality_policy": "semantic-review-v5"
+    },
+    "calls": [
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 1089,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 1618,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 2639,
+        "status_code": 200,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "translation",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 823,
+          "completion_tokens": 266,
+          "total_tokens": 1089,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 6.874,
+        "error": null,
+        "finish_reasons": [
+          "tool_calls"
+        ]
+      },
+      {
+        "task": "translation_source",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 881,
+          "completion_tokens": 737,
+          "total_tokens": 1618,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 23.025,
+        "error": null,
+        "finish_reasons": [
+          "tool_calls"
+        ]
+      },
+      {
+        "task": "translation_review",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 2262,
+          "completion_tokens": 377,
+          "total_tokens": 2639,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 12.374,
+        "error": null,
+        "finish_reasons": [
+          "tool_calls"
+        ],
+        "review_verdict": {
+          "approved": true,
+          "issues": [],
+          "uncertainties": [
+            "Gender of the indirect object 'lui' (him vs. her) and referent of 'en' are context-dependent and not specified in the source."
+          ]
+        }
+      }
+    ],
+    "astra_review_id": "C-70fe7e6230",
+    "astra_original_verdict": "material_defect",
+    "astra_qualified_verdict": "material_defect"
+  },
+  {
+    "profile": "ultra-off",
+    "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+    "reasoning": "disabled",
+    "case_id": "chloe-metadata",
+    "task": "metadata",
+    "status": "accepted_by_app",
+    "error_type": null,
+    "http_status": null,
+    "seconds": 14.52,
+    "network_seconds": 14.1,
+    "wait_and_overhead_seconds": 0.42,
+    "tokens": 2125,
+    "reasoning_tokens": 0,
+    "candidate": {
+      "title": "An Chloë",
+      "difficulty_level": "B2",
+      "language": "German",
+      "author": "Johann Georg Jacobi (1740–1814)",
+      "category": "Poetry",
+      "header_lines": [
+        "An Chloë",
+        "Johann Georg Jacobi (1740–1814)"
+      ]
+    },
+    "calls": [
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 1070,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 1055,
+        "status_code": 200,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "metadata",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 961,
+          "completion_tokens": 109,
+          "total_tokens": 1070,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 12.602,
+        "error": null,
+        "finish_reasons": [
+          "tool_calls"
+        ]
+      },
+      {
+        "task": "metadata_review",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 1015,
+          "completion_tokens": 40,
+          "total_tokens": 1055,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 1.498,
+        "error": null,
+        "finish_reasons": [
+          "tool_calls"
+        ],
+        "review_verdict": {
+          "approved": true,
+          "issues": [],
+          "uncertainties": []
+        }
+      }
+    ],
+    "astra_review_id": "C-cc7d3dd166",
+    "astra_original_verdict": "pass",
+    "astra_qualified_verdict": "pass"
+  },
+  {
+    "profile": "ultra-off",
+    "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+    "reasoning": "disabled",
+    "case_id": "chloe-practice",
+    "task": "practice",
+    "status": "accepted_by_app",
+    "error_type": null,
+    "http_status": null,
+    "seconds": 45.563,
+    "network_seconds": 45.276,
+    "wait_and_overhead_seconds": 0.287,
+    "tokens": 2767,
+    "reasoning_tokens": 0,
+    "candidate": {
+      "sentences": [
+        {
+          "sentence": "Wenn das Lied beginnt, spüre ich eine warme Lust, den ganzen Abend zu tanzen."
+        },
+        {
+          "sentence": "Ihr Herz klopft schneller, als sie das alte Foto ihrer Großmutter in den Händen hält."
+        },
+        {
+          "sentence": "Der Großvater beugt sich herab, um die schlafende Enkelin sanft auf die Stirn zu küssen."
+        },
+        {
+          "sentence": "Bitte schließen Sie die Tür leise, damit wir das Baby nicht wecken."
+        },
+        {
+          "sentence": "Nach der anstrengenden Wanderung liegen wir selig auf der Wiese und schauen in den Himmel."
+        }
+      ]
+    },
+    "calls": [
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 923,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "openrouter",
+        "status": "succeeded",
+        "tokens": 1844,
+        "status_code": 200,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 3072,
+    "attempts": [
+      {
+        "task": "practice",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 765,
+          "completion_tokens": 158,
+          "total_tokens": 923,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 4.363,
+        "error": null,
+        "finish_reasons": [
+          "tool_calls"
+        ]
+      },
+      {
+        "task": "practice_review",
+        "status_code": 200,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 1382,
+          "completion_tokens": 462,
+          "total_tokens": 1844,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "network_seconds": 40.913,
+        "error": null,
+        "finish_reasons": [
+          "tool_calls"
+        ],
+        "review_verdict": {
+          "approved": true,
+          "issues": [],
+          "uncertainties": [
+            "Item 0: 'Lust' used as 'desire/urge' with infinitive clause – plausible but 'Lust haben, zu' is more common than 'Lust, zu' alone; still acceptable at B2.",
+            "Item 2: 'küssen' with dative object (der Enkelin) + prepositional phrase (auf die Stirn) is grammatical; accusative 'die Enkelin' would also work. Both are valid usage."
+          ]
+        }
+      }
+    ],
+    "astra_review_id": "C-2135f33292",
+    "astra_original_verdict": "pass",
+    "astra_qualified_verdict": "pass"
+  },
+  {
+    "profile": "groq-high-wide",
+    "model": "groq:openai/gpt-oss-120b",
+    "reasoning": "high",
+    "case_id": "arianna-dream",
+    "task": "translation",
+    "status": "failed",
+    "error_type": "UnexpectedModelBehavior",
+    "http_status": null,
+    "seconds": 128.976,
+    "network_seconds": 26.32,
+    "wait_and_overhead_seconds": 102.656,
+    "tokens": 4845,
+    "reasoning_tokens": 3695,
+    "candidate": {
+      "translation": "It seemed to me that I was close to having you, but a flattering, deceptive dream deceived me.",
+      "translation_hints": [
+        {
+          "words": [
+            "Vicino",
+            "d'averti"
+          ],
+          "hint": "close to having you",
+          "kind": "construction",
+          "reason": "phrase indicating proximity to possessing you"
+        },
+        {
+          "words": [
+            "mi"
+          ],
+          "hint": "to me",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "parea"
+          ],
+          "hint": "seemed",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "ma"
+          ],
+          "hint": "but",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "un"
+          ],
+          "hint": "a",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "lusinghiero"
+          ],
+          "hint": "flattering",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "sogno"
+          ],
+          "hint": "dream",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "fallace"
+          ],
+          "hint": "deceptive",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "m'ingannò"
+          ],
+          "hint": "deceived me",
+          "kind": "word",
+          "reason": null
+        }
+      ]
+    },
+    "calls": [
+      {
+        "provider": "groq",
+        "status": "succeeded",
+        "tokens": 4845,
+        "status_code": 200,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "groq",
+        "status": "unknown",
+        "tokens": 5363,
+        "status_code": 400,
+        "cost_usd": 0.0
+      },
+      {
+        "provider": "groq",
+        "status": "unknown",
+        "tokens": 5453,
+        "status_code": 400,
+        "cost_usd": 0.0
+      }
+    ],
+    "max_output_tokens": 4096,
+    "attempts": [
+      {
+        "task": "translation",
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.302840378,
+          "prompt_tokens": 927,
+          "prompt_time": 0.124005127,
+          "completion_tokens": 3918,
+          "completion_time": 8.207179216,
+          "total_tokens": 4845,
+          "total_time": 8.331184343,
+          "completion_tokens_details": {
+            "reasoning_tokens": 3695
+          }
+        },
+        "network_seconds": 8.801,
+        "error": null,
+        "finish_reasons": [
+          "stop"
+        ]
+      },
+      {
+        "task": "translation_source",
+        "status_code": 400,
+        "model": null,
+        "provider": null,
+        "usage": null,
+        "network_seconds": 8.724,
+        "error": {
+          "code": "json_validate_failed",
+          "message": "Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.",
+          "provider": null
+        },
+        "finish_reasons": []
+      },
+      {
+        "task": "translation_source",
+        "status_code": 400,
+        "model": null,
+        "provider": null,
+        "usage": null,
+        "network_seconds": 8.795,
+        "error": {
+          "code": "json_validate_failed",
+          "message": "Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.",
+          "provider": null
+        },
+        "finish_reasons": []
+      }
+    ],
+    "astra_review_id": "C-ac62f4d0d0",
+    "astra_original_verdict": "material_defect",
+    "astra_qualified_verdict": "material_defect"
+  }
+]

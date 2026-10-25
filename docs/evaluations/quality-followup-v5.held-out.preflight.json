@@ -1,0 +1,10 @@
+{
+  "model": "groq:openai/gpt-oss-120b",
+  "paid_fallback": false,
+  "daily_token_limit": 1000000000,
+  "groq_rpm": 24,
+  "groq_tpm": 1000000000,
+  "groq_rpd": 800,
+  "groq_tpd": 1000000000,
+  "prompt_version": "v6-audited-learning"
+}

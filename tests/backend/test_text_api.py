@@ -639,6 +639,151 @@ class TextApiTests(unittest.TestCase):
             self.assertEqual(data[key], before[key])
         self.assertIn("npm run bootstrap", data["error_message"])
 
+    def test_semantic_quality_failure_preserves_saved_drills_and_originals(self):
+        from schemas.quality import LearningQualityError
+        text_id = self._upload()
+        path = f"/texts/{text_id}"
+        before = self.client.get(path).json()["data"]
+        context = self.llm.generate_practice_sentences_async.call_args.kwargs["learning_context"]
+        self.assertEqual(context["target_reading_level"], "A1")
+        self.assertIn("Der kleine Hund", context["source"]["text"])
+        self.assertIn({"words": ["Hund"], "meaning": "dog"}, context["lexical_units"])
+        self.llm.generate_practice_sentences_async.side_effect = LearningQualityError("PRIVATE rejected content")
+        self.assertEqual(self.client.post(path + "/regenerate-words").status_code, 200)
+        self.worker.process_one_job()
+        after = self.client.get(path).json()["data"]
+        self.assertEqual(after["status"], "failed")
+        self.assertIn("learning-quality review", after["error_message"])
+        self.assertNotIn("PRIVATE", after["error_message"])
+        self.assertEqual(after["original_paragraphs"], before["original_paragraphs"])
+        self.assertEqual(after["practice_sentences"], before["practice_sentences"])
+
+    def test_capacity_status_tracks_multiple_waiters_and_restores_stage(self):
+        from core.llm_context import llm_capacity_wait
+        service = self.worker.text_service
+        record = service.upload("Der Hund läuft.", "owner_local_default", language="German")
+        text_id = record.id
+        assert text_id is not None
+        repo = service._repository
+        repo.update_processing_state(text_id, record.owner_id, "processing", "translating")
+        lease = mock.Mock()
+        def process(*args, **kwargs):
+            callback = llm_capacity_wait.get()
+            assert callback is not None
+            callback(True)
+            callback(True)
+            callback(False)
+            current = repo.load_one_text(text_id, record.owner_id)
+            assert current is not None
+            self.assertEqual(current.enrichment_stage, "waiting_for_capacity")
+            callback(False)
+            current = repo.load_one_text(text_id, record.owner_id)
+            assert current is not None
+            self.assertEqual(current.enrichment_stage, "translating")
+        with mock.patch.object(service, "_process_pending_text", side_effect=process):
+            service.process_pending_text(text_id, record.owner_id, ensure_lease=lease)
+        self.assertIsNone(llm_capacity_wait.get())
+        self.assertEqual(lease.call_count, 4)
+
+
+    def test_new_intake_excludes_headers_from_practice_words_and_drill_context(self):
+        source = "Die kleine Reise\nEmilie Hartmann (1800–1870)\n\nDer Hund schläft. Die Sonne scheint."
+        response = self.client.post("/texts", json={"text": source})
+        text_id = response.json()["id"]
+        self.worker.process_one_job()
+        data = self.client.get(f"/texts/{text_id}").json()["data"]
+        self.assertEqual((data["title"], data["author"]), ("Die kleine Reise", "Emilie Hartmann"))
+        self.assertEqual(data["source_text"], source)
+        sentences = [s["text"] for p in data["original_paragraphs"] for s in p["sentences"]]
+        self.assertEqual(sentences, ["Der Hund schläft.", "Die Sonne scheint."])
+        self.assertEqual(data["total_sentences"], 2)
+        self.assertFalse(any(w["word"] in {"Emilie", "Hartmann", "Reise"} for w in data["top_words"]))
+        self.assertEqual(self.llm.extract_metadata.call_args.args[0], source)
+        context = self.llm.generate_practice_sentences_async.call_args.kwargs["learning_context"]
+        self.assertEqual(context["source"]["text"], "Der Hund schläft. Die Sonne scheint.")
+        self.assertTrue(all("Hartmann" not in call.kwargs["target_sentence"] for call in self.llm.translate_sentence_async.call_args_list))
+        self.client.post(f"/texts/{text_id}/progress", json={"sentence_index": 0})
+        before_ids = [s.id for s in app_state.text_service._repository.load_sentences(text_id, "owner_local_default")]
+        self.client.post(f"/texts/{text_id}/regenerate-words")
+        self.worker.process_one_job()
+        after = self.client.get(f"/texts/{text_id}").json()["data"]
+        self.assertEqual(after["source_text"], source)
+        self.assertEqual(after["completed_sentence_indices"], [0])
+        self.assertEqual([s.id for s in app_state.text_service._repository.load_sentences(text_id, "owner_local_default")], before_ids)
+        self.assertEqual(after["original_paragraphs"], data["original_paragraphs"])
+        self.assertFalse(any(w["word"] in {"Emilie", "Hartmann", "Reise"} for w in after["top_words"]))
+
+    def test_confirmed_title_only_is_removed_but_movement_heading_is_kept(self):
+        self.llm.extract_metadata.return_value = schemas.GeneratedMetadata(title="Canto della sera", language="Italian",
+            difficulty_level="A2", header_lines=["Canto della sera"])
+        source = "Canto della sera\n\nAdagio\nIl cielo è chiaro."
+        response = self.client.post("/texts", json={"text": source, "language": "Italian"})
+        self.worker.process_one_job()
+        data = self.client.get(f"/texts/{response.json()['id']}").json()["data"]
+        joined = " ".join(s["text"] for p in data["original_paragraphs"] for s in p["sentences"])
+        self.assertNotIn("Canto della sera", joined)
+        self.assertIn("Adagio", joined)
+        self.assertEqual(data["source_text"], source)
+
+    def test_descriptive_title_does_not_remove_opening_verse_without_confirmation(self):
+        self.llm.extract_metadata.return_value = schemas.GeneratedMetadata(title="Der Morgen", language="German", difficulty_level="A1")
+        source = "Der Morgen\n\nDie Sonne scheint."
+        response = self.client.post("/texts", json={"text": source, "language": "German"})
+        self.worker.process_one_job()
+        data = self.client.get(f"/texts/{response.json()['id']}").json()["data"]
+        self.assertEqual(data["original_paragraphs"][0]["sentences"][0]["text"], "Der Morgen")
+
+    def test_ambiguous_headers_are_decided_before_sentences_and_explicit_edits_win(self):
+        started, release = threading.Event(), threading.Event()
+        def metadata(*args, **kwargs):
+            started.set()
+            release.wait(10)
+            return schemas.GeneratedMetadata(title="Le jardin", language="French", difficulty_level="A1", header_lines=["Le jardin"])
+        self.llm.extract_metadata.side_effect = metadata
+        response = self.client.post("/texts", json={"text": "Le jardin\n\nLe chat dort.", "language": "French"})
+        path = f"/texts/{response.json()['id']}"
+        thread = threading.Thread(target=self.worker.process_one_job)
+        thread.start()
+        try:
+            self.assertTrue(started.wait(10))
+            self.assertEqual(self.client.get(path).json()["data"]["original_paragraphs"], [])
+            self.client.patch(path, json={"title": "My title"})
+        finally:
+            release.set()
+            thread.join(15)
+        self.assertFalse(thread.is_alive())
+        data = self.client.get(path).json()["data"]
+        self.assertEqual(data["title"], "My title")
+        self.assertEqual(data["original_paragraphs"][0]["sentences"][0]["text"], "Le chat dort.")
+
+    def test_legacy_intake_is_not_resegmented_by_new_header_policy(self):
+        source = "Alte Reise\nAnna Keller (1800–1870)\n\nDer Hund schläft."
+        response = self.client.post("/texts", json={"text": source, "language": "German"})
+        text_id = response.json()["id"]
+        repo = app_state.text_service._repository
+        record = repo.load_one_text(text_id, "owner_local_default")
+        assert record is not None
+        options = dict(record.intake_options or {})
+        options.pop("header_policy")
+        record.intake_options = options
+        repo.update_text(record)
+        self.worker.process_one_job()
+        data = self.client.get(f"/texts/{text_id}").json()["data"]
+        self.assertIn("Anna Keller", data["original_paragraphs"][0]["sentences"][0]["text"])
+        self.assertEqual(data["source_text"], source)
+
+    def test_clear_headers_are_removed_offline_without_losing_the_source(self):
+        self.llm.is_configured = False
+        self.llm.extract_metadata.side_effect = RuntimeError("Offline")
+        source = "Titel: Der Garten\nAutor: Anna Keller\n\nDer Hund schläft."
+        response = self.client.post("/texts", json={"text": source, "language": "German"})
+        self.worker.process_one_job()
+        data = self.client.get(f"/texts/{response.json()['id']}").json()["data"]
+        self.assertEqual(data["source_text"], source)
+        self.assertEqual((data["title"], data["author"]), ("Der Garten", "Anna Keller"))
+        self.assertEqual(data["original_paragraphs"][0]["sentences"][0]["text"], "Der Hund schläft.")
+        self.llm.translate_sentence_async.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

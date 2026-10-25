@@ -1,0 +1,164 @@
+[
+  {
+    "id": "c7983af60d",
+    "language": "French",
+    "source": "Je lui donne le livre.",
+    "context": "",
+    "translation": "I give him the book.",
+    "hints": [
+      {
+        "words": [
+          "Je"
+        ],
+        "hint": "I"
+      },
+      {
+        "words": [
+          "lui"
+        ],
+        "hint": "to Aunt Alice"
+      },
+      {
+        "words": [
+          "donne"
+        ],
+        "hint": "give"
+      },
+      {
+        "words": [
+          "le"
+        ],
+        "hint": "the"
+      },
+      {
+        "words": [
+          "livre"
+        ],
+        "hint": "book"
+      }
+    ]
+  },
+  {
+    "id": "19a4190247",
+    "language": "French",
+    "source": "Attends ici.",
+    "context": "",
+    "translation": "Wait here.",
+    "hints": [
+      {
+        "words": [
+          "Attends"
+        ],
+        "hint": "wait"
+      },
+      {
+        "words": [
+          "ici"
+        ],
+        "hint": "here"
+      }
+    ]
+  },
+  {
+    "id": "b9cdc40f6f",
+    "language": "German",
+    "source": "Warte hier.",
+    "context": "",
+    "translation": "Wait here.",
+    "hints": [
+      {
+        "words": [
+          "Warte"
+        ],
+        "hint": "wait / leave"
+      },
+      {
+        "words": [
+          "hier"
+        ],
+        "hint": "here"
+      }
+    ]
+  },
+  {
+    "id": "3c1d9e21de",
+    "language": "French",
+    "source": "Attends ici.",
+    "context": "",
+    "translation": "Wait here.",
+    "hints": [
+      {
+        "words": [
+          "Attends"
+        ],
+        "hint": "attend (here: wait)"
+      },
+      {
+        "words": [
+          "ici"
+        ],
+        "hint": "here"
+      }
+    ]
+  },
+  {
+    "id": "097c2044b9",
+    "language": "French",
+    "source": "Je lui donne le livre.",
+    "context": "",
+    "translation": "I give him the book.",
+    "hints": [
+      {
+        "words": [
+          "Je"
+        ],
+        "hint": "I"
+      },
+      {
+        "words": [
+          "lui"
+        ],
+        "hint": "to him"
+      },
+      {
+        "words": [
+          "donne"
+        ],
+        "hint": "give"
+      },
+      {
+        "words": [
+          "le"
+        ],
+        "hint": "the"
+      },
+      {
+        "words": [
+          "livre"
+        ],
+        "hint": "book"
+      }
+    ]
+  },
+  {
+    "id": "d6de3fa8d8",
+    "language": "German",
+    "source": "Warte hier.",
+    "context": "",
+    "translation": "Wait here.",
+    "hints": [
+      {
+        "words": [
+          "Warte"
+        ],
+        "hint": "wait"
+      },
+      {
+        "words": [
+          "hier"
+        ],
+        "hint": "here"
+      }
+    ]
+  }
+]

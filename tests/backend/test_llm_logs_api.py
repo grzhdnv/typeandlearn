@@ -29,7 +29,8 @@ class LlmLogsApiTests(unittest.TestCase):
         self.addCleanup(self.engine.dispose)
         self.enterContext(mock.patch.object(llm_logs, "engine", self.engine))
         self.enterContext(mock.patch.object(user, "engine", self.engine))
-        self.client = TestClient(create_app(Settings(daily_token_limit=100000, embedded_worker_enabled=False)))
+        self.settings = Settings(daily_token_limit=100000, embedded_worker_enabled=False)
+        self.client = TestClient(create_app(self.settings))
         self.addCleanup(self.client.close)
         self.headers = {"X-Owner-Id": "reader"}
         with Session(self.engine) as session:
@@ -69,6 +70,19 @@ class LlmLogsApiTests(unittest.TestCase):
         data = self.client.get("/llm-logs/usage", headers=self.headers).json()
         self.assertEqual((data["used"], data["pending"], data["limit"], data["remaining"]), (300, 200, 100000, 99500))
         self.assertEqual(datetime.fromisoformat(data["resets_at"]).hour, 0)
+
+    def test_uncapped_usage_reports_no_fake_remaining_capacity(self):
+        self.settings.daily_token_limit = 0
+        with Session(self.engine) as session:
+            session.add(TokenUsageRecord(owner_id="reader", provider="groq", model="test", total_tokens=120000,
+                                         created_at=datetime.now(timezone.utc)))
+            session.add(ProviderCallRecord(id="unknown", owner_id="reader", provider="groq", model="test", task="translation",
+                                           created_at=time.time(), tokens=5000, status="unknown"))
+            session.commit()
+        data = self.client.get("/llm-logs/usage", headers=self.headers).json()
+        self.assertEqual((data["used"], data["pending"]), (120000, 5000))
+        self.assertIsNone(data["limit"])
+        self.assertIsNone(data["remaining"])
 
     def test_account_export_and_erasure_remove_private_logs_preserve_quota(self):
         with Session(self.engine) as session:

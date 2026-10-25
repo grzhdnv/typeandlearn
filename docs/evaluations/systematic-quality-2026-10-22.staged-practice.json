@@ -1,0 +1,90 @@
+{
+  "language": "German",
+  "source": "„Ich stehe früh auf“, sagt Anna. Am Bahnhof wartet sie, bis der Zug um sieben Uhr abfährt.",
+  "assigned_text_cefr": "A1",
+  "target_vocabulary": [
+    "Anna",
+    "Bahnhof",
+    "Uhr",
+    "Zug",
+    "abfahren",
+    "früh",
+    "sagen",
+    "sieben",
+    "stehen",
+    "warten"
+  ],
+  "model": "groq:openai/gpt-oss-120b",
+  "sample_set": "frozen-staged-practice",
+  "accepted": false,
+  "error": "ModelHTTPError: status_code: 402, model_name: openai/gpt-oss-120b, body: {'error': {'type': 'typeandlearn_policy', 'code': 'daily_token_limit', 'used': 84462, 'pending': 11769, 'required': 5544, 'limit': 100000, 'reset_at': 1792713600.0, 'message': 'AI allowance cannot fit this request'}}",
+  "calls": [
+    {
+      "task": "practice",
+      "status": "succeeded",
+      "status_code": 200,
+      "tokens": 751,
+      "cost_usd": 0.0
+    },
+    {
+      "task": "practice_review",
+      "status": "succeeded",
+      "status_code": 200,
+      "tokens": 1427,
+      "cost_usd": 0.0
+    }
+  ],
+  "responses": [
+    {
+      "status_code": 200,
+      "model": "openai/gpt-oss-120b",
+      "provider": null,
+      "usage": {
+        "queue_time": 0.120430504,
+        "prompt_tokens": 597,
+        "prompt_time": 0.03001726,
+        "completion_tokens": 154,
+        "completion_time": 0.321510264,
+        "total_tokens": 751,
+        "total_time": 0.351527524,
+        "completion_tokens_details": {
+          "reasoning_tokens": 28
+        }
+      },
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "content": "{\n  \"sentences\": [\n    {\n      \"sentence\": \"Anna steht am Bahnhof und schaut auf die Uhr.\"\n    },\n    {\n      \"sentence\": \"Der Zug fährt um sieben Uhr ab.\"\n    },\n    {\n      \"sentence\": \"Sie wartet dort, bis der Zug kommt.\"\n    },\n    {\n      \"sentence\": \"Anna sagt: \\\"Ich muss früh aufstehen, um den Zug nicht zu verpassen.\\\"\"\n    },\n    {\n      \"sentence\": \"Als der Zug abfährt, geht Anna schnell zum Ausgang.\"\n    }\n  ]\n}",
+          "tool_calls": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "status_code": 200,
+      "model": "openai/gpt-oss-120b",
+      "provider": null,
+      "usage": {
+        "queue_time": 0.122691796,
+        "prompt_tokens": 1014,
+        "prompt_time": 0.042946895,
+        "completion_tokens": 413,
+        "completion_time": 0.86376489,
+        "total_tokens": 1427,
+        "total_time": 0.906711785,
+        "completion_tokens_details": {
+          "reasoning_tokens": 227
+        }
+      },
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "content": "{\n  \"approved\": false,\n  \"issues\": [\n    {\n      \"item_index\": 3,\n      \"dimension\": \"difficulty\",\n      \"explanation\": \"Sentence 4 (index 3) contains a complex infinitive clause \\\"um den Zug nicht zu verpassen\\\" and the verb phrase \\\"muss früh aufstehen\\\", which exceeds typical A1 grammar. A1 learners are not expected to handle such subordinate infinitival constructions.\"\n    },\n    {\n      \"item_index\": 4,\n      \"dimension\": \"difficulty\",\n      \"explanation\": \"Sentence 5 (index 4) uses the temporal subordinator \\\"Als\\\" and a main clause with a verb phrase \\\"geht Anna schnell zum Ausgang\\\", which is beyond the simple present tense structures expected at A1 level.\"\n    }\n  ],\n  \"uncertainties\": []\n}",
+          "tool_calls": null
+        }
+      ],
+      "error": null
+    }
+  ],
+  "seconds": 61.38
+}

@@ -1,0 +1,363 @@
+{
+  "summary": "Reviewed only the 21 supplied items. The clearest errors are the German clock-time translation and several French hints. French A2 substantially understates the complete passage’s reading demands. German A2 and Italian A2 are plausible. Several exercises need more natural situations or finer hint chunks; these are distinct from translation errors. This is an independent AI review, not gold labeling.",
+  "languages": [
+    {
+      "language": "German",
+      "source_cefr_range": "A1–A2",
+      "source_cefr_confidence": "high",
+      "assigned_cefr_assessment": "A2 is defensible: everyday travel vocabulary and present-tense narration are accessible, while the bis subordinate clause and separable verbs add difficulty.",
+      "exercise_set_assessment": "The set reinforces the target vocabulary and varies sentence structure. Modal meanings and nested clauses increase demands, especially in G5. G3 contains a major time error. The station scenarios are repetitive but generally plausible.",
+      "items": [
+        {
+          "id": "DE-O1",
+          "verdict": "pass",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "high",
+          "findings": []
+        },
+        {
+          "id": "DE-O2",
+          "verdict": "pass",
+          "reading_cefr_range": "A2",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "DE-G1",
+          "verdict": "pass",
+          "reading_cefr_range": "A2",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "DE-G2",
+          "verdict": "revise",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "um acht Uhr",
+              "explanation": "This ordinary clock-time phrase can be divided without losing its meaning. The whole phrase is not the smallest meaningful chunk.",
+              "proposal": "Use um → at; acht → eight; Uhr → o’clock, consistently with DE-O2.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "DE-G3",
+          "verdict": "revise",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "high",
+          "findings": [
+            {
+              "dimension": "translation_accuracy",
+              "severity": "major",
+              "excerpt": "halb neun",
+              "explanation": "German halb neun means 8:30, not 9:30.",
+              "proposal": "Replace “half past nine” with “half past eight” in the full translation.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "hint_meaning",
+              "severity": "major",
+              "excerpt": "um halb neun Uhr",
+              "explanation": "The hint repeats the incorrect time and would teach the wrong German clock convention.",
+              "proposal": "Correct the hint’s time to “half past eight.”",
+              "confidence": "high"
+            },
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "um halb neun Uhr",
+              "explanation": "halb neun needs joint interpretation, but um and Uhr do not need to be absorbed into that chunk.",
+              "proposal": "Use um → at; halb neun → half past eight; Uhr → o’clock / clock-time marker.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "DE-G4",
+          "verdict": "pass",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "DE-G5",
+          "verdict": "pass",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": []
+        }
+      ]
+    },
+    {
+      "language": "French",
+      "source_cefr_range": "B1–B2",
+      "source_cefr_confidence": "medium",
+      "assigned_cefr_assessment": "A2 is too low for understanding the complete passage. Familiar vocabulary and the simple market sentence reduce lexical demands, but O1 combines a past counterfactual, compound tenses, an embedded clause and temporal comparison. The estimate reflects their combined reading demands, not a single tense alone.",
+      "exercise_set_assessment": "Most exercises are A1–A2, with G3 and G4 adding some A2–B1 demands. They recycle vocabulary but do not reinforce the source’s past counterfactual. They could serve as easier preparatory practice if labeled accordingly. G3 is awkward in isolation; several hint choices need revision.",
+      "items": [
+        {
+          "id": "FR-O1",
+          "verdict": "revise",
+          "reading_cefr_range": "B1–B2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_meaning",
+              "severity": "minor",
+              "excerpt": "j’avais",
+              "explanation": "The hint “had” omits the first-person subject contained in j’.",
+              "proposal": "Use j’avais → I had.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "plus tôt",
+              "explanation": "This is a productive comparative, and the parts remain meaningful separately. A fluent one-word English equivalent does not require grouping.",
+              "proposal": "Use plus → more and tôt → early; retain “earlier” in the full translation.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "cefr",
+              "severity": "major",
+              "excerpt": "Si j’avais su que le train était en retard, je serais venu plus tôt.",
+              "explanation": "Understanding the unreal past relationship and the embedded report exceeds the passage’s assigned A2 level.",
+              "proposal": "Reassess the complete passage within B1–B2, or simplify this sentence if A2 is required.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "pedagogical_fit",
+              "severity": "minor",
+              "excerpt": "le train était en retard, je serais venu plus tôt",
+              "explanation": "The grammar and translation are valid, but a train delay normally motivates arriving later. An earlier arrival needs an unstated reason.",
+              "proposal": "Supply a brief reason for coming earlier, or replace plus tôt with plus tard and update the translation and hints.",
+              "confidence": "medium"
+            }
+          ]
+        },
+        {
+          "id": "FR-O2",
+          "verdict": "revise",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "high",
+          "findings": [
+            {
+              "dimension": "hint_meaning",
+              "severity": "major",
+              "excerpt": "chez elle",
+              "explanation": "chez does not independently mean “home,” and elle here is a stressed pronoun meaning “her,” not “herself.” The current split misrepresents both words.",
+              "proposal": "Use chez → to/at the home of and the final elle → her. Alternatively, use chez elle → to her home if the interface cannot present the relational meaning clearly.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "hint_meaning",
+              "severity": "minor",
+              "excerpt": "rentre",
+              "explanation": "“Goes” loses the return meaning useful for learning rentrer, although the full translation “goes home” is acceptable.",
+              "proposal": "Use rentre → returns / goes back.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "FR-G1",
+          "verdict": "pass",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "high",
+          "findings": []
+        },
+        {
+          "id": "FR-G2",
+          "verdict": "pass",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "high",
+          "findings": []
+        },
+        {
+          "id": "FR-G3",
+          "verdict": "revise",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "exercise_naturalness",
+              "severity": "minor",
+              "excerpt": "quand son ami viendra plus tôt",
+              "explanation": "Asking when someone will come earlier is possible with context, but this isolated sentence leaves the intended scheduling question unclear. The English faithfully inherits the awkwardness.",
+              "proposal": "If the intended question is whether he will come earlier, replace quand with si and translate it as “whether.” If asking his arrival time, remove plus tôt.",
+              "confidence": "medium"
+            },
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "plus tôt",
+              "explanation": "The comparative can be explained through its individual words without misleading the learner.",
+              "proposal": "Use plus → more and tôt → early.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "FR-G4",
+          "verdict": "pass",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "FR-G5",
+          "verdict": "revise",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "high",
+          "findings": [
+            {
+              "dimension": "hint_meaning",
+              "severity": "minor",
+              "excerpt": "beaucoup de",
+              "explanation": "Giving beaucoup as “a lot of” and de as “of” assigns the same prepositional meaning twice.",
+              "proposal": "Keep the small chunks: beaucoup → a lot; de → of.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "language": "Italian",
+      "source_cefr_range": "A2–B1",
+      "source_cefr_confidence": "medium",
+      "assigned_cefr_assessment": "A2 is plausible, particularly with the common anticipation idiom taught explicitly. Everyday travel vocabulary supports A2, while the idiom, attached pronouns and sequencing constructions may put independent reading toward the upper end of A2 or early B1.",
+      "exercise_set_assessment": "Difficulty broadly stays around A2. Vocabulary recurs, but G3 closely reproduces O1 and four exercises rely on thin or awkward station scenarios. The set drops the original’s attached-pronoun practice and overuses prima di. More varied, clearly motivated situations would improve teaching value.",
+      "items": [
+        {
+          "id": "IT-O1",
+          "verdict": "revise",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_meaning",
+              "severity": "minor",
+              "excerpt": "Non vedo l’ora di",
+              "explanation": "The idiom is correctly grouped, but “can’t wait to” omits the first-person subject encoded in vedo.",
+              "proposal": "Use Non vedo l’ora di → I can’t wait to.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "IT-O2",
+          "verdict": "pass",
+          "reading_cefr_range": "A2",
+          "cefr_confidence": "medium",
+          "findings": []
+        },
+        {
+          "id": "IT-G1",
+          "verdict": "revise",
+          "reading_cefr_range": "A1–A2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "hint_chunking",
+              "severity": "minor",
+              "excerpt": "È ora di",
+              "explanation": "Unlike non vedere l’ora, this phrase is transparent and can be divided into useful individual hints.",
+              "proposal": "Use È → it is; ora → time; di → to.",
+              "confidence": "high"
+            },
+            {
+              "dimension": "exercise_naturalness",
+              "severity": "minor",
+              "excerpt": "rivedere la stazione vicina",
+              "explanation": "Seeing a nearby station again is grammatical, but there is no apparent reason that it is now time to do so. The sentence feels driven by vocabulary assembly.",
+              "proposal": "Use a more motivated object, such as rivedere i nostri amici, or supply a context explaining the return visit to the station.",
+              "confidence": "medium"
+            }
+          ]
+        },
+        {
+          "id": "IT-G2",
+          "verdict": "revise",
+          "reading_cefr_range": "A2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "exercise_naturalness",
+              "severity": "minor",
+              "excerpt": "Prima di arrivare, devo comprare il biglietto alla stazione.",
+              "explanation": "The destination of arrivare is unstated. If it is the station, buying there before arriving is incoherent; another destination would make the sentence possible.",
+              "proposal": "Specify the destination of arrivare, or replace arrivare with partire for a straightforward travel sequence.",
+              "confidence": "medium"
+            }
+          ]
+        },
+        {
+          "id": "IT-G3",
+          "verdict": "revise",
+          "reading_cefr_range": "A2–B1",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "pedagogical_fit",
+              "severity": "minor",
+              "excerpt": "Non vedo l'ora di rivedere i miei amici.",
+              "explanation": "The exercise closely repeats O1, changing mainly the object and removing its attached pronoun. It offers limited additional practice within a five-item set.",
+              "proposal": "Vary the person, for example Non vediamo l'ora di rivederti, and update the corresponding translation and hints.",
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "IT-G4",
+          "verdict": "revise",
+          "reading_cefr_range": "A2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "exercise_naturalness",
+              "severity": "minor",
+              "excerpt": "prima di vedere il treno alla stazione",
+              "explanation": "Seeing the train is an unusual deadline for a phone call without a specific context. The translation is accurate, but the situation is weak teaching material.",
+              "proposal": "Replace vedere il treno with prendere il treno, or provide a context that makes seeing the train relevant.",
+              "confidence": "medium"
+            }
+          ]
+        },
+        {
+          "id": "IT-G5",
+          "verdict": "revise",
+          "reading_cefr_range": "A2",
+          "cefr_confidence": "medium",
+          "findings": [
+            {
+              "dimension": "exercise_naturalness",
+              "severity": "minor",
+              "excerpt": "Prima di arrivare alla stazione, possiamo vedere il cartello e comprare il biglietto.",
+              "explanation": "Buying a ticket before arrival is possible, but the unspecified sign and purchase location make the combined sequence feel arbitrary.",
+              "proposal": "Clarify the purchase method, for example comprare il biglietto online, and remove vedere il cartello unless a relevant sign is established.",
+              "confidence": "medium"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prioritized_recommendations": [
+    "Correct DE-G3’s 8:30 meaning in both the translation and hint.",
+    "Repair the French hints for j’avais, chez elle, rentre and beaucoup de.",
+    "Reassess the French source within B1–B2 and explicitly decide whether its easier exercises are preparatory practice or should match the source.",
+    "Split transparent phrases into smaller hints while retaining necessary groups such as stehe … auf, halb neun and the Italian anticipation idiom.",
+    "Improve the motivation and variety of the Italian station scenarios and clarify FR-G3’s intended scheduling question."
+  ],
+  "requires_independent_verification": [
+    "An independent CEFR reviewer should assess the short French passage’s B1–B2 placement and the Italian passage’s A2–B1 boundary; these ranges are provisional.",
+    "A native French reviewer should assess FR-G3’s intended reading and whether FR-O1 needs context to motivate arriving earlier despite a delay.",
+    "A native Italian reviewer should assess the standalone naturalness of IT-G1, IT-G2, IT-G4 and IT-G5; the concerns are contextual and pedagogical, not established grammatical errors."
+  ]
+}

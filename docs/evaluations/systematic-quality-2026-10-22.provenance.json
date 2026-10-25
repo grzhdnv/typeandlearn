@@ -1,0 +1,39 @@
+{
+  "scope": "Exploratory multilingual outputs preceded final staged practice redesign; final source-only Groq draft/review reached the unchanged daily cap before revision. No final staged linguistic acceptance.",
+  "models": [
+    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+    "openrouter:dots-studio/dots-3-note-preview:free",
+    "groq:openai/gpt-oss-120b"
+  ],
+  "paid_fallback": false,
+  "learning_storage": "Temporary synthetic SQLite; six original translations recovered from interrupted evaluation storage. No personal text regenerated.",
+  "quota_policy": "Same evaluation owner and existing limits; no resets or new owners to bypass budget.",
+  "initial_minimax_preflight": "Previously used free model absent from current catalog; stopped before inference.",
+  "source_versions": "Ultra used initial generate/review code, Dots used aggregated structural feedback, final Groq used staged drafting/annotation. Sources are not a controlled single-provider before/after study.",
+  "final_staged_run": {
+    "started_at_utc": "2026-10-22T13:39:11.180699+00:00",
+    "model": "groq:openai/gpt-oss-120b",
+    "paid_fallback": false,
+    "scope": "Final staged practice generation, five individually reviewed annotations and temporary storage readback; frozen synthetic German source; unchanged evaluation-owner budget",
+    "source_sha256": {
+      "apps/backend/services/llm_service.py": "a8c690cca8b57d362f9440f2ddfe11ac588369e088a0951ec803ad0e2889b178",
+      "apps/backend/services/text_service.py": "ba7cefc32d1a55fd1536c88229d250a5217eb43258208637dd44f02c16908ff5",
+      "apps/backend/schemas/quality.py": "03914ce2f44255d9e656401d053196e193be8d56f5dd0c01905d6a0857486ffc",
+      "apps/backend/prompts/review_learning.md": "c98e574b409f32068c7a03979495b768f18f8ae813ade517b66eb0ea8b36ec2d",
+      "apps/backend/prompts/generate_practice.md": "dba6f3c563bd79bf49f09570113abab02bef9a304ba098aba5e92ae51c529ca7",
+      "apps/backend/prompts/translate_sentence.md": "12fa2fbce07505ed302f5a7adad72f3761c21a4beab0c9ae855231d3949a6255"
+    },
+    "ended_at_utc": "2026-10-22T13:40:12.567834+00:00",
+    "source_files_unchanged": true
+  },
+  "report_sha256": {
+    "systematic-quality-2026-10-22.new-inputs.json": "4ee26cf658996ffb801fbd650a1768942201b02087e7b1fdb408a35523a7aa72",
+    "systematic-quality-2026-10-22.free-preflight.json": "8175dabf46173c5fd95f0c62b3f343deaffec49ee678b947bf33a95a63945fe5",
+    "systematic-quality-2026-10-22.dots-combined.json": "308d2ccede1f159a557d04ad85dedd49a188bc71a488f936946426a1b46f4ff9",
+    "systematic-quality-2026-10-22.staged-practice.json": "40d3d5a4083a1d366492b6fc860e359fc9c0e225b7e36ffb10cf00e456dc9c71",
+    "systematic-quality-2026-10-22.accounting.json": "8d2e63f8ba0f2ce9db3cfab00c4b9ab2b979e6ace8c2873e09bbb6a2cda81973",
+    "astra-quality-systematic-2026-10-22.json": "4a338686cd9d0adb704745a896877be9175a3e8e025a4e293f808cccb70950f2",
+    "astra-quality-systematic-2026-10-22.packet.json": "87e45a8b3c04696e3809f8fb964b477640aa54e848080bcde24afe46d6d87df2",
+    "astra-quality-systematic-2026-10-22.schema.json": "c99e33b77f1b2c2417995fb77d65680c399a7638763cfc2c0359989c315df1af"
+  }
+}

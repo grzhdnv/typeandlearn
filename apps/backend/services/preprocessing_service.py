@@ -4,6 +4,8 @@ from collections import Counter
 from typing import Any, Dict, List, Tuple
 
 import spacy
+from spacy.pipeline import Sentencizer
+from spacy.util import compile_infix_regex
 from services.text_sanitizer import TextSanitizer
 
 
@@ -31,7 +33,13 @@ class PreprocessingService:
         if model_name not in self._models:
             try:
                 self._models[model_name] = spacy.load(model_name, disable=["ner", "parser"])
-                self._models[model_name].add_pipe("sentencizer")
+                # Also recognize semicolons without surrounding whitespace.
+                self._models[model_name].tokenizer.infix_finditer = compile_infix_regex(
+                    [*self._models[model_name].Defaults.infixes, r";"]
+                ).finditer
+                self._models[model_name].add_pipe("sentencizer", config={
+                    "punct_chars": sorted(set(Sentencizer.default_punct_chars) | {";"}),
+                })
             except OSError as error:
                 raise MissingLanguageModelError(
                     f"The {language} language model ({model_name}) is missing. "
@@ -72,8 +80,9 @@ class PreprocessingService:
                     continue
                     
                 if current_sentence:
-                    # Merge if starts with lowercase, is very short, or has no letters (e.g. `!«`)
-                    if s_text[0].islower() or len(s_text) <= 2 or not any(c.isalpha() for c in s_text):
+                    # Repair spurious boundaries, but retain explicit semicolon breaks.
+                    if (not current_sentence.rstrip('"”’»\')').endswith(";")
+                            and (s_text[0].islower() or len(s_text) <= 2 or not any(c.isalpha() for c in s_text))):
                         current_sentence += " " + s_text
                     else:
                         sentences_data.append({

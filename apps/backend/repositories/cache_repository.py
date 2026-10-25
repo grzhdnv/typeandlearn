@@ -128,5 +128,7 @@ class CacheRepository:
         daily_limit: int = 50_000,
     ) -> bool:
         """Check if an owner remains within their daily token spend allowance."""
+        if daily_limit == 0:
+            return True  # Explicit uncapped testing; usage is still recorded.
         usage = self.get_daily_token_usage(owner_id)
         return usage < daily_limit

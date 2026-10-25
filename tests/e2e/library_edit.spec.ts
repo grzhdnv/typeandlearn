@@ -133,3 +133,55 @@ for (const failure of [
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 }
+
+
+test("provider capacity wait stays active while original practice remains usable", async ({ page, request }) => {
+  const upload = await request.post("http://127.0.0.1:18000/texts", {
+    data: { text: "Le petit chat dort.", language: "French", title: "Capacity wait" },
+  });
+  const { id } = await upload.json();
+  await page.route(`**/api/texts/${id}`, async route => {
+    const response = await route.fetch();
+    const payload = await response.json();
+    payload.data = { ...payload.data, status: "processing", enrichment_stage: "waiting_for_capacity", error_message: null };
+    await route.fulfill({ response, json: payload });
+  });
+  await page.goto(`/practice/${id}`);
+  await expect(page.getByText("Waiting for AI capacity; enrichment will resume automatically...", { exact: false })).toBeVisible();
+  await expect(page.locator("#typing-canvas")).toContainText("Le petit chat dort.");
+  await expect(page.getByRole("button", { name: /Retry enrichment/i })).not.toBeVisible();
+});
+
+
+test("new intake separates title and author from typing while retaining saved source", async ({ page, request }) => {
+  const source = "Titel: Der Garten\nAutor: Anna Keller\n\nDer Hund schläft.";
+  const upload = await request.post("http://127.0.0.1:18000/texts", { data: { text: source, language: "German" } });
+  expect(upload.ok()).toBe(true);
+  const { id } = await upload.json();
+  await page.goto(`/practice/${id}`);
+  await expect(page.locator("#typing-canvas")).toContainText("Der Hund schläft.");
+  await expect(page.locator("#typing-canvas")).not.toContainText("Anna Keller");
+  await expect(page.locator("#typing-canvas")).not.toContainText("Titel:");
+  await expect(page.getByRole("heading", { name: "Der Garten", exact: true })).toBeVisible();
+  await expect(page.getByText("By Anna Keller", { exact: false })).toBeVisible();
+  const saved = await request.get(`http://127.0.0.1:18000/texts/${id}`);
+  expect((await saved.json()).data.source_text).toBe(source);
+});
+
+test("new intake keeps semicolon clauses as separate practice sentences", async ({ page, request }) => {
+  const source = "Der Hund schläft; die Katze wartet; ja.";
+  const upload = await request.post("http://127.0.0.1:18000/texts", {
+    data: { text: source, language: "German", title: "Semicolon practice" },
+  });
+  expect(upload.ok()).toBe(true);
+  const { id } = await upload.json();
+  await page.goto(`/practice/${id}`);
+  await expect(page.locator("#typing-canvas")).toContainText("Der Hund schläft;");
+  await expect(page.locator("#typing-canvas")).not.toContainText("die Katze wartet;");
+  await expect.poll(async () => {
+    const saved = (await (await request.get(`http://127.0.0.1:18000/texts/${id}`)).json()).data;
+    return saved.original_paragraphs.flatMap((p: { sentences: Array<{ text: string }> }) => p.sentences.map(s => s.text));
+  }).toEqual(["Der Hund schläft;", "die Katze wartet;", "ja."]);
+  const saved = (await (await request.get(`http://127.0.0.1:18000/texts/${id}`)).json()).data;
+  expect(saved.source_text).toBe(source);
+});

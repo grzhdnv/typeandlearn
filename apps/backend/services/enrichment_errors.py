@@ -9,6 +9,8 @@ from openai import APIConnectionError as OpenAIConnectionError
 from pydantic_ai.exceptions import ModelHTTPError, UnexpectedModelBehavior
 
 from repositories.cache_repository import DailyBudgetExceededError
+from schemas.quality import LearningQualityError
+from services.provider_errors import is_structured_output_failure
 from services.provider_governor import ProviderBudgetExceeded
 
 
@@ -38,6 +40,10 @@ def _policy_message(data: dict) -> str | None:
         wait = number("retry_after_seconds")
         timing = f" in about {wait:,} seconds" if wait is not None else " later"
         return f"The AI provider is temporarily rate-limited. Retry enrichment{timing}."
+    if code == "provider_unavailable":
+        return "The configured AI model is unavailable or no longer meets its routing requirements. Check the provider configuration before retrying."
+    if code == "provider_request_capacity":
+        return "This request exceeds the AI provider's per-minute capacity. Use a provider with a larger allowance or a shorter sentence."
     if code == "input_size_limit":
         return "This AI request exceeds the input-size limit. Try a shorter text or a smaller vocabulary selection."
     return None
@@ -50,12 +56,16 @@ def enrichment_failure_message(error: BaseException) -> str | None:
     connection_error = False
     while cause is not None and id(cause) not in seen:
         seen.add(id(cause))
+        if isinstance(cause, LearningQualityError):
+            return "The AI content did not pass learning-quality review after one revision. Retry enrichment; your source and previously saved results are preserved."
         if isinstance(cause, ProviderBudgetExceeded):
             return _policy_message(cause.details) or "The AI spending allowance is unavailable. Check the configured limits before retrying."
         if isinstance(cause, DailyBudgetExceededError):
             return "The daily AI token allowance has been reached. It resets at 00:00 UTC; retry enrichment after the reset."
         if isinstance(cause, ModelHTTPError):
             body = cause.body
+            if is_structured_output_failure(cause.status_code, body):
+                return "The AI provider could not produce output matching the response schema. Retry enrichment; your source and previously saved results are preserved."
             if isinstance(body, dict):
                 data = body.get("error", body)
                 if isinstance(data, dict) and data.get("type") == "typeandlearn_policy":

@@ -1,0 +1,2464 @@
+[
+  {
+    "language": "German",
+    "source": "Bitte stell die Tasse neben den Teller. Meine Schwester kommt erst morgen zurück.",
+    "sample_set": "held-out",
+    "model": "groq:openai/gpt-oss-120b",
+    "saved": {
+      "id": 1,
+      "source_text": "Bitte stell die Tasse neben den Teller. Meine Schwester kommt erst morgen zurück.",
+      "title": "Anweisung und Hinweis",
+      "status": "processed",
+      "language": "German",
+      "difficulty_level": "A1",
+      "author": null,
+      "category": "Alltag",
+      "word_count": 13,
+      "completed_sentences": 0,
+      "total_sentences": 2,
+      "estimated_time_minutes": 1,
+      "completed_sentence_indices": [],
+      "original_paragraphs": [
+        {
+          "index": 0,
+          "sentences": [
+            {
+              "index": 0,
+              "text": "Bitte stell die Tasse neben den Teller.",
+              "translation": "Please place the cup next to the plate.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Bitte"
+                  ],
+                  "hint": "please",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "stell"
+                  ],
+                  "hint": "place (imperative)",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "die"
+                  ],
+                  "hint": "the (feminine accusative article)",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "Tasse"
+                  ],
+                  "hint": "cup",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "neben"
+                  ],
+                  "hint": "next to",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "den"
+                  ],
+                  "hint": "the (masculine accusative article)",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "Teller"
+                  ],
+                  "hint": "plate",
+                  "kind": "word",
+                  "reason": null
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "text": "Meine Schwester kommt erst morgen zurück.",
+              "translation": "My sister won't be back until tomorrow.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Meine"
+                  ],
+                  "hint": "my",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "Schwester"
+                  ],
+                  "hint": "sister",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "kommt",
+                    "zurück"
+                  ],
+                  "hint": "returns",
+                  "kind": "separable_verb",
+                  "reason": "separable verb \"zurückkommen\" split as \"kommt … zurück\""
+                },
+                {
+                  "words": [
+                    "erst"
+                  ],
+                  "hint": "not until",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "morgen"
+                  ],
+                  "hint": "tomorrow",
+                  "kind": "word",
+                  "reason": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "practice_sentences": [
+        {
+          "index": 0,
+          "sentence": "Bitte stell die Tasse auf den Tisch, damit ich sie später trinken kann.",
+          "translation": "Please put the cup on the table so that I can drink it later.",
+          "translation_hints": [
+            {
+              "words": [
+                "Bitte"
+              ],
+              "hint": "please",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "stell"
+              ],
+              "hint": "put",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "die"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Tasse"
+              ],
+              "hint": "cup",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "auf",
+                "den",
+                "Tisch"
+              ],
+              "hint": "on the table",
+              "kind": "construction",
+              "reason": "prepositional phrase with article"
+            },
+            {
+              "words": [
+                "damit"
+              ],
+              "hint": "so that",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "ich"
+              ],
+              "hint": "I",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "sie"
+              ],
+              "hint": "it",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "später"
+              ],
+              "hint": "later",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "trinken"
+              ],
+              "hint": "drink",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "kann"
+              ],
+              "hint": "can",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "sentence": "Kannst du die Tasse neben den Teller stellen, bevor das Frühstück beginnt?",
+          "translation": "Can you put the cup next to the plate before breakfast starts?",
+          "translation_hints": [
+            {
+              "words": [
+                "Kannst"
+              ],
+              "hint": "can",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "du"
+              ],
+              "hint": "you",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "die"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Tasse"
+              ],
+              "hint": "cup",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "neben"
+              ],
+              "hint": "next to",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "den"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Teller"
+              ],
+              "hint": "plate",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "stellen"
+              ],
+              "hint": "put",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "bevor"
+              ],
+              "hint": "before",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "das"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Frühstück"
+              ],
+              "hint": "breakfast",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "beginnt"
+              ],
+              "hint": "starts",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "sentence": "Meine Schwester kommt erst morgen zurück, weil sie heute noch arbeiten muss.",
+          "translation": "My sister will only be back tomorrow because she still has to work today.",
+          "translation_hints": [
+            {
+              "words": [
+                "Meine"
+              ],
+              "hint": "my",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Schwester"
+              ],
+              "hint": "sister",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "kommt",
+                "zurück"
+              ],
+              "hint": "returns",
+              "kind": "separable_verb",
+              "reason": "verb 'zurückkommen' meaning 'to return'"
+            },
+            {
+              "words": [
+                "erst"
+              ],
+              "hint": "only",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "morgen"
+              ],
+              "hint": "tomorrow",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "weil"
+              ],
+              "hint": "because",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "sie"
+              ],
+              "hint": "she",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "heute"
+              ],
+              "hint": "today",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "noch"
+              ],
+              "hint": "still",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "arbeiten",
+                "muss"
+              ],
+              "hint": "has to work",
+              "kind": "construction",
+              "reason": "modal construction with 'muss' indicating necessity"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "sentence": "Wir warten, bis die Schwester zurückkommt, dann können wir gemeinsam essen.",
+          "translation": "We wait until the sister comes back, then we can eat together.",
+          "translation_hints": [
+            {
+              "words": [
+                "Wir"
+              ],
+              "hint": "we",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "warten"
+              ],
+              "hint": "wait",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "bis"
+              ],
+              "hint": "until",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "die"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Schwester"
+              ],
+              "hint": "sister",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "zurückkommt"
+              ],
+              "hint": "comes back",
+              "kind": "separable_verb",
+              "reason": "German separable verb 'zurückkommen' meaning 'to return'"
+            },
+            {
+              "words": [
+                "dann"
+              ],
+              "hint": "then",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "können"
+              ],
+              "hint": "can",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "wir"
+              ],
+              "hint": "we",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "gemeinsam"
+              ],
+              "hint": "together",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "essen"
+              ],
+              "hint": "eat",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "sentence": "Bitte bring die Tasse zurück, wenn du fertig bist, und stell sie wieder auf den Teller.",
+          "translation": "Please bring the cup back when you are finished, and put it back on the plate.",
+          "translation_hints": [
+            {
+              "words": [
+                "Bitte"
+              ],
+              "hint": "please",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "bring"
+              ],
+              "hint": "bring",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "die"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Tasse"
+              ],
+              "hint": "cup",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "zurück"
+              ],
+              "hint": "back",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "wenn"
+              ],
+              "hint": "when",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "du"
+              ],
+              "hint": "you",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "fertig"
+              ],
+              "hint": "finished",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "bist"
+              ],
+              "hint": "are",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "und"
+              ],
+              "hint": "and",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "stell"
+              ],
+              "hint": "put",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "sie"
+              ],
+              "hint": "it",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "wieder"
+              ],
+              "hint": "again",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "auf"
+              ],
+              "hint": "on",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "den"
+              ],
+              "hint": "the",
+              "kind": "word",
+              "reason": null
+            },
+            {
+              "words": [
+                "Teller"
+              ],
+              "hint": "plate",
+              "kind": "word",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "top_words": [
+        {
+          "word": "Bitte",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "Morgen",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "Schwester",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "Tasse",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "Teller",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "erst",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "kommen",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "stellen",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "zurück",
+          "translation": "Synthetic dictionary fixture",
+          "count": 1,
+          "language_count": 1
+        }
+      ],
+      "enrichment_stage": "completed",
+      "error_message": null
+    },
+    "accepted": true,
+    "calls": [
+      {
+        "task": "metadata",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 695,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "metadata_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 987,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "filter",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 914,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1135,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1190,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1054,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1050,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "practice",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 776,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "practice_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1431,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1405,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1173,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1506,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 416,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1460,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1298,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1732,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1184,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1338,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1147,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1062,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1228,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      }
+    ],
+    "responses": [
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.133864019,
+          "prompt_tokens": 579,
+          "prompt_time": 0.029250305,
+          "completion_tokens": 116,
+          "completion_time": 0.243493631,
+          "total_tokens": 695,
+          "total_time": 0.272743936,
+          "completion_tokens_details": {
+            "reasoning_tokens": 61
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"title\": \"Anweisung und Hinweis\",\n  \"author\": null,\n  \"category\": \"Alltag\",\n  \"difficulty_level\": \"A1\",\n  \"language\": \"German\"\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.231694126,
+          "prompt_tokens": 888,
+          "prompt_time": 0.057062247,
+          "completion_tokens": 99,
+          "completion_time": 0.206210988,
+          "total_tokens": 987,
+          "total_time": 0.263273235,
+          "completion_tokens_details": {
+            "reasoning_tokens": 65
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": []\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.233799258,
+          "prompt_tokens": 516,
+          "prompt_time": 0.021482454,
+          "completion_tokens": 398,
+          "completion_time": 0.83733874,
+          "total_tokens": 914,
+          "total_time": 0.858821194,
+          "completion_tokens_details": {
+            "reasoning_tokens": 244
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"words\": [\n    { \"word\": \"Bitte\", \"count\": 1 },\n    { \"word\": \"stellen\", \"count\": 1 },\n    { \"word\": \"Tasse\", \"count\": 1 },\n    { \"word\": \"Teller\", \"count\": 1 },\n    { \"word\": \"Schwester\", \"count\": 1 },\n    { \"word\": \"kommen\", \"count\": 1 },\n    { \"word\": \"erst\", \"count\": 1 },\n    { \"word\": \"Morgen\", \"count\": 1 },\n    { \"word\": \"zurück\", \"count\": 1 }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.227454891,
+          "prompt_tokens": 706,
+          "prompt_time": 0.034602472,
+          "completion_tokens": 429,
+          "completion_time": 0.892637451,
+          "total_tokens": 1135,
+          "total_time": 0.927239923,
+          "completion_tokens_details": {
+            "reasoning_tokens": 153
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"Please place the cup next to the plate.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Bitte\"],\n      \"hint\": \"please\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"stell\"],\n      \"hint\": \"place (imperative)\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"die\"],\n      \"hint\": \"the (feminine accusative article)\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"Tasse\"],\n      \"hint\": \"cup\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"neben\"],\n      \"hint\": \"next to\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"den\"],\n      \"hint\": \"the (masculine accusative article)\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"Teller\"],\n      \"hint\": \"plate\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.203147157,
+          "prompt_tokens": 712,
+          "prompt_time": 0.126858807,
+          "completion_tokens": 478,
+          "completion_time": 1.009065079,
+          "total_tokens": 1190,
+          "total_time": 1.135923886,
+          "completion_tokens_details": {
+            "reasoning_tokens": 259
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"My sister won't be back until tomorrow.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Meine\"],\n      \"hint\": \"my\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"Schwester\"],\n      \"hint\": \"sister\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"kommt\", \"zurück\"],\n      \"hint\": \"returns\",\n      \"kind\": \"separable_verb\",\n      \"reason\": \"separable verb \\\"zurückkommen\\\" split as \\\"kommt … zurück\\\"\"\n    },\n    {\n      \"words\": [\"erst\"],\n      \"hint\": \"not until\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"morgen\"],\n      \"hint\": \"tomorrow\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.228213942,
+          "prompt_tokens": 937,
+          "prompt_time": 0.047306355,
+          "completion_tokens": 117,
+          "completion_time": 0.246013735,
+          "total_tokens": 1054,
+          "total_time": 0.29332009,
+          "completion_tokens_details": {
+            "reasoning_tokens": 83
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": []\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.142218908,
+          "prompt_tokens": 971,
+          "prompt_time": 0.087056754,
+          "completion_tokens": 79,
+          "completion_time": 0.168360141,
+          "total_tokens": 1050,
+          "total_time": 0.255416895,
+          "completion_tokens_details": {
+            "reasoning_tokens": 45
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": []\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.087916334,
+          "prompt_tokens": 605,
+          "prompt_time": 0.028617214,
+          "completion_tokens": 171,
+          "completion_time": 0.366128169,
+          "total_tokens": 776,
+          "total_time": 0.394745383,
+          "completion_tokens_details": {
+            "reasoning_tokens": 21
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"sentences\": [\n    {\n      \"sentence\": \"Bitte stell die Tasse auf den Tisch, damit ich sie später trinken kann.\"\n    },\n    {\n      \"sentence\": \"Kannst du die Tasse neben den Teller stellen, bevor das Frühstück beginnt?\"\n    },\n    {\n      \"sentence\": \"Meine Schwester kommt erst morgen zurück, weil sie heute noch arbeiten muss.\"\n    },\n    {\n      \"sentence\": \"Wir warten, bis die Schwester zurückkommt, dann können wir gemeinsam essen.\"\n    },\n    {\n      \"sentence\": \"Bitte bring die Tasse zurück, wenn du fertig bist, und stell sie wieder auf den Teller.\"\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.39580901,
+          "prompt_tokens": 1048,
+          "prompt_time": 0.088850569,
+          "completion_tokens": 383,
+          "completion_time": 0.808425703,
+          "total_tokens": 1431,
+          "total_time": 0.897276272,
+          "completion_tokens_details": {
+            "reasoning_tokens": 351
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": []\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.259005733,
+          "prompt_tokens": 711,
+          "prompt_time": 0.045599006,
+          "completion_tokens": 694,
+          "completion_time": 1.465856845,
+          "total_tokens": 1405,
+          "total_time": 1.511455851,
+          "completion_tokens_details": {
+            "reasoning_tokens": 288
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"Please put the cup on the table so that I can drink it later.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Bitte\"],\n      \"hint\": \"please\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"stell\"],\n      \"hint\": \"put\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"die\"],\n      \"hint\": \"the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"Tasse\"],\n      \"hint\": \"cup\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"auf\", \"den\", \"Tisch\"],\n      \"hint\": \"on the table\",\n      \"kind\": \"construction\",\n      \"reason\": \"prepositional phrase with article\"\n    },\n    {\n      \"words\": [\"damit\"],\n      \"hint\": \"so that\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"ich\"],\n      \"hint\": \"I\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"sie\"],\n      \"hint\": \"it\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"später\"],\n      \"hint\": \"later\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"trinken\"],\n      \"hint\": \"drink\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"kann\"],\n      \"hint\": \"can\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.317265431,
+          "prompt_tokens": 1021,
+          "prompt_time": 0.149404661,
+          "completion_tokens": 152,
+          "completion_time": 0.316000811,
+          "total_tokens": 1173,
+          "total_time": 0.465405472,
+          "completion_tokens_details": {
+            "reasoning_tokens": 118
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": []\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.165675448,
+          "prompt_tokens": 711,
+          "prompt_time": 0.038985739,
+          "completion_tokens": 795,
+          "completion_time": 1.6806697659999998,
+          "total_tokens": 1506,
+          "total_time": 1.719655505,
+          "completion_tokens_details": {
+            "reasoning_tokens": 371
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"Can you put the cup next to the plate before breakfast starts?\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Kannst\"],\n      \"hint\": \"can\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"du\"],\n      \"hint\": \"you\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"die\"],\n      \"hint\": \"the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"Tasse\"],\n      \"hint\": \"cup\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"neben\"],\n      \"hint\": \"next to\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"den\"],\n      \"hint\": \"the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"Teller\"],\n      \"hint\": \"plate\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"stellen\"],\n      \"hint\": \"put\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"bevor\"],\n      \"hint\": \"before\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"das\"],\n      \"hint\": \"the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"Frühstück\"],\n      \"hint\": \"breakfast\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"beginnt\"],\n      \"hint\": \"starts\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.134536742,
+          "prompt_tokens": 1026,
+          "prompt_time": 0.015916749,
+          "completion_tokens": 158,
+          "completion_time": 0.38317822,
+          "total_tokens": 1184,
+          "total_time": 0.399094969,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 126
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": []\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.152999157,
+          "prompt_tokens": 709,
+          "prompt_time": 0.029132802,
+          "completion_tokens": 751,
+          "completion_time": 1.573442398,
+          "total_tokens": 1460,
+          "total_time": 1.6025752,
+          "completion_tokens_details": {
+            "reasoning_tokens": 348
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"My sister won't be back until tomorrow because she still has to work today.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Meine\"],\n      \"hint\": \"my\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"Schwester\"],\n      \"hint\": \"sister\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"kommt\"],\n      \"hint\": \"comes\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"erst\"],\n      \"hint\": \"only\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"morgen\"],\n      \"hint\": \"tomorrow\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"zurück\"],\n      \"hint\": \"back\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"weil\"],\n      \"hint\": \"because\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"sie\"],\n      \"hint\": \"she\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"heute\"],\n      \"hint\": \"today\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"noch\"],\n      \"hint\": \"still\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"arbeiten\", \"muss\"],\n      \"hint\": \"has to work\",\n      \"kind\": \"construction\",\n      \"reason\": \"verb + modal verb expressing obligation\"\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.134445352,
+          "prompt_tokens": 1016,
+          "prompt_time": 0.051654112,
+          "completion_tokens": 282,
+          "completion_time": 0.592726465,
+          "total_tokens": 1298,
+          "total_time": 0.644380577,
+          "completion_tokens_details": {
+            "reasoning_tokens": 175
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": false,\n  \"issues\": [\n    {\n      \"item_index\": 0,\n      \"dimension\": \"meaning\",\n      \"explanation\": \"The hint for the word \\\"kommt\\\" is given as \\\"comes\\\", but in this sentence \\\"kommt ... zurück\\\" means \\\"returns\\\" or \\\"will be back\\\". The hint misrepresents the meaning of the source verb in context.\"\n    }\n  ],\n  \"uncertainties\": []\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.234161762,
+          "prompt_tokens": 983,
+          "prompt_time": 0.048654776,
+          "completion_tokens": 749,
+          "completion_time": 1.562695079,
+          "total_tokens": 1732,
+          "total_time": 1.611349855,
+          "completion_tokens_details": {
+            "reasoning_tokens": 358
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"My sister will only be back tomorrow because she still has to work today.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Meine\"],\n      \"hint\": \"my\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"Schwester\"],\n      \"hint\": \"sister\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"kommt\", \"zurück\"],\n      \"hint\": \"returns\",\n      \"kind\": \"separable_verb\",\n      \"reason\": \"verb 'zurückkommen' meaning 'to return'\"\n    },\n    {\n      \"words\": [\"erst\"],\n      \"hint\": \"only\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"morgen\"],\n      \"hint\": \"tomorrow\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"weil\"],\n      \"hint\": \"because\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"sie\"],\n      \"hint\": \"she\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"heute\"],\n      \"hint\": \"today\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"noch\"],\n      \"hint\": \"still\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"arbeiten\", \"muss\"],\n      \"hint\": \"has to work\",\n      \"kind\": \"construction\",\n      \"reason\": \"modal construction with 'muss' indicating necessity\"\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.234732639,
+          "prompt_tokens": 1007,
+          "prompt_time": 0.067567336,
+          "completion_tokens": 177,
+          "completion_time": 0.368520809,
+          "total_tokens": 1184,
+          "total_time": 0.436088145,
+          "completion_tokens_details": {
+            "reasoning_tokens": 143
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": []\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.227703667,
+          "prompt_tokens": 710,
+          "prompt_time": 0.03629739,
+          "completion_tokens": 628,
+          "completion_time": 1.3149411469999999,
+          "total_tokens": 1338,
+          "total_time": 1.351238537,
+          "completion_tokens_details": {
+            "reasoning_tokens": 216
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"We wait until the sister comes back, then we can eat together.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Wir\"],\n      \"hint\": \"we\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"warten\"],\n      \"hint\": \"wait\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"bis\"],\n      \"hint\": \"until\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"die\"],\n      \"hint\": \"the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"Schwester\"],\n      \"hint\": \"sister\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"zurückkommt\"],\n      \"hint\": \"comes back\",\n      \"kind\": \"separable_verb\",\n      \"reason\": \"German separable verb 'zurückkommen' meaning 'to return'\"\n    },\n    {\n      \"words\": [\"dann\"],\n      \"hint\": \"then\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"können\"],\n      \"hint\": \"can\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"wir\"],\n      \"hint\": \"we\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"gemeinsam\"],\n      \"hint\": \"together\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"essen\"],\n      \"hint\": \"eat\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.226252024,
+          "prompt_tokens": 1016,
+          "prompt_time": 0.051305914,
+          "completion_tokens": 131,
+          "completion_time": 0.273840252,
+          "total_tokens": 1147,
+          "total_time": 0.325146166,
+          "completion_tokens_details": {
+            "reasoning_tokens": 97
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": []\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.22533072,
+          "prompt_tokens": 715,
+          "prompt_time": 0.032924029,
+          "completion_tokens": 859,
+          "completion_time": 2.931893039,
+          "total_tokens": 1574,
+          "total_time": 2.964817068,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 310
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"Please bring the cup back when you are finished, and put it back on the plate.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Bitte\"],\n      \"hint\": \"please\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"bring\"],\n      \"hint\": \"bring\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"die\"],\n      \"hint\": \"the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"Tasse\"],\n      \"hint\": \"cup\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"zurück\"],\n      \"hint\": \"back\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"wenn\"],\n      \"hint\": \"when\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"du\"],\n      \"hint\": \"you\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"fertig\"],\n      \"hint\": \"finished\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"bist\"],\n      \"hint\": \"are\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"und\"],\n      \"hint\": \"and\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"stell\"],\n      \"hint\": \"put\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"sie\"],\n      \"hint\": \"it\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"wieder\"],\n      \"hint\": \"again\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"auf\"],\n      \"hint\": \"on\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"den\"],\n      \"hint\": \"the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"Teller\"],\n      \"hint\": \"plate\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.678488249,
+          "prompt_tokens": 1079,
+          "prompt_time": 0.056862157,
+          "completion_tokens": 149,
+          "completion_time": 0.311199544,
+          "total_tokens": 1228,
+          "total_time": 0.368061701,
+          "completion_tokens_details": {
+            "reasoning_tokens": 117
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": []\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      }
+    ],
+    "seconds": 373.16
+  },
+  {
+    "language": "French",
+    "source": "Tu ne dois en prendre que deux, même si ta sœur en demande davantage. Je lui ai promis de les lui rapporter dès que nous serions rentrés.",
+    "sample_set": "held-out",
+    "model": "groq:openai/gpt-oss-120b",
+    "accepted": false,
+    "error": "RuntimeError: Practice drills could not be generated. The AI response failed format or complete word-hint validation after a repair attempt. Retry enrichment; repeated failures require reviewing the model output. Your source and completed translations are saved; original-text practice is available.",
+    "saved": {
+      "id": 2,
+      "source_text": "Tu ne dois en prendre que deux, même si ta sœur en demande davantage. Je lui ai promis de les lui rapporter dès que nous serions rentrés.",
+      "title": "Instruction à ne prendre que deux",
+      "status": "failed",
+      "language": "French",
+      "difficulty_level": "B1",
+      "author": null,
+      "category": "instruction",
+      "word_count": 27,
+      "completed_sentences": 0,
+      "total_sentences": 2,
+      "estimated_time_minutes": 1,
+      "completed_sentence_indices": [],
+      "original_paragraphs": [
+        {
+          "index": 0,
+          "sentences": [
+            {
+              "index": 0,
+              "text": "Tu ne dois en prendre que deux, même si ta sœur en demande davantage.",
+              "translation": "You must take only two, even if your sister asks for more.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Tu"
+                  ],
+                  "hint": "you (singular informal)",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "ne"
+                  ],
+                  "hint": "negation particle (used with devoir here)",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "dois"
+                  ],
+                  "hint": "must / have to (verb devoir, 2nd person singular)",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "en"
+                  ],
+                  "hint": "of it / of them (pronoun referring to the items to take)",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "prendre"
+                  ],
+                  "hint": "to take",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "que"
+                  ],
+                  "hint": "only (restrictive particle)",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "deux"
+                  ],
+                  "hint": "two",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "même"
+                  ],
+                  "hint": "even",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "si"
+                  ],
+                  "hint": "if",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "ta"
+                  ],
+                  "hint": "your (singular feminine)",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "sœur"
+                  ],
+                  "hint": "sister",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "en"
+                  ],
+                  "hint": "of it / of them (referring again to the items)",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "demande"
+                  ],
+                  "hint": "asks / requests (verb demander, 3rd person singular)",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "davantage"
+                  ],
+                  "hint": "more",
+                  "kind": "word",
+                  "reason": null
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "text": "Je lui ai promis de les lui rapporter dès que nous serions rentrés.",
+              "translation": "I promised to bring them back to him as soon as we got back.",
+              "translation_hints": [
+                {
+                  "words": [
+                    "Je"
+                  ],
+                  "hint": "I",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "lui"
+                  ],
+                  "hint": "him/her (indirect object)",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "ai"
+                  ],
+                  "hint": "have (auxiliary for past tense)",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "promis"
+                  ],
+                  "hint": "promised",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "de"
+                  ],
+                  "hint": "to (introducing infinitive)",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "les"
+                  ],
+                  "hint": "them",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "lui"
+                  ],
+                  "hint": "him/her (second occurrence)",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "rapporter"
+                  ],
+                  "hint": "to bring back",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "dès",
+                    "que"
+                  ],
+                  "hint": "as soon as",
+                  "kind": "idiom",
+                  "reason": "standard temporal conjunction"
+                },
+                {
+                  "words": [
+                    "nous"
+                  ],
+                  "hint": "we",
+                  "kind": "word",
+                  "reason": null
+                },
+                {
+                  "words": [
+                    "serions",
+                    "rentrés"
+                  ],
+                  "hint": "had returned / got back (conditional perfect indicating future-in-past)",
+                  "kind": "construction",
+                  "reason": "verb phrase expressing a completed action relative to the future reference point"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "practice_sentences": [],
+      "top_words": [
+        {
+          "word": "avoir",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "davantage",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "demander",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "devoir",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "même",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "prendre",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "promettre",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "rapporter",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "rentrer",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "si",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "sœur",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        },
+        {
+          "word": "être",
+          "translation": null,
+          "count": 1,
+          "language_count": 1
+        }
+      ],
+      "enrichment_stage": "failed",
+      "error_message": "Practice drills could not be generated. The AI response failed format or complete word-hint validation after a repair attempt. Retry enrichment; repeated failures require reviewing the model output. Your source and completed translations are saved; original-text practice is available."
+    },
+    "calls": [
+      {
+        "task": "metadata",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 695,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "metadata_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 993,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "filter",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1265,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1462,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1561,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 515,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1274,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "practice",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 841,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "practice_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 755,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1519,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 399,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1427,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1386,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1452,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 640,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1481,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1254,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1352,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation_review",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 1164,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 788,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      {
+        "task": "translation",
+        "status": "succeeded",
+        "status_code": 200,
+        "tokens": 2281,
+        "cost_usd": 0.0,
+        "returned_model": "openai/gpt-oss-120b"
+      }
+    ],
+    "responses": [
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.232662749,
+          "prompt_tokens": 596,
+          "prompt_time": 0.173910281,
+          "completion_tokens": 99,
+          "completion_time": 0.207874268,
+          "total_tokens": 695,
+          "total_time": 0.381784549,
+          "completion_tokens_details": {
+            "reasoning_tokens": 43
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"title\": \"Instruction à ne prendre que deux\",\n  \"author\": null,\n  \"category\": \"instruction\",\n  \"language\": \"French\",\n  \"difficulty_level\": \"B1\"\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.473094273,
+          "prompt_tokens": 906,
+          "prompt_time": 0.056103972,
+          "completion_tokens": 87,
+          "completion_time": 0.182007506,
+          "total_tokens": 993,
+          "total_time": 0.238111478,
+          "completion_tokens_details": {
+            "reasoning_tokens": 53
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": []\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.080842346,
+          "prompt_tokens": 655,
+          "prompt_time": 0.029687188,
+          "completion_tokens": 610,
+          "completion_time": 1.303048499,
+          "total_tokens": 1265,
+          "total_time": 1.332735687,
+          "completion_tokens_details": {
+            "reasoning_tokens": 421
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"words\": [\n    {\"word\": \"devoir\", \"count\": 1},\n    {\"word\": \"prendre\", \"count\": 1},\n    {\"word\": \"même\", \"count\": 1},\n    {\"word\": \"si\", \"count\": 1},\n    {\"word\": \"sœur\", \"count\": 1},\n    {\"word\": \"demander\", \"count\": 1},\n    {\"word\": \"davantage\", \"count\": 1},\n    {\"word\": \"avoir\", \"count\": 1},\n    {\"word\": \"promettre\", \"count\": 1},\n    {\"word\": \"rapporter\", \"count\": 1},\n    {\"word\": \"être\", \"count\": 1},\n    {\"word\": \"rentrer\", \"count\": 1}\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.082053183,
+          "prompt_tokens": 715,
+          "prompt_time": 0.033450058,
+          "completion_tokens": 747,
+          "completion_time": 1.5743835179999999,
+          "total_tokens": 1462,
+          "total_time": 1.607833576,
+          "completion_tokens_details": {
+            "reasoning_tokens": 196
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"You must take only two, even if your sister asks for more.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Tu\"],\n      \"hint\": \"you (singular informal)\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"ne\"],\n      \"hint\": \"negation particle (used with devoir here)\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"dois\"],\n      \"hint\": \"must / have to (verb devoir, 2nd person singular)\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"en\"],\n      \"hint\": \"of it / of them (pronoun referring to the items to take)\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"prendre\"],\n      \"hint\": \"to take\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"que\"],\n      \"hint\": \"only (restrictive particle)\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"deux\"],\n      \"hint\": \"two\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"même\"],\n      \"hint\": \"even\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"si\"],\n      \"hint\": \"if\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"ta\"],\n      \"hint\": \"your (singular feminine)\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"sœur\"],\n      \"hint\": \"sister\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"en\"],\n      \"hint\": \"of it / of them (referring again to the items)\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"demande\"],\n      \"hint\": \"asks / requests (verb demander, 3rd person singular)\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"davantage\"],\n      \"hint\": \"more\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.083100877,
+          "prompt_tokens": 731,
+          "prompt_time": 0.112075603,
+          "completion_tokens": 830,
+          "completion_time": 1.753428178,
+          "total_tokens": 1561,
+          "total_time": 1.8655037810000001,
+          "completion_tokens_details": {
+            "reasoning_tokens": 378
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"I promised to bring them back to him as soon as we got back.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Je\"],\n      \"hint\": \"I\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"lui\"],\n      \"hint\": \"him/her (indirect object)\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"ai\"],\n      \"hint\": \"have (auxiliary for past tense)\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"promis\"],\n      \"hint\": \"promised\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"de\"],\n      \"hint\": \"to (introducing infinitive)\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"les\"],\n      \"hint\": \"them\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"lui\"],\n      \"hint\": \"him/her (second occurrence)\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"rapporter\"],\n      \"hint\": \"to bring back\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"dès\", \"que\"],\n      \"hint\": \"as soon as\",\n      \"kind\": \"idiom\",\n      \"reason\": \"standard temporal conjunction\"\n    },\n    {\n      \"words\": [\"nous\"],\n      \"hint\": \"we\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"serions\", \"rentrés\"],\n      \"hint\": \"had returned / got back (conditional perfect indicating future-in-past)\",\n      \"kind\": \"construction\",\n      \"reason\": \"verb phrase expressing a completed action relative to the future reference point\"\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.227584542,
+          "prompt_tokens": 1082,
+          "prompt_time": 0.090626583,
+          "completion_tokens": 201,
+          "completion_time": 0.666102554,
+          "total_tokens": 1283,
+          "total_time": 0.756729137,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 169
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": []\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.167357079,
+          "prompt_tokens": 1127,
+          "prompt_time": 0.047980846,
+          "completion_tokens": 147,
+          "completion_time": 0.306755575,
+          "total_tokens": 1274,
+          "total_time": 0.354736421,
+          "completion_tokens_details": {
+            "reasoning_tokens": 115
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": []\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.232432906,
+          "prompt_tokens": 668,
+          "prompt_time": 0.042452524,
+          "completion_tokens": 173,
+          "completion_time": 0.365331113,
+          "total_tokens": 841,
+          "total_time": 0.407783637,
+          "completion_tokens_details": {
+            "reasoning_tokens": 26
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"sentences\": [\n    {\n      \"sentence\": \"Tu dois prendre seulement deux biscuits, même si ta sœur en veut davantage.\"\n    },\n    {\n      \"sentence\": \"Elle a promis de les rapporter dès que nous serons rentrés à la maison.\"\n    },\n    {\n      \"sentence\": \"Si tu as besoin d'aide, n'hésite pas à demander à ton frère.\"\n    },\n    {\n      \"sentence\": \"Nous devons être prêts avant que le train ne parte.\"\n    },\n    {\n      \"sentence\": \"Il a demandé à sa sœur si elle pouvait l'accompagner au magasin.\"\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.227440036,
+          "prompt_tokens": 1112,
+          "prompt_time": 0.091070829,
+          "completion_tokens": 411,
+          "completion_time": 1.344745059,
+          "total_tokens": 1523,
+          "total_time": 1.435815888,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 379
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": []\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.103578268,
+          "prompt_tokens": 710,
+          "prompt_time": 0.034781283,
+          "completion_tokens": 809,
+          "completion_time": 1.709130813,
+          "total_tokens": 1519,
+          "total_time": 1.7439120959999999,
+          "completion_tokens_details": {
+            "reasoning_tokens": 372
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"You must take only two biscuits, even if your sister wants more.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Tu\"],\n      \"hint\": \"you\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"dois\"],\n      \"hint\": \"must\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"prendre\"],\n      \"hint\": \"take\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"seulement\"],\n      \"hint\": \"only\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"deux\"],\n      \"hint\": \"two\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"biscuits\"],\n      \"hint\": \"biscuits\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"même\", \"si\"],\n      \"hint\": \"even if\",\n      \"kind\": \"construction\",\n      \"reason\": \"idiomatic concessive conjunction\"\n    },\n    {\n      \"words\": [\"ta\"],\n      \"hint\": \"your\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"sœur\"],\n      \"hint\": \"sister\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"en\"],\n      \"hint\": \"of them\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"veut\"],\n      \"hint\": \"wants\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"davantage\"],\n      \"hint\": \"more\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.152823776,
+          "prompt_tokens": 1033,
+          "prompt_time": 0.024842565,
+          "completion_tokens": 134,
+          "completion_time": 0.284503572,
+          "total_tokens": 1167,
+          "total_time": 0.309346137,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 100
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": []\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.227738488,
+          "prompt_tokens": 713,
+          "prompt_time": 0.030439914,
+          "completion_tokens": 714,
+          "completion_time": 1.48866283,
+          "total_tokens": 1427,
+          "total_time": 1.519102744,
+          "completion_tokens_details": {
+            "reasoning_tokens": 264
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"She promised to bring them back as soon as we will have gotten home.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Elle\"],\n      \"hint\": \"she\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"a\"],\n      \"hint\": \"has\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"promis\"],\n      \"hint\": \"promised\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"de\"],\n      \"hint\": \"to\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"les\"],\n      \"hint\": \"them\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"rapporter\"],\n      \"hint\": \"bring back\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"dès\", \"que\"],\n      \"hint\": \"as soon as\",\n      \"kind\": \"idiom\",\n      \"reason\": \"fixed temporal conjunction\"\n    },\n    {\n      \"words\": [\"nous\"],\n      \"hint\": \"we\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"serons\", \"rentrés\"],\n      \"hint\": \"will have gotten back\",\n      \"kind\": \"construction\",\n      \"reason\": \"future perfect of ‘être’ + past participle\"\n    },\n    {\n      \"words\": [\"à\"],\n      \"hint\": \"to\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"la\"],\n      \"hint\": \"the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"maison\"],\n      \"hint\": \"home\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.014874044,
+          "prompt_tokens": 1040,
+          "prompt_time": 0.102153102,
+          "completion_tokens": 346,
+          "completion_time": 0.728682033,
+          "total_tokens": 1386,
+          "total_time": 0.830835135,
+          "completion_tokens_details": {
+            "reasoning_tokens": 224
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": false,\n  \"issues\": [\n    {\n      \"item_index\": 0,\n      \"dimension\": \"meaning\",\n      \"explanation\": \"The translation uses \\\"will have gotten home,\\\" a future perfect construction that does not match the French future perfect \\\"serons rentrés\\\" in this context. In English, the natural rendering is \\\"as soon as we get home\\\" or \\\"as soon as we have gotten home,\\\" not a future‑perfect clause.\"\n    }\n  ],\n  \"uncertainties\": []\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.151179801,
+          "prompt_tokens": 1022,
+          "prompt_time": 0.168569117,
+          "completion_tokens": 942,
+          "completion_time": 2.962360409,
+          "total_tokens": 1964,
+          "total_time": 3.130929526,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 538
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"She promised to bring them back as soon as we have gotten home.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Elle\"],\n      \"hint\": \"she\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"a\"],\n      \"hint\": \"has\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"promis\"],\n      \"hint\": \"promised\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"de\"],\n      \"hint\": \"to\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"les\"],\n      \"hint\": \"them\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"rapporter\"],\n      \"hint\": \"bring back\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"dès\", \"que\"],\n      \"hint\": \"as soon as\",\n      \"kind\": \"idiom\",\n      \"reason\": \"standard conjunction expressing immediate succession\"\n    },\n    {\n      \"words\": [\"nous\"],\n      \"hint\": \"we\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"serons\", \"rentrés\"],\n      \"hint\": \"have gotten home\",\n      \"kind\": \"construction\",\n      \"reason\": \"future perfect form indicating completion before another future action\"\n    },\n    {\n      \"words\": [\"à\", \"la\", \"maison\"],\n      \"hint\": \"home\",\n      \"kind\": \"idiom\",\n      \"reason\": \"prepositional phrase denoting the place of residence\"\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.234771688,
+          "prompt_tokens": 1020,
+          "prompt_time": 0.016827761,
+          "completion_tokens": 388,
+          "completion_time": 0.946533981,
+          "total_tokens": 1408,
+          "total_time": 0.963361742,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 354
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": []\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.080164869,
+          "prompt_tokens": 713,
+          "prompt_time": 0.03181633,
+          "completion_tokens": 768,
+          "completion_time": 1.6161047819999999,
+          "total_tokens": 1481,
+          "total_time": 1.6479211120000001,
+          "completion_tokens_details": {
+            "reasoning_tokens": 366
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"If you need help, don’t hesitate to ask your brother.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Si\"],\n      \"hint\": \"if\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"tu\"],\n      \"hint\": \"you\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"as\"],\n      \"hint\": \"have\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"besoin\"],\n      \"hint\": \"need\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"d'aide\"],\n      \"hint\": \"of help\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"n'hésite\", \"pas\"],\n      \"hint\": \"don’t hesitate\",\n      \"kind\": \"idiom\",\n      \"reason\": \"common negative imperative expression\"\n    },\n    {\n      \"words\": [\"à\"],\n      \"hint\": \"to\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"demander\"],\n      \"hint\": \"ask\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"à\"],\n      \"hint\": \"to\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"ton\"],\n      \"hint\": \"your\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"frère\"],\n      \"hint\": \"brother\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.103044335,
+          "prompt_tokens": 1020,
+          "prompt_time": 0.076669296,
+          "completion_tokens": 234,
+          "completion_time": 0.488507185,
+          "total_tokens": 1254,
+          "total_time": 0.565176481,
+          "completion_tokens_details": {
+            "reasoning_tokens": 202
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": []\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.079327931,
+          "prompt_tokens": 706,
+          "prompt_time": 0.029088895,
+          "completion_tokens": 646,
+          "completion_time": 1.362051678,
+          "total_tokens": 1352,
+          "total_time": 1.391140573,
+          "completion_tokens_details": {
+            "reasoning_tokens": 272
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"We must be ready before the train leaves.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Nous\"],\n      \"hint\": \"we\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"devons\"],\n      \"hint\": \"must\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"être\"],\n      \"hint\": \"to be\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"prêts\"],\n      \"hint\": \"ready\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"avant\"],\n      \"hint\": \"before\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"que\"],\n      \"hint\": \"that (subordinating conjunction)\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"le\"],\n      \"hint\": \"the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"train\"],\n      \"hint\": \"train\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"ne\"],\n      \"hint\": \"not (expletive particle introducing a negative subjunctive clause)\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"parte\"],\n      \"hint\": \"leaves (subjunctive)\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.098093565,
+          "prompt_tokens": 1012,
+          "prompt_time": 0.060151354,
+          "completion_tokens": 152,
+          "completion_time": 0.317052658,
+          "total_tokens": 1164,
+          "total_time": 0.377204012,
+          "completion_tokens_details": {
+            "reasoning_tokens": 118
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"uncertainties\": []\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.132278885,
+          "prompt_tokens": 711,
+          "prompt_time": 0.453563929,
+          "completion_tokens": 589,
+          "completion_time": 1.975376563,
+          "total_tokens": 1300,
+          "total_time": 2.428940492,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 170
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"He asked his sister if she could accompany him to the store.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Il\"],\n      \"hint\": \"he\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"a\", \"demandé\"],\n      \"hint\": \"asked\",\n      \"kind\": \"construction\",\n      \"reason\": \"passé composé of demander forming the verb ‘asked’\"\n    },\n    {\n      \"words\": [\"à\"],\n      \"hint\": \"to\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"sa\"],\n      \"hint\": \"his\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"sœur\"],\n      \"hint\": \"sister\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"si\"],\n      \"hint\": \"if\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"elle\"],\n      \"hint\": \"she\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"pouvait\"],\n      \"hint\": \"could\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"l'\"],\n      \"hint\": \"him\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"accompagner\"],\n      \"hint\": \"accompany\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"au\", \"magasin\"],\n      \"hint\": \"to the store\",\n      \"kind\": \"construction\",\n      \"reason\": \"prepositional phrase indicating destination\"\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "status_code": 200,
+        "model": "openai/gpt-oss-120b",
+        "provider": null,
+        "usage": {
+          "queue_time": 0.105922762,
+          "prompt_tokens": 1364,
+          "prompt_time": 0.097315618,
+          "completion_tokens": 917,
+          "completion_time": 1.942412907,
+          "total_tokens": 2281,
+          "total_time": 2.039728525,
+          "completion_tokens_details": {
+            "reasoning_tokens": 455
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "content": "{\n  \"translation\": \"He asked his sister if she could accompany him to the store.\",\n  \"translation_hints\": [\n    {\n      \"words\": [\"Il\"],\n      \"hint\": \"he\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"a\"],\n      \"hint\": \"asked (auxiliary ‘a’ in passé composé)\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"demandé\"],\n      \"hint\": \"asked\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"à\"],\n      \"hint\": \"to\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"sa\"],\n      \"hint\": \"his\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"sœur\"],\n      \"hint\": \"sister\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"si\"],\n      \"hint\": \"if\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"elle\"],\n      \"hint\": \"she\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"pouvait\"],\n      \"hint\": \"could\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"l'\"],\n      \"hint\": \"him\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"accompagner\"],\n      \"hint\": \"accompany\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"au\"],\n      \"hint\": \"to the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"words\": [\"magasin\"],\n      \"hint\": \"store\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+            "tool_calls": null
+          }
+        ],
+        "error": null
+      }
+    ],
+    "seconds": 429.43
+  }
+]

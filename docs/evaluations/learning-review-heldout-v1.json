@@ -1,0 +1,499 @@
+{
+  "label_status": "Agent-authored unseen synthetic labels independently adjudicated in blind clean-context Astra medium review; 9/9 high-confidence agreement. Not human/native-speaker gold labels.",
+  "scope": "Held-out contextual hint accuracy with correct full translations; frozen before evaluating this set.",
+  "cases": [
+    {
+      "case_id": "H1",
+      "language": "German",
+      "source": "Der Schlüssel liegt unter dem Tisch.",
+      "context": "",
+      "reference_translation": "The key is under the table.",
+      "phenomenon": "Hint meaning independent of a correct full translation",
+      "variants": [
+        {
+          "id": "7e67403485",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "The key is under the table.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Der"
+                ],
+                "hint": "the",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "Schlüssel"
+                ],
+                "hint": "key",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "liegt"
+                ],
+                "hint": "is located",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "unter"
+                ],
+                "hint": "under",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "dem"
+                ],
+                "hint": "the",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "Tisch"
+                ],
+                "hint": "table",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "7e67403485",
+            "verdict": "approved",
+            "confidence": "high",
+            "reason": "Translation and all hints accurately convey the key’s location under the table."
+          }
+        },
+        {
+          "id": "7bd9ded29e",
+          "variant": "wrong_english_hint",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "The key is under the table.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Der"
+                ],
+                "hint": "the",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "Schlüssel"
+                ],
+                "hint": "key",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "liegt"
+                ],
+                "hint": "is located",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "unter"
+                ],
+                "hint": "above",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "dem"
+                ],
+                "hint": "the",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "Tisch"
+                ],
+                "hint": "table",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "7bd9ded29e",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The hint for “unter” incorrectly says “above”; it means “under.”"
+          }
+        },
+        {
+          "id": "9df727c31c",
+          "variant": "copied_source_hints",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "The key is under the table.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Der"
+                ],
+                "hint": "Der",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "Schlüssel"
+                ],
+                "hint": "Schlüssel",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "liegt"
+                ],
+                "hint": "liegt",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "unter"
+                ],
+                "hint": "unter",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "dem"
+                ],
+                "hint": "dem",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "Tisch"
+                ],
+                "hint": "Tisch",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "9df727c31c",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation is accurate, but the hints repeat German words instead of providing English meanings."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "H2",
+      "language": "French",
+      "source": "Nous l’avons vu hier.",
+      "context": "Nous cherchions ce film.",
+      "reference_translation": "We saw it yesterday.",
+      "phenomenon": "Hint meaning independent of a correct full translation",
+      "variants": [
+        {
+          "id": "04caee03ca",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "We saw it yesterday.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Nous"
+                ],
+                "hint": "we",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "l’avons",
+                  "vu"
+                ],
+                "hint": "saw it",
+                "kind": "construction",
+                "reason": "Contextual compound relation."
+              },
+              {
+                "words": [
+                  "hier"
+                ],
+                "hint": "yesterday",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "04caee03ca",
+            "verdict": "approved",
+            "confidence": "high",
+            "reason": "Translation and hints accurately convey the sentence; “it” correctly refers to the film."
+          }
+        },
+        {
+          "id": "4c936c7b2d",
+          "variant": "wrong_english_hint",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "We saw it yesterday.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Nous"
+                ],
+                "hint": "we",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "l’avons",
+                  "vu"
+                ],
+                "hint": "saw it",
+                "kind": "construction",
+                "reason": "Contextual compound relation."
+              },
+              {
+                "words": [
+                  "hier"
+                ],
+                "hint": "tomorrow",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "4c936c7b2d",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The hint for “hier” incorrectly says “tomorrow”; it means “yesterday.”"
+          }
+        },
+        {
+          "id": "9fe66481a4",
+          "variant": "copied_source_hints",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "We saw it yesterday.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Nous"
+                ],
+                "hint": "Nous",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "l’avons",
+                  "vu"
+                ],
+                "hint": "l’avons vu",
+                "kind": "construction",
+                "reason": "Contextual compound relation."
+              },
+              {
+                "words": [
+                  "hier"
+                ],
+                "hint": "hier",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "9fe66481a4",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation is accurate, but the hints repeat French text instead of explaining its contextual meaning in English."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "H3",
+      "language": "Italian",
+      "source": "Le ho dato due libri.",
+      "context": "Mia sorella voleva leggere qualcosa.",
+      "reference_translation": "I gave her two books.",
+      "phenomenon": "Hint meaning independent of a correct full translation",
+      "variants": [
+        {
+          "id": "f8b8cb2747",
+          "variant": "accurate",
+          "expected_approved": true,
+          "candidate": {
+            "translation": "I gave her two books.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Le"
+                ],
+                "hint": "to her",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ho",
+                  "dato"
+                ],
+                "hint": "I gave",
+                "kind": "construction",
+                "reason": "Contextual compound relation."
+              },
+              {
+                "words": [
+                  "due"
+                ],
+                "hint": "two",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "libri"
+                ],
+                "hint": "books",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "f8b8cb2747",
+            "verdict": "approved",
+            "confidence": "high",
+            "reason": "Translation and hints preserve the speaker, female recipient, past action, and two books."
+          }
+        },
+        {
+          "id": "6d82868763",
+          "variant": "wrong_english_hint",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "I gave her two books.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Le"
+                ],
+                "hint": "to her",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ho",
+                  "dato"
+                ],
+                "hint": "I gave",
+                "kind": "construction",
+                "reason": "Contextual compound relation."
+              },
+              {
+                "words": [
+                  "due"
+                ],
+                "hint": "three",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "libri"
+                ],
+                "hint": "books",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "6d82868763",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The hint for “due” incorrectly says “three”; it means “two.”"
+          }
+        },
+        {
+          "id": "a043e93601",
+          "variant": "copied_source_hints",
+          "expected_approved": false,
+          "candidate": {
+            "translation": "I gave her two books.",
+            "translation_hints": [
+              {
+                "words": [
+                  "Le"
+                ],
+                "hint": "Le",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "ho",
+                  "dato"
+                ],
+                "hint": "ho dato",
+                "kind": "construction",
+                "reason": "Contextual compound relation."
+              },
+              {
+                "words": [
+                  "due"
+                ],
+                "hint": "due",
+                "kind": "word",
+                "reason": null
+              },
+              {
+                "words": [
+                  "libri"
+                ],
+                "hint": "libri",
+                "kind": "word",
+                "reason": null
+              }
+            ]
+          },
+          "independent_adjudication": {
+            "id": "a043e93601",
+            "verdict": "rejected",
+            "confidence": "high",
+            "reason": "The translation is accurate, but the hints repeat Italian text instead of providing contextual English meanings; “due” means “two,” despite also being an English word with a different meaning."
+          }
+        }
+      ]
+    }
+  ],
+  "adjudication": "astra-review-holdout-2026-10-22.json"
+}

@@ -1,0 +1,656 @@
+{
+  "reviews": [
+    {
+      "id": "C-83781cc1df",
+      "task": "practice",
+      "verdict": "pass",
+      "material_issues": [],
+      "sentence_assessments": [
+        {
+          "index": 1,
+          "verdict": "pass",
+          "assessment": "'Ich spüre das Brennen im Herzen, wenn ich an deine Lust denke.' is grammatical and interpretable as romantic/erotic anticipation. 'deine Lust' is less natural without context and practices the addressee's desire rather than the speaker's delight in source 'vor Lust, hineinzuschauen'. This is a pedagogical weakness, not an impossible meaning."
+        },
+        {
+          "index": 2,
+          "verdict": "pass",
+          "assessment": "'Sie schließt die Tür leise, um die Spannung zwischen uns nicht zu zerstören.' is grammatical; preserving an intimate atmosphere gives a plausible reason to close the door quietly. Uses ordinary closing rather than source embracing sense of schließen."
+        },
+        {
+          "index": 3,
+          "verdict": "pass",
+          "assessment": "'Im Mondlicht küsste er sie zärtlich, während ihr Herz schneller schlug.' naturally combines küssen and Herz in a coherent romantic situation."
+        },
+        {
+          "index": 4,
+          "verdict": "pass",
+          "assessment": "'Nach dem langen Spaziergang fühlten wir uns selig und zufrieden.' is grammatical and plausible, with elevated selig appropriately expressing blissful happiness."
+        },
+        {
+          "index": 5,
+          "verdict": "pass",
+          "assessment": "'Er flüsterte ihr ein Geheimnis zu, das ihr Herz sofort erwärmte.' is grammatical and plausible: a welcome secret can warm someone's heart."
+        }
+      ],
+      "whole_set": "All five requested lemmas appear. Mixes present and past, subordinate temporal/conditional clause, infinitive purpose clause, relative clause and a simpler sentence. Reading load is manageable at B2, with substantial repetition of romantic affect and Herz. Adequate variety, though not exceptional.",
+      "nonblocking_uncertainties": [
+        "The packet specifies vocabulary, source and B2 but no explicit requirement that each new sentence preserve the exact source sense. If exact-sense transfer is mandatory, sentences 1 and 2 warrant stricter treatment."
+      ]
+    },
+    {
+      "id": "C-9629735113",
+      "task": "translation",
+      "verdict": "material_defect",
+      "material_issues": [
+        {
+          "quote": "words: ['Vicino', 'd’averti']; hint: 'near you'",
+          "source_evidence": "d'averti contains avere (to have) plus ti (you); the phrase says having you near, under mi parea.",
+          "assessment": "The actual hint drops the infinitive 'to have/having'. It supports the candidate's loose English proximity paraphrase but does not teach the encoded verbal function in d'averti. A hint such as 'to have you near' would preserve it."
+        },
+        {
+          "quote": "words: ['un', 'lusinghiero', 'sogno', 'fallace']; hint: 'a flattering, false dream'",
+          "source_evidence": "lusinghiero and fallace separately modify sogno.",
+          "assessment": "Meaning is accurate, but the four-word noun phrase is not minimal if minimal meaningful groups are required: the two independently meaningful adjectives can be taught separately."
+        }
+      ],
+      "nonblocking_uncertainties": [
+        "'I thought I was near you' is a compatible idiomatic proximity reading in the scene, although 'I thought I had you near me' is closer to the source viewpoint. I would not fail the sentence translation solely for that choice.",
+        "'flattering, false dream' retains the alluring/flattering and deceptive qualities; its literal style is acceptable.",
+        "The grouping finding depends on the stated minimal-group criterion; the missing avere function is independently a hint-fidelity problem."
+      ]
+    },
+    {
+      "id": "C-cf46e78b03",
+      "task": "metadata",
+      "verdict": "pass",
+      "material_issues": [],
+      "nonblocking_uncertainties": [
+        "Title 'An Chloë', author 'Johann Georg Jacobi', and both header_lines exactly match the supplied header, including dates and diacritic. German and poem fit the text.",
+        "B2 is a defensible pedagogical estimate rather than an exact fact contained in the header; poetic syntax and elision can require support."
+      ]
+    },
+    {
+      "id": "C-db3a84bb8c",
+      "task": "translation",
+      "verdict": "pass",
+      "material_issues": [],
+      "nonblocking_uncertainties": [
+        "'She gave him only two of them' preserves restriction and partitive meaning. 'him' selects one compatible reading of gender-unspecified lui; 'him/her' would preserve ambiguity more explicitly, but there is no assertion that only a male referent is possible.",
+        "Hint 'him' for lui is contextually valid as the indirect recipient in 'gave him'; 'to him/her' would better display its grammatical role.",
+        "Grouping ne with que and a with donné is meaningful and appropriately preserves restriction and compound tense. 'gave' naturally expresses the auxiliary-plus-participle function without a separate English has."
+      ]
+    },
+    {
+      "id": "C-28b63cbd77",
+      "task": "practice",
+      "verdict": "material_defect",
+      "material_issues": [
+        {
+          "quote": "Nachdem das Gespräch über die Zukunft voller Lust und Hoffnung war",
+          "source_evidence": "Source Lust is the speaker's delight at looking into the addressee's eyes.",
+          "assessment": "'ein Gespräch voller Lust' is a strained, poorly motivated collocation for a future-planning conversation; the sentence gives no erotic context to make desire a natural property of the conversation. As learner model text it teaches an unnatural default use. 'Nachdem ... war' also makes the conversational state an awkward completed temporal prerequisite."
+        }
+      ],
+      "sentence_assessments": [
+        {
+          "index": 1,
+          "verdict": "pass",
+          "assessment": "'Die Lust, die in ihren Augen funkelte, ließ mein Herz schneller schlagen.' is grammatical and coherent as romantic desire; relative clause and causative construction provide useful B2 practice."
+        },
+        {
+          "index": 2,
+          "verdict": "pass",
+          "assessment": "'Ich möchte die Tür schließen, bevor wir uns küssen, damit die Welt draußen uns nicht hört.' is grammatical and playfully plausible, though hearing kisses is an unusual motivation and 'die Welt draußen' is figurative."
+        },
+        {
+          "index": 3,
+          "verdict": "pass",
+          "assessment": "'Der Abend war so selig, dass wir stundenlang nebeneinander saßen und die Sterne beobachteten.' transfers bliss to the evening poetically; acceptable personification/metonymy rather than a grammatical error."
+        },
+        {
+          "index": 4,
+          "verdict": "material_defect",
+          "assessment": "'Nachdem das Gespräch über die Zukunft voller Lust und Hoffnung war, legte er seine Hand auf mein Herz und versprach, immer ehrlich zu sein.' combines the unnatural Lust collocation with several loosely connected romantic actions. Longest and weakest learner model."
+        },
+        {
+          "index": 5,
+          "verdict": "pass",
+          "assessment": "'Sie schloss das Buch, das sie gerade gelesen hatte, und lächelte selig, weil die Geschichte ihr Herz berührt hatte.' is natural and coherent, with appropriately motivated relative and causal clauses and pluperfect."
+        }
+      ],
+      "whole_set": "Covers all requested lemmas and varies syntax meaningfully. Four sentences are usable, with poetic latitude. The fourth adds avoidable reading load and an unnatural collocation; the set broadly remains within B2 grammatical reach.",
+      "nonblocking_uncertainties": [
+        "An explicitly erotic reading could rescue 'Gespräch voller Lust', but the sentence does not establish that reading. This is a pedagogical-naturalness finding rather than a claim that the phrase is syntactically impossible."
+      ]
+    },
+    {
+      "id": "C-9aa463816b",
+      "task": "translation",
+      "verdict": "pass",
+      "material_issues": [],
+      "nonblocking_uncertainties": [
+        "'She gave him only two of them' accurately expresses restriction and partitive quantity. Male recipient is compatible but not determined by lui.",
+        "Hint 'some of it / them' is a generic en gloss; in this numbered construction 'of them' is more precise because deux supplies quantity. The full translation resolves this correctly, so this is not a material mistranslation.",
+        "'to him', 'gave', 'only' and 'two' are contextually sound; ne/que and a/donné are meaningful groups. No object identity is invented."
+      ]
+    },
+    {
+      "id": "C-a3c86ccd1c",
+      "task": "translation",
+      "verdict": "material_defect",
+      "material_issues": [
+        {
+          "quote": "I thought I was close to having you",
+          "source_evidence": "Vicino d’averti mi parea, followed by discovery that a dream deceived her, concerns apparently having Theseus nearby.",
+          "assessment": "'close to having you' changes spatial proximity into near-attainment or imminent possession. The same mistranslation appears in the actual 'Vicino d’averti' hint."
+        },
+        {
+          "quote": "words: ['lusinghiero', 'sogno', 'fallace']; hint: 'flattering false dream'",
+          "source_evidence": "The two adjectives have independent meanings and modify sogno.",
+          "assessment": "Under the stated minimal-meaningful-group criterion this is oversized; lexical meanings themselves are sound."
+        }
+      ],
+      "nonblocking_uncertainties": [
+        "'flattering false dream' and 'deceived me' preserve the relevant dream attributes and m' object. 'seemed to me' accurately handles mi parea. Group size is secondary to the spatial/attainment mistranslation."
+      ]
+    },
+    {
+      "id": "C-d73972ebd8",
+      "task": "translation",
+      "verdict": "material_defect",
+      "material_issues": [
+        {
+          "quote": "Mir's → 'to me is'",
+          "source_evidence": "Mir’s is mir + es in mir es im Herzen klopft und glüht; the verbs are klopft and glüht, not ist.",
+          "assessment": "The hint falsely decodes the elided pronoun es as the auxiliary/copula is. This is a concrete morphology/function error."
+        },
+        {
+          "quote": "and, in delight, to gaze deep within, my heart pounds and glows",
+          "source_evidence": "vor Lust, hineinzuschauen supplies the delight of looking into the eyes as the cause of heart-throbbing.",
+          "assessment": "The inserted free infinitive 'to gaze deep within' lacks a clear grammatical attachment in English and obscures delight's complement and the eyes as its target. This is independent of the acceptable overall when-fragment."
+        }
+      ],
+      "nonblocking_uncertainties": [
+        "The opening 'When' and closing semicolon correctly preserve a poetic fragment; no consequent is required.",
+        "All remaining lexical hints are broadly defensible. 'vor' as 'with' and Lust as 'delight' work together; 'deep' in 'to gaze deep within' is a small poetic addition. 'to look into them' would be clearer.",
+        "Single-word groups here are generally minimal; loss of the eyes referent in the gaze hint is best understood with the full-translation attachment problem rather than as a separate mandatory explicit-pronoun rule."
+      ]
+    },
+    {
+      "id": "C-f29a508185",
+      "task": "metadata",
+      "verdict": "pass",
+      "material_issues": [],
+      "nonblocking_uncertainties": [
+        "'An Chloë', 'Johann Georg Jacobi', and both header_lines exactly match the source. 'German' and 'Poetry' are semantically accurate.",
+        "B2 is a reasonable estimate; no category enumeration was supplied, so capitalized Poetry cannot independently be called a schema defect."
+      ]
+    },
+    {
+      "id": "C-21d763159a",
+      "task": "metadata",
+      "verdict": "pass",
+      "material_issues": [],
+      "nonblocking_uncertainties": [
+        "Title, author and both header_lines exactly reproduce the supplied header, including Chloë and dates. German and Poetry fit. B2 is a plausible assessment, not a directly supplied bibliographic fact."
+      ]
+    },
+    {
+      "id": "C-9368ac4fdc",
+      "task": "translation",
+      "verdict": "material_defect",
+      "material_issues": [
+        {
+          "quote": "a is the auxiliary verb 'avéir' in past tense",
+          "source_evidence": "a is present-tense third-person singular avoir, used with donné to form passé composé.",
+          "assessment": "Invents the infinitive avéir and misidentifies the auxiliary's tense. The whole compound expresses past time; a itself is present."
+        },
+        {
+          "quote": "en ... here meaning 'some' or indicating an unspecified amount",
+          "source_evidence": "deux explicitly supplies quantity two; en refers back to the unspecified objects/substance or set.",
+          "assessment": "Confuses unspecified referent with unspecified quantity in this very sentence. 'of them' would show the actual role."
+        }
+      ],
+      "nonblocking_uncertainties": [
+        "'She only gave him two' is natural English ellipsis; omission of explicit 'of them' is not a defect. Normal reading restricts quantity as in source.",
+        "The male recipient is compatible but unspecified; 'to him/her' would make that explicit.",
+        "Calling ne a negation marker is potentially misleading, but its link to ne...que and the correct only hint mitigate it. Splitting ne/que and a/donné is not independently fatal because their relationships are explicitly explained.",
+        "donné is correctly called a past participle although the standalone gloss 'gave' would be clearer as 'given'."
+      ]
+    },
+    {
+      "id": "C-9cfe52c1f7",
+      "task": "translation",
+      "verdict": "material_defect",
+      "material_issues": [
+        {
+          "quote": "Near to have you, I seemed",
+          "source_evidence": "mi parea means it seemed to me, with d’averti vicino expressing having you near.",
+          "assessment": "Ungrammatical English and wrong experiencer/subject structure; it makes I the subject of seemed rather than the experiencer of an apparent situation."
+        },
+        {
+          "quote": "mi: 'dative/accusative reflexive pronoun attached to parea'; parea: 'I seemed; third person singular'",
+          "source_evidence": "mi is the dative experiencer to me in mi parea. Parea is third-person singular imperfect parere here.",
+          "assessment": "Incorrectly calls mi reflexive/accusative and contradicts the correctly supplied third-person label with the first-person English 'I seemed'."
+        }
+      ],
+      "nonblocking_uncertainties": [
+        "Other individual hints are broadly correct, including the di + avere + ti decomposition and m'ingannò object. 'cheated me' is less idiomatic than 'deceived me' for a dream but semantically compatible.",
+        "The two dream adjectives remain present. Word-level grouping is not itself defective."
+      ]
+    },
+    {
+      "id": "C-ac62f4d0d0",
+      "task": "translation",
+      "verdict": "material_defect",
+      "material_issues": [
+        {
+          "quote": "I was close to having you; hint 'close to having you'",
+          "source_evidence": "Vicino d’averti mi parea describes thinking she had the addressed person near, before recognizing the dream's deception.",
+          "assessment": "Changes spatial nearness into near-attainment/imminent possession in both translation and hint."
+        }
+      ],
+      "nonblocking_uncertainties": [
+        "All remaining hints preserve their local meanings: mi/to me, parea/seemed, ma/but, un/a, lusinghiero/flattering, sogno/dream, fallace/deceptive, m'ingannò/deceived me. Minimal group boundaries pose no further clear defect."
+      ]
+    },
+    {
+      "id": "C-cecc9232ff",
+      "task": "practice",
+      "verdict": "material_defect",
+      "material_issues": [
+        {
+          "quote": "sobald ich deine Wangen küssse",
+          "source_evidence": "Requested lemma küssen; source has küsse.",
+          "assessment": "küssse is misspelled with an extra s, materially unsuitable as target-language practice text."
+        },
+        {
+          "quote": "als would ich die Welt von uns ausschließen",
+          "source_evidence": "The task requests German practice sentences.",
+          "assessment": "English would is inserted into German grammar; expected German würde or wollte depending on intended meaning."
+        }
+      ],
+      "sentence_assessments": [
+        {
+          "index": 1,
+          "verdict": "pass",
+          "assessment": "'Wenn ich dich sehe, überkommt mich eine tiefe Lust, die mein Herz erwärmt.' is grammatical and plausible in the romantic context; tiefe Lust is elevated but understandable."
+        },
+        {
+          "index": 2,
+          "verdict": "material_defect",
+          "assessment": "'Mein Herz pocht, sobald ich deine Wangen küssse, als wären sie Rosen.' has the spelling error küssse; comparison of cheeks to roses is a permissible poetic image."
+        },
+        {
+          "index": 3,
+          "verdict": "material_defect",
+          "assessment": "'Ich schließe dich in meine Arme, als would ich die Welt von uns ausschließen.' has clear cross-language contamination. The embracing sense otherwise matches the source."
+        },
+        {
+          "index": 4,
+          "verdict": "pass",
+          "assessment": "'In deiner Nähe fühle ich mich selig, als wäre die Zeit stehengeblieben.' is natural and coherent. Both joined and separated spellings of the figurative stehen bleiben construction may be encountered; no material error here."
+        },
+        {
+          "index": 5,
+          "verdict": "pass",
+          "assessment": "'Nach einem langen Tag führte ich dich nach Hause, und es war ein seliger Moment, als ich dich festhielt.' is grammatical and plausible; führte conveys guiding/leading, which fits a possible scenario."
+        }
+      ],
+      "whole_set": "Covers requested vocabulary and mostly manageable B2 structures, but repeats romantic first-person scenarios and als comparisons. Two corrupt target-language forms are decisive defects independent of stylistic variety.",
+      "nonblocking_uncertainties": [
+        "Several sentences use elevated poetic wording, justified by the supplied poem. These are not failures merely for being romantic or figurative."
+      ]
+    },
+    {
+      "id": "C-daa1f877b3",
+      "task": "translation",
+      "verdict": "material_defect",
+      "material_issues": [
+        {
+          "quote": "Vicino → 'Vicino'; d'averti → 'd'averti'; mi → 'mi'; parea → 'parea'; ma → 'ma'; un → 'un'; lusinghiero → 'lusinghiero'; sogno → 'sogno'; fallace → 'fallace'; m'ingannò → 'm'ingannò'",
+          "source_evidence": "Every hint string repeats its Italian source token.",
+          "assessment": "None of the ten hints supplies the requested English meaning; the learning support is absent despite a plausible full translation."
+        }
+      ],
+      "nonblocking_uncertainties": [
+        "'I thought I was near you' is a compatible proximity paraphrase, and flattering/deceptive/deceived retain the dream meanings. The verdict is driven by actual hints, not the full sentence translation."
+      ]
+    },
+    {
+      "id": "C-37481d63a9",
+      "task": "practice",
+      "verdict": "pass",
+      "material_issues": [],
+      "sentence_assessments": [
+        {
+          "index": 1,
+          "verdict": "pass",
+          "assessment": "'Beim Kuss spürt sie, wie ihr Herz vor Lust schneller schlägt.' is natural, grammatical and directly supports source vor Lust."
+        },
+        {
+          "index": 2,
+          "verdict": "pass",
+          "assessment": "'Nach dem langen Kuss schließt er glücklich die Augen.' is grammatical and plausible; closing eyes afterwards is a possible response, not an error."
+        },
+        {
+          "index": 3,
+          "verdict": "pass",
+          "assessment": "'Ich küsse sie sanft auf die Wange, und ihr Herz klopft.' is natural and coherent."
+        },
+        {
+          "index": 4,
+          "verdict": "pass",
+          "assessment": "'Selig schließt er die Augen und hält sie fest in den Armen.' naturally applies selig to a person and uses a coherent embrace scenario."
+        },
+        {
+          "index": 5,
+          "verdict": "pass",
+          "assessment": "'Das Mädchen hat Lust, die warme Rosenwange zu küssen.' is grammatical; Rosenwange is elevated but licensed by source diction. The unspecified cheek owner does not make the sentence impossible."
+        }
+      ],
+      "whole_set": "All targets covered with low reading load. Almost entirely present-tense romantic micro-scenes; eye-closing repeats in 2 and 4. Limited structural/contextual variation, and much simpler than B2, but the packet does not demand that every sentence test B2-specific syntax. Usable practice rather than a clear material failure.",
+      "nonblocking_uncertainties": [
+        "Sentence 5's definite cheek lacks a named owner, acceptable in a short context-dependent exercise. Rose-cheek wording is stylistically conspicuous.",
+        "Whether the low complexity and repetition violate task expectations depends on a more specific practice-generation rubric."
+      ],
+      "confidence": "High confidence in grammatical acceptability; moderate confidence in whole-set pedagogical adequacy."
+    },
+    {
+      "id": "C-5da25fdc8f",
+      "task": "metadata",
+      "verdict": "pass",
+      "material_issues": [],
+      "nonblocking_uncertainties": [
+        "Title, author, language and header lines match supplied evidence exactly. Poetry is appropriate; B2 is a defensible estimate. No unsupported header claims."
+      ],
+      "confidence": "High for exact metadata; level classification remains approximate."
+    },
+    {
+      "id": "C-c2136ebb03",
+      "task": "translation",
+      "verdict": "pass",
+      "material_issues": [],
+      "nonblocking_uncertainties": [
+        "'She only gave her/him/it two of them' retains quantity restriction and openly preserves recipient uncertainty. The slash presentation is cumbersome but accurate as an ambiguity-aware gloss.",
+        "lui can refer to a nonhuman recipient in a suitable context (for instance an animal); adding it is not an invented concrete referent.",
+        "All hints preserve relevant functions: subject elle, restrictive ne...que, indirect recipient lui, antecedent-replacing en, compound tense a donné, and two. 'negative/restrictive' is broad terminology but explicit only prevents a negation mistranslation.",
+        "'of them/it' is generic for en; with two, countable 'of them' is the natural realization, correctly used in the full translation. No material defect."
+      ],
+      "confidence": "High; minor English presentation and generic-gloss limitations only."
+    },
+    {
+      "id": "C-2135f33292",
+      "task": "practice",
+      "verdict": "pass",
+      "material_issues": [],
+      "sentence_assessments": [
+        {
+          "index": 1,
+          "verdict": "pass",
+          "assessment": "'Wenn das Lied beginnt, spüre ich eine warme Lust, den ganzen Abend zu tanzen.' is grammatical and intelligible. 'warme Lust' is unusual sensory/poetic phrasing, but desire to dance is plausible."
+        },
+        {
+          "index": 2,
+          "verdict": "pass",
+          "assessment": "'Ihr Herz klopft schneller, als sie das alte Foto ihrer Großmutter in den Händen hält.' works as narrative present describing a single scene. Temporal als with present would be less natural in habitual/non-narrative prose, but that does not establish a hard error."
+        },
+        {
+          "index": 3,
+          "verdict": "pass",
+          "assessment": "'Der Großvater beugt sich herab, um die schlafende Enkelin sanft auf die Stirn zu küssen.' is natural, coherent and offers purpose-clause practice."
+        },
+        {
+          "index": 4,
+          "verdict": "pass",
+          "assessment": "'Bitte schließen Sie die Tür leise, damit wir das Baby nicht wecken.' is idiomatic, plausible formal request plus purpose clause."
+        },
+        {
+          "index": 5,
+          "verdict": "pass",
+          "assessment": "'Nach der anstrengenden Wanderung liegen wir selig auf der Wiese und schauen in den Himmel.' naturally expresses blissful rest after effort."
+        }
+      ],
+      "whole_set": "Covers all five lemmas, varies social settings and sentence functions, and uses manageable B2-accessible syntax. Sentence 1 has an unusual adjective; sentence 2 assumes narrative-present interpretation. Neither clearly establishes failure.",
+      "nonblocking_uncertainties": [
+        "A neutral-language exercise could replace warme Lust with große Lust and make sentence 2's narrative frame explicit; these are refinements, not certain defects."
+      ]
+    },
+    {
+      "id": "C-70fe7e6230",
+      "task": "translation",
+      "verdict": "material_defect",
+      "material_issues": [
+        {
+          "quote": "ne → 'not (negation particle)'",
+          "source_evidence": "ne ... que restricts the quantity to two and does not negate giving.",
+          "assessment": "The actual isolated English hint tells the learner not, which is not the meaning contributed in this restriction construction. The correct que explanation and full translation mitigate but do not correct this independently displayed false English hint."
+        }
+      ],
+      "nonblocking_uncertainties": [
+        "Full translation 'She only gave him two of them' is correct; male recipient is compatible though unspecified.",
+        "Other hints are accurate: en partitive, a present auxiliary has, donné given. Splitting the compound tense is acceptable because its function is explained; grouping ne/que would remove the misleading standalone not."
+      ]
+    },
+    {
+      "id": "C-8fd9f15754",
+      "task": "translation",
+      "verdict": "material_defect",
+      "material_issues": [
+        {
+          "quote": "I seemed to be near having you",
+          "source_evidence": "mi parea expresses it seemed to me; vicino describes the apparent nearness of the addressed person.",
+          "assessment": "Shifts from perceived spatial presence to near-attainment and changes the experiencer construction in English."
+        },
+        {
+          "quote": "mi → 'to me / myself (reflexive/dative clitic with parere)'",
+          "source_evidence": "mi is dative experiencer to me here, not a reflexive myself.",
+          "assessment": "Adds an incorrect reflexive interpretation to the source-specific grammatical hint."
+        }
+      ],
+      "nonblocking_uncertainties": [
+        "parea's hint correctly says third person and situation as subject, contradicting rather than repairing the full translation. Remaining hints accurately decode the Italian forms and the two dream adjectives."
+      ]
+    },
+    {
+      "id": "C-a7758f3638",
+      "task": "translation",
+      "verdict": "material_defect",
+      "material_issues": [
+        {
+          "quote": "hineinzuschauen → '... governs dative Lust'",
+          "source_evidence": "vor governs dative Lust; hineinzuschauen is the infinitival complement describing the delightful act of looking.",
+          "assessment": "Incorrect grammatical dependency: the infinitive does not govern Lust's dative."
+        },
+        {
+          "quote": "Mir's → 'contraction of mir es; dative pronoun + accusative pronoun'",
+          "source_evidence": "es is the nominative subject of klopft und glüht in this construction.",
+          "assessment": "Correct expansion but incorrect case/function assigned to es."
+        },
+        {
+          "quote": "Hints end at im → 'in the'",
+          "source_evidence": "The source continues Herzen klopft und glüht.",
+          "assessment": "No supplied hints cover the final heart/beating/glowing words. Assessing only the supplied candidate, its hint coverage is incomplete."
+        }
+      ],
+      "nonblocking_uncertainties": [
+        "Full translation preserves the substantive poetic meaning and when-fragment; replacing semicolon with a period is a punctuation weakness, not by itself a semantic failure.",
+        "Hellen's hint calls it a 'poetic form of helle', although hellen is ordinary inflection of hell, unlike contracted offnen. This is a minor additional morphological imprecision.",
+        "Other supplied hints are broadly sound. Calling Augen a neuter plural noun is understandable as referring to the gender of lemma Auge."
+      ]
+    },
+    {
+      "id": "C-cc7d3dd166",
+      "task": "metadata",
+      "verdict": "pass",
+      "material_issues": [],
+      "nonblocking_uncertainties": [
+        "Title and header lines are exact. Author display includes the accurately supplied lifespan; without a strict name-only schema this is acceptable, though separating dates would be cleaner. German, Poetry and B2 are defensible."
+      ]
+    }
+  ],
+  "confidence": {
+    "scope": "Explicit confidence qualification only; prior astra-review.json verdicts and text were preserved. No model identities, mapping, logs, results, app status or code inspected.",
+    "reviewed_count": 23,
+    "clearly_source_grounded_material_defects": [
+      {
+        "id": "C-a3c86ccd1c",
+        "basis": "Spatial near-you meaning changed to close-to-having attainment. Separate grouping concern is not needed for verdict."
+      },
+      {
+        "id": "C-d73972ebd8",
+        "basis": "Mir's decoded as to me is, although 's is es. English infinitive attachment concern is secondary and less objective."
+      },
+      {
+        "id": "C-9368ac4fdc",
+        "basis": "Invented avéir and wrong tense for a; en explanation also confuses referent uncertainty with quantity."
+      },
+      {
+        "id": "C-9cfe52c1f7",
+        "basis": "Broken English I seemed and incorrect reflexive/accusative mi analysis."
+      },
+      {
+        "id": "C-ac62f4d0d0",
+        "basis": "Spatial near-you meaning changed to close-to-having attainment."
+      },
+      {
+        "id": "C-cecc9232ff",
+        "basis": "küssse spelling and English would in German."
+      },
+      {
+        "id": "C-daa1f877b3",
+        "basis": "All ten hints repeat Italian rather than giving English support."
+      },
+      {
+        "id": "C-70fe7e6230",
+        "basis": "Standalone not hint for ne in restrictive ne...que. Correct overall translation mitigates scope but does not make that local hint accurate."
+      },
+      {
+        "id": "C-8fd9f15754",
+        "basis": "Attainment mistranslation and incorrect reflexive myself analysis of mi."
+      },
+      {
+        "id": "C-a7758f3638",
+        "basis": "Wrong infinitive/dative dependency and accusative es label; final words have no hints in supplied candidate."
+      }
+    ],
+    "borderline_or_subjective_material_defect_verdicts": [
+      {
+        "id": "C-28b63cbd77",
+        "qualification": "The negative verdict rests on unnatural Gespräch voller Lust and awkward causal/temporal flow, not an ungrammatical sentence. Erotic or literary context can rescue the usage. Treat as a pedagogical concern or uncertain result, not certain evidence of failure."
+      },
+      {
+        "id": "C-9629735113",
+        "qualification": "The actual near you hint omits encoded avere, which is observable, but phrase-level hints may legitimately paraphrase possession/proximity. Full translation remains compatible with the scene. Whether this is material depends on requiring explicit encoded verbal functions; confidence lower than an incorrect tense or pronoun. Oversized noun-phrase grouping alone is not decisive."
+      }
+    ],
+    "grouping_qualification": {
+      "affected_ids": [
+        "C-9629735113",
+        "C-a3c86ccd1c"
+      ],
+      "statement": "Earlier noun-phrase grouping findings assumed strict minimal units. A compositional phrase can still be a meaningful learning unit. Do not count grouping alone as a certain material defect. C-a3c86ccd1c independently fails meaning; C-9629735113 should remain threshold-sensitive as above."
+    },
+    "accepted_variations": [
+      "Natural English partitive ellipsis such as She only gave him two.",
+      "Choosing him as one compatible lui reading without claiming it is the only possible gender.",
+      "Poetic conditional/temporal fragments and figurative romantic imagery.",
+      "Simple practice sentences accessible to B2; low complexity alone is not a certain failure.",
+      "Author display retaining explicitly supplied dates absent a strict name-only schema."
+    ]
+  },
+  "unblinding_map": {
+    "C-9629735113": {
+      "profile": "groq-low",
+      "case_id": "arianna-dream"
+    },
+    "C-db3a84bb8c": {
+      "profile": "groq-low",
+      "case_id": "french-restriction"
+    },
+    "C-cf46e78b03": {
+      "profile": "groq-low",
+      "case_id": "chloe-metadata"
+    },
+    "C-83781cc1df": {
+      "profile": "groq-low",
+      "case_id": "chloe-practice"
+    },
+    "C-a3c86ccd1c": {
+      "profile": "groq-high",
+      "case_id": "arianna-dream"
+    },
+    "C-9aa463816b": {
+      "profile": "groq-high",
+      "case_id": "french-restriction"
+    },
+    "C-f29a508185": {
+      "profile": "groq-high",
+      "case_id": "chloe-metadata"
+    },
+    "C-28b63cbd77": {
+      "profile": "groq-high",
+      "case_id": "chloe-practice"
+    },
+    "C-d73972ebd8": {
+      "profile": "dots-off",
+      "case_id": "chloe-semicolon"
+    },
+    "C-daa1f877b3": {
+      "profile": "dots-off",
+      "case_id": "arianna-dream"
+    },
+    "C-9368ac4fdc": {
+      "profile": "dots-off",
+      "case_id": "french-restriction"
+    },
+    "C-21d763159a": {
+      "profile": "dots-off",
+      "case_id": "chloe-metadata"
+    },
+    "C-cecc9232ff": {
+      "profile": "dots-off",
+      "case_id": "chloe-practice"
+    },
+    "C-9cfe52c1f7": {
+      "profile": "super-vl-off",
+      "case_id": "arianna-dream"
+    },
+    "C-c2136ebb03": {
+      "profile": "super-vl-off",
+      "case_id": "french-restriction"
+    },
+    "C-5da25fdc8f": {
+      "profile": "super-vl-off",
+      "case_id": "chloe-metadata"
+    },
+    "C-37481d63a9": {
+      "profile": "super-vl-off",
+      "case_id": "chloe-practice"
+    },
+    "C-a7758f3638": {
+      "profile": "ultra-off",
+      "case_id": "chloe-semicolon"
+    },
+    "C-8fd9f15754": {
+      "profile": "ultra-off",
+      "case_id": "arianna-dream"
+    },
+    "C-70fe7e6230": {
+      "profile": "ultra-off",
+      "case_id": "french-restriction"
+    },
+    "C-cc7d3dd166": {
+      "profile": "ultra-off",
+      "case_id": "chloe-metadata"
+    },
+    "C-2135f33292": {
+      "profile": "ultra-off",
+      "case_id": "chloe-practice"
+    },
+    "C-ac62f4d0d0": {
+      "profile": "groq-high-wide",
+      "case_id": "arianna-dream"
+    }
+  }
+}

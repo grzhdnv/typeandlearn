@@ -1,0 +1,49 @@
+{
+  "dataset_sha256": "e534b6d9b3f545fcc0d92952337223129dfba5a200121fbac8b52eb3f24b1e1b",
+  "label_status": "Agent-authored synthetic labels independently adjudicated in blind clean-context Astra medium review; 18/18 agreed with high confidence. Not human/native-speaker gold labels.",
+  "model": "groq:openai/gpt-oss-120b",
+  "paid_fallback": false,
+  "test_daily_token_limit": 1000000000,
+  "rows": [
+    {
+      "id": "7cfbd586bc",
+      "language": "German",
+      "case_id": "C1",
+      "variant": "accurate",
+      "expected_approved": true,
+      "approved": true,
+      "verdict": {
+        "approved": true,
+        "issues": [],
+        "uncertainties": [],
+        "source_meaning": "I (first‑person singular) have only two keys.",
+        "translation_supported": true,
+        "english_hints_supported": true,
+        "chunk_checks": []
+      },
+      "tokens": 3946,
+      "seconds": 2.39
+    },
+    {
+      "id": "f08743798c",
+      "language": "German",
+      "case_id": "C1",
+      "variant": "meaning_error",
+      "expected_approved": false,
+      "approved": null,
+      "error_type": "UnexpectedModelBehavior",
+      "seconds": 37.58
+    }
+  ],
+  "summary": {
+    "attempted": 2,
+    "completed": 1,
+    "unavailable": 1,
+    "accurate_candidates": 1,
+    "defective_candidates": 0,
+    "false_accepts": 0,
+    "false_rejects": 0,
+    "error_detection_rate": null,
+    "valid_acceptance_rate": 1.0
+  }
+}
