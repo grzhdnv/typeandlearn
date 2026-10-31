@@ -1,0 +1,31 @@
+{
+  "reviewer": "coordinator; unblinded inspection; not independent or expert adjudication",
+  "findings": [
+    {
+      "case": "V06",
+      "arm": "hint_only",
+      "finding": "True material rejection includes spurious audit addressing. Hint keys 8 and 9 correspond to das/the and Veilchen/violet but explanations repeat the source-occurrence [7,8,9] negation group. Relation 1 payload correctly links hint 10 for nahm; review claims hint 12/took was omitted. Relation 2 correctly links [11,13,14] to Ertrat/arme/Veilchen, but review misidentifies their words. Required audit keys alone do not ensure correct semantic addressing."
+    },
+    {
+      "case": "V06",
+      "arm": "with_reference",
+      "finding": "Detects missing negation, but relation 4 falsely says but adds a contrast absent from the source, despite aber. It also calls hint 12 took, confusing source occurrence 12 with actual hint 10."
+    },
+    {
+      "case": "V02",
+      "arm": "hint_only",
+      "finding": "Rejects dear little for herzigs as added size nuance. This contradicts the frozen valid-control label, whose prior AI review accepted affectionate coloration. Count as a false rejection relative to that label, not a human adjudication."
+    },
+    {
+      "case": "noncontiguous-valid",
+      "arm": "both",
+      "finding": "Both reject ruft ... an mapped by [1,4] to calls. The hint-only relation audit claims the particle was omitted even though occurrence 4 is explicitly included; the reference arm demands an explicit by-phone gloss. This is a false rejection relative to the authored valid label. Explicit indexing alone will not solve overstrict semantic judgment."
+    },
+    {
+      "case": "contraction-valid",
+      "arm": "hint_only",
+      "finding": "Rejects have seen it for hab's gesehen by claiming es/it is absent. Source evidence expands hab's = habe + es but also calls es elided; this contradictory evidence did not prevent the critic false rejection. Reference arm accepts. Do not attribute the difference to reference visibility because models differ."
+    }
+  ],
+  "follow_up": "Explicitly label hint and relation IDs in request objects; test unequal source-occurrence/hint counts and reference addressing in explanations; distinguish stylistic affectionate expansion from changed propositions. Do not patch poem glosses, retune this frozen batch, or claim the reference caused prior false acceptance."
+}

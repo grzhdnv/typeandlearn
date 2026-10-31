@@ -2,6 +2,7 @@ import { Component, createResource, createSignal, createMemo, Show, createEffect
 import { useNavigate, useParams } from '@solidjs/router';
 import { fetchStory, updateProgress, resetProgress, regenerateTopWords, retryEnrichment } from '../../../features/texts/api/textsApi';
 import { recordPracticeSession } from '../../../features/analytics/api/analyticsApi';
+import { AnnotationEditor } from "../components/AnnotationEditor";
 import { StatusBadge } from '../../../features/texts/components/StatusBadge';
 import { TypingInterface } from '../../../features/typing/components/TypingInterface';
 import { HintGroup } from '../../../shared/types/contracts';
@@ -468,6 +469,14 @@ const PracticePage: Component = () => {
               onComplete={handleSentenceComplete}
               onMetricsUpdate={setLiveMetrics}
             />
+          </Show>
+
+          <Show when={storyData()?.status !== "processing" && storyData()?.status !== "pending" && !completedMetrics()}>
+            <AnnotationEditor textId={params.id ?? ""} targetType={activeTab()} sentenceIndex={currentIndex()}
+              source={(activeTab() === "original" ? originalSentences() : generatedSentences())[currentIndex()]?.text ?? ""}
+              translation={(activeTab() === "original" ? originalSentences() : generatedSentences())[currentIndex()]?.translation ?? ""}
+              hints={(activeTab() === "original" ? originalSentences() : generatedSentences())[currentIndex()]?.hints ?? []}
+              onSaved={() => { void refetchStory(); }} />
           </Show>
 
           {/* Top Frequency Words Section */}

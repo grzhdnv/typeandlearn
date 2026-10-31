@@ -1,3 +1,5 @@
+> The routing default is superseded by [ADR-0010](0010-simple-prototype.md) on 31 October 2026. Transport, quota and spend-governance rules remain applicable.
+
 # ADR-0005: Groq-First LLM Routing, Failover, and Spend Governance
 
 - **Status**: Accepted; local implementation verified 2026-10-20

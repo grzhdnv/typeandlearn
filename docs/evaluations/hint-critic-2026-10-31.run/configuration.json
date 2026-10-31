@@ -1,0 +1,10 @@
+{
+  "model": "groq:openai/gpt-oss-120b",
+  "structured": "groq:openai/gpt-oss-120b",
+  "fallbacks": [
+    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"
+  ],
+  "output_tokens": 2048,
+  "annotation_output_tokens": 8192,
+  "daily_token_limit": 0
+}

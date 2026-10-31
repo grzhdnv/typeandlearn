@@ -4,6 +4,7 @@ from typing import Any, Dict, List, Optional
 import unicodedata
 
 from core.metadata import normalize_optional_metadata
+from schemas.texts import AnnotationUpdateRequest
 
 from models.analytics import PracticeSessionRecord
 from models.jobs import BackgroundJobRecord, utc_now
@@ -16,6 +17,10 @@ from models.texts import (
 )
 from sqlalchemy import Engine, delete, func, text
 from sqlmodel import Session, col, select
+
+
+class AnnotationConflictError(RuntimeError):
+    """The source or annotations changed after the editor loaded them."""
 
 
 class TextRepository:
@@ -53,7 +58,7 @@ class TextRepository:
                     SentenceRecord.text_id == text_id,
                     SentenceRecord.owner_id == owner_id,
                 )
-                .order_by(SentenceRecord.paragraph_index, SentenceRecord.sentence_index)  # pyright: ignore
+                .order_by(col(SentenceRecord.paragraph_index), col(SentenceRecord.sentence_index))  # pyright: ignore
             )
             return list(session.exec(statement).all())
 
@@ -66,7 +71,7 @@ class TextRepository:
                     PracticeSentenceRecord.text_id == text_id,
                     PracticeSentenceRecord.owner_id == owner_id,
                 )
-                .order_by(PracticeSentenceRecord.sentence_index)  # pyright: ignore
+                .order_by(col(PracticeSentenceRecord.sentence_index))  # pyright: ignore
             )
             return list(session.exec(statement).all())
 
@@ -226,6 +231,7 @@ class TextRepository:
                 options.update(
                     filtering_method=filtering_method,
                     words_pending=True,
+                    regenerate_practice=True,
                     strict_filtering=filtering_method == "llm",
                 )
                 record.intake_options = options
@@ -431,6 +437,66 @@ class TextRepository:
             session.commit()
             session.refresh(merged_record)
             return merged_record
+
+    def update_annotations(self, text_id: int, owner_id: str, payload: AnnotationUpdateRequest) -> None:
+        """Lock against retry/regeneration; compare before changing only annotation text."""
+        with Session(self._engine) as session:
+            if self._engine.dialect.name == "sqlite":
+                session.connection().exec_driver_sql("BEGIN IMMEDIATE")
+            elif self._engine.dialect.name == "postgresql":
+                session.execute(text("SELECT pg_advisory_xact_lock(:text_id)"), {"text_id": text_id})
+            parent = session.exec(select(TextRecord).where(
+                TextRecord.id == text_id, TextRecord.owner_id == owner_id
+            ).with_for_update()).first()
+            if parent is None:
+                raise IndexError("Text not found")
+            active = session.exec(select(BackgroundJobRecord).where(
+                BackgroundJobRecord.text_id == text_id, BackgroundJobRecord.owner_id == owner_id,
+                col(BackgroundJobRecord.status).in_(["pending", "leased"] if (parent.intake_options or {}).get("regenerate_practice") else ["leased"])
+            )).first()
+            if parent.status in {"pending", "processing"} or active:
+                raise AnnotationConflictError("Wait for enrichment to finish before editing")
+            if payload.target_type == "original":
+                records = list(session.exec(select(SentenceRecord).where(
+                    SentenceRecord.text_id == text_id, SentenceRecord.owner_id == owner_id
+                ).order_by(col(SentenceRecord.paragraph_index), col(SentenceRecord.sentence_index))).all())
+            else:
+                records = list(session.exec(select(PracticeSentenceRecord).where(
+                    PracticeSentenceRecord.text_id == text_id, PracticeSentenceRecord.owner_id == owner_id
+                ).order_by(col(PracticeSentenceRecord.sentence_index))).all())
+            if payload.sentence_index >= len(records):
+                raise IndexError("Sentence not found")
+            record = records[payload.sentence_index]
+            source = record.original_text if isinstance(record, SentenceRecord) else record.sentence
+            hints = record.translation_hints or []
+            if isinstance(hints, dict):
+                hints = [{"words": [k], "hint": v} for k, v in hints.items()]
+            if source != payload.source or (record.translation or "") != payload.expected_translation or [h["hint"] for h in hints] != payload.expected_hints:
+                raise AnnotationConflictError("Annotations changed; reload this sentence before saving")
+            if len(hints) != len(payload.hints):
+                raise ValueError("Edit existing hint text without changing the groups")
+            record.translation = payload.translation
+            record.translation_hints = [{**hint, "hint": text} for hint, text in zip(hints, payload.hints, strict=True)]
+            if isinstance(record, SentenceRecord):
+                record.status = "processed"
+            session.add(record)
+            session.commit()
+
+    def replace_practice_sentences(self, text_id: int, owner_id: str, sentences: List[PracticeSentenceRecord]) -> None:
+        """Publish a complete new set atomically and clear its regeneration request."""
+        with Session(self._engine) as session:
+            parent = session.exec(select(TextRecord).where(
+                TextRecord.id == text_id, TextRecord.owner_id == owner_id
+            ).with_for_update()).one()
+            if any(s.text_id != text_id or s.owner_id != owner_id for s in sentences):
+                raise ValueError("Practice sentences must belong to this text and owner")
+            session.exec(delete(PracticeSentenceRecord).where(
+                col(PracticeSentenceRecord.text_id) == text_id, col(PracticeSentenceRecord.owner_id) == owner_id
+            ))
+            session.add_all(sentences)
+            parent.intake_options = {**(parent.intake_options or {}), "regenerate_practice": False}
+            session.add(parent)
+            session.commit()
 
     def update_word_frequency(self, record: WordFrequencyRecord) -> WordFrequencyRecord:
         """Update an existing word frequency record in the database."""

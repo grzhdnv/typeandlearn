@@ -4,7 +4,7 @@ from collections import Counter
 import unicodedata
 
 from schemas.texts import HintGroup, SentenceTranslation
-from schemas.quality import IndexedSentenceTranslation
+from schemas.quality import IndexedSentenceTranslation, SimpleIndexedTranslation
 
 APOSTROPHES = str.maketrans({"’": "'", "‘": "'", "ʼ": "'", "＇": "'", "‐": "-", "‑": "-"})
 
@@ -23,7 +23,7 @@ def source_tokens(source: str) -> list[str]:
     return [word_key(word) for word in source.split() if word_key(word)]
 
 
-def normalize_hints(source: str, hints: list[HintGroup]) -> list[HintGroup]:
+def normalize_hints(source: str, hints: list[HintGroup], *, require_group_reasons: bool = True) -> list[HintGroup]:
     source_words = source_tokens(source)
     expected = Counter(source_words)
     case_forms: dict[str, set[str]] = {}
@@ -60,7 +60,7 @@ def normalize_hints(source: str, hints: list[HintGroup]) -> list[HintGroup]:
         if not words:
             raise ValueError("Every hint group must contain source words")
         reason = group.reason.strip() if group.reason else None
-        if len(words) > 1 and (group.kind == "word" or not reason):
+        if require_group_reasons and len(words) > 1 and (group.kind == "word" or not reason):
             raise ValueError(
                 "Hints must use minimal meaningful chunks, word-by-word by default. "
                 "A multi-word group requires kind separable_verb, idiom, or construction "
@@ -103,3 +103,22 @@ def bind_indexed_translation(source: str, draft: IndexedSentenceTranslation) -> 
         item._source_indices = hint.word_indices.copy()
         hints.append(item)
     return SentenceTranslation(translation=draft.translation.strip(), translation_hints=normalize_hints(source, hints))
+
+
+def bind_simple_translation(source: str, draft: SimpleIndexedTranslation) -> SentenceTranslation:
+    """Check source coverage without asking models to classify or justify groups."""
+    tokens = source_tokens(source)
+    indices = [i for hint in draft.translation_hints for i in hint.word_indices]
+    if Counter(indices) != Counter(range(len(tokens))):
+        raise ValueError("Cover every source occurrence exactly once with valid indices")
+    if not draft.translation.strip():
+        raise ValueError("Translation cannot be empty")
+    hints = []
+    for hint in draft.translation_hints:
+        if hint.word_indices != sorted(hint.word_indices):
+            raise ValueError("Keep source indices in order within each hint")
+        item = HintGroup(words=[tokens[i] for i in hint.word_indices], hint=hint.hint,
+                         kind="word" if len(hint.word_indices) == 1 else "group")
+        item._source_indices = hint.word_indices.copy()
+        hints.append(item)
+    return SentenceTranslation(translation=draft.translation.strip(), translation_hints=normalize_hints(source, hints, require_group_reasons=False))

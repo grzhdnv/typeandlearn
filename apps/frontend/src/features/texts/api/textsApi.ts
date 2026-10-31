@@ -89,3 +89,16 @@ export const retryEnrichment = async (id: string): Promise<TextData> => {
   const response = await postJson<{ message: string; data: TextData }>(`/api/texts/${id}/retry`, {});
   return response.data;
 };
+
+export type AnnotationUpdate = {
+  target_type: "original" | "generated";
+  sentence_index: number;
+  source: string;
+  expected_translation: string;
+  expected_hints: string[];
+  translation: string;
+  hints: string[];
+};
+
+export const updateAnnotations = async (id: string, payload: AnnotationUpdate): Promise<TextResponse> =>
+  patchJson<TextResponse>(`/api/texts/${id}/annotations`, payload);

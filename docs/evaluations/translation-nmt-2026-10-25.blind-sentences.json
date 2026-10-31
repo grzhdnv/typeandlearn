@@ -1,0 +1,210 @@
+[
+  {
+    "id": "C-2d82d29bb20d",
+    "source": {
+      "id": "full-text",
+      "source": "Ein Veilchen auf der Wiese stand,\nGebückt in sich und unbekannt;\nEs war ein herzigs Veilchen.\nDa kam ein’ junge Schäferin\nMit leichtem Schritt und muntrem Sinn\nDaher, daher,\nDie Wiese her, und sang.\nAch! denkt das Veilchen, wär ich nur\nDie schönste Blume der Natur,\nAch, nur ein kleines Weilchen,\nBis mich das Liebchen abgepflückt\nUnd an dem Busen matt gedrückt!\nAch nur, ach nur\nEin Viertelstündchen lang!\nAch! aber ach! das Mädchen kam\nUnd nicht in Acht das Veilchen nahm,\nErtrat das arme Veilchen.\nEs sank und starb und freut’ sich noch:\nUnd sterb’ ich denn, so sterb’ ich doch\nDurch sie, durch sie,\nZu ihren Füßen doch.\nDas arme Veilchen\nEs war ein herzigs Veilchen!\n"
+    },
+    "translation": "A violet stood in the meadow, \nBent over and unknown; \nIt was a sweet violet. \nThen came a young shepherdess\nWith a light step and a lively sense\nTherefore, therefore, \nThe meadow here, and sang. \nAh! thinks the violet, if only I were\nNature's most beautiful flower, \nOh, just a little while, \nUntil the darling plucked me off\nAnd pressed on the bosom dullly! \nOh only, oh only\nFor a quarter of an hour! \nAh! but alas! the girl came\nAnd did not heed the violet, \nTrampled on the poor violet. \nIt sank and died, and rejoiced even more: \nAnd if I die, I will die\nThrough them, through them, \nAt their feet, yes. \nThe poor violet\nIt was a sweet violet!"
+  },
+  {
+    "id": "C-c4a5afd37b22",
+    "source": {
+      "id": "V06",
+      "source": "Ach! aber ach! das Mädchen kam Und nicht in Acht das Veilchen nahm, Ertrat das arme Veilchen."
+    },
+    "translation": "Ah! but alas! the girl came And took no heed of the violet, Trampled on the poor violet."
+  },
+  {
+    "id": "C-7db4502d440c",
+    "source": {
+      "id": "V05",
+      "source": "Ach nur, ach nur Ein Viertelstündchen lang!"
+    },
+    "translation": "Ah, only, ah, only a quarter of an hour long!"
+  },
+  {
+    "id": "C-707ba9150fc5",
+    "source": {
+      "id": "V03",
+      "source": "Da kam ein’ junge Schäferin Mit leichtem Schritt und muntrem Sinn Daher, daher, Die Wiese her, und sang."
+    },
+    "translation": "Then came a young shepherdess With a light step and a cheerful mind, therefore, the meadow here, and sang."
+  },
+  {
+    "id": "C-d4f65299bcd5",
+    "source": {
+      "id": "V01",
+      "source": "Ein Veilchen auf der Wiese stand, Gebückt in sich und unbekannt;"
+    },
+    "translation": "A violet stood in the meadow, bent over and unknown;"
+  },
+  {
+    "id": "C-a1855e7cefe5",
+    "source": {
+      "id": "V03",
+      "source": "Da kam ein’ junge Schäferin Mit leichtem Schritt und muntrem Sinn Daher, daher, Die Wiese her, und sang."
+    },
+    "translation": "Then came a young shepherdess, with light steps and cheerful spirit, from here, from here, across the meadow, and sang."
+  },
+  {
+    "id": "C-5fa98d5081ce",
+    "source": {
+      "id": "V01",
+      "source": "Ein Veilchen auf der Wiese stand, Gebückt in sich und unbekannt;"
+    },
+    "translation": "A violet stood on the meadow, bowed in itself and unknown;"
+  },
+  {
+    "id": "C-7b119797da1b",
+    "source": {
+      "id": "V02",
+      "source": "Es war ein herzigs Veilchen."
+    },
+    "translation": "It was a sweet violet."
+  },
+  {
+    "id": "C-ff30d995e8b9",
+    "source": {
+      "id": "V04",
+      "source": "Ach! denkt das Veilchen, wär ich nur Die schönste Blume der Natur, Ach, nur ein kleines Weilchen, Bis mich das Liebchen abgepflückt Und an dem Busen matt gedrückt!"
+    },
+    "translation": "Ah! thought the violet, if only I were the most beautiful flower in nature, Ah, just for a little while, Until my sweetheart plucked me and pressed me softly to her breast!"
+  },
+  {
+    "id": "C-e5224a02bb61",
+    "source": {
+      "id": "V05",
+      "source": "Ach nur, ach nur Ein Viertelstündchen lang!"
+    },
+    "translation": "Oh, just for a quarter of an hour!"
+  },
+  {
+    "id": "C-8c40ad6b1be3",
+    "source": {
+      "id": "V02",
+      "source": "Es war ein herzigs Veilchen."
+    },
+    "translation": "It was a lovely violet."
+  },
+  {
+    "id": "C-4b941bab3450",
+    "source": {
+      "id": "V04",
+      "source": "Ach! denkt das Veilchen, wär ich nur Die schönste Blume der Natur, Ach, nur ein kleines Weilchen, Bis mich das Liebchen abgepflückt Und an dem Busen matt gedrückt!"
+    },
+    "translation": "Ah! thinks the violet, if only I were the most beautiful flower of nature, Ah, only a little while, Until the darling plucked me And pressed me to the bosom!"
+  },
+  {
+    "id": "C-2d59ccadb0e2",
+    "source": {
+      "id": "V07",
+      "source": "Es sank und starb und freut’ sich noch: Und sterb’ ich denn, so sterb’ ich doch Durch sie, durch sie, Zu ihren Füßen doch."
+    },
+    "translation": "She sank and died and rejoiced still: And if I die, I still die through her, through her, At her feet."
+  },
+  {
+    "id": "C-97ef7f7e9bd3",
+    "source": {
+      "id": "V08",
+      "source": "Das arme Veilchen Es war ein herzigs Veilchen!"
+    },
+    "translation": "The poor violet — it was a darling violet!"
+  },
+  {
+    "id": "C-240359832df7",
+    "source": {
+      "id": "V03",
+      "source": "Da kam ein’ junge Schäferin Mit leichtem Schritt und muntrem Sinn Daher, daher, Die Wiese her, und sang."
+    },
+    "translation": "Then came a young shepherdess, with light step and merry spirit, therefore, therefore, toward the meadow, and sang."
+  },
+  {
+    "id": "C-3554e5e7805f",
+    "source": {
+      "id": "V08",
+      "source": "Das arme Veilchen Es war ein herzigs Veilchen!"
+    },
+    "translation": "The poor violet! It was such a sweet little violet!"
+  },
+  {
+    "id": "C-ed425e16f9c6",
+    "source": {
+      "id": "V02",
+      "source": "Es war ein herzigs Veilchen."
+    },
+    "translation": "It was a sweet violet."
+  },
+  {
+    "id": "C-c795b3e6ed25",
+    "source": {
+      "id": "V07",
+      "source": "Es sank und starb und freut’ sich noch: Und sterb’ ich denn, so sterb’ ich doch Durch sie, durch sie, Zu ihren Füßen doch."
+    },
+    "translation": "It fell and died, yet it still rejoiced: and if I die, then I still die because of her, because of her, at her feet indeed."
+  },
+  {
+    "id": "C-afd6438e53f5",
+    "source": {
+      "id": "V05",
+      "source": "Ach nur, ach nur Ein Viertelstündchen lang!"
+    },
+    "translation": "Oh only, oh only for a quarter of an hour!"
+  },
+  {
+    "id": "C-0dd8050ac553",
+    "source": {
+      "id": "full-text",
+      "source": "Ein Veilchen auf der Wiese stand,\nGebückt in sich und unbekannt;\nEs war ein herzigs Veilchen.\nDa kam ein’ junge Schäferin\nMit leichtem Schritt und muntrem Sinn\nDaher, daher,\nDie Wiese her, und sang.\nAch! denkt das Veilchen, wär ich nur\nDie schönste Blume der Natur,\nAch, nur ein kleines Weilchen,\nBis mich das Liebchen abgepflückt\nUnd an dem Busen matt gedrückt!\nAch nur, ach nur\nEin Viertelstündchen lang!\nAch! aber ach! das Mädchen kam\nUnd nicht in Acht das Veilchen nahm,\nErtrat das arme Veilchen.\nEs sank und starb und freut’ sich noch:\nUnd sterb’ ich denn, so sterb’ ich doch\nDurch sie, durch sie,\nZu ihren Füßen doch.\nDas arme Veilchen\nEs war ein herzigs Veilchen!\n"
+    },
+    "translation": "A violet stood in the meadow,\nBowed down and unknown;\n\nIt was a sweet little violet.\n\nThen came a young shepherdess,\nWith light step and cheerful spirit,\nAlong, along,\nAcross the meadow, and sang.\n\nAh! thought the violet, if only I were\nNature's fairest flower,\nAh, just for a little while,\nUntil my sweetheart plucked me and pressed me gently to her breast!\n\nAh, just, ah, just for a quarter of an hour!\n\nAh! But ah! The girl came and didn't notice the violet,\nTrampled on the poor violet.\n\nIt sank and died and still rejoiced:\n\nAnd if I die then, I die nevertheless\nThrough her, through her,\nAt her feet.\n\nThe poor violet\nIt was a sweet little violet!\n\n"
+  },
+  {
+    "id": "C-6dcbe4827f71",
+    "source": {
+      "id": "V06",
+      "source": "Ach! aber ach! das Mädchen kam Und nicht in Acht das Veilchen nahm, Ertrat das arme Veilchen."
+    },
+    "translation": "Oh! But alas! The girl came and, not heeding the violet, trampled the poor violet."
+  },
+  {
+    "id": "C-e79fcf3fd165",
+    "source": {
+      "id": "V08",
+      "source": "Das arme Veilchen Es war ein herzigs Veilchen!"
+    },
+    "translation": "The poor violet It was a sweet violet!"
+  },
+  {
+    "id": "C-ba979f4c9a9b",
+    "source": {
+      "id": "V01",
+      "source": "Ein Veilchen auf der Wiese stand, Gebückt in sich und unbekannt;"
+    },
+    "translation": "A violet stood in the meadow, bent over in itself and unknown;"
+  },
+  {
+    "id": "C-ff7045bf332e",
+    "source": {
+      "id": "V04",
+      "source": "Ach! denkt das Veilchen, wär ich nur Die schönste Blume der Natur, Ach, nur ein kleines Weilchen, Bis mich das Liebchen abgepflückt Und an dem Busen matt gedrückt!"
+    },
+    "translation": "Ah! thinks the violet, if only I were the most beautiful flower of nature, ah, just a little while, until the darling plucks me and presses me limp against the bosom!"
+  },
+  {
+    "id": "C-c4ecf3222939",
+    "source": {
+      "id": "V07",
+      "source": "Es sank und starb und freut’ sich noch: Und sterb’ ich denn, so sterb’ ich doch Durch sie, durch sie, Zu ihren Füßen doch."
+    },
+    "translation": "It sank and died and still rejoiced: And if I die, I will die through her, through her, at her feet."
+  },
+  {
+    "id": "C-4bf92b90db87",
+    "source": {
+      "id": "V06",
+      "source": "Ach! aber ach! das Mädchen kam Und nicht in Acht das Veilchen nahm, Ertrat das arme Veilchen."
+    },
+    "translation": "Alas! but alas! the girl came, and she did not heed the violet, she stepped on the poor violet."
+  }
+]

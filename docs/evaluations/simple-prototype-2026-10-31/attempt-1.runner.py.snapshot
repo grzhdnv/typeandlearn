@@ -1,0 +1,61 @@
+import asyncio,json,sys,time
+from pathlib import Path
+sys.path[:0]=['apps/backend','scripts']
+from core.settings import Settings
+from core.database import engine
+from models.providers import ProviderCallRecord
+from models.llm_logs import LlmLogRecord
+from sqlmodel import Session,select
+from services.provider_governor import ProviderGovernor,ProviderBudgetExceeded
+from services.llm_service import LlmService
+from evaluate_providers import preflight_openrouter
+
+OWNER='simple-prototype-2026-10-31'
+OUT=Path('docs/evaluations/simple-prototype-2026-10-31')
+SOURCE='Die Katze sitzt im Garten. Am Abend geht sie nach Hause.'
+class Guard(ProviderGovernor):
+ def reserve(self,provider,model,owner,task,input_bound,token_estimate,max_output):
+  with Session(self.engine) as session:
+   rows=session.exec(select(ProviderCallRecord).where(ProviderCallRecord.owner_id==OWNER)).all()
+  if owner!=OWNER or provider!='openrouter' or model!='nvidia/nemotron-3-ultra-550b-a55b:free' or len(rows)>=16 or sum(c.tokens for c in rows)+max(input_bound,token_estimate)+max_output>80000:
+   raise ProviderBudgetExceeded('Bounded simple-prototype smoke check',code='evaluation_budget')
+  return super().reserve(provider,model,owner,task,input_bound,token_estimate,max_output)
+async def run():
+ cfg=Settings()
+ assert cfg.model_name==cfg.structured_model_name=='openrouter:nvidia/nemotron-3-ultra-550b-a55b:free' and cfg.fallback_models==[]
+ OUT.mkdir(parents=True,exist_ok=True)
+ with (OUT/'started.json').open('x') as f:
+  json.dump({'source':SOURCE,'model':cfg.model_name,'owner':OWNER,'limits':{'reservations':16,'tokens':80000},'started_at':time.time(),'purpose':'Synthetic original annotation + five fully annotated exercises + metadata; no personal texts'},f,ensure_ascii=False,indent=2)
+ service=None;result={'status':'unknown'}
+ started=time.monotonic()
+ try:
+  await preflight_openrouter([cfg.model_name],OUT/'free-models.json',cfg,minimum_requests=8)
+  service=LlmService(str(cfg.translation_prompt_file),str(cfg.practice_prompt_file),cfg.model_name,cfg.structured_model_name,[],governor=Guard(engine,cfg))
+  print('START translation',flush=True)
+  original,_=await asyncio.wait_for(service.translate_sentence_with_usage_async('Synthetic garden',SOURCE,'Die Katze sitzt im Garten.',owner_id=OWNER),timeout=120)
+  result['original']=original.model_dump()
+  (OUT/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+  print('START five exercises',flush=True)
+  practice,_=await asyncio.wait_for(service.generate_practice_sentences_with_usage_async(['Katze','Garten'],owner_id=OWNER,learning_context={'source':{'text':SOURCE},'target_reading_level':'A1'}),timeout=240)
+  assert len(practice.sentences)==5
+  result['practice']=practice.model_dump()
+  (OUT/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+  print('START metadata',flush=True)
+  metadata=await asyncio.wait_for(asyncio.to_thread(service.extract_metadata,SOURCE,OWNER),timeout=120)
+  result['metadata']=metadata.model_dump()
+  result['status']='complete'
+ except BaseException as exc:
+  result.update(status='unavailable',error_type=type(exc).__name__)
+  raise
+ finally:
+  if service:await service.aclose()
+  result['seconds']=round(time.monotonic()-started,3)
+  (OUT/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+  with Session(engine) as session:
+   calls=session.exec(select(ProviderCallRecord).where(ProviderCallRecord.owner_id==OWNER)).all()
+   logs=session.exec(select(LlmLogRecord).where(LlmLogRecord.owner_id==OWNER)).all()
+   assert all(c.provider=='openrouter' for c in calls)
+   assert all(c.task in {'translation','practice','metadata'} for c in calls)
+   (OUT/'accounting.json').write_text(json.dumps({'calls':[c.model_dump() for c in calls],'reported_tokens':sum(l.total_tokens or 0 for l in logs),'cost_microusd':sum(c.cost_microusd for c in calls)},indent=2)+'\n')
+  print(result['status'],len(calls),'physical calls',result['seconds'],'seconds',flush=True)
+asyncio.run(run())

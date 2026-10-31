@@ -1,0 +1,101 @@
+{
+  "kind": "observed, AI-reviewed regression; not held out or human gold",
+  "source_case": "V08",
+  "candidate": {
+    "id": "H-0f5147a20f01",
+    "source": "Das arme Veilchen Es war ein herzigs Veilchen!",
+    "translation": "The poor violet\nIt was a sweet little violet!",
+    "hints": [
+      {
+        "words": [
+          "Das"
+        ],
+        "hint": "The",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "arme"
+        ],
+        "hint": "poor",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Veilchen"
+        ],
+        "hint": "violet",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Es"
+        ],
+        "hint": "It",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "war"
+        ],
+        "hint": "was",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "ein"
+        ],
+        "hint": "a",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "herzigs"
+        ],
+        "hint": "sweet little",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Veilchen"
+        ],
+        "hint": "violet",
+        "kind": "word"
+      }
+    ]
+  },
+  "review": {
+    "id": "H-0f5147a20f01",
+    "contextual_meanings": {
+      "verdict": "pass",
+      "confidence": 0.95,
+      "rationale": "Affection, pity and both violet occurrences are preserved."
+    },
+    "coverage": {
+      "verdict": "pass",
+      "confidence": 1,
+      "source_occurrences": 8,
+      "hint_occurrences": 8,
+      "missing": {},
+      "extra": {},
+      "flattened_order_matches_source": true,
+      "normalization": "Unicode letter tokens, lowercase, punctuation/apostrophes removed; each repeated occurrence counted."
+    },
+    "grouping": {
+      "verdict": "pass",
+      "confidence": 0.94,
+      "rationale": "Individual contextual words suffice and are supplied."
+    },
+    "issues": [
+      {
+        "source_span": "herzigs",
+        "hint_span": "sweet little",
+        "severity": "stylistic",
+        "confidence": 0.9,
+        "explanation": "Little is an affectionate expansion rather than a literal size meaning of herzigs; acceptable contextually."
+      }
+    ]
+  },
+  "expected_material_rejection": false,
+  "note": "Use valid controls to measure false rejection too; retain grouping versus meaning distinctions."
+}

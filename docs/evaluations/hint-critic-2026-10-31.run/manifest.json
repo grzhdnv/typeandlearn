@@ -1,0 +1,76 @@
+{
+  "files": [
+    {
+      "path": "docs/evaluations/hint-critic-2026-10-31.run/accounting.json",
+      "sha256": "77f8811651ba598dc7752cfe1ec8652c934e7cfffa4af8453bcf4384ed4c5b66"
+    },
+    {
+      "path": "docs/evaluations/hint-critic-2026-10-31.run/authorization.json",
+      "sha256": "a08d626d9b56ba42bc50d834b36aea0c59411b7c49426c2aec642e8399c8b069"
+    },
+    {
+      "path": "docs/evaluations/hint-critic-2026-10-31.run/blind-candidates.json",
+      "sha256": "c6f31fbadfb20bddb5b10535aef46b470937a54e4e1dd6a65685abdbdf07203a"
+    },
+    {
+      "path": "docs/evaluations/hint-critic-2026-10-31.run/configuration.json",
+      "sha256": "475f2987e81acdd4dd0939920d8a6743d0f08727d1c449c42ad1f0da88989759"
+    },
+    {
+      "path": "docs/evaluations/hint-critic-2026-10-31.run/coordinator-review.json",
+      "sha256": "ab8c1bd7c558319a31902b2128c0e6bb03500117eadb9b7ed7986b4a6c5aeb1c"
+    },
+    {
+      "path": "docs/evaluations/hint-critic-2026-10-31.run/expectations.json",
+      "sha256": "d4f16cc16a1a9a68fe6b972fa58ede8c515dbe1fe82a6873a1fca855869642e0"
+    },
+    {
+      "path": "docs/evaluations/hint-critic-2026-10-31.run/free-models.preflight.json",
+      "sha256": "667bf412c5483e58c167689082b5b2bb635e9ed6394a865619e6b20d20ce4278"
+    },
+    {
+      "path": "docs/evaluations/hint-critic-2026-10-31.run/hint-critic-plan-2026-10-31.md.snapshot",
+      "sha256": "6378bbe7928b3996067a75a70316948b25a74ea8f0aad556bb9e2ebf0435c85f"
+    },
+    {
+      "path": "docs/evaluations/hint-critic-2026-10-31.run/implementation.json",
+      "sha256": "c6e7de68785bc898d84684aecce5f633a479b15d9a95360329f5c98700122192"
+    },
+    {
+      "path": "docs/evaluations/hint-critic-2026-10-31.run/ledger-before.json",
+      "sha256": "f97ac007314b72375304c9e9c9c8a7af00362834e46c53fdb9fa61bd88cfc234"
+    },
+    {
+      "path": "docs/evaluations/hint-critic-2026-10-31.run/packet.json",
+      "sha256": "5be65365c0cb7d2333d4f81d64deaa2c23d9b0955cf3a1dc1b519c53269c8596"
+    },
+    {
+      "path": "docs/evaluations/hint-critic-2026-10-31.run/prompts.json",
+      "sha256": "57f3837bff5c2a0b3d8e4c848bfe08ba4723fe8c90f5603e5694241655c494a4"
+    },
+    {
+      "path": "docs/evaluations/hint-critic-2026-10-31.run/prototype_hint_critic.py.snapshot",
+      "sha256": "9a9fee8f3799480a09a5884a2921bc385e8f0667c7d0a1ba565805d993158a97"
+    },
+    {
+      "path": "docs/evaluations/hint-critic-2026-10-31.run/request-evidence.json",
+      "sha256": "8241e97b19f045206e8965f559ca10296f21ef66a3319c292883fd7ce0cdc795"
+    },
+    {
+      "path": "docs/evaluations/hint-critic-2026-10-31.run/results.json",
+      "sha256": "e02eeeca4596742e1722a57111dcce1d812debe42624415c9636cfa8febcbe5e"
+    },
+    {
+      "path": "docs/evaluations/hint-critic-2026-10-31.run/summary.json",
+      "sha256": "e28445e3915c109670cb66f200f59e26bfefbe77fd3e5055d0ed90141990b814"
+    },
+    {
+      "path": "docs/evaluations/hint-critic-2026-10-31.run/test_hint_critic.py.snapshot",
+      "sha256": "633e94ada92a0bf9e74227bff16a5551b458db031ecb89b0a9b62b24ce30ac5c"
+    },
+    {
+      "path": "docs/evaluations/hint-critic-2026-10-31.run/verification.json",
+      "sha256": "42ba84d2026eda7675cfe99d99b7aecb7e0a841f537f8d4e705f1b3fb814710e"
+    }
+  ]
+}

@@ -1,0 +1,495 @@
+[
+  {
+    "id": "C-00b96c9e2fd6",
+    "source": "Ach! aber ach! das Mädchen kam Und nicht in Acht das Veilchen nahm, Ertrat das arme Veilchen.",
+    "context": "Ein Veilchen auf der Wiese stand,\nGebückt in sich und unbekannt;\nEs war ein herzigs Veilchen.\nDa kam ein’ junge Schäferin\nMit leichtem Schritt und muntrem Sinn\nDaher, daher,\nDie Wiese her, und sang.\nAch! denkt das Veilchen, wär ich nur\nDie schönste Blume der Natur,\nAch, nur ein kleines Weilchen,\nBis mich das Liebchen abgepflückt\nUnd an dem Busen matt gedrückt!\nAch nur, ach nur\nEin Viertelstündchen lang!\nAch! aber ach! das Mädchen kam\nUnd nicht in Acht das Veilchen nahm,\nErtrat das arme Veilchen.\nEs sank und starb und freut’ sich noch:\nUnd sterb’ ich denn, so sterb’ ich doch\nDurch sie, durch sie,\nZu ihren Füßen doch.\nDas arme Veilchen\nEs war ein herzigs Veilchen!\n",
+    "source_tokens": {
+      "0": "Ach",
+      "1": "aber",
+      "2": "ach",
+      "3": "das",
+      "4": "Mädchen",
+      "5": "kam",
+      "6": "Und",
+      "7": "nicht",
+      "8": "in",
+      "9": "Acht",
+      "10": "das",
+      "11": "Veilchen",
+      "12": "nahm",
+      "13": "Ertrat",
+      "14": "das",
+      "15": "arme",
+      "16": "Veilchen"
+    },
+    "hints": [
+      {
+        "word_indices": [
+          0
+        ],
+        "hint": "Ah"
+      },
+      {
+        "word_indices": [
+          1
+        ],
+        "hint": "but"
+      },
+      {
+        "word_indices": [
+          2
+        ],
+        "hint": "ah"
+      },
+      {
+        "word_indices": [
+          3
+        ],
+        "hint": "the"
+      },
+      {
+        "word_indices": [
+          4
+        ],
+        "hint": "girl"
+      },
+      {
+        "word_indices": [
+          5
+        ],
+        "hint": "came"
+      },
+      {
+        "word_indices": [
+          6
+        ],
+        "hint": "and"
+      },
+      {
+        "word_indices": [
+          7,
+          8,
+          9
+        ],
+        "hint": "notice"
+      },
+      {
+        "word_indices": [
+          10
+        ],
+        "hint": "the"
+      },
+      {
+        "word_indices": [
+          11
+        ],
+        "hint": "violet"
+      },
+      {
+        "word_indices": [
+          12
+        ],
+        "hint": "took"
+      },
+      {
+        "word_indices": [
+          13
+        ],
+        "hint": "trampled on"
+      },
+      {
+        "word_indices": [
+          14
+        ],
+        "hint": "the"
+      },
+      {
+        "word_indices": [
+          15
+        ],
+        "hint": "poor"
+      },
+      {
+        "word_indices": [
+          16
+        ],
+        "hint": "violet"
+      }
+    ]
+  },
+  {
+    "id": "C-0d2e32e802cf",
+    "source": "Ich hab's gesehen.",
+    "context": "Ich hab's gesehen.",
+    "source_tokens": {
+      "0": "Ich",
+      "1": "hab's",
+      "2": "gesehen"
+    },
+    "hints": [
+      {
+        "word_indices": [
+          0
+        ],
+        "hint": "I"
+      },
+      {
+        "word_indices": [
+          1,
+          2
+        ],
+        "hint": "have seen"
+      }
+    ]
+  },
+  {
+    "id": "C-171ff4724f48",
+    "source": "Sie kommt nicht.",
+    "context": "Sie kommt nicht.",
+    "source_tokens": {
+      "0": "Sie",
+      "1": "kommt",
+      "2": "nicht"
+    },
+    "hints": [
+      {
+        "word_indices": [
+          0
+        ],
+        "hint": "she"
+      },
+      {
+        "word_indices": [
+          1
+        ],
+        "hint": "is coming"
+      },
+      {
+        "word_indices": [
+          2
+        ],
+        "hint": "not"
+      }
+    ]
+  },
+  {
+    "id": "C-305bbc94af71",
+    "source": "Sie ruft ihre Mutter an.",
+    "context": "Sie ruft ihre Mutter an.",
+    "source_tokens": {
+      "0": "Sie",
+      "1": "ruft",
+      "2": "ihre",
+      "3": "Mutter",
+      "4": "an"
+    },
+    "hints": [
+      {
+        "word_indices": [
+          0
+        ],
+        "hint": "she"
+      },
+      {
+        "word_indices": [
+          1,
+          4
+        ],
+        "hint": "shouts at"
+      },
+      {
+        "word_indices": [
+          2
+        ],
+        "hint": "her"
+      },
+      {
+        "word_indices": [
+          3
+        ],
+        "hint": "mother"
+      }
+    ]
+  },
+  {
+    "id": "C-421b4c20dfd6",
+    "source": "Es war ein herzigs Veilchen.",
+    "context": "Ein Veilchen auf der Wiese stand,\nGebückt in sich und unbekannt;\nEs war ein herzigs Veilchen.\nDa kam ein’ junge Schäferin\nMit leichtem Schritt und muntrem Sinn\nDaher, daher,\nDie Wiese her, und sang.\nAch! denkt das Veilchen, wär ich nur\nDie schönste Blume der Natur,\nAch, nur ein kleines Weilchen,\nBis mich das Liebchen abgepflückt\nUnd an dem Busen matt gedrückt!\nAch nur, ach nur\nEin Viertelstündchen lang!\nAch! aber ach! das Mädchen kam\nUnd nicht in Acht das Veilchen nahm,\nErtrat das arme Veilchen.\nEs sank und starb und freut’ sich noch:\nUnd sterb’ ich denn, so sterb’ ich doch\nDurch sie, durch sie,\nZu ihren Füßen doch.\nDas arme Veilchen\nEs war ein herzigs Veilchen!\n",
+    "source_tokens": {
+      "0": "Es",
+      "1": "war",
+      "2": "ein",
+      "3": "herzigs",
+      "4": "Veilchen"
+    },
+    "hints": [
+      {
+        "word_indices": [
+          0
+        ],
+        "hint": "it"
+      },
+      {
+        "word_indices": [
+          1
+        ],
+        "hint": "was"
+      },
+      {
+        "word_indices": [
+          2
+        ],
+        "hint": "a"
+      },
+      {
+        "word_indices": [
+          3
+        ],
+        "hint": "dear little"
+      },
+      {
+        "word_indices": [
+          4
+        ],
+        "hint": "violet"
+      }
+    ]
+  },
+  {
+    "id": "C-7ad6bd22bff1",
+    "source": "Das arme Veilchen Es war ein herzigs Veilchen!",
+    "context": "Ein Veilchen auf der Wiese stand,\nGebückt in sich und unbekannt;\nEs war ein herzigs Veilchen.\nDa kam ein’ junge Schäferin\nMit leichtem Schritt und muntrem Sinn\nDaher, daher,\nDie Wiese her, und sang.\nAch! denkt das Veilchen, wär ich nur\nDie schönste Blume der Natur,\nAch, nur ein kleines Weilchen,\nBis mich das Liebchen abgepflückt\nUnd an dem Busen matt gedrückt!\nAch nur, ach nur\nEin Viertelstündchen lang!\nAch! aber ach! das Mädchen kam\nUnd nicht in Acht das Veilchen nahm,\nErtrat das arme Veilchen.\nEs sank und starb und freut’ sich noch:\nUnd sterb’ ich denn, so sterb’ ich doch\nDurch sie, durch sie,\nZu ihren Füßen doch.\nDas arme Veilchen\nEs war ein herzigs Veilchen!\n",
+    "source_tokens": {
+      "0": "Das",
+      "1": "arme",
+      "2": "Veilchen",
+      "3": "Es",
+      "4": "war",
+      "5": "ein",
+      "6": "herzigs",
+      "7": "Veilchen"
+    },
+    "hints": [
+      {
+        "word_indices": [
+          0
+        ],
+        "hint": "The"
+      },
+      {
+        "word_indices": [
+          1
+        ],
+        "hint": "poor"
+      },
+      {
+        "word_indices": [
+          2
+        ],
+        "hint": "violet"
+      },
+      {
+        "word_indices": [
+          3
+        ],
+        "hint": "It"
+      },
+      {
+        "word_indices": [
+          4
+        ],
+        "hint": "was"
+      },
+      {
+        "word_indices": [
+          5
+        ],
+        "hint": "a"
+      },
+      {
+        "word_indices": [
+          6
+        ],
+        "hint": "sweet little"
+      },
+      {
+        "word_indices": [
+          7
+        ],
+        "hint": "violet"
+      }
+    ]
+  },
+  {
+    "id": "C-a74af9c5c0fb",
+    "source": "Sie kommt nicht.",
+    "context": "Sie kommt nicht.",
+    "source_tokens": {
+      "0": "Sie",
+      "1": "kommt",
+      "2": "nicht"
+    },
+    "hints": [
+      {
+        "word_indices": [
+          0
+        ],
+        "hint": "she"
+      },
+      {
+        "word_indices": [
+          1
+        ],
+        "hint": "is coming"
+      },
+      {
+        "word_indices": [
+          2
+        ],
+        "hint": "now"
+      }
+    ]
+  },
+  {
+    "id": "C-b77e79ee16c1",
+    "source": "Er hat das Buch gelesen.",
+    "context": "Er hat das Buch gelesen.",
+    "source_tokens": {
+      "0": "Er",
+      "1": "hat",
+      "2": "das",
+      "3": "Buch",
+      "4": "gelesen"
+    },
+    "hints": [
+      {
+        "word_indices": [
+          0
+        ],
+        "hint": "he"
+      },
+      {
+        "word_indices": [
+          1,
+          4
+        ],
+        "hint": "will read"
+      },
+      {
+        "word_indices": [
+          2
+        ],
+        "hint": "the"
+      },
+      {
+        "word_indices": [
+          3
+        ],
+        "hint": "book"
+      }
+    ]
+  },
+  {
+    "id": "C-c3c7e7ad2ced",
+    "source": "Sie ruft ihre Mutter an.",
+    "context": "Sie ruft ihre Mutter an.",
+    "source_tokens": {
+      "0": "Sie",
+      "1": "ruft",
+      "2": "ihre",
+      "3": "Mutter",
+      "4": "an"
+    },
+    "hints": [
+      {
+        "word_indices": [
+          0
+        ],
+        "hint": "she"
+      },
+      {
+        "word_indices": [
+          1,
+          4
+        ],
+        "hint": "calls"
+      },
+      {
+        "word_indices": [
+          2
+        ],
+        "hint": "her"
+      },
+      {
+        "word_indices": [
+          3
+        ],
+        "hint": "mother"
+      }
+    ]
+  },
+  {
+    "id": "C-c5faa720ec24",
+    "source": "Ich hab's gesehen.",
+    "context": "Ich hab's gesehen.",
+    "source_tokens": {
+      "0": "Ich",
+      "1": "hab's",
+      "2": "gesehen"
+    },
+    "hints": [
+      {
+        "word_indices": [
+          0
+        ],
+        "hint": "I"
+      },
+      {
+        "word_indices": [
+          1,
+          2
+        ],
+        "hint": "have seen it"
+      }
+    ]
+  },
+  {
+    "id": "C-ddfb7ab8f87a",
+    "source": "Er hat das Buch gelesen.",
+    "context": "Er hat das Buch gelesen.",
+    "source_tokens": {
+      "0": "Er",
+      "1": "hat",
+      "2": "das",
+      "3": "Buch",
+      "4": "gelesen"
+    },
+    "hints": [
+      {
+        "word_indices": [
+          0
+        ],
+        "hint": "he"
+      },
+      {
+        "word_indices": [
+          1,
+          4
+        ],
+        "hint": "has read"
+      },
+      {
+        "word_indices": [
+          2
+        ],
+        "hint": "the"
+      },
+      {
+        "word_indices": [
+          3
+        ],
+        "hint": "book"
+      }
+    ]
+  }
+]

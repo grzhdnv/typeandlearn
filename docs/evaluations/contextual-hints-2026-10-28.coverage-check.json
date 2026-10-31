@@ -1,0 +1,50 @@
+[
+  {
+    "id": "H-0f5147a20f01",
+    "source_occurrences": 8,
+    "hint_occurrences": 8,
+    "coverage_pass": true
+  },
+  {
+    "id": "H-5cb25e128508",
+    "source_occurrences": 18,
+    "hint_occurrences": 18,
+    "coverage_pass": true
+  },
+  {
+    "id": "H-a87b0e3323d8",
+    "source_occurrences": 11,
+    "hint_occurrences": 11,
+    "coverage_pass": true
+  },
+  {
+    "id": "H-b02123052e07",
+    "source_occurrences": 5,
+    "hint_occurrences": 5,
+    "coverage_pass": true
+  },
+  {
+    "id": "H-cc70fd0b74a8",
+    "source_occurrences": 7,
+    "hint_occurrences": 7,
+    "coverage_pass": true
+  },
+  {
+    "id": "H-d7c2f2b497ef",
+    "source_occurrences": 17,
+    "hint_occurrences": 17,
+    "coverage_pass": true
+  },
+  {
+    "id": "H-dfbe067924c0",
+    "source_occurrences": 24,
+    "hint_occurrences": 24,
+    "coverage_pass": true
+  },
+  {
+    "id": "H-f5f91afbfad3",
+    "source_occurrences": 28,
+    "hint_occurrences": 28,
+    "coverage_pass": true
+  }
+]

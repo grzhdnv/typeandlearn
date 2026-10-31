@@ -1,0 +1,70 @@
+{
+  "base_commit": "59abf5b",
+  "source_sha256": "e14e1e1aa5618c23963ead234583edcb48f8fa8af0673b35f343e642e3003d3f",
+  "files": [
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-25.accounting.json",
+      "sha256": "92d4276a9ce8d6837c9de98cd5630a6b95fa6efaf4d1f1c37bb79aeee9ff2f6d"
+    },
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-25.baseline-config.json",
+      "sha256": "4aa4bf1045e3f6d13b68d4a5e011bef7198945e28952b74bffaeb97f3d437c4e"
+    },
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-25.blind-hints.json",
+      "sha256": "c917ce90df5abc0d4e264163f2ae93aa1036b28e1bce16616c85cbb14d8864a5"
+    },
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-25.blind-mapping.json",
+      "sha256": "2dc39e2c4d615a2868355015b869cde5f69d05d06d7634d6df789c774612af17"
+    },
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-25.blind-sentences.json",
+      "sha256": "9da4a8571c4e1cf818ff6181af68cb6bb94fb4ca41738c0eca1a420673e2760c"
+    },
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-25.free-models.preflight.json",
+      "sha256": "032127ccf726fa0b89b477c9c8b339bbdf57d94a0bc2090c1d8c61f0e957ced6"
+    },
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-25.prompts.json",
+      "sha256": "2331d595f84a872c9aeebfaa79a43c81e3069ecad1a9b7d514db24da2abb4693"
+    },
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-25.request-evidence.json",
+      "sha256": "c578ade329dd8d2cf263562029f362b65f925d51505ba74ba3675d8491912f36"
+    },
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-25.results.json",
+      "sha256": "a8388e62c70b19cbce8467f647d3480b81b132c37c67a9296db1d141dd8c604f"
+    },
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-25.source.json",
+      "sha256": "d8b267460a50d54be56b9dabb32ce6adf7c045fdd4764e969c6dcc8a88a6a863"
+    },
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-25.runner-source.json",
+      "sha256": "83524503215fb31e706e11a032d7586e9b1c5c0bb8bf563f9122a46ae659b7cc"
+    },
+    {
+      "path": "scripts/evaluate_translation_nmt.py",
+      "sha256": "43f9d8e13c209d6e364eb8a3e9d948595a6c77b64569e9ca84e32efeaeac870f"
+    },
+    {
+      "path": "tests/backend/test_translation_nmt_evaluation.py",
+      "sha256": "312e645dee26ef13a90bcc55ff6f8aae09fcfd87def061db41267ebfe92603e7"
+    },
+    {
+      "path": "tests/fixtures/concert/das-veilchen.txt",
+      "sha256": "e14e1e1aa5618c23963ead234583edcb48f8fa8af0673b35f343e642e3003d3f"
+    },
+    {
+      "path": "docs/translation-nmt-evaluation-2026-10-25.md",
+      "sha256": "407ace81a1076a56637d15dd53f99e650ac35361def17a18eac11be6e85123a4"
+    },
+    {
+      "path": "docs/translation-nmt-results-2026-10-25.md",
+      "sha256": "6ee392e64eb90b4f0ba6ebeeefbec512dbb6150f2c12f6677b995f900a158c32"
+    }
+  ]
+}

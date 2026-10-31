@@ -1,0 +1,323 @@
+{
+  "status": "complete",
+  "attempt": 2,
+  "change": "Label-free structural annotation contract; same owner and aggregate 16-call/80000-token ceiling",
+  "original": {
+    "translation": "The cat sits in the garden.",
+    "translation_hints": [
+      {
+        "words": [
+          "Die",
+          "Katze"
+        ],
+        "hint": "the cat (feminine)",
+        "kind": "group",
+        "reason": null
+      },
+      {
+        "words": [
+          "sitzt"
+        ],
+        "hint": "sits / is sitting",
+        "kind": "word",
+        "reason": null
+      },
+      {
+        "words": [
+          "im",
+          "Garten"
+        ],
+        "hint": "in the garden",
+        "kind": "group",
+        "reason": null
+      }
+    ],
+    "quality_policy": "structural-generation-v1",
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+  },
+  "practice": {
+    "sentences": [
+      {
+        "sentence": "Die schwarze Katze schläft im Garten unter dem Apfelbaum.",
+        "translation": "The black cat is sleeping in the garden under the apple tree.",
+        "translation_hints": [
+          {
+            "words": [
+              "Die",
+              "schwarze",
+              "Katze"
+            ],
+            "hint": "die schwarze Katze = the black cat",
+            "kind": "group",
+            "reason": null
+          },
+          {
+            "words": [
+              "schläft"
+            ],
+            "hint": "schläft = is sleeping (present progressive)",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "im",
+              "Garten"
+            ],
+            "hint": "im Garten = in the garden",
+            "kind": "group",
+            "reason": null
+          },
+          {
+            "words": [
+              "unter",
+              "dem",
+              "Apfelbaum"
+            ],
+            "hint": "unter dem Apfelbaum = under the apple tree",
+            "kind": "group",
+            "reason": null
+          }
+        ]
+      },
+      {
+        "sentence": "Wir hören die Katze im Garten, aber wir sehen sie nicht.",
+        "translation": "We hear the cat in the garden, but we don't see it.",
+        "translation_hints": [
+          {
+            "words": [
+              "Wir",
+              "hören"
+            ],
+            "hint": "We hear (present tense)",
+            "kind": "group",
+            "reason": null
+          },
+          {
+            "words": [
+              "die",
+              "Katze"
+            ],
+            "hint": "the cat (accusative)",
+            "kind": "group",
+            "reason": null
+          },
+          {
+            "words": [
+              "im",
+              "Garten"
+            ],
+            "hint": "in the garden",
+            "kind": "group",
+            "reason": null
+          },
+          {
+            "words": [
+              "aber"
+            ],
+            "hint": "but",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "wir",
+              "sehen"
+            ],
+            "hint": "we see (present tense)",
+            "kind": "group",
+            "reason": null
+          },
+          {
+            "words": [
+              "sie",
+              "nicht"
+            ],
+            "hint": "not / don't (negation with 'nicht')",
+            "kind": "group",
+            "reason": null
+          }
+        ]
+      },
+      {
+        "sentence": "Am Morgen trinkt die Katze Milch im Garten.",
+        "translation": "In the morning, the cat drinks milk in the garden.",
+        "translation_hints": [
+          {
+            "words": [
+              "Am",
+              "Morgen"
+            ],
+            "hint": "In the morning",
+            "kind": "group",
+            "reason": null
+          },
+          {
+            "words": [
+              "trinkt"
+            ],
+            "hint": "drinks",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "die",
+              "Katze"
+            ],
+            "hint": "the cat",
+            "kind": "group",
+            "reason": null
+          },
+          {
+            "words": [
+              "Milch"
+            ],
+            "hint": "milk",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "im",
+              "Garten"
+            ],
+            "hint": "in the garden",
+            "kind": "group",
+            "reason": null
+          }
+        ]
+      },
+      {
+        "sentence": "Der Hund bellt, und die Katze läuft schnell in den Garten.",
+        "translation": "The dog barks, and the cat runs quickly into the garden.",
+        "translation_hints": [
+          {
+            "words": [
+              "Der",
+              "Hund",
+              "bellt"
+            ],
+            "hint": "The dog barks",
+            "kind": "group",
+            "reason": null
+          },
+          {
+            "words": [
+              "und"
+            ],
+            "hint": "and",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "die",
+              "Katze",
+              "läuft"
+            ],
+            "hint": "the cat runs",
+            "kind": "group",
+            "reason": null
+          },
+          {
+            "words": [
+              "schnell"
+            ],
+            "hint": "quickly",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "in",
+              "den",
+              "Garten"
+            ],
+            "hint": "into the garden",
+            "kind": "group",
+            "reason": null
+          }
+        ]
+      },
+      {
+        "sentence": "Meine Katze mag den Garten, weil dort viele Blumen sind.",
+        "translation": "My cat likes the garden because there are many flowers there.",
+        "translation_hints": [
+          {
+            "words": [
+              "Meine",
+              "Katze"
+            ],
+            "hint": "My cat",
+            "kind": "group",
+            "reason": null
+          },
+          {
+            "words": [
+              "mag"
+            ],
+            "hint": "likes",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "den",
+              "Garten"
+            ],
+            "hint": "the garden",
+            "kind": "group",
+            "reason": null
+          },
+          {
+            "words": [
+              "weil"
+            ],
+            "hint": "because",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "dort"
+            ],
+            "hint": "there",
+            "kind": "word",
+            "reason": null
+          },
+          {
+            "words": [
+              "viele",
+              "Blumen"
+            ],
+            "hint": "many flowers",
+            "kind": "group",
+            "reason": null
+          },
+          {
+            "words": [
+              "sind"
+            ],
+            "hint": "are",
+            "kind": "word",
+            "reason": null
+          }
+        ]
+      }
+    ],
+    "quality_policy": "structural-generation-v1",
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+  },
+  "metadata": {
+    "title": "Die Katze sitzt im Garten",
+    "difficulty_level": "A1",
+    "language": "German",
+    "author": null,
+    "category": null,
+    "header_lines": []
+  },
+  "seconds": 57.157
+}

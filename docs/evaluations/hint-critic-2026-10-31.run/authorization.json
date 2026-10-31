@@ -1,0 +1,12 @@
+{
+  "recorded_at": 1793467880.3711638,
+  "user_answer": "Approve the bounded live comparison",
+  "approved_payload": "Frozen 11 German hint candidates and source context",
+  "destinations": [
+    "Groq",
+    "configured OpenRouter free fallback"
+  ],
+  "maximum_physical_calls": 64,
+  "paid_fallback": "blocked",
+  "earlier_launch": "automatic approval review rejected; process never launched; explicit approval then obtained"
+}

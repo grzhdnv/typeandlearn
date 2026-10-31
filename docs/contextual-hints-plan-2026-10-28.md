@@ -1,0 +1,15 @@
+# Frozen contextual-hints experiment — 28 October 2026
+
+Scope: isolate contextual-hint generation from sentence translation, using the original Das Veilchen fixture and the eight independently reviewed exact quotations saved on 27 October. Do not call NMT again, rewrite translations, select a production pipeline, modify personal data/progress or submit Tasso. The user requested continuation; disputed `matt` wording remains for a German-language expert.
+
+Inputs must pass their original manifests. Generate hint-only typed output with occurrence IDs and exact source coverage; reconstruct the fixed English locally. Source analysis receives original German/context without the English reference or candidate. Generation receives the fallible fixed English but must derive hints from German. Review uses the unchanged production translation reviewer with source evidence and the candidate, without generator rationales or prior review feedback.
+
+Use one source analysis, at most two hint generations and two fresh semantic reviews per case (one semantic revision). Existing SDK format-repair bounds apply. Keep source evidence fixed across a revision. Require every hint's English/contextual meaning, all linked relations and minimal grouping checks to pass. Store sentence-translation approval separately; never equate a hint-only pass with whole-output acceptance. V04 has an explicit external expert gate irrespective of automated verdicts. This is an experiment-level annotation, not a poem-specific production rule or forced gloss.
+
+Eight cases, existing Groq primary and guarded Ultra free fallback; DeepSeek blocked. Stable experiment owner `contextual-hints-2026-10-28`, at most 64 provider reservations / 160,000 retained or reserved tokens, 180 seconds/case. Keep provider-global limits, previous usage and unknown reservations. No reset, quota relaxation, paid fallback or owner rotation to finish. Persist attempts before review; preserve unavailable candidates and unknown calls. Resume skips every prior case, including unknown/incomplete outcomes. No selective retuning or reruns within this batch.
+
+Freeze generation prompt in source.json/prompts.json before inference. Record all physical calls, repairs, source analysis, critics, rejected/partial candidates, wall time, token/cost accounting and expert flags. Sentence alignment/NMT costs were paid in earlier experiments and must be included separately before claiming complete pipeline savings. Harness independent-review usage is outside the app ledger.
+
+Prepare an anonymous latest-candidate packet stripped of models, statuses, timing and generator reasons. Keep source-only independent review and any new hint review separate from prior evaluation results. AI review does not replace the user's requested expert review. Do not generate five exercises or claim their acceptance in this bounded hint-only batch.
+
+Before/after validation: meaningful offline contract tests, prototype lint and the full project check. The existing browser/production application flow is not changed.

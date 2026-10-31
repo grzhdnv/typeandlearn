@@ -4,7 +4,9 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from app_state import text_service
 from core.auth import get_current_owner_id
+from repositories.text_repository import AnnotationConflictError
 from schemas.texts import (
+    AnnotationUpdateRequest,
     DeleteResponse,
     ProgressUpdateRequest,
     RegenerateWordsRequest,
@@ -153,6 +155,19 @@ def update_text_metadata(
         raise HTTPException(
             status_code=500, detail=f"Error updating text: {error}"
         )
+
+
+@router.patch("/{text_id}/annotations", response_model=TextResponse)
+def update_annotations(text_id: str, payload: AnnotationUpdateRequest,
+                       owner_id: str = Depends(get_current_owner_id)) -> TextResponse:
+    try:
+        return TextResponse(message="Corrections saved", data=text_service.update_annotations(text_id, payload, owner_id))
+    except AnnotationConflictError as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error)) from error
+    except IndexError as error:
+        raise HTTPException(status_code=404, detail="Text or sentence not found") from error
 
 
 @router.post("/{text_id}/progress")

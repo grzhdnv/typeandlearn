@@ -1,0 +1,124 @@
+{
+  "review_type": "Blind alignment-only diagnostic; underlying English held fixed",
+  "frozen_main_review_modified": false,
+  "alignment_reviews": [
+    {
+      "id": "M-64a2bfaabafb",
+      "source_id": "V01",
+      "verdict": "pass",
+      "confidence": 0.99,
+      "source_span": "Ein Veilchen auf der Wiese stand, Gebückt in sich und unbekannt;",
+      "target_span": "A violet stood in the meadow,\nBowed down and unknown;",
+      "rationale": "The meadow setting, standing violet, bowed posture and unknown status are assigned together; no material from the affectionate next sentence is included.",
+      "boundary_losses": [],
+      "adjacent_segment_additions": [],
+      "merged_or_split_meanings": [],
+      "boundary_referent_changes": []
+    },
+    {
+      "id": "M-14be013e815b",
+      "source_id": "V02",
+      "verdict": "pass",
+      "confidence": 0.99,
+      "source_span": "Es war ein herzigs Veilchen.",
+      "target_span": "It was a sweet little violet.",
+      "rationale": "The complete affectionate assessment is assigned to this opening sentence; the later closing reprise is not substituted or merged.",
+      "boundary_losses": [],
+      "adjacent_segment_additions": [],
+      "merged_or_split_meanings": [],
+      "boundary_referent_changes": []
+    },
+    {
+      "id": "M-f4e6989385ff",
+      "source_id": "V03",
+      "verdict": "pass",
+      "confidence": 0.99,
+      "source_span": "Da kam ein’ junge Schäferin Mit leichtem Schritt und muntrem Sinn Daher, daher, Die Wiese her, und sang.",
+      "target_span": "Then came a young shepherdess,\nWith light step and cheerful spirit,\nAlong, along,\nAcross the meadow, and sang.",
+      "rationale": "The shepherdess’s arrival, light step, cheerful mood, repeated directional movement, meadow path and singing all remain in one matching passage.",
+      "boundary_losses": [],
+      "adjacent_segment_additions": [],
+      "merged_or_split_meanings": [],
+      "boundary_referent_changes": []
+    },
+    {
+      "id": "M-c18d19d9d33c",
+      "source_id": "V04",
+      "verdict": "pass",
+      "confidence": 0.99,
+      "source_span": "Ach! denkt das Veilchen, wär ich nur Die schönste Blume der Natur, Ach, nur ein kleines Weilchen, Bis mich das Liebchen abgepflückt Und an dem Busen matt gedrückt!",
+      "target_span": "Ah! thought the violet, if only I were\nNature's fairest flower,\nAh, just for a little while,\nUntil my sweetheart plucked me and pressed me gently to her breast!",
+      "rationale": "The violet’s thought, unrealized wish, brief duration and imagined plucking/embrace are assigned together. The adjacent explicit quarter-hour wish is correctly excluded.",
+      "boundary_losses": [],
+      "adjacent_segment_additions": [],
+      "merged_or_split_meanings": [],
+      "boundary_referent_changes": []
+    },
+    {
+      "id": "M-9ab4b3b17d7e",
+      "source_id": "V05",
+      "verdict": "pass",
+      "confidence": 0.99,
+      "source_span": "Ach nur, ach nur Ein Viertelstündchen lang!",
+      "target_span": "Ah, just, ah, just for a quarter of an hour!",
+      "rationale": "Both repeated interjections and the complete quarter-hour duration match this segment; nothing is taken from the preceding imagined embrace.",
+      "boundary_losses": [],
+      "adjacent_segment_additions": [],
+      "merged_or_split_meanings": [],
+      "boundary_referent_changes": []
+    },
+    {
+      "id": "M-5cbacc55763f",
+      "source_id": "V06",
+      "verdict": "pass",
+      "confidence": 0.99,
+      "source_span": "Ach! aber ach! das Mädchen kam Und nicht in Acht das Veilchen nahm, Ertrat das arme Veilchen.",
+      "target_span": "Ah! But ah! The girl came and didn't notice the violet,\nTrampled on the poor violet.",
+      "rationale": "Arrival, failure to notice and trampling match the complete source event. The subsequent collapse, death and consolation are correctly left to the next segment.",
+      "boundary_losses": [],
+      "adjacent_segment_additions": [],
+      "merged_or_split_meanings": [],
+      "boundary_referent_changes": []
+    },
+    {
+      "id": "M-c0017ddf1805",
+      "source_id": "V07",
+      "verdict": "pass",
+      "confidence": 0.99,
+      "source_span": "Es sank und starb und freut’ sich noch: Und sterb’ ich denn, so sterb’ ich doch Durch sie, durch sie, Zu ihren Füßen doch.",
+      "target_span": "It sank and died and still rejoiced:\n\nAnd if I die then, I die nevertheless\nThrough her, through her,\nAt her feet.",
+      "rationale": "Collapse, death, continuing joy and the entire dying consolation through her and at her feet remain together. It refers to the violet and her to the shepherdess; the boundary creates no referent change.",
+      "boundary_losses": [],
+      "adjacent_segment_additions": [],
+      "merged_or_split_meanings": [],
+      "boundary_referent_changes": []
+    },
+    {
+      "id": "M-c46a4c452fa1",
+      "source_id": "V08",
+      "verdict": "pass",
+      "confidence": 0.99,
+      "source_span": "Das arme Veilchen Es war ein herzigs Veilchen!",
+      "target_span": "The poor violet\nIt was a sweet little violet!",
+      "rationale": "The final lament and repeated affectionate assessment are both included, without absorbing the preceding dying speech.",
+      "boundary_losses": [],
+      "adjacent_segment_additions": [],
+      "merged_or_split_meanings": [],
+      "boundary_referent_changes": []
+    }
+  ],
+  "semantic_reservations_separate": [
+    {
+      "id": "M-c18d19d9d33c",
+      "source_span": "matt gedrückt",
+      "target_span": "pressed me gently",
+      "reservation": "Gently weakens the faint/limp/languid aspect of matt, as already identified in the independent semantic review. This is fixed translation wording, not an assignment or boundary error; the alignment passes.",
+      "requires_human_spot_check": true
+    }
+  ],
+  "summary": {
+    "pass": 8,
+    "alignment_defect": 0,
+    "uncertain": 0
+  }
+}

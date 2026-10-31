@@ -1,0 +1,30 @@
+{
+  "reviewer": "GPT-6 Astra, existing independent blind-review context",
+  "context": "Earlier anonymous reviews and own source-only notes retained; not a newly clean context. Provider identities, generator reasons, source-evidence outputs, app statuses and timing withheld for this review.",
+  "scope": "8 latest-available hint candidates; known matt question preserved as uncertain by instruction and user decision; no expert linguistic adjudication.",
+  "inputs": [
+    "contextual-hints-2026-10-28.blind-hints.json",
+    "original source fixture",
+    "Astra source-only notes from 27 October"
+  ],
+  "meaning_counts": {
+    "pass": 5,
+    "material_defect": 1,
+    "borderline": 1,
+    "pass_with_uncertainty": 1
+  },
+  "grouping_counts": {
+    "pass": 3,
+    "grouping_issue": 5
+  },
+  "coverage_counts": {
+    "pass": 8
+  },
+  "app_hint_dimension_pass": 7,
+  "app_hint_dimension_rejected": 1,
+  "expert_gate": "V04 remains open at user request",
+  "material_false_accept": "V06 app hint pass, independent lost-negation/idiom finding",
+  "no_new_nmt_calls": true,
+  "no_new_exercises": true,
+  "no_production_integration": true
+}

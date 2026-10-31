@@ -13,12 +13,12 @@ from models.texts import PracticeSentenceRecord, SentenceRecord, TextRecord, Wor
 from repositories.cache_repository import CacheRepository, DailyBudgetExceededError
 from repositories.job_repository import JobRepository, LeaseLostError
 from repositories.text_repository import TextRepository
-from schemas.texts import HintGroup, Paragraph, PracticeSentence, Sentence, TextData, TextTitle, TextUpdateRequest, TopWord
+from schemas.texts import AnnotationUpdateRequest, HintGroup, Paragraph, PracticeSentence, Sentence, TextData, TextTitle, TextUpdateRequest, TopWord
 from core.llm_context import llm_text_id, llm_capacity_wait
 from services.enrichment_errors import enrichment_failure_message
 from services.hint_validation import normalize_hints
 from services.intake_headers import HEADER_POLICY, local_headers, confirmed_headers, could_have_headers
-from schemas.quality import QUALITY_POLICY_VERSION
+from schemas.quality import GENERATION_POLICY_VERSION
 from services.dictionary_service import DictionaryService
 from services.llm_service import LlmService
 from services.preprocessing_service import PreprocessingService
@@ -479,6 +479,10 @@ class TextService:
 
         return self._repository.update_progress(tid, owner_id)
 
+    def update_annotations(self, text_id: str, payload: AnnotationUpdateRequest, owner_id: str) -> TextData:
+        self._repository.update_annotations(int(text_id), owner_id, payload)
+        return self.get_one(text_id, owner_id)
+
     def update_metadata(
         self, text_id: str, payload: TextUpdateRequest, owner_id: str
     ) -> TextData:
@@ -558,16 +562,11 @@ class TextService:
 
             s_records = self._repository.load_sentences(text_id, owner_id)
             
-            # Helper to get just the previous sentence for context (drastically reduces tokens)
-            def get_previous_sentence_context(current_s) -> str:
-                sorted_records = sorted(s_records, key=lambda x: (x.paragraph_index, x.sentence_index))
-                try:
-                    curr_idx = sorted_records.index(current_s)
-                    if curr_idx > 0:
-                        return sorted_records[curr_idx - 1].original_text
-                    return ""
-                except ValueError:
-                    return ""
+            # Keep discourse context in a bounded request, independent of stored annotations.
+            sample = LlmService._source_sample(
+                self._practice_source(record) or "\n".join(s.original_text for s in s_records), 4000
+            )
+            translation_context = sample.get("text", "") or "\n…\n".join(sample.get("excerpts", []))
 
             # 1. Translate sentences
             total_sentences = len(s_records)
@@ -587,7 +586,7 @@ class TextService:
                     if s.status != "pending":
                         return
 
-                    context = get_previous_sentence_context(s)
+                    context = translation_context
                     sentence_hash = compute_translation_hash(s.original_text, context, record.title)
 
                     # Check translation cache before invoking LLM
@@ -603,12 +602,12 @@ class TextService:
                             cache_body = cached.translation_hints
                             hints = cache_body.get("hints", []) if isinstance(cache_body, dict) else []
                             try:
-                                if not isinstance(cache_body, dict) or cache_body.get("quality_policy") != QUALITY_POLICY_VERSION:
-                                    raise ValueError("Cache predates the current quality policy")
+                                if not isinstance(cache_body, dict) or cache_body.get("quality_policy") != GENERATION_POLICY_VERSION:
+                                    raise ValueError("Cache uses a different generation policy")
                                 if not isinstance(hints, list) or not cached.translation.strip():
                                     raise ValueError("Invalid cached translation")
                                 validated_hints = normalize_hints(
-                                    s.original_text, [HintGroup.model_validate(h) for h in hints]
+                                    s.original_text, [HintGroup.model_validate(h) for h in hints], require_group_reasons=False
                                 )
                             except (ValueError, TypeError):
                                 logger.info("Ignoring invalid translation cache for sentence %s.", s.id)
@@ -717,7 +716,8 @@ class TextService:
             # Take the top 15 words to seed the practice sentence generator
             top_words = [f.word for f in frequencies[:15]]
             
-            if top_words:
+            if top_words and (not self._repository.load_practice_sentences(text_id, owner_id)
+                              or (record.intake_options or {}).get("regenerate_practice")):
                 if self._cache_repository and not self._cache_repository.check_daily_budget(owner_id, self._daily_token_limit):
                     raise DailyBudgetExceededError(
                         f"Daily token budget of {self._daily_token_limit} exceeded for owner {owner_id}"
@@ -751,8 +751,6 @@ class TextService:
                     practice_usage = getattr(practice_result, "usage", None)
 
                     check_lease()
-                    # Clear old practice sentences if any exist (e.g. during regeneration)
-                    self._repository.delete_practice_sentences(text_id, owner_id)
                     
                     practice_records = []
                     for idx, ps in enumerate(practice_result.sentences):
@@ -766,7 +764,7 @@ class TextService:
                                 translation_hints=[hg.model_dump() for hg in ps.translation_hints]
                             )
                         )
-                    self._repository.save_practice_sentences(practice_records)
+                    self._repository.replace_practice_sentences(text_id, owner_id, practice_records)
 
                     if self._cache_repository and practice_usage is not None and getattr(self._llm, "usage_recorded_at_transport", False) is not True:
                         p_tokens = getattr(practice_usage, "input_tokens", None)

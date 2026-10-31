@@ -1,0 +1,8 @@
+{
+  "model_name": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "structured_model_name": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "fallback_models": [],
+  "prompt_version": "v12-simple-context",
+  "translation_prompt": "apps/backend/prompts/annotate_sentence.md",
+  "daily_token_limit": 0
+}

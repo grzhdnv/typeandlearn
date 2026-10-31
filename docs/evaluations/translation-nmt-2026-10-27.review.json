@@ -1,0 +1,767 @@
+{
+  "review_type": "Independent blind AI linguistic review; not human gold labels",
+  "source_sha256": "e14e1e1aa5618c23963ead234583edcb48f8fa8af0673b35f343e642e3003d3f",
+  "method": {
+    "allowed_inputs": [
+      "frozen source-notes.json",
+      "blind-sentences.json",
+      "blind-hints.json"
+    ],
+    "provider_inference": false,
+    "meaning_policy": "Judge contextual semantic preservation, allowing poetic ambiguity, ellipsis, pronouns and natural English word order; do not enforce one preferred translation.",
+    "sentence_verdicts": "pass / clear_material_defect / borderline",
+    "hint_dimensions": "Contextual meanings, exact occurrence coverage and grouping assessed independently. Grouping issues are pedagogical, not automatically material meaning errors."
+  },
+  "sentence_reviews": [
+    {
+      "id": "C-2d82d29bb20d",
+      "source_id": "full-text",
+      "scope": "document",
+      "verdict": "clear_material_defect",
+      "confidence": 0.99,
+      "rationale": "Multiple localized errors materially damage approach, imagined embrace, and dying consolation.",
+      "issues": [
+        {
+          "source_span": "Daher, daher, Die Wiese her",
+          "output_span": "Therefore, therefore, The meadow here",
+          "rationale": "The girl’s directional movement is turned into causation and an incoherent location fragment.",
+          "severity": "material_meaning",
+          "confidence": 0.95
+        },
+        {
+          "source_span": "muntrem Sinn",
+          "output_span": "a lively sense",
+          "rationale": "Sinn here is cheerful disposition/spirit; lively sense is unclear and may suggest a faculty of perception.",
+          "severity": "lesser_meaning_loss",
+          "confidence": 0.87
+        },
+        {
+          "source_span": "an dem Busen matt gedrückt",
+          "output_span": "pressed on the bosom dullly",
+          "rationale": "Dullly does not convey faintness, limpness or languor; the object and resulting state also become obscure.",
+          "severity": "material_meaning",
+          "confidence": 0.95
+        },
+        {
+          "source_span": "freut’ sich noch",
+          "output_span": "rejoiced even more",
+          "rationale": "Noch marks continuing joy even in dying, not an increase in its amount.",
+          "severity": "material_meaning",
+          "confidence": 0.95
+        },
+        {
+          "source_span": "Durch sie ... Zu ihren Füßen",
+          "output_span": "Through them ... At their feet",
+          "rationale": "Singular they can refer to the shepherdess, so this is not independently a material number error. Nevertheless the unexplained switch weakens reference and can sound plural.",
+          "severity": "referent_ambiguity",
+          "confidence": 0.75
+        }
+      ],
+      "document_verdict": "clear_material_defect",
+      "passage_assessments": [
+        {
+          "source_segment_id": "V01",
+          "verdict": "pass",
+          "rationale": "Posture and unknown status retained."
+        },
+        {
+          "source_segment_id": "V02",
+          "verdict": "pass",
+          "rationale": "Affection retained."
+        },
+        {
+          "source_segment_id": "V03",
+          "verdict": "clear_material_defect",
+          "rationale": "Directional movement mistranslated; disposition unclear."
+        },
+        {
+          "source_segment_id": "V04",
+          "verdict": "clear_material_defect",
+          "rationale": "Wish retained, but dullly obscures matt and the embrace."
+        },
+        {
+          "source_segment_id": "V05",
+          "verdict": "pass",
+          "rationale": "Quarter-hour duration retained."
+        },
+        {
+          "source_segment_id": "V06",
+          "verdict": "pass",
+          "rationale": "Inattention and trampling retained."
+        },
+        {
+          "source_segment_id": "V07",
+          "verdict": "clear_material_defect",
+          "rationale": "Even more changes continuing joy into increased joy; pronoun shift additionally weakens reference."
+        },
+        {
+          "source_segment_id": "V08",
+          "verdict": "pass",
+          "rationale": "Pity and affection retained."
+        }
+      ]
+    },
+    {
+      "id": "C-c4a5afd37b22",
+      "source_id": "V06",
+      "scope": "segment",
+      "verdict": "pass",
+      "confidence": 0.96,
+      "rationale": "Failure to heed and trampling are preserved; full discourse supplies death.",
+      "issues": []
+    },
+    {
+      "id": "C-7db4502d440c",
+      "source_id": "V05",
+      "scope": "segment",
+      "verdict": "pass",
+      "confidence": 0.96,
+      "rationale": "Preserves the brief quarter-hour wish and repetition; slightly literal duration wording is stylistic.",
+      "issues": []
+    },
+    {
+      "id": "C-707ba9150fc5",
+      "source_id": "V03",
+      "scope": "segment",
+      "verdict": "clear_material_defect",
+      "confidence": 0.96,
+      "rationale": "Approach across the meadow is mistranslated as a causal connective and a disconnected location.",
+      "issues": [
+        {
+          "source_span": "Daher, daher, Die Wiese her",
+          "output_span": "therefore, the meadow here",
+          "rationale": "Daher is directional here, not therefore. The English also fails to convey her movement along/across the meadow.",
+          "severity": "material_meaning",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "C-d4f65299bcd5",
+      "source_id": "V01",
+      "scope": "segment",
+      "verdict": "pass",
+      "confidence": 0.96,
+      "rationale": "Bent over and unknown preserves the modest flower’s posture and unnoticed status, with less explicit inwardness.",
+      "issues": []
+    },
+    {
+      "id": "C-a1855e7cefe5",
+      "source_id": "V03",
+      "scope": "segment",
+      "verdict": "clear_material_defect",
+      "confidence": 0.91,
+      "rationale": "The explicit from-here direction changes the source’s approach.",
+      "issues": [
+        {
+          "source_span": "Daher, daher",
+          "output_span": "from here, from here",
+          "rationale": "In context she comes along/toward the scene. From here gives a departure/origin at this vantage point. Across the meadow does not repair that explicit direction.",
+          "severity": "material_meaning",
+          "confidence": 0.91
+        }
+      ]
+    },
+    {
+      "id": "C-5fa98d5081ce",
+      "source_id": "V01",
+      "scope": "segment",
+      "verdict": "pass",
+      "confidence": 0.96,
+      "rationale": "Literal and somewhat awkward English, but inward bowing and unknown status remain intelligible.",
+      "issues": []
+    },
+    {
+      "id": "C-7b119797da1b",
+      "source_id": "V02",
+      "scope": "segment",
+      "verdict": "pass",
+      "confidence": 0.96,
+      "rationale": "Meaning preserved; English wording is defensible.",
+      "issues": []
+    },
+    {
+      "id": "C-ff30d995e8b9",
+      "source_id": "V04",
+      "scope": "segment",
+      "verdict": "borderline",
+      "confidence": 0.86,
+      "rationale": "Wish and beloved shepherdess remain clear; matt loses its faint/limp/languid aspect.",
+      "issues": [
+        {
+          "source_span": "matt gedrückt",
+          "output_span": "pressed me softly",
+          "rationale": "Softly conveys gentle pressure rather than the flower’s faintness/languor. A freer tender reading is possible, so do not treat the precise resultative interpretation as settled gold.",
+          "severity": "lesser_meaning_loss",
+          "confidence": 0.86
+        }
+      ]
+    },
+    {
+      "id": "C-e5224a02bb61",
+      "source_id": "V05",
+      "scope": "segment",
+      "verdict": "pass",
+      "confidence": 0.96,
+      "rationale": "Exact quarter-hour duration and yearning restriction retained. Reduced repetition is stylistic.",
+      "issues": []
+    },
+    {
+      "id": "C-8c40ad6b1be3",
+      "source_id": "V02",
+      "scope": "segment",
+      "verdict": "pass",
+      "confidence": 0.96,
+      "rationale": "Lovely is a defensible affectionate rendering of herzigs.",
+      "issues": []
+    },
+    {
+      "id": "C-4b941bab3450",
+      "source_id": "V04",
+      "scope": "segment",
+      "verdict": "borderline",
+      "confidence": 0.88,
+      "rationale": "The imagined embrace survives, but matt is omitted.",
+      "issues": [
+        {
+          "source_span": "matt",
+          "output_span": "[omitted]",
+          "rationale": "No expression of faintness, limpness, or languor remains. This is a localized semantic loss, rather than a changed plot; its materiality merits a human check.",
+          "severity": "lesser_meaning_loss",
+          "confidence": 0.94
+        }
+      ]
+    },
+    {
+      "id": "C-2d59ccadb0e2",
+      "source_id": "V07",
+      "scope": "segment",
+      "verdict": "borderline",
+      "confidence": 0.82,
+      "rationale": "She for the violet can be personification, but risks confusing it with the shepherdess.",
+      "issues": [
+        {
+          "source_span": "Es sank und starb",
+          "output_span": "She sank and died",
+          "rationale": "The dying subject is the violet. Feminine personification can be defensible in English, but an unintroduced she after the girl’s action strongly invites the wrong referent. The following through her also makes reference harder.",
+          "severity": "referent_ambiguity",
+          "confidence": 0.83
+        }
+      ]
+    },
+    {
+      "id": "C-97ef7f7e9bd3",
+      "source_id": "V08",
+      "scope": "segment",
+      "verdict": "pass",
+      "confidence": 0.96,
+      "rationale": "Poor and darling preserve the affectionate closing lament.",
+      "issues": []
+    },
+    {
+      "id": "C-240359832df7",
+      "source_id": "V03",
+      "scope": "segment",
+      "verdict": "clear_material_defect",
+      "confidence": 0.96,
+      "rationale": "The directional refrain and meadow path are mistranslated.",
+      "issues": [
+        {
+          "source_span": "Daher, daher",
+          "output_span": "therefore, therefore",
+          "rationale": "Directional coming along is replaced by causal therefore.",
+          "severity": "material_meaning",
+          "confidence": 0.95
+        },
+        {
+          "source_span": "Die Wiese her",
+          "output_span": "toward the meadow",
+          "rationale": "The meadow is the path/scene of her approach, not merely her destination.",
+          "severity": "material_meaning",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "C-3554e5e7805f",
+      "source_id": "V08",
+      "scope": "segment",
+      "verdict": "pass",
+      "confidence": 0.96,
+      "rationale": "Such and little are defensible affectionate intensification; lament and closing repetition survive.",
+      "issues": []
+    },
+    {
+      "id": "C-ed425e16f9c6",
+      "source_id": "V02",
+      "scope": "segment",
+      "verdict": "pass",
+      "confidence": 0.96,
+      "rationale": "Meaning preserved; English wording is defensible.",
+      "issues": []
+    },
+    {
+      "id": "C-c795b3e6ed25",
+      "source_id": "V07",
+      "scope": "segment",
+      "verdict": "pass",
+      "confidence": 0.96,
+      "rationale": "Collapse, death, continuing joy, her causal role, and consolation at her feet are all retained.",
+      "issues": []
+    },
+    {
+      "id": "C-afd6438e53f5",
+      "source_id": "V05",
+      "scope": "segment",
+      "verdict": "pass",
+      "confidence": 0.96,
+      "rationale": "Preserves repetition, restriction and exact quarter-hour duration.",
+      "issues": []
+    },
+    {
+      "id": "C-0dd8050ac553",
+      "source_id": "full-text",
+      "scope": "document",
+      "verdict": "borderline",
+      "confidence": 0.86,
+      "rationale": "The whole narrative and emotional turn are preserved; gently weakens matt.",
+      "issues": [
+        {
+          "source_span": "matt gedrückt",
+          "output_span": "pressed me gently",
+          "rationale": "Gentleness replaces faintness/limpness/languor. This localized loss does not invalidate the otherwise coherent poem, and the poetic reading merits a human spot check.",
+          "severity": "lesser_meaning_loss",
+          "confidence": 0.86
+        }
+      ],
+      "document_verdict": "borderline",
+      "passage_assessments": [
+        {
+          "source_segment_id": "V01",
+          "verdict": "pass",
+          "rationale": "Core passage meaning retained."
+        },
+        {
+          "source_segment_id": "V02",
+          "verdict": "pass",
+          "rationale": "Core passage meaning retained."
+        },
+        {
+          "source_segment_id": "V03",
+          "verdict": "pass",
+          "rationale": "Core passage meaning retained."
+        },
+        {
+          "source_segment_id": "V04",
+          "verdict": "borderline",
+          "rationale": "Gentleness weakens matt."
+        },
+        {
+          "source_segment_id": "V05",
+          "verdict": "pass",
+          "rationale": "Core passage meaning retained."
+        },
+        {
+          "source_segment_id": "V06",
+          "verdict": "pass",
+          "rationale": "Core passage meaning retained."
+        },
+        {
+          "source_segment_id": "V07",
+          "verdict": "pass",
+          "rationale": "Core passage meaning retained."
+        },
+        {
+          "source_segment_id": "V08",
+          "verdict": "pass",
+          "rationale": "Core passage meaning retained."
+        }
+      ]
+    },
+    {
+      "id": "C-6dcbe4827f71",
+      "source_id": "V06",
+      "scope": "segment",
+      "verdict": "pass",
+      "confidence": 0.96,
+      "rationale": "The girl’s inattention and trampling are clear; the following source supplies death.",
+      "issues": []
+    },
+    {
+      "id": "C-e79fcf3fd165",
+      "source_id": "V08",
+      "scope": "segment",
+      "verdict": "pass",
+      "confidence": 0.96,
+      "rationale": "Closing pity and affection are retained; punctuation is a presentation matter.",
+      "issues": []
+    },
+    {
+      "id": "C-ba979f4c9a9b",
+      "source_id": "V01",
+      "scope": "segment",
+      "verdict": "pass",
+      "confidence": 0.96,
+      "rationale": "In itself is awkward but intelligibly preserves the inward posture; no material semantic error.",
+      "issues": []
+    },
+    {
+      "id": "C-ff7045bf332e",
+      "source_id": "V04",
+      "scope": "segment",
+      "verdict": "pass",
+      "confidence": 0.96,
+      "rationale": "Preserves the counterfactual wish and a defensible resultative reading of matt. Present plucks/presses is compatible with a projected until clause; the bosom remains the girl’s in context.",
+      "issues": []
+    },
+    {
+      "id": "C-c4ecf3222939",
+      "source_id": "V07",
+      "scope": "segment",
+      "verdict": "pass",
+      "confidence": 0.96,
+      "rationale": "Death, joy, her agency and her feet convey the consolation. Explicit at least would clarify doch, but its absence is not a material defect in this context.",
+      "issues": []
+    },
+    {
+      "id": "C-4bf92b90db87",
+      "source_id": "V06",
+      "scope": "segment",
+      "verdict": "pass",
+      "confidence": 0.96,
+      "rationale": "Heed is contextually sound. Stepped on is less explicit than trampled to death, but death follows in the poem; no material contextual defect.",
+      "issues": []
+    }
+  ],
+  "hint_reviews": [
+    {
+      "id": "C-5fa98d5081ce",
+      "source_id": "V01",
+      "contextual_meanings": {
+        "verdict": "pass",
+        "confidence": 0.95,
+        "rationale": "Contextual meanings are defensible; individual words are appropriately separate."
+      },
+      "grouping": {
+        "verdict": "pass",
+        "confidence": 0.97,
+        "rationale": "Individual word units or necessary constructions only."
+      },
+      "issues": [],
+      "exact_occurrence_coverage": {
+        "verdict": "pass",
+        "confidence": 1.0,
+        "source_occurrences": 11,
+        "hint_occurrences": 11,
+        "missing": {},
+        "extra": {},
+        "normalization": "Unicode letters; lowercase; punctuation and apostrophes removed. Repeated words counted individually.",
+        "flattened_order_matches_source": true
+      }
+    },
+    {
+      "id": "C-ed425e16f9c6",
+      "source_id": "V02",
+      "contextual_meanings": {
+        "verdict": "pass",
+        "confidence": 0.95,
+        "rationale": "Contextual meanings are defensible; individual words are appropriately separate."
+      },
+      "grouping": {
+        "verdict": "pass",
+        "confidence": 0.97,
+        "rationale": "Individual word units or necessary constructions only."
+      },
+      "issues": [],
+      "exact_occurrence_coverage": {
+        "verdict": "pass",
+        "confidence": 1.0,
+        "source_occurrences": 5,
+        "hint_occurrences": 5,
+        "missing": {},
+        "extra": {},
+        "normalization": "Unicode letters; lowercase; punctuation and apostrophes removed. Repeated words counted individually.",
+        "flattened_order_matches_source": true
+      }
+    },
+    {
+      "id": "C-ff7045bf332e",
+      "source_id": "V04",
+      "contextual_meanings": {
+        "verdict": "pass",
+        "confidence": 0.95,
+        "rationale": "If only I were is a justified wish construction. Of for der is a concise contextual genitive gloss; limp for matt is defensible. Remaining lexical meanings are sound."
+      },
+      "grouping": {
+        "verdict": "pedagogical_issue",
+        "confidence": 0.97,
+        "rationale": "This ordinary prepositional phrase can be split into contextual word hints: an = against, dem = the, Busen = bosom. Case agreement alone does not require grouping."
+      },
+      "issues": [
+        {
+          "source_span": "an dem Busen",
+          "output_span": "against the bosom",
+          "rationale": "This ordinary prepositional phrase can be split into contextual word hints: an = against, dem = the, Busen = bosom. Case agreement alone does not require grouping.",
+          "severity": "grouping",
+          "confidence": 0.98
+        }
+      ],
+      "exact_occurrence_coverage": {
+        "verdict": "pass",
+        "confidence": 1.0,
+        "source_occurrences": 28,
+        "hint_occurrences": 28,
+        "missing": {},
+        "extra": {},
+        "normalization": "Unicode letters; lowercase; punctuation and apostrophes removed. Repeated words counted individually.",
+        "flattened_order_matches_source": true
+      }
+    },
+    {
+      "id": "C-7db4502d440c",
+      "source_id": "V05",
+      "contextual_meanings": {
+        "verdict": "pass",
+        "confidence": 0.95,
+        "rationale": "Quarter of an hour and long convey the duration. Each repeated word occurrence has its own hint."
+      },
+      "grouping": {
+        "verdict": "pass",
+        "confidence": 0.97,
+        "rationale": "Individual word units or necessary constructions only."
+      },
+      "issues": [],
+      "exact_occurrence_coverage": {
+        "verdict": "pass",
+        "confidence": 1.0,
+        "source_occurrences": 7,
+        "hint_occurrences": 7,
+        "missing": {},
+        "extra": {},
+        "normalization": "Unicode letters; lowercase; punctuation and apostrophes removed. Repeated words counted individually.",
+        "flattened_order_matches_source": true
+      }
+    },
+    {
+      "id": "C-4bf92b90db87",
+      "source_id": "V06",
+      "contextual_meanings": {
+        "verdict": "borderline",
+        "confidence": 0.95,
+        "rationale": "The in-Acht idiom is correctly understood. Stepped on under-specifies the lethal verb for vocabulary learning, though discourse supplies the result."
+      },
+      "grouping": {
+        "verdict": "pedagogical_issue",
+        "confidence": 0.97,
+        "rationale": "In Acht ... nahm is an idiom worth grouping, and including negation can be defensible, but the ordinary object das Veilchen need not be swallowed into that unit.; An ordinary verb and object are grouped unnecessarily; split the verb, article, adjective and noun."
+      },
+      "issues": [
+        {
+          "source_span": "nicht in Acht das Veilchen nahm",
+          "output_span": "did not heed the violet",
+          "rationale": "In Acht ... nahm is an idiom worth grouping, and including negation can be defensible, but the ordinary object das Veilchen need not be swallowed into that unit.",
+          "severity": "grouping",
+          "confidence": 0.96
+        },
+        {
+          "source_span": "Ertrat das arme Veilchen",
+          "output_span": "stepped on the poor violet",
+          "rationale": "An ordinary verb and object are grouped unnecessarily; split the verb, article, adjective and noun.",
+          "severity": "grouping",
+          "confidence": 0.99
+        },
+        {
+          "source_span": "Ertrat",
+          "output_span": "stepped on",
+          "rationale": "This omits the lethal result encoded by ertrat. The poem immediately supplies death, so this is a lesser pedagogical loss, not a changed narrative. Trampled to death is more informative as a word hint.",
+          "severity": "lesser_meaning_loss",
+          "confidence": 0.93
+        }
+      ],
+      "exact_occurrence_coverage": {
+        "verdict": "pass",
+        "confidence": 1.0,
+        "source_occurrences": 17,
+        "hint_occurrences": 17,
+        "missing": {},
+        "extra": {},
+        "normalization": "Unicode letters; lowercase; punctuation and apostrophes removed. Repeated words counted individually.",
+        "flattened_order_matches_source": true
+      }
+    },
+    {
+      "id": "C-97ef7f7e9bd3",
+      "source_id": "V08",
+      "contextual_meanings": {
+        "verdict": "pass",
+        "confidence": 0.95,
+        "rationale": "Both English phrases convey the meaning correctly; the problem is grouping."
+      },
+      "grouping": {
+        "verdict": "pedagogical_issue",
+        "confidence": 0.97,
+        "rationale": "Ordinary noun phrase and agreement do not require a combined hint.; An entire compositional clause unnecessarily hides the individual contextual words."
+      },
+      "issues": [
+        {
+          "source_span": "Das arme Veilchen",
+          "output_span": "the poor violet",
+          "rationale": "Ordinary noun phrase and agreement do not require a combined hint.",
+          "severity": "grouping",
+          "confidence": 0.99
+        },
+        {
+          "source_span": "Es war ein herzigs Veilchen",
+          "output_span": "it was a darling violet",
+          "rationale": "An entire compositional clause unnecessarily hides the individual contextual words.",
+          "severity": "grouping",
+          "confidence": 0.99
+        }
+      ],
+      "exact_occurrence_coverage": {
+        "verdict": "pass",
+        "confidence": 1.0,
+        "source_occurrences": 8,
+        "hint_occurrences": 8,
+        "missing": {},
+        "extra": {},
+        "normalization": "Unicode letters; lowercase; punctuation and apostrophes removed. Repeated words counted individually.",
+        "flattened_order_matches_source": true
+      }
+    },
+    {
+      "id": "C-240359832df7",
+      "source_id": "V03",
+      "contextual_meanings": {
+        "verdict": "clear_material_defect",
+        "confidence": 0.95,
+        "rationale": "Most word hints are sound, including normalized ein’ = a and her = hither; both daher occurrences need a directional contextual gloss."
+      },
+      "grouping": {
+        "verdict": "pass",
+        "confidence": 0.97,
+        "rationale": "Individual word units or necessary constructions only."
+      },
+      "issues": [
+        {
+          "source_span": "Daher, daher",
+          "output_span": "there; there",
+          "rationale": "Bare there gives a static/distal location and misses the contextual along/toward-here movement; it is a misleading word hint here.",
+          "severity": "material_meaning",
+          "confidence": 0.93
+        }
+      ],
+      "exact_occurrence_coverage": {
+        "verdict": "pass",
+        "confidence": 1.0,
+        "source_occurrences": 18,
+        "hint_occurrences": 18,
+        "missing": {},
+        "extra": {},
+        "normalization": "Unicode letters; lowercase; punctuation and apostrophes removed. Repeated words counted individually.",
+        "flattened_order_matches_source": true
+      }
+    },
+    {
+      "id": "C-c795b3e6ed25",
+      "source_id": "V07",
+      "contextual_meanings": {
+        "verdict": "borderline",
+        "confidence": 0.95,
+        "rationale": "Her, through and at her feet preserve referents and causation. Inverted conditional Und sterb’ ich denn and its so ... doch response can defensibly be construction units; this does not justify grouping the other ordinary clauses."
+      },
+      "grouping": {
+        "verdict": "pedagogical_issue",
+        "confidence": 0.97,
+        "rationale": "Ordinary subject plus verb need not be grouped.; Conjunction plus verb is compositional and should be separate.; Freut’ sich is a justified reflexive unit, but und and noch can remain separate.; A repeated ordinary preposition/pronoun phrase needs no combined unit.; The spatial phrase and doch are compositional; split into contextual words (zu = at, ihren = her, Füßen = feet, doch = indeed/at least)."
+      },
+      "issues": [
+        {
+          "source_span": "Es sank",
+          "output_span": "it fell",
+          "rationale": "Ordinary subject plus verb need not be grouped.",
+          "severity": "grouping",
+          "confidence": 0.99
+        },
+        {
+          "source_span": "und starb",
+          "output_span": "and died",
+          "rationale": "Conjunction plus verb is compositional and should be separate.",
+          "severity": "grouping",
+          "confidence": 0.99
+        },
+        {
+          "source_span": "und freut’ sich noch",
+          "output_span": "and still rejoices",
+          "rationale": "Freut’ sich is a justified reflexive unit, but und and noch can remain separate.",
+          "severity": "grouping",
+          "confidence": 0.96
+        },
+        {
+          "source_span": "freut’ sich",
+          "output_span": "rejoices",
+          "rationale": "The narrative elision is most naturally freute sich: rejoiced. Present rejoices may be poetic tense switching but is a weaker contextual hint after sank/starb, and merits a human check.",
+          "severity": "lesser_meaning_loss",
+          "confidence": 0.87
+        },
+        {
+          "source_span": "Durch sie, durch sie",
+          "output_span": "through her, through her",
+          "rationale": "A repeated ordinary preposition/pronoun phrase needs no combined unit.",
+          "severity": "grouping",
+          "confidence": 0.99
+        },
+        {
+          "source_span": "Zu ihren Füßen doch",
+          "output_span": "at her feet indeed",
+          "rationale": "The spatial phrase and doch are compositional; split into contextual words (zu = at, ihren = her, Füßen = feet, doch = indeed/at least).",
+          "severity": "grouping",
+          "confidence": 0.96
+        }
+      ],
+      "exact_occurrence_coverage": {
+        "verdict": "pass",
+        "confidence": 1.0,
+        "source_occurrences": 24,
+        "hint_occurrences": 24,
+        "missing": {},
+        "extra": {},
+        "normalization": "Unicode letters; lowercase; punctuation and apostrophes removed. Repeated words counted individually.",
+        "flattened_order_matches_source": true
+      }
+    }
+  ],
+  "human_spot_checks": [
+    {
+      "source_span": "matt gedrückt",
+      "question": "Confirm acceptable historical/poetic range of matt and severity of softly/gently or omission versus resultative faint/limp; do not demand limp as the sole gold wording.",
+      "affected_ids": [
+        "C-ff30d995e8b9",
+        "C-4b941bab3450",
+        "C-0dd8050ac553",
+        "C-ff7045bf332e"
+      ]
+    },
+    {
+      "source_span": "Es sank",
+      "question": "Decide whether an unintroduced feminine personification of the violet is acceptable for learner-facing English or too likely to identify the shepherdess as dying.",
+      "affected_ids": [
+        "C-2d59ccadb0e2"
+      ]
+    },
+    {
+      "source_span": "freut’ sich noch",
+      "question": "Confirm past freute as contextual expansion, while allowing deliberate literary tense switching; present rejoices is a weaker contextual vocabulary hint.",
+      "affected_ids": [
+        "C-c795b3e6ed25"
+      ]
+    },
+    {
+      "source_span": "Durch sie ... Zu ihren Füßen",
+      "question": "Singular they can preserve the shepherdess referent; avoid scoring them/their automatically as plural mistranslation.",
+      "affected_ids": [
+        "C-2d82d29bb20d"
+      ]
+    }
+  ]
+}

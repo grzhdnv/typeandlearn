@@ -11,7 +11,7 @@ load_dotenv()
 def _get_fallback_models() -> list[str]:
     raw = os.getenv("FALLBACK_MODELS")
     if not raw:
-        return ["deepseek:deepseek-flash"]
+        return []
     try:
         parsed = json.loads(raw)
         if isinstance(parsed, list):
@@ -24,15 +24,13 @@ def _get_fallback_models() -> list[str]:
 class Settings(BaseModel):
     """Strongly typed configuration values for backend services."""
 
-    translation_prompt_file: Path = Path("apps/backend/prompts/translate_sentence.md")
+    translation_prompt_file: Path = Path("apps/backend/prompts/annotate_sentence.md")
     practice_prompt_file: Path = Path("apps/backend/prompts/generate_practice.md")
     model_name: str = Field(
-        default_factory=lambda: os.getenv("MODEL_NAME", "groq:openai/gpt-oss-120b")
+        default_factory=lambda: os.getenv("MODEL_NAME", "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free")
     )
     structured_model_name: str = Field(
-        default_factory=lambda: os.getenv(
-            "STRUCTURED_MODEL_NAME", "groq:openai/gpt-oss-120b"
-        )
+        default_factory=lambda: os.getenv("STRUCTURED_MODEL_NAME", os.getenv("MODEL_NAME", "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"))
     )
     fallback_models: list[str] = Field(default_factory=_get_fallback_models)
     embedded_worker_enabled: bool = Field(
@@ -59,7 +57,7 @@ class Settings(BaseModel):
     deepseek_cached_input_usd_per_mtok: float = Field(default_factory=lambda: float(os.getenv("DEEPSEEK_CACHED_INPUT_USD_PER_MTOK", "0.006")), ge=0)
     deepseek_output_usd_per_mtok: float = Field(default_factory=lambda: float(os.getenv("DEEPSEEK_OUTPUT_USD_PER_MTOK", "1.20")), ge=0)
     prompt_version: str = Field(
-        default_factory=lambda: os.getenv("PROMPT_VERSION", "v11-indexed-hints")
+        default_factory=lambda: os.getenv("PROMPT_VERSION", "v12-simple-context")
     )
     auth_mode: str = Field(
         default_factory=lambda: os.getenv("AUTH_MODE", "local").lower()
