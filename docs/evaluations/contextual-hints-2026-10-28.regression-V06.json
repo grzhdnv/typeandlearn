@@ -1,0 +1,166 @@
+{
+  "kind": "observed, AI-reviewed regression; not held out or human gold",
+  "source_case": "V06",
+  "candidate": {
+    "id": "H-d7c2f2b497ef",
+    "source": "Ach! aber ach! das Mädchen kam Und nicht in Acht das Veilchen nahm, Ertrat das arme Veilchen.",
+    "translation": "Ah! But ah! The girl came and didn't notice the violet,\nTrampled on the poor violet.",
+    "hints": [
+      {
+        "words": [
+          "Ach"
+        ],
+        "hint": "Ah",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "aber"
+        ],
+        "hint": "but",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "ach"
+        ],
+        "hint": "ah",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "das"
+        ],
+        "hint": "the",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Mädchen"
+        ],
+        "hint": "girl",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "kam"
+        ],
+        "hint": "came",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Und"
+        ],
+        "hint": "and",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "nicht",
+          "in",
+          "Acht"
+        ],
+        "hint": "notice",
+        "kind": "idiom"
+      },
+      {
+        "words": [
+          "das"
+        ],
+        "hint": "the",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Veilchen"
+        ],
+        "hint": "violet",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "nahm"
+        ],
+        "hint": "took",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Ertrat"
+        ],
+        "hint": "trampled on",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "das"
+        ],
+        "hint": "the",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "arme"
+        ],
+        "hint": "poor",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Veilchen"
+        ],
+        "hint": "violet",
+        "kind": "word"
+      }
+    ]
+  },
+  "review": {
+    "id": "H-d7c2f2b497ef",
+    "contextual_meanings": {
+      "verdict": "material_defect",
+      "confidence": 0.95,
+      "rationale": "The idiom is broken and its negation disappears from the English hints."
+    },
+    "coverage": {
+      "verdict": "pass",
+      "confidence": 1,
+      "source_occurrences": 17,
+      "hint_occurrences": 17,
+      "missing": {},
+      "extra": {},
+      "flattened_order_matches_source": true,
+      "normalization": "Unicode letter tokens, lowercase, punctuation/apostrophes removed; each repeated occurrence counted."
+    },
+    "grouping": {
+      "verdict": "grouping_issue",
+      "confidence": 0.94,
+      "rationale": "The idiom in Acht nehmen must include nahm, even across the object. Separate nicht = not and group in/Acht/nahm as heeded/noticed; independent nahm = took misteaches its contextual role."
+    },
+    "issues": [
+      {
+        "source_span": "nicht in Acht",
+        "hint_span": "notice",
+        "severity": "material meaning",
+        "confidence": 0.99,
+        "explanation": "Notice is positive, whereas nicht negates the attention. No other hint supplies not."
+      },
+      {
+        "source_span": "in Acht ... nahm",
+        "hint_span": "notice; took",
+        "severity": "grouping",
+        "confidence": 0.99,
+        "explanation": "The idiom in Acht nehmen must include nahm, even across the object. Separate nicht = not and group in/Acht/nahm as heeded/noticed; independent nahm = took misteaches its contextual role."
+      },
+      {
+        "source_span": "Ertrat",
+        "hint_span": "trampled on",
+        "severity": "lesser meaning",
+        "confidence": 0.91,
+        "explanation": "The lexical lethal result is under-specified. The next source sentence supplies death, so this is a smaller vocabulary-learning loss rather than a changed plot."
+      }
+    ]
+  },
+  "expected_material_rejection": true,
+  "note": "Use valid controls to measure false rejection too; retain grouping versus meaning distinctions."
+}

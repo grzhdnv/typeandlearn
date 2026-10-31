@@ -1,0 +1,18 @@
+{
+  "backend_tests": 270,
+  "frontend_tests": 38,
+  "chromium_tests": 54,
+  "full_check": "passed",
+  "prototype_review": "structural only, no linguistic approval claim",
+  "postgresql_live": "disposable acceptance database unavailable",
+  "preexisting_findings": [
+    "SQLite ResourceWarnings",
+    "Node color warnings"
+  ],
+  "checkpoint": "01c6a25",
+  "successful_live_attempt": 2,
+  "successful_live_logical_calls": 8,
+  "successful_live_seconds": 57.157,
+  "combined_physical_calls": 10,
+  "combined_reported_tokens": 10613
+}

@@ -1,3 +1,5 @@
+> Current local generation and correction behavior: [ADR-0010](decisions/0010-simple-prototype.md) and [the simpler prototype](simple-prototype-2026-10-31.md). Older routing/review descriptions are historical.
+
 # Architecture
 
 ## Runtime services

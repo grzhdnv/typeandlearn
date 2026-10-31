@@ -39,9 +39,9 @@ from core.llm_context import llm_run_id, llm_capacity_wait
 from uuid import uuid4
 from repositories.llm_log_repository import LlmLogRepository
 from services.provider_governor import ProviderBudgetExceeded, ProviderGovernor, QuotaUnavailable
-from services.hint_validation import normalize_hints, source_tokens, bind_indexed_translation
+from services.hint_validation import bind_simple_translation, normalize_hints, source_tokens, bind_indexed_translation
 from services.provider_errors import is_structured_output_failure
-from schemas.quality import LearningQualityError, LearningQualityReview, PracticeDrafts, PracticeQualityReview, TranslationQualityReview, SourceEvidence, QUALITY_POLICY_VERSION, source_bound_translation_schema, single_item_review_schema, IndexedSentenceTranslation, IndexedSourceEvidence, source_bound_evidence_schema, decode_source_evidence, IndexedTranslationReview, source_bound_review_schema, decode_translation_review
+from schemas.quality import LearningQualityError, LearningQualityReview, PracticeDrafts, PracticeQualityReview, TranslationQualityReview, SourceEvidence, SimpleIndexedTranslation, simple_annotation_schema, QUALITY_POLICY_VERSION, GENERATION_POLICY_VERSION, source_bound_translation_schema, single_item_review_schema, IndexedSentenceTranslation, IndexedSourceEvidence, source_bound_evidence_schema, decode_source_evidence, IndexedTranslationReview, source_bound_review_schema, decode_translation_review
 
 logger = logging.getLogger("typeandlearn.llm")
 _owner: ContextVar[str] = ContextVar("provider_owner", default="owner_local_default")
@@ -342,7 +342,9 @@ class LlmService:
                     if isinstance(result, IndexedTranslationReview):
                         result = cast(T, decode_translation_review(result, review_relation_hints or []))
                     try:
-                        if isinstance(result, IndexedSentenceTranslation):
+                        if isinstance(result, SimpleIndexedTranslation):
+                            bind_simple_translation(source_text or "", result)
+                        elif isinstance(result, IndexedSentenceTranslation):
                             bind_indexed_translation(source_text or "", result)
                         elif isinstance(result, LearningQualityReview):
                             if result.approved == bool(result.issues):
@@ -436,7 +438,7 @@ class LlmService:
                     elif task == "practice":
                         output_tokens = min(self._settings.llm_practice_max_output_tokens, output_tokens)
                     result = await agent.run(prompt, model_settings={"max_tokens": output_tokens})
-                    decoded = bind_indexed_translation(source_text or "", result.output) if isinstance(result.output, IndexedSentenceTranslation) else result.output
+                    decoded = bind_simple_translation(source_text or "", result.output) if isinstance(result.output, SimpleIndexedTranslation) else bind_indexed_translation(source_text or "", result.output) if isinstance(result.output, IndexedSentenceTranslation) else result.output
                     if isinstance(result.output, IndexedSourceEvidence):
                         decoded = decode_source_evidence(result.output)
                     if isinstance(result.output, IndexedTranslationReview):
@@ -529,6 +531,19 @@ class LlmService:
         usage.incr(review_usage)
         return review, usage, spec
 
+    async def _generate_once(self, task: str, prompt: str, output_type: type[T],
+                             owner_id: str, source_text: str | None = None) -> tuple[T, Any, str]:
+        """Generate with structural validation and the existing bounded format repair."""
+        token = llm_run_id.set(llm_run_id.get() or uuid4().hex)
+        try:
+            wire_type = simple_annotation_schema(source_tokens(source_text or "")) if output_type is SentenceTranslation else output_type
+            output, usage, spec = await self._execute(task, prompt, cast(type[T], wire_type), owner_id, source_text)
+            if isinstance(output, (SentenceTranslation, PracticeSentencesResponse)):
+                setattr(output, "quality_policy", GENERATION_POLICY_VERSION)
+            return output, usage, spec
+        finally:
+            llm_run_id.reset(token)
+
     async def _execute_checked(self, task: str, prompt: str, output_type: type[T],
                                owner_id: str, source_text: str | None = None) -> tuple[T, RunUsage, str]:
         """Generate, critique in fresh context, revise once, then fail closed if needed."""
@@ -570,7 +585,7 @@ class LlmService:
 
     async def translate_sentence_with_usage_async(self, title: str, context: str, target_sentence: str,
                                                   owner_id: str = "owner_local_default", source_language: str = "German") -> tuple[SentenceTranslation, Any]:
-        result, usage, spec = await asyncio.wrap_future(self._submit(self._execute_checked("translation",
+        result, usage, spec = await asyncio.wrap_future(self._submit(self._generate_once("translation",
             self._translation_prompt(title, context, target_sentence, source_language), SentenceTranslation, owner_id, target_sentence)))
         setattr(result, "provider", spec.split(":", 1)[0])
         setattr(result, "model", spec.split(":", 1)[1])
@@ -591,32 +606,32 @@ class LlmService:
         sample = (context or {}).get("source", {})
         return sample.get("text", "") or " ".join(sample.get("excerpts", []))
 
-    async def _generate_reviewed_practice(self, words: list[str], owner_id: str,
+    async def _generate_practice(self, words: list[str], owner_id: str,
                                            source_language: str, learning_context: dict | None) -> tuple[PracticeSentencesResponse, RunUsage, str]:
         token = llm_run_id.set(llm_run_id.get() or uuid4().hex)
         try:
-            drafts, usage, spec = await self._execute_checked("practice",
+            drafts, usage, spec = await self._generate_once("practice",
                 self._input_json({"language": source_language, "words": words, "learning_context": learning_context or {}}),
                 PracticeDrafts, owner_id, self._practice_source(learning_context))
             sentences = []
-            # Small authoritative sources reuse the same reviewed annotation path as
+            # Each exercise uses the same structural annotation path as
             # originals. Do not ask one model response to invent and annotate a set.
             for draft in drafts.sentences:
-                translated, annotation_usage, _ = await self._execute_checked("translation",
+                translated, annotation_usage, _ = await self._generate_once("translation",
                     self._translation_prompt("Practice exercise", "", draft.sentence, source_language),
                     SentenceTranslation, owner_id, draft.sentence)
                 usage.incr(annotation_usage)
                 sentences.append({"sentence": draft.sentence, "translation": translated.translation,
                                   "translation_hints": translated.translation_hints})
             output = PracticeSentencesResponse.model_validate({"sentences": sentences})
-            setattr(output, "quality_policy", QUALITY_POLICY_VERSION)
+            setattr(output, "quality_policy", GENERATION_POLICY_VERSION)
             return output, usage, spec
         finally:
             llm_run_id.reset(token)
 
     async def generate_practice_sentences_with_usage_async(self, words: list[str], owner_id: str = "owner_local_default", source_language: str = "German", learning_context: dict | None = None) -> tuple[PracticeSentencesResponse, Any]:
         output, usage, spec = await asyncio.wrap_future(self._submit(
-            self._generate_reviewed_practice(words, owner_id, source_language, learning_context)))
+            self._generate_practice(words, owner_id, source_language, learning_context)))
         setattr(output, "provider", spec.split(":", 1)[0])
         setattr(output, "model", spec.split(":", 1)[1])
         return output, usage
@@ -630,7 +645,7 @@ class LlmService:
         return asyncio.run(self.generate_practice_sentences_async(words, owner_id, source_language))
 
     def extract_metadata(self, text: str, owner_id: str = "owner_local_default") -> GeneratedMetadata:
-        output, _, _ = self._submit(self._execute_checked("metadata", self._input_json({"source": self._source_sample(text)}), GeneratedMetadata, owner_id)).result()
+        output, _, _ = self._submit(self._generate_once("metadata", self._input_json({"source": self._source_sample(text)}), GeneratedMetadata, owner_id)).result()
         return output
 
     def filter_meaningful_words(self, raw_frequencies: list[dict], language: str,

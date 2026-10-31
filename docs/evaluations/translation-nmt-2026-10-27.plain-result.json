@@ -1,0 +1,102 @@
+{
+  "status": "aligned",
+  "started_at": 1793147787.9997408,
+  "fixed_sha256": "82553dbaed2e6130e19c78d91b505cc0c58a71c58a7c03d8f2680d8350d8cddd",
+  "raw_assignments": [
+    {
+      "id": "V01",
+      "target_span": "A violet stood in the meadow,\nBowed down and unknown;"
+    },
+    {
+      "id": "V02",
+      "target_span": "It was a sweet little violet."
+    },
+    {
+      "id": "V03",
+      "target_span": "Then came a young shepherdess,\nWith light step and cheerful spirit,\nAlong, along,\nAcross the meadow, and sang."
+    },
+    {
+      "id": "V04",
+      "target_span": "Ah! thought the violet, if only I were\nNature's fairest flower,\nAh, just for a little while,\nUntil my sweetheart plucked me and pressed me gently to her breast!"
+    },
+    {
+      "id": "V05",
+      "target_span": "Ah, just, ah, just for a quarter of an hour!"
+    },
+    {
+      "id": "V06",
+      "target_span": "Ah! But ah! The girl came and didn't notice the violet,\nTrampled on the poor violet."
+    },
+    {
+      "id": "V07",
+      "target_span": "It sank and died and still rejoiced:\n\nAnd if I die then, I die nevertheless\nThrough her, through her,\nAt her feet."
+    },
+    {
+      "id": "V08",
+      "target_span": "The poor violet\nIt was a sweet little violet!"
+    }
+  ],
+  "segments": [
+    {
+      "id": "V01",
+      "translation": "A violet stood in the meadow,\nBowed down and unknown;",
+      "target_start": 0,
+      "target_end": 53
+    },
+    {
+      "id": "V02",
+      "translation": "It was a sweet little violet.",
+      "target_start": 55,
+      "target_end": 84
+    },
+    {
+      "id": "V03",
+      "translation": "Then came a young shepherdess,\nWith light step and cheerful spirit,\nAlong, along,\nAcross the meadow, and sang.",
+      "target_start": 86,
+      "target_end": 196
+    },
+    {
+      "id": "V04",
+      "translation": "Ah! thought the violet, if only I were\nNature's fairest flower,\nAh, just for a little while,\nUntil my sweetheart plucked me and pressed me gently to her breast!",
+      "target_start": 198,
+      "target_end": 358
+    },
+    {
+      "id": "V05",
+      "translation": "Ah, just, ah, just for a quarter of an hour!",
+      "target_start": 360,
+      "target_end": 404
+    },
+    {
+      "id": "V06",
+      "translation": "Ah! But ah! The girl came and didn't notice the violet,\nTrampled on the poor violet.",
+      "target_start": 406,
+      "target_end": 490
+    },
+    {
+      "id": "V07",
+      "translation": "It sank and died and still rejoiced:\n\nAnd if I die then, I die nevertheless\nThrough her, through her,\nAt her feet.",
+      "target_start": 492,
+      "target_end": 606
+    },
+    {
+      "id": "V08",
+      "translation": "The poor violet\nIt was a sweet little violet!",
+      "target_start": 608,
+      "target_end": 653
+    }
+  ],
+  "model": "groq:openai/gpt-oss-120b",
+  "reported_tokens": 1360,
+  "seconds": 2.26,
+  "calls": [
+    {
+      "id": "d7648a08e09740ec913b46865702aad0",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "succeeded",
+      "tokens": 1360,
+      "cost_microusd": 0
+    }
+  ]
+}

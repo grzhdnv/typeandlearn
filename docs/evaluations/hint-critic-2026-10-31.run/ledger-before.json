@@ -1,0 +1,31 @@
+{
+  "checked_at": 1793467708.834802,
+  "gates": [
+    {
+      "tokens_reset_at": 1793160661.9756413,
+      "tokens_remaining": 2433,
+      "cooldown_until": 1792692544.671208,
+      "provider": "groq",
+      "requests_reset_at": 1793161402.4346411,
+      "requests_remaining": 990
+    },
+    {
+      "tokens_reset_at": 0.0,
+      "tokens_remaining": null,
+      "cooldown_until": 0.0,
+      "provider": "deepseek",
+      "requests_reset_at": 0.0,
+      "requests_remaining": null
+    },
+    {
+      "tokens_reset_at": 0.0,
+      "tokens_remaining": null,
+      "cooldown_until": 1792849629.682026,
+      "provider": "openrouter",
+      "requests_reset_at": 0.0,
+      "requests_remaining": null
+    }
+  ],
+  "today_calls": [],
+  "preserved_unknown_or_reserved": 37
+}

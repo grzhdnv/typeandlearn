@@ -1,0 +1,11 @@
+{
+  "model": "groq:openai/gpt-oss-120b",
+  "structured_model": "groq:openai/gpt-oss-120b",
+  "fallbacks": [
+    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"
+  ],
+  "prompt_version": "v11-indexed-hints",
+  "max_output": 2048,
+  "annotation_max_output": 8192,
+  "paid_fallback": false
+}

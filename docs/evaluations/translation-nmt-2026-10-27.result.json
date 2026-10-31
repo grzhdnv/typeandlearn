@@ -1,0 +1,42 @@
+{
+  "status": "aligned",
+  "source_characters_reserved": 830,
+  "started_at": 1793147622.26201,
+  "status_code": 200,
+  "translated_html": "<div id=\"V01\">A violet stood in the meadow, bent over in itself and unknown;</div><div id=\"V02\"> It was a lovely violet.</div><div id=\"V03\"> Then came a young shepherdess, with light steps and cheerful spirit, from here, from here, across the meadow, and sang.</div><div id=\"V04\"> Ah! thought the violet, if only I were the most beautiful flower in nature, Ah, just for a little while, Until my sweetheart plucked me and pressed me softly to her breast!</div><div id=\"V05\"> Oh, just for a quarter of an hour!</div><div id=\"V06\"> Oh! But alas! The girl came and, not heeding the violet, trampled the poor violet.</div><div id=\"V07\"> It sank and died and still rejoiced: And if I die, I will die through her, through her, at her feet.</div><div id=\"V08\"> The poor violet! It was such a sweet violet!</div>",
+  "segments": [
+    {
+      "id": "V01",
+      "translation": "A violet stood in the meadow, bent over in itself and unknown;"
+    },
+    {
+      "id": "V02",
+      "translation": "It was a lovely violet."
+    },
+    {
+      "id": "V03",
+      "translation": "Then came a young shepherdess, with light steps and cheerful spirit, from here, from here, across the meadow, and sang."
+    },
+    {
+      "id": "V04",
+      "translation": "Ah! thought the violet, if only I were the most beautiful flower in nature, Ah, just for a little while, Until my sweetheart plucked me and pressed me softly to her breast!"
+    },
+    {
+      "id": "V05",
+      "translation": "Oh, just for a quarter of an hour!"
+    },
+    {
+      "id": "V06",
+      "translation": "Oh! But alas! The girl came and, not heeding the violet, trampled the poor violet."
+    },
+    {
+      "id": "V07",
+      "translation": "It sank and died and still rejoiced: And if I die, I will die through her, through her, at her feet."
+    },
+    {
+      "id": "V08",
+      "translation": "The poor violet! It was such a sweet violet!"
+    }
+  ],
+  "seconds": 0.454
+}

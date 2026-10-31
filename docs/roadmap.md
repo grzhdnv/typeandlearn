@@ -1,9 +1,23 @@
 # TypeAndLearn Roadmap
 
-Updated: 24 October 2026
+Updated: 31 October 2026
 
 This is the current backlog. The production plan records the target architecture;
 checkmarks in the historical issue map do not establish production readiness.
+
+## Current prototype priority
+
+The user chose [single-pass Ultra generation and editable annotations](simple-prototype-2026-10-31.md).
+This supersedes the critic/NMT acceptance tasks in the historical sections below.
+
+- [x] Checkpoint prior work before implementation (`01c6a25`).
+- [x] Use Nemotron Ultra free by default; leave Groq fast-task routing for later.
+- [x] Remove automatic source analysis, semantic critics and semantic revisions from normal generation.
+- [x] Keep exact occurrence coverage, bounded format repair, provider limits, logs and separate cache provenance.
+- [x] Save owner-scoped original/generated annotation corrections without resetting progress; protect stale edits.
+- [x] Verify the real Ultra original/exercise/metadata flow and browser save/reload/practice flows.
+- [ ] Use complete practice sessions and collect specific usability/content defects.
+- Deferred research: critic redesign, broad model comparisons, NMT alignment and linguistic acceptance scoring.
 
 ## Verified local baseline
 
@@ -133,6 +147,50 @@ analysis; untouched Tasso has not run. See `indexed-workflow-followup-2026-10-24
   tests plus a synthetic PostgreSQL 16-to-18 dump/restore rehearsal. See
   `postgresql-acceptance-2026-10-21.md`. The current suite has 12 live tests,
   including account-language vocabulary aggregation and request-log privacy/usage.
+
+## Translation provider evaluation — 24 October 2026
+
+The [31 October source-grounded critic](hint-critic-results-2026-10-31.md) and frozen comparison are complete. Both arms detect 5/5 bad controls, but hint-only rejects 3/6 valid controls (with-reference: 1/6); the acceptance gate fails. Fallback confounds any causal reference conclusion.
+- [x] Implement a separate hint-only audit contract, complete occurrence/relation audits, uncertainty handling and resumable bounded runner.
+- [x] Run the frozen eleven-candidate comparison and preserve complete physical-call accounting and coordinator inspection.
+- [ ] Add explicit hint/relation IDs; test valid constructions, stylistic expansion and contradictory source evidence in a new frozen evaluation; obtain independent linguistic review.
+
+The [28 October hint-only prototype](contextual-hints-results-2026-10-28.md)
+completed with immutable references, but independent review found a material
+lost-negation false acceptance and five grouping issues. It is not integrated.
+- [ ] Test source-grounded hint-only critique with sentence translation withheld;
+  validate both rejection of the observed bad hints and acceptance of valid controls.
+- [ ] Preserve necessary noncontiguous constructions while reducing ordinary grouping.
+
+The [27 October continuation](translation-nmt-review-2026-10-27.md) completes blind
+AI review and an isolated exact-quotation alignment prototype with 8/8 reviewed
+boundaries. Expert review of poetic wording remains required by user decision.
+HTML tags retained IDs but did not retain the desired context benefit. Contextual
+hint generation with a fixed NMT translation and full exercise costs remain untested.
+
+The [25 October Das Veilchen pilot](translation-nmt-results-2026-10-25.md) is
+complete: both NMT providers returned all eight segments and the full poem; the
+current free-only pipeline accepted 6/8. Exact source and bounded tooling are saved.
+- [x] Complete independent blind sentence/hint review.
+- [ ] Obtain German-language expert review of disputed wording; human acceptance remains open.
+- [ ] Test discourse-context translation with stable alignment to saved source segments;
+  Google full text is a provisional candidate, not a selected provider.
+- [ ] Measure complete NMT-plus-hint/review cost before claiming pipeline savings.
+
+- Azure Translator and Google Cloud Translation Basic v2 credentials passed isolated
+  connection smoke tests with one 30-character synthetic German input per provider.
+  These direct HTTP probes did not use the app's provider ledger. No app integration,
+  routing change, or linguistic quality acceptance is established; keys remain in
+  ignored local `.env` only.
+- [ ] Consider Google Cloud Translation Advanced v3 before deployment for IAM/service
+  account authentication, glossaries, and other needed features. Compare models
+  separately: changing API edition alone does not establish better translation.
+  Verify current pricing; the recurring NMT free credit must not be assumed to
+  cover Translation LLM or other model/feature charges.
+  References: https://docs.cloud.google.com/translate/docs/advanced/compare-models
+  and https://cloud.google.com/products/translate/pricing.
+- User direction: app is expected to be noncommercial. DeepL is reference/testing
+  only while free credit remains; no paid DeepL production dependency is intended.
 
 ## Before private beta
 

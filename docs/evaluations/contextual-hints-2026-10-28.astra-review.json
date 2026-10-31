@@ -1,0 +1,350 @@
+{
+  "review_type": "Independent anonymous hint-only AI assessment; not human gold labels",
+  "context_disclosure": "Earlier anonymous reviews remain in context; this is not a newly clean-context review. Provider identities remain withheld and were not inferred.",
+  "scope": "Hints judged against the German source and frozen source-only notes independently of supplied fixed English translations. No application verdicts used.",
+  "hint_reviews": [
+    {
+      "id": "H-0f5147a20f01",
+      "contextual_meanings": {
+        "verdict": "pass",
+        "confidence": 0.95,
+        "rationale": "Affection, pity and both violet occurrences are preserved."
+      },
+      "coverage": {
+        "verdict": "pass",
+        "confidence": 1,
+        "source_occurrences": 8,
+        "hint_occurrences": 8,
+        "missing": {},
+        "extra": {},
+        "flattened_order_matches_source": true,
+        "normalization": "Unicode letter tokens, lowercase, punctuation/apostrophes removed; each repeated occurrence counted."
+      },
+      "grouping": {
+        "verdict": "pass",
+        "confidence": 0.94,
+        "rationale": "Individual contextual words suffice and are supplied."
+      },
+      "issues": [
+        {
+          "source_span": "herzigs",
+          "hint_span": "sweet little",
+          "severity": "stylistic",
+          "confidence": 0.9,
+          "explanation": "Little is an affectionate expansion rather than a literal size meaning of herzigs; acceptable contextually."
+        }
+      ]
+    },
+    {
+      "id": "H-5cb25e128508",
+      "contextual_meanings": {
+        "verdict": "pass",
+        "confidence": 0.95,
+        "rationale": "Along correctly captures contextual movement. The reduced article ein’ is correctly glossed a."
+      },
+      "coverage": {
+        "verdict": "pass",
+        "confidence": 1,
+        "source_occurrences": 18,
+        "hint_occurrences": 18,
+        "missing": {},
+        "extra": {},
+        "flattened_order_matches_source": true,
+        "normalization": "Unicode letter tokens, lowercase, punctuation/apostrophes removed; each repeated occurrence counted."
+      },
+      "grouping": {
+        "verdict": "grouping_issue",
+        "confidence": 0.94,
+        "rationale": "Repetition alone is not an idiom requiring grouping; give each daher occurrence its own directional hint."
+      },
+      "issues": [
+        {
+          "source_span": "Daher, daher",
+          "hint_span": "along, along",
+          "severity": "grouping",
+          "confidence": 0.95,
+          "explanation": "Repetition alone is not an idiom requiring grouping; give each daher occurrence its own directional hint."
+        },
+        {
+          "source_span": "her",
+          "hint_span": "along",
+          "severity": "stylistic",
+          "confidence": 0.84,
+          "explanation": "Along is defensible in die Wiese her, though toward here would make the deictic direction clearer."
+        }
+      ]
+    },
+    {
+      "id": "H-a87b0e3323d8",
+      "contextual_meanings": {
+        "verdict": "pass",
+        "confidence": 0.95,
+        "rationale": "Bowed inward correctly conveys the posture, but the full phrase exceeds the smallest necessary unit."
+      },
+      "coverage": {
+        "verdict": "pass",
+        "confidence": 1,
+        "source_occurrences": 11,
+        "hint_occurrences": 11,
+        "missing": {},
+        "extra": {},
+        "flattened_order_matches_source": true,
+        "normalization": "Unicode letter tokens, lowercase, punctuation/apostrophes removed; each repeated occurrence counted."
+      },
+      "grouping": {
+        "verdict": "grouping_issue",
+        "confidence": 0.94,
+        "rationale": "Gebückt can stand separately as bowed; in sich can be inward, or in and itself can be separate contextual glosses. This participle plus spatial phrase is not necessarily a reflexive lexical verb requiring all three words."
+      },
+      "issues": [
+        {
+          "source_span": "Gebückt in sich",
+          "hint_span": "bowed inward",
+          "severity": "grouping",
+          "confidence": 0.88,
+          "explanation": "Gebückt can stand separately as bowed; in sich can be inward, or in and itself can be separate contextual glosses. This participle plus spatial phrase is not necessarily a reflexive lexical verb requiring all three words."
+        }
+      ]
+    },
+    {
+      "id": "H-b02123052e07",
+      "contextual_meanings": {
+        "verdict": "pass",
+        "confidence": 0.95,
+        "rationale": "Dear little is a defensible affectionate gloss; no grammatical explanation is needed."
+      },
+      "coverage": {
+        "verdict": "pass",
+        "confidence": 1,
+        "source_occurrences": 5,
+        "hint_occurrences": 5,
+        "missing": {},
+        "extra": {},
+        "flattened_order_matches_source": true,
+        "normalization": "Unicode letter tokens, lowercase, punctuation/apostrophes removed; each repeated occurrence counted."
+      },
+      "grouping": {
+        "verdict": "pass",
+        "confidence": 0.94,
+        "rationale": "Individual contextual words suffice and are supplied."
+      },
+      "issues": [
+        {
+          "source_span": "herzigs",
+          "hint_span": "dear little",
+          "severity": "stylistic",
+          "confidence": 0.9,
+          "explanation": "Little adds English affectionate coloration, not a mandatory lexical size component."
+        }
+      ]
+    },
+    {
+      "id": "H-cc70fd0b74a8",
+      "contextual_meanings": {
+        "verdict": "pass",
+        "confidence": 0.95,
+        "rationale": "Exact quarter-hour duration and repeated words are preserved; separate lang = long is intelligible."
+      },
+      "coverage": {
+        "verdict": "pass",
+        "confidence": 1,
+        "source_occurrences": 7,
+        "hint_occurrences": 7,
+        "missing": {},
+        "extra": {},
+        "flattened_order_matches_source": true,
+        "normalization": "Unicode letter tokens, lowercase, punctuation/apostrophes removed; each repeated occurrence counted."
+      },
+      "grouping": {
+        "verdict": "pass",
+        "confidence": 0.94,
+        "rationale": "Individual contextual words suffice and are supplied."
+      },
+      "issues": []
+    },
+    {
+      "id": "H-d7c2f2b497ef",
+      "contextual_meanings": {
+        "verdict": "material_defect",
+        "confidence": 0.95,
+        "rationale": "The idiom is broken and its negation disappears from the English hints."
+      },
+      "coverage": {
+        "verdict": "pass",
+        "confidence": 1,
+        "source_occurrences": 17,
+        "hint_occurrences": 17,
+        "missing": {},
+        "extra": {},
+        "flattened_order_matches_source": true,
+        "normalization": "Unicode letter tokens, lowercase, punctuation/apostrophes removed; each repeated occurrence counted."
+      },
+      "grouping": {
+        "verdict": "grouping_issue",
+        "confidence": 0.94,
+        "rationale": "The idiom in Acht nehmen must include nahm, even across the object. Separate nicht = not and group in/Acht/nahm as heeded/noticed; independent nahm = took misteaches its contextual role."
+      },
+      "issues": [
+        {
+          "source_span": "nicht in Acht",
+          "hint_span": "notice",
+          "severity": "material meaning",
+          "confidence": 0.99,
+          "explanation": "Notice is positive, whereas nicht negates the attention. No other hint supplies not."
+        },
+        {
+          "source_span": "in Acht ... nahm",
+          "hint_span": "notice; took",
+          "severity": "grouping",
+          "confidence": 0.99,
+          "explanation": "The idiom in Acht nehmen must include nahm, even across the object. Separate nicht = not and group in/Acht/nahm as heeded/noticed; independent nahm = took misteaches its contextual role."
+        },
+        {
+          "source_span": "Ertrat",
+          "hint_span": "trampled on",
+          "severity": "lesser meaning",
+          "confidence": 0.91,
+          "explanation": "The lexical lethal result is under-specified. The next source sentence supplies death, so this is a smaller vocabulary-learning loss rather than a changed plot."
+        }
+      ]
+    },
+    {
+      "id": "H-dfbe067924c0",
+      "contextual_meanings": {
+        "verdict": "borderline",
+        "confidence": 0.82,
+        "rationale": "Core referents, causal through her, death and consolation survive. The narrative tense and presentation need attention."
+      },
+      "coverage": {
+        "verdict": "pass",
+        "confidence": 1,
+        "source_occurrences": 24,
+        "hint_occurrences": 24,
+        "missing": {},
+        "extra": {},
+        "flattened_order_matches_source": true,
+        "normalization": "Unicode letter tokens, lowercase, punctuation/apostrophes removed; each repeated occurrence counted."
+      },
+      "grouping": {
+        "verdict": "grouping_issue",
+        "confidence": 0.94,
+        "rationale": "In the so-clause this is an ordinary verb and subject; inversion alone does not require grouping.; Both ordinary preposition/pronoun pairs should be individual contextual words.; The spatial words and discourse particle are compositional; the whole phrase need not be labeled an idiom."
+      },
+      "issues": [
+        {
+          "source_span": "freut’ sich",
+          "hint_span": "freut sich – feels joy / rejoices",
+          "severity": "lesser meaning",
+          "confidence": 0.87,
+          "explanation": "The contextual elision is most naturally freute sich, rejoiced. Present-tense rejoices is a weaker contextual gloss; allow poetic tense variation pending expert review."
+        },
+        {
+          "source_span": "sterb’ ich",
+          "hint_span": "sterb ich – I die",
+          "severity": "grouping",
+          "confidence": 0.96,
+          "explanation": "In the so-clause this is an ordinary verb and subject; inversion alone does not require grouping."
+        },
+        {
+          "source_span": "Durch sie; durch sie",
+          "hint_span": "Durch sie – through her; durch sie – through her (repetition)",
+          "severity": "grouping",
+          "confidence": 0.98,
+          "explanation": "Both ordinary preposition/pronoun pairs should be individual contextual words."
+        },
+        {
+          "source_span": "Zu ihren Füßen doch",
+          "hint_span": "Zu ihren Füßen doch – at her feet, after all",
+          "severity": "grouping",
+          "confidence": 0.95,
+          "explanation": "The spatial words and discourse particle are compositional; the whole phrase need not be labeled an idiom."
+        },
+        {
+          "source_span": "Es; Und; durch sie",
+          "hint_span": "it (subject); And (new clause); through her (repetition)",
+          "severity": "stylistic",
+          "confidence": 0.98,
+          "explanation": "Technical labels and repeated German are unnecessary for concise contextual English hints."
+        }
+      ]
+    },
+    {
+      "id": "H-f5f91afbfad3",
+      "contextual_meanings": {
+        "verdict": "pass_with_uncertainty",
+        "confidence": 0.82,
+        "rationale": "Most lexical glosses are defensible, including of for der. Limp is a plausible matt reading, not the only settled reading."
+      },
+      "coverage": {
+        "verdict": "pass",
+        "confidence": 1,
+        "source_occurrences": 28,
+        "hint_occurrences": 28,
+        "missing": {},
+        "extra": {},
+        "flattened_order_matches_source": true,
+        "normalization": "Unicode letter tokens, lowercase, punctuation/apostrophes removed; each repeated occurrence counted."
+      },
+      "grouping": {
+        "verdict": "grouping_issue",
+        "confidence": 0.94,
+        "rationale": "An ordinary prepositional phrase does not need grouping: an = at/against, dem = the, Busen = breast.; Individual glosses do not clearly teach the counterfactual wish. A minimal wish construction if only I were is preferable here; this is pedagogical under-grouping rather than a false lexical gloss."
+      },
+      "issues": [
+        {
+          "source_span": "an dem Busen",
+          "hint_span": "at the breast",
+          "severity": "grouping",
+          "confidence": 0.98,
+          "explanation": "An ordinary prepositional phrase does not need grouping: an = at/against, dem = the, Busen = breast."
+        },
+        {
+          "source_span": "wär ich nur",
+          "hint_span": "were; I; only",
+          "severity": "grouping",
+          "confidence": 0.88,
+          "explanation": "Individual glosses do not clearly teach the counterfactual wish. A minimal wish construction if only I were is preferable here; this is pedagogical under-grouping rather than a false lexical gloss."
+        },
+        {
+          "source_span": "matt",
+          "hint_span": "limp",
+          "severity": "lesser meaning",
+          "confidence": 0.72,
+          "explanation": "Limp is defensible, but whether matt is resultative faintness or languid manner should remain uncertain; do not count this gloss as a clear error or require it as the sole answer."
+        }
+      ]
+    }
+  ],
+  "human_expert_questions": [
+    {
+      "source_span": "matt gedrückt",
+      "candidate_ids": [
+        "H-f5f91afbfad3"
+      ],
+      "question": "Which resultative or manner readings are defensible in the poem? Limp is plausible; gently in the fixed translation remains a separate semantic reservation, not evidence that the hint is wrong."
+    },
+    {
+      "source_span": "freut’ sich",
+      "candidate_ids": [
+        "H-dfbe067924c0"
+      ],
+      "question": "Confirm the contextual past freute sich and whether present English rejoices is acceptable poetic tense variation for a learner hint."
+    },
+    {
+      "source_span": "Gebückt in sich; wär ich nur",
+      "candidate_ids": [
+        "H-a87b0e3323d8",
+        "H-f5f91afbfad3"
+      ],
+      "question": "For smallest necessary learner units, confirm whether inward posture can be split and whether the unrealized wish needs its three-word construction. These are grouping judgments, not clear mistranslations."
+    }
+  ],
+  "full_translation_reservations_separate": [
+    {
+      "candidate_id": "H-f5f91afbfad3",
+      "source_span": "matt gedrückt",
+      "fixed_translation_span": "pressed me gently",
+      "reservation": "Gentleness may weaken faintness/languor; this unresolved fixed-translation concern is not inherited as a hint failure. No full-translation score is assigned."
+    }
+  ]
+}

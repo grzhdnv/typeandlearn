@@ -1,0 +1,656 @@
+[
+  {
+    "id": "e59c295e437f4f2087e470a944563780",
+    "provider": "azure",
+    "condition": "segments",
+    "status": "complete",
+    "source_characters": 663,
+    "started_at": 1792948196.02084,
+    "status_code": 200,
+    "translations": [
+      "A violet stood in the meadow, bent over and unknown;",
+      "It was a sweet violet.",
+      "Then came a young shepherdess With a light step and a cheerful mind, therefore, the meadow here, and sang.",
+      "Ah! thinks the violet, if only I were the most beautiful flower of nature, Ah, only a little while, Until the darling plucked me And pressed me to the bosom!",
+      "Oh only, oh only for a quarter of an hour!",
+      "Ah! but alas! the girl came And took no heed of the violet, Trampled on the poor violet.",
+      "She sank and died and rejoiced still: And if I die, I still die through her, through her, At her feet.",
+      "The poor violet It was a sweet violet!"
+    ],
+    "seconds": 0.535
+  },
+  {
+    "id": "ca7a6f316dbe483e88721abd5063542f",
+    "provider": "azure",
+    "condition": "full-text",
+    "status": "complete",
+    "source_characters": 671,
+    "started_at": 1792948196.5577118,
+    "status_code": 200,
+    "translations": [
+      "A violet stood in the meadow, \nBent over and unknown; \nIt was a sweet violet. \nThen came a young shepherdess\nWith a light step and a lively sense\nTherefore, therefore, \nThe meadow here, and sang. \nAh! thinks the violet, if only I were\nNature's most beautiful flower, \nOh, just a little while, \nUntil the darling plucked me off\nAnd pressed on the bosom dullly! \nOh only, oh only\nFor a quarter of an hour! \nAh! but alas! the girl came\nAnd did not heed the violet, \nTrampled on the poor violet. \nIt sank and died, and rejoiced even more: \nAnd if I die, I will die\nThrough them, through them, \nAt their feet, yes. \nThe poor violet\nIt was a sweet violet!"
+    ],
+    "seconds": 0.141
+  },
+  {
+    "id": "fdc4070960f04cca8ce655db8a65a79d",
+    "provider": "google",
+    "condition": "segments",
+    "status": "complete",
+    "source_characters": 663,
+    "started_at": 1792948196.7012649,
+    "status_code": 200,
+    "translations": [
+      "A violet stood in the meadow, bent over in itself and unknown;",
+      "It was a lovely violet.",
+      "Then came a young shepherdess, with light steps and cheerful spirit, from here, from here, across the meadow, and sang.",
+      "Ah! thought the violet, if only I were the most beautiful flower in nature, Ah, just for a little while, Until my sweetheart plucked me and pressed me softly to her breast!",
+      "Oh, just for a quarter of an hour!",
+      "Oh! But alas! The girl came and, not heeding the violet, trampled the poor violet.",
+      "It sank and died and still rejoiced: And if I die, I will die through her, through her, at her feet.",
+      "The poor violet! It was such a sweet little violet!"
+    ],
+    "seconds": 0.341
+  },
+  {
+    "id": "9047534c69f64ec0a82b300b5d8826a5",
+    "provider": "google",
+    "condition": "full-text",
+    "status": "complete",
+    "source_characters": 671,
+    "started_at": 1792948197.0441148,
+    "status_code": 200,
+    "translations": [
+      "A violet stood in the meadow,\nBowed down and unknown;\n\nIt was a sweet little violet.\n\nThen came a young shepherdess,\nWith light step and cheerful spirit,\nAlong, along,\nAcross the meadow, and sang.\n\nAh! thought the violet, if only I were\nNature's fairest flower,\nAh, just for a little while,\nUntil my sweetheart plucked me and pressed me gently to her breast!\n\nAh, just, ah, just for a quarter of an hour!\n\nAh! But ah! The girl came and didn't notice the violet,\nTrampled on the poor violet.\n\nIt sank and died and still rejoiced:\n\nAnd if I die then, I die nevertheless\nThrough her, through her,\nAt her feet.\n\nThe poor violet\nIt was a sweet little violet!\n\n"
+    ],
+    "seconds": 0.259
+  },
+  {
+    "provider": "current-pipeline",
+    "condition": "V01",
+    "status": "complete",
+    "started_at": 1792948199.584807,
+    "output": {
+      "translation": "A violet stood on the meadow, bowed in itself and unknown;",
+      "translation_hints": [
+        {
+          "words": [
+            "Ein"
+          ],
+          "hint": "a",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "Veilchen"
+          ],
+          "hint": "violet",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "auf"
+          ],
+          "hint": "on",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "der"
+          ],
+          "hint": "the",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "Wiese"
+          ],
+          "hint": "meadow",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "stand"
+          ],
+          "hint": "stood",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "Gebückt"
+          ],
+          "hint": "bowed",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "in"
+          ],
+          "hint": "in",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "sich"
+          ],
+          "hint": "itself",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "und"
+          ],
+          "hint": "and",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "unbekannt"
+          ],
+          "hint": "unknown",
+          "kind": "word",
+          "reason": null
+        }
+      ],
+      "quality_policy": "semantic-review-v6-indexed",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b"
+    },
+    "seconds": 20.275
+  },
+  {
+    "provider": "current-pipeline",
+    "condition": "V02",
+    "status": "complete",
+    "started_at": 1792948219.861279,
+    "output": {
+      "translation": "It was a sweet violet.",
+      "translation_hints": [
+        {
+          "words": [
+            "Es"
+          ],
+          "hint": "It",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "war"
+          ],
+          "hint": "was",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "ein"
+          ],
+          "hint": "a",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "herzigs"
+          ],
+          "hint": "sweet",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "Veilchen"
+          ],
+          "hint": "violet",
+          "kind": "word",
+          "reason": null
+        }
+      ],
+      "quality_policy": "semantic-review-v6-indexed",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b"
+    },
+    "seconds": 50.082
+  },
+  {
+    "provider": "current-pipeline",
+    "condition": "V03",
+    "status": "unavailable",
+    "started_at": 1792948269.943897,
+    "error_type": "LearningQualityError",
+    "seconds": 89.702
+  },
+  {
+    "provider": "current-pipeline",
+    "condition": "V04",
+    "status": "complete",
+    "started_at": 1792948359.64701,
+    "output": {
+      "translation": "Ah! thinks the violet, if only I were the most beautiful flower of nature, ah, just a little while, until the darling plucks me and presses me limp against the bosom!",
+      "translation_hints": [
+        {
+          "words": [
+            "Ach"
+          ],
+          "hint": "Ah!",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "denkt"
+          ],
+          "hint": "thinks",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "das"
+          ],
+          "hint": "the",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "Veilchen"
+          ],
+          "hint": "violet",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "wär",
+            "ich",
+            "nur"
+          ],
+          "hint": "if only I were",
+          "kind": "construction",
+          "reason": "subjunctive 'wär' + 'ich' + 'nur' expresses counterfactual wish"
+        },
+        {
+          "words": [
+            "Die"
+          ],
+          "hint": "the",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "schönste"
+          ],
+          "hint": "most beautiful",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "Blume"
+          ],
+          "hint": "flower",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "der"
+          ],
+          "hint": "of",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "Natur"
+          ],
+          "hint": "nature",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "Ach"
+          ],
+          "hint": "Ah",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "nur"
+          ],
+          "hint": "just",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "ein"
+          ],
+          "hint": "a",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "kleines"
+          ],
+          "hint": "little",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "Weilchen"
+          ],
+          "hint": "while",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "Bis"
+          ],
+          "hint": "until",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "mich"
+          ],
+          "hint": "me",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "das"
+          ],
+          "hint": "the",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "Liebchen"
+          ],
+          "hint": "darling",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "abgepflückt"
+          ],
+          "hint": "plucked",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "Und"
+          ],
+          "hint": "and",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "an",
+            "dem",
+            "Busen"
+          ],
+          "hint": "against the bosom",
+          "kind": "construction",
+          "reason": "prepositional phrase 'an dem Busen'"
+        },
+        {
+          "words": [
+            "matt"
+          ],
+          "hint": "limp",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "gedrückt"
+          ],
+          "hint": "pressed",
+          "kind": "word",
+          "reason": null
+        }
+      ],
+      "quality_policy": "semantic-review-v6-indexed",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+    },
+    "seconds": 60.665
+  },
+  {
+    "provider": "current-pipeline",
+    "condition": "V05",
+    "status": "complete",
+    "started_at": 1792948420.313673,
+    "output": {
+      "translation": "Ah, only, ah, only a quarter of an hour long!",
+      "translation_hints": [
+        {
+          "words": [
+            "Ach"
+          ],
+          "hint": "ah",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "nur"
+          ],
+          "hint": "only",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "ach"
+          ],
+          "hint": "ah",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "nur"
+          ],
+          "hint": "only",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "Ein"
+          ],
+          "hint": "a",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "Viertelstündchen"
+          ],
+          "hint": "quarter of an hour",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "lang"
+          ],
+          "hint": "long",
+          "kind": "word",
+          "reason": null
+        }
+      ],
+      "quality_policy": "semantic-review-v6-indexed",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+    },
+    "seconds": 25.355
+  },
+  {
+    "provider": "current-pipeline",
+    "condition": "V06",
+    "status": "complete",
+    "started_at": 1792948445.670126,
+    "output": {
+      "translation": "Alas! but alas! the girl came, and she did not heed the violet, she stepped on the poor violet.",
+      "translation_hints": [
+        {
+          "words": [
+            "Ach"
+          ],
+          "hint": "Alas!",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "aber"
+          ],
+          "hint": "but",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "ach"
+          ],
+          "hint": "alas!",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "das"
+          ],
+          "hint": "the",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "Mädchen"
+          ],
+          "hint": "girl",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "kam"
+          ],
+          "hint": "came",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "Und"
+          ],
+          "hint": "and",
+          "kind": "word",
+          "reason": null
+        },
+        {
+          "words": [
+            "nicht",
+            "in",
+            "Acht",
+            "das",
+            "Veilchen",
+            "nahm"
+          ],
+          "hint": "did not heed the violet",
+          "kind": "construction",
+          "reason": "idiom 'in Acht nehmen' with negation and object; splitting would lose the fixed meaning"
+        },
+        {
+          "words": [
+            "Ertrat",
+            "das",
+            "arme",
+            "Veilchen"
+          ],
+          "hint": "stepped on the poor violet",
+          "kind": "construction",
+          "reason": "verb phrase 'Ertrat das arme Veilchen' conveys the action of stepping on; keeping together preserves the meaning"
+        }
+      ],
+      "quality_policy": "semantic-review-v6-indexed",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b"
+    },
+    "seconds": 106.109
+  },
+  {
+    "provider": "current-pipeline",
+    "condition": "V07",
+    "status": "unavailable",
+    "started_at": 1792948551.781821,
+    "error_type": "UnexpectedModelBehavior",
+    "seconds": 135.883
+  },
+  {
+    "provider": "current-pipeline",
+    "condition": "V08",
+    "status": "complete",
+    "started_at": 1792948687.666417,
+    "output": {
+      "translation": "The poor violet — it was a darling violet!",
+      "translation_hints": [
+        {
+          "words": [
+            "Das",
+            "arme",
+            "Veilchen"
+          ],
+          "hint": "the poor violet",
+          "kind": "construction",
+          "reason": "determiner + adjective + noun forming a descriptive noun phrase"
+        },
+        {
+          "words": [
+            "Es",
+            "war",
+            "ein",
+            "herzigs",
+            "Veilchen"
+          ],
+          "hint": "it was a darling violet",
+          "kind": "construction",
+          "reason": "pronoun + verb + article + adjective + noun forming a complete clause"
+        }
+      ],
+      "quality_policy": "semantic-review-v6-indexed",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b"
+    },
+    "seconds": 21.255
+  }
+]

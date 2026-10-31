@@ -1,0 +1,79 @@
+{
+  "base_commit": "59abf5b",
+  "prior_manifest_sha256": "44f3af727fbd987cd1739cfbb82d8c1034a77ce80fe1c286c538275a189f6219",
+  "main_review_frozen_before_identity_join": true,
+  "files": [
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-27.source-notes.json",
+      "sha256": "69a9f67b90bfffb95e6d6ebcee283a7ead7b817a2bebaf487d0b5ee64eb14551"
+    },
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-27.review.json",
+      "sha256": "bb9d335d5aa58fc09205fefa1579e61fd555659abd01acd202a0483836a7762e"
+    },
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-27.blind-sentences.json",
+      "sha256": "9da4a8571c4e1cf818ff6181af68cb6bb94fb4ca41738c0eca1a420673e2760c"
+    },
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-27.blind-hints.json",
+      "sha256": "3ae91b4962c5c88655e28d7d76708896ab77ec8dc5f35e85120b30e0922b61e1"
+    },
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-27.coverage-check.json",
+      "sha256": "53831fa615075d5dd4d7d150d0565354834e7597ba8f60144024d615a1060a32"
+    },
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-27.alignment-candidates.json",
+      "sha256": "c57536d96236756ad9dbea094688b79857c54ded3a8eca637cb3d7c7641d348e"
+    },
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-27.alignment-review.json",
+      "sha256": "a199a41c600fc1addb7b1c22ae6bffe6816292834bea51bb08fad43b0fde64e0"
+    },
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-27.request.json",
+      "sha256": "b082a036be0e57092c98c9043f36a5b63550db976d6a4515fcf1e7798296c488"
+    },
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-27.result.json",
+      "sha256": "6628a20ff5c90a83b4a5f3cc088ba7249e8e10b0ebac13b5321884f1d3c65358"
+    },
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-27.plain-request.json",
+      "sha256": "ccbf955d391a0294cf0354239a45b18b7d4f904288dcdae34926bb9714a04977"
+    },
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-27.plain-result.json",
+      "sha256": "146f8a557c6e5273bdd8b5f22f479ae05410d0efcdff6abcde880fc31918ef49"
+    },
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-27.plain-free-models.preflight.json",
+      "sha256": "91b90e6f1dcae3284176d19bca9db5f0f5ac536ff92c98f0e2d0b2d8867ebbd4"
+    },
+    {
+      "path": "docs/evaluations/translation-nmt-2026-10-27.method.json",
+      "sha256": "865a66f969e5d36a0093f6d15b3476300cd43c5bc21f6d7ebe0677bed0301671"
+    },
+    {
+      "path": "docs/translation-nmt-review-2026-10-27.md",
+      "sha256": "c950a9c6cc5695990bb32112f6225a7e2ddd074f8525bef02a979040f5a78f03"
+    },
+    {
+      "path": "scripts/prototype_nmt_alignment.py",
+      "sha256": "96d5e702a6c8a9b94379d55aab9b4613bb571f1cf658f20d4d3cc4f8e6645c84"
+    },
+    {
+      "path": "scripts/prototype_nmt_plain_alignment.py",
+      "sha256": "f8a43d8ff764c1fc576ca110983fdb996d59c322191552e89855b8cf5552bc15"
+    },
+    {
+      "path": "tests/backend/test_nmt_alignment.py",
+      "sha256": "ce268e6170ff3b2adf262084b071411b13dbc5c1190d8d874b0f200a68c9ad32"
+    },
+    {
+      "path": "tests/backend/test_nmt_plain_alignment.py",
+      "sha256": "f76258999e7481c2b77f4748a6dbda9ddef8de00eab55b41e3e1226c7f6cbae2"
+    }
+  ]
+}

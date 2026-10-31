@@ -47,6 +47,9 @@ class LlmProviderFallbackTests(unittest.TestCase):
                              "groq:openai/gpt-oss-120b", "groq:openai/gpt-oss-120b", ["deepseek:deepseek-flash"],
                              governor=self.governor, transport=httpx.MockTransport(handler))
         self.addCleanup(lambda: asyncio.run(service.aclose()))
+        # These historical fixtures exercise the retained experimental semantic path.
+        # Normal single-pass behavior is covered in test_simple_generation.py.
+        service._generate_once = service._execute_checked
         if isolate_source_analysis:
             self.stub_source_analysis(service)
         return service
@@ -127,6 +130,8 @@ class LlmProviderFallbackTests(unittest.TestCase):
                         pass
             words = [re.sub(r"[.,!?]+$", "", w) for w in source.split()]
             output = {"translation": 42 if invalid else "The dog runs.", "translation_hints": [{"word_indices": [index], "hint": "Test meaning", "kind": "word", "reason": None} for index, word in enumerate(words)]}
+        if "SimpleHint" in (schema or tool.get("parameters", {})).get("$defs", {}):
+            output["translation_hints"] = [{"word_indices": hint["word_indices"], "hint": hint["hint"]} for hint in output["translation_hints"]]
         output = LlmProviderFallbackTests.audit_maps(output)
         message = {"role": "assistant", "content": json.dumps(output)}
         if tool:
@@ -278,6 +283,7 @@ class LlmProviderFallbackTests(unittest.TestCase):
                              f"openrouter:{model}", f"openrouter:{model}", [], governor=self.governor,
                              transport=httpx.MockTransport(wrapped))
         self.addCleanup(lambda: asyncio.run(service.aclose()))
+        service._generate_once = service._execute_checked
         self.stub_source_analysis(service)
         return service
 
@@ -438,6 +444,7 @@ class LlmProviderFallbackTests(unittest.TestCase):
                              ["openrouter:minimax/minimax-m3.1-flash:free", "deepseek:deepseek-flash"],
                              governor=self.governor, transport=httpx.MockTransport(handler))
         self.addCleanup(lambda: asyncio.run(service.aclose()))
+        service._generate_once = service._execute_checked
         self.stub_source_analysis(service)
         return service
 
@@ -1132,6 +1139,7 @@ class LlmProviderFallbackTests(unittest.TestCase):
                              ["openrouter:minimax/minimax-m3.1-flash:free", "deepseek:deepseek-flash"],
                              governor=self.governor, transport=httpx.MockTransport(handler))
         self.addCleanup(lambda: asyncio.run(service.aclose()))
+        service._generate_once = service._execute_checked
         self.stub_source_analysis(service)
         result = asyncio.run(service.translate_sentence_async("Test", "", "Der Hund läuft."))
         self.assertEqual(result.translation, "The dog runs.")

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "C-5fa98d5081ce",
+    "source_count": 11,
+    "hint_count": 11,
+    "exact_case_sensitive_coverage": true
+  },
+  {
+    "id": "C-ed425e16f9c6",
+    "source_count": 5,
+    "hint_count": 5,
+    "exact_case_sensitive_coverage": true
+  },
+  {
+    "id": "C-ff7045bf332e",
+    "source_count": 28,
+    "hint_count": 28,
+    "exact_case_sensitive_coverage": true
+  },
+  {
+    "id": "C-7db4502d440c",
+    "source_count": 7,
+    "hint_count": 7,
+    "exact_case_sensitive_coverage": true
+  },
+  {
+    "id": "C-4bf92b90db87",
+    "source_count": 17,
+    "hint_count": 17,
+    "exact_case_sensitive_coverage": true
+  },
+  {
+    "id": "C-97ef7f7e9bd3",
+    "source_count": 8,
+    "hint_count": 8,
+    "exact_case_sensitive_coverage": true
+  },
+  {
+    "id": "C-240359832df7",
+    "source_count": 18,
+    "hint_count": 18,
+    "exact_case_sensitive_coverage": true
+  },
+  {
+    "id": "C-c795b3e6ed25",
+    "source_count": 24,
+    "hint_count": 24,
+    "exact_case_sensitive_coverage": true
+  }
+]

@@ -7,6 +7,39 @@ translations, and practice-sentence generation.
 
 ## Status
 
+The [simpler local prototype](docs/simple-prototype-2026-10-31.md) uses Nemotron Ultra free by default, with no automatic fallback. Translations/hints and metadata are generated without semantic critics; five exercises use one drafting call plus five annotation calls. Structural checks and bounded format repair remain. Original and generated translations/hints can be corrected and saved from the practice page. Groq fast-task routing is deferred.
+
+Full checks pass: **270 backend / 38 frontend / 54 Chromium**. The approved live synthetic flow completes; prior critic experiments are parked research, not prototype acceptance gates. Next: use complete practice sessions and fix concrete issues. Saved texts/progress are preserved.
+
+## Historical implementation and quality experiments
+
+Dated entries below describe earlier routing, prompts and acceptance policies. The current prototype supersedes their next-step statements; original evidence remains unchanged.
+
+The [31 October source-grounded critic](docs/hint-critic-results-2026-10-31.md) is implemented and live-tested on eleven frozen candidates. Both arms detect all five bad controls, but hint-only rejects three of six valid controls (with-reference: one). The critic gate fails; fallback/model differences prevent a causal reference conclusion. Full checks pass: 255 backend / 38 frontend. Next: explicit audit IDs, valid-construction/meaning calibration and independent linguistic review in a new frozen experiment. Production integration and expert wording review remain open.
+
+The [28 October hint-only prototype](docs/contextual-hints-results-2026-10-28.md)
+keeps the aligned NMT translation immutable. The app passed seven of eight hint
+sets, but independent review found a material lost-negation false acceptance and
+five grouping issues. The prototype is not ready for integration; expert wording
+review remains open. Full checks pass (246 backend / 38 frontend). Production
+routing and saved user data are unchanged. Next: source-grounded hint-only critique
+with negative and valid regression controls.
+
+The [27 October blind review and alignment prototype](docs/translation-nmt-review-2026-10-27.md)
+reviews all saved candidates and maps the unchanged full-poem English to eight
+source IDs. Independent boundary review passes 8/8; Google’s poetic `matt` wording
+awaits a German-language expert at the user’s request. Accepted hints still show
+over-grouping. Full checks pass (241 backend / 38 frontend); production routing
+is unchanged. The HTML-ID trial retained IDs but lost the desired context benefit.
+
+The [Das Veilchen NMT comparison](docs/translation-nmt-results-2026-10-25.md)
+(25 October) preserves the exact source fixture and frozen evaluation spec. Azure
+and Google each returned eight segment translations plus the full poem; the
+current free-only translation/hint/review workflow accepted six of eight segments.
+Google full text is promising in preliminary coordinator inspection, while Azure
+has direction/reference errors. Blind independent/human review and stable segment
+alignment remain pending; production routing is unchanged.
+
 Active local v2 prototype. Local repairs verified on 19 October 2026: text intake,
 metadata editing, original and generated practice navigation, reset, saved progress,
 results, and history. The latest checks (24 October) cover 228 backend tests, 38 frontend unit
@@ -185,7 +218,7 @@ Create the local environment file if it does not already exist:
 cp .env.example .env
 ```
 
-For AI features, set `GROQ_API_KEY` and/or `DEEPSEEK_API_KEY` in `.env`.
+For AI features, set `OPENROUTER_API_KEY` in `.env` for the default Nemotron Ultra free model.
 Install the locked dependencies:
 
 ```bash
@@ -193,12 +226,12 @@ npm run bootstrap
 ```
 
 `DATABASE_URL` is optional. When it is unset, the backend uses the ignored local
-SQLite database at `apps/backend/data/db.sqlite`. The default provider order is Groq `openai/gpt-oss-120b`, then DeepSeek
-`deepseek-flash` with thinking disabled when its key is available. DeepSeek is capped
-at the approved $0.50/day and $5/month across processes sharing this database.
-Quota reservations, reset headers, bounded repair, and actual-model usage accounting
-apply to every enrichment task. See [provider policy](docs/decisions/0005-llm-routing-and-spend.md)
-and [the live synthetic comparison](docs/provider-evaluation-2026-10-19.md).
+SQLite database at `apps/backend/data/db.sqlite`. The default model is free Nemotron Ultra
+`nvidia/nemotron-3-ultra-550b-a55b:free` through OpenRouter, with typed tools and reasoning disabled.
+`FALLBACK_MODELS=[]` keeps failures visible without automatic provider switching. Groq is retained
+as an optional adapter for future fast tasks. Explicitly configured paid fallback remains subject
+to the existing daily/monthly caps. Catalog pricing, quota reservations, bounded format repair,
+and actual-model usage accounting remain enforced. See [the current prototype decision](docs/decisions/0010-simple-prototype.md).
 All limits and price estimates are documented in `.env.example`.
 
 Provider credentials are optional for library access and original-text practice.

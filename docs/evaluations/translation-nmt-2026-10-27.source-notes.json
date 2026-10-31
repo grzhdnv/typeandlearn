@@ -1,0 +1,65 @@
+{
+  "kind": "AI-generated source-only semantic reference notes; not human gold labels",
+  "source_path": "tests/fixtures/concert/das-veilchen.txt",
+  "source_sha256": "e14e1e1aa5618c23963ead234583edcb48f8fa8af0673b35f343e642e3003d3f",
+  "candidate_judgments": false,
+  "overall": "A modest, unnoticed violet sees a cheerful shepherdess, wishes briefly to become the finest flower so she will pluck and press it to her breast, is instead trampled unnoticed, and finds dying consolation in her being the cause and in dying at her feet. Tenderness, irony, and pathos may coexist; no single emotional interpretation is mandatory.",
+  "notes": [
+    {
+      "source": "Ein Veilchen auf der Wiese stand, / Gebückt in sich und unbekannt; / Es war ein herzigs Veilchen.",
+      "meaning": "A violet stands in a meadow, bent inward/down into itself and unknown or unnoticed. The narrator calls it sweet, dear, charming, or lovable.",
+      "flexibility": "Bowed, drooping, or self-effacing can render its posture; shy is an interpretation rather than an explicit emotion. Unbekannt need not mean literally anonymous. Herzig is an affectionate quality, not anatomical heart-shaped."
+    },
+    {
+      "source": "Da kam ein’ junge Schäferin / Mit leichtem Schritt und muntrem Sinn / Daher, daher, / Die Wiese her, und sang.",
+      "meaning": "A young female shepherd approaches/comes along the meadow with a light step and a cheerful or lively disposition, singing.",
+      "flexibility": "Daher and die Wiese her signal movement toward the scene/violet or along the meadow toward this vantage point, not departure away. Across/through/along the meadow may be defensible without literal toward. Muntrem Sinn concerns her mood or spirit, not mental intelligence."
+    },
+    {
+      "source": "Ach! denkt das Veilchen, wär ich nur / Die schönste Blume der Natur, / Ach, nur ein kleines Weilchen,",
+      "meaning": "The violet thinks a counterfactual or unrealized wish: if only it were the most beautiful flower in nature, even for a brief while.",
+      "flexibility": "Would that I were, if only I were, and wishing to be are equivalent in meaning. A statement that it already is the most beautiful flower loses the wish; a wish to remain so forever changes its deliberately brief scope."
+    },
+    {
+      "source": "Bis mich das Liebchen abgepflückt / Und an dem Busen matt gedrückt!",
+      "meaning": "The wish extends to the beloved girl plucking the violet and pressing it to her breast/bosom. The compressed construction projects desired events, not completed facts. Liebchen refers affectionately to the shepherdess; it does not establish a reciprocal romance.",
+      "flexibility": "Matt can indicate the violet becoming faint, languid, limp, or spent from being pressed. English may construe it as held/pressed languidly, though the flower becoming faint is the stronger contextual reading. Do not make a narrow preferred wording mandatory. A gentle embrace alone can understate matt; it is not simply a synonym for gently. Breast, bosom, or contextually chest can preserve the location."
+    },
+    {
+      "source": "Ach nur, ach nur / Ein Viertelstündchen lang!",
+      "meaning": "Only for a little quarter of an hour: fifteen minutes, expressed diminutively and yearningly. It resumes the wish for a short-lived transformation/intimacy.",
+      "flexibility": "For just a quarter hour or even for fifteen minutes are defensible. It need not be pinned exclusively to duration of beauty versus being held. A few minutes is less exact; an hour is incorrect."
+    },
+    {
+      "source": "Ach! aber ach! das Mädchen kam / Und nicht in Acht das Veilchen nahm, / Ertrat das arme Veilchen.",
+      "meaning": "The girl comes and fails to notice or heed the violet, trampling it to death. In Acht nehmen here is attending to, taking care regarding, or noticing it; the lack of attention matters.",
+      "flexibility": "She did not notice, heed, or take care to avoid it are possible. Intentional cruelty or deliberate murder is not stated. Stepped on/trampled it is acceptable with death made clear in the next line."
+    },
+    {
+      "source": "Es sank und starb und freut’ sich noch:",
+      "meaning": "The violet sinks/collapses and dies, yet still rejoices or takes pleasure/consolation in what follows.",
+      "flexibility": "Still rejoiced, was glad even then, or found consolation can preserve the turn. The emotional paradox should survive, without requiring a precise psychological explanation."
+    },
+    {
+      "source": "Und sterb’ ich denn, so sterb’ ich doch / Durch sie, durch sie, / Zu ihren Füßen doch.",
+      "meaning": "Its dying thought is concessive/conditional: if or though I must die, at least I die through her/by her agency, at her feet. Sie and ihren refer to the shepherdess. Doch carries insistence or consolation.",
+      "flexibility": "Though I die, at least it is by her hand/through her, at her feet is defensible; by her hand is an idiom rather than a literal hand action. For her risks turning accidental death through her into voluntary sacrifice on her behalf. At her feet is not in her arms. The source does not say she notices or mourns it."
+    },
+    {
+      "source": "Das arme Veilchen / Es war ein herzigs Veilchen!",
+      "meaning": "The narrator returns to the poor/pitiful violet and repeats the affectionate assessment that it was a sweet/dear/lovable violet.",
+      "flexibility": "Preserve the tender evaluative close and its relation to the opening. It does not introduce resurrection, a new flower, or the shepherdess speaking."
+    },
+    {
+      "source": "herzigs; ein’; muntrem; wär; freut’; sterb’",
+      "meaning": "Poetic reductions: herziges, eine, munterem, wäre, freute, sterbe. Ein’ modifies feminine junge Schäferin. Wär marks the subjunctive wish; freut’ in the narrative is past freute, not an unrelated future event. Sterb’ is first-person present in the violet’s speech.",
+      "flexibility": "English does not have to reproduce apostrophes or contractions. Repetitions and exclamations contribute rhythm and yearning; natural-English alternatives can vary syntax while preserving their semantic emphasis."
+    }
+  ],
+  "referents": {
+    "Es/mich/ich": "The violet, personified; first person occurs in its thoughts.",
+    "Liebchen/Mädchen/sie/ihren": "The young shepherdess.",
+    "narrator": "Frames the flower’s situation and repeats the affectionate closing assessment."
+  },
+  "assessment_principle": "Assess semantic preservation separately from poetic diction, meter, rhyme, and personal stylistic preference. Allow coherent ambiguity in compressed poetic syntax. These independent AI notes do not establish empirical human-reviewed gold labels."
+}

@@ -26,7 +26,7 @@ with mock.patch.dict(os.environ, {
     from services.llm_service import LlmService
     from services.preprocessing_service import PreprocessingService
     from services.text_service import TextService
-from schemas.quality import QUALITY_POLICY_VERSION
+from schemas.quality import GENERATION_POLICY_VERSION
 
 
 class FakeUsage:
@@ -65,7 +65,7 @@ class TranslationCacheTests(unittest.TestCase):
             translation_hints=[HintGroup(words=["Hund"], hint="dog")],
         )
         setattr(trans_res, "usage", FakeUsage(input_tokens=100, output_tokens=25))
-        setattr(trans_res, "quality_policy", QUALITY_POLICY_VERSION)
+        setattr(trans_res, "quality_policy", GENERATION_POLICY_VERSION)
         self.mock_llm.translate_sentence_async = mock.AsyncMock(return_value=trans_res)
 
         practice_res = PracticeSentencesResponse(sentences=[])
@@ -190,7 +190,7 @@ class TranslationCacheTests(unittest.TestCase):
         """Sentences with existing cached translations do not invoke LLM."""
         owner_id = "user-cache-hit"
         sentence_text = "Der Hund läuft schnell."
-        s_hash = compute_translation_hash(sentence_text, "", "Dog Story")
+        s_hash = compute_translation_hash(sentence_text, sentence_text, "Dog Story")
 
         # Pre-seed cache
         self.cache_repo.store_translation(
@@ -198,7 +198,7 @@ class TranslationCacheTests(unittest.TestCase):
             target_language="English",
             sentence_hash=s_hash,
             translation="The cached dog runs swiftly.",
-            translation_hints={"quality_policy": QUALITY_POLICY_VERSION,
+            translation_hints={"quality_policy": GENERATION_POLICY_VERSION,
                                "hints": [{"words": [word], "hint": meaning} for word, meaning in
                                [("Der", "the"), ("Hund", "dog"), ("läuft", "runs"), ("schnell", "quickly")]]},
             prompt_version="v1",
@@ -231,17 +231,17 @@ class TranslationCacheTests(unittest.TestCase):
         # Zero token usage recorded for owner
         self.assertEqual(self.cache_repo.get_daily_token_usage(owner_id), 0)
 
-    def test_overgrouped_cache_is_not_reused(self) -> None:
+    def test_complete_cached_groups_need_no_model_classification(self) -> None:
         source = "Der Hund läuft schnell."
         self.cache_repo.store_translation(
-            "German", "English", compute_translation_hash(source, "", "Dog"), "The dog runs quickly.",
-            {"quality_policy": QUALITY_POLICY_VERSION,
+            "German", "English", compute_translation_hash(source, source, "Dog"), "The dog runs quickly.",
+            {"quality_policy": GENERATION_POLICY_VERSION,
              "hints": [{"words": ["Der", "Hund", "läuft", "schnell"], "hint": "The dog runs quickly"}]}, "v1",
         )
         record = self.text_service.upload(text=source, language="German", owner_id="cache-granularity", title="Dog")
         assert record.id is not None
         self.text_service.process_pending_text(record.id, "cache-granularity")
-        self.mock_llm.translate_sentence_async.assert_called_once()
+        self.mock_llm.translate_sentence_async.assert_not_called()
         sentences = self.text_repo.load_sentences(record.id, "cache-granularity")
         self.assertEqual(sentences[0].translation, "The dog runs quickly.")
         self.assertEqual(sentences[0].status, "processed")
@@ -250,7 +250,7 @@ class TranslationCacheTests(unittest.TestCase):
         """Cache miss invokes LLM, populates cache table, and logs token usage."""
         owner_id = "user-cache-miss"
         sentence_text = "Der Hund läuft schnell."
-        s_hash = compute_translation_hash(sentence_text, "", "New Dog Story")
+        s_hash = compute_translation_hash(sentence_text, sentence_text, "New Dog Story")
 
         # Verify initial cache miss
         cached_before = self.cache_repo.get_translation(
@@ -333,7 +333,7 @@ class TranslationCacheTests(unittest.TestCase):
 
     def test_unreviewed_cache_is_not_reused_even_with_current_prompt_version(self):
         source = "Hund"
-        self.cache_repo.store_translation("German", "English", compute_translation_hash(source, "", "Dog"),
+        self.cache_repo.store_translation("German", "English", compute_translation_hash(source, source, "Dog"),
             "Old unreviewed meaning", {"hints": [{"words": ["Hund"], "hint": "dog"}]}, "v1")
         record = self.text_service.upload(text=source, language="German", owner_id="old-cache", title="Dog")
         assert record.id is not None
@@ -342,7 +342,7 @@ class TranslationCacheTests(unittest.TestCase):
 
     def test_previous_review_policy_is_not_reused(self):
         source = "Hund"
-        self.cache_repo.store_translation("German", "English", compute_translation_hash(source, "", "Dog"),
+        self.cache_repo.store_translation("German", "English", compute_translation_hash(source, source, "Dog"),
             "Previously approved meaning", {"quality_policy": "semantic-review-v2",
              "hints": [{"words": ["Hund"], "hint": "dog"}]}, "v1")
         record = self.text_service.upload(text=source, language="German", owner_id="old-review-policy", title="Dog")

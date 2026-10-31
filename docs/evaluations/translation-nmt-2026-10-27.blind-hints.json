@@ -1,0 +1,690 @@
+[
+  {
+    "id": "C-5fa98d5081ce",
+    "source": {
+      "id": "V01",
+      "source": "Ein Veilchen auf der Wiese stand, Gebückt in sich und unbekannt;"
+    },
+    "hints": [
+      {
+        "words": [
+          "Ein"
+        ],
+        "hint": "a",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Veilchen"
+        ],
+        "hint": "violet",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "auf"
+        ],
+        "hint": "on",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "der"
+        ],
+        "hint": "the",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Wiese"
+        ],
+        "hint": "meadow",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "stand"
+        ],
+        "hint": "stood",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Gebückt"
+        ],
+        "hint": "bowed",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "in"
+        ],
+        "hint": "in",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "sich"
+        ],
+        "hint": "itself",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "und"
+        ],
+        "hint": "and",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "unbekannt"
+        ],
+        "hint": "unknown",
+        "kind": "word"
+      }
+    ]
+  },
+  {
+    "id": "C-ed425e16f9c6",
+    "source": {
+      "id": "V02",
+      "source": "Es war ein herzigs Veilchen."
+    },
+    "hints": [
+      {
+        "words": [
+          "Es"
+        ],
+        "hint": "It",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "war"
+        ],
+        "hint": "was",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "ein"
+        ],
+        "hint": "a",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "herzigs"
+        ],
+        "hint": "sweet",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Veilchen"
+        ],
+        "hint": "violet",
+        "kind": "word"
+      }
+    ]
+  },
+  {
+    "id": "C-ff7045bf332e",
+    "source": {
+      "id": "V04",
+      "source": "Ach! denkt das Veilchen, wär ich nur Die schönste Blume der Natur, Ach, nur ein kleines Weilchen, Bis mich das Liebchen abgepflückt Und an dem Busen matt gedrückt!"
+    },
+    "hints": [
+      {
+        "words": [
+          "Ach"
+        ],
+        "hint": "Ah!",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "denkt"
+        ],
+        "hint": "thinks",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "das"
+        ],
+        "hint": "the",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Veilchen"
+        ],
+        "hint": "violet",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "wär",
+          "ich",
+          "nur"
+        ],
+        "hint": "if only I were",
+        "kind": "construction"
+      },
+      {
+        "words": [
+          "Die"
+        ],
+        "hint": "the",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "schönste"
+        ],
+        "hint": "most beautiful",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Blume"
+        ],
+        "hint": "flower",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "der"
+        ],
+        "hint": "of",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Natur"
+        ],
+        "hint": "nature",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Ach"
+        ],
+        "hint": "Ah",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "nur"
+        ],
+        "hint": "just",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "ein"
+        ],
+        "hint": "a",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "kleines"
+        ],
+        "hint": "little",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Weilchen"
+        ],
+        "hint": "while",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Bis"
+        ],
+        "hint": "until",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "mich"
+        ],
+        "hint": "me",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "das"
+        ],
+        "hint": "the",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Liebchen"
+        ],
+        "hint": "darling",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "abgepflückt"
+        ],
+        "hint": "plucked",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Und"
+        ],
+        "hint": "and",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "an",
+          "dem",
+          "Busen"
+        ],
+        "hint": "against the bosom",
+        "kind": "construction"
+      },
+      {
+        "words": [
+          "matt"
+        ],
+        "hint": "limp",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "gedrückt"
+        ],
+        "hint": "pressed",
+        "kind": "word"
+      }
+    ]
+  },
+  {
+    "id": "C-7db4502d440c",
+    "source": {
+      "id": "V05",
+      "source": "Ach nur, ach nur Ein Viertelstündchen lang!"
+    },
+    "hints": [
+      {
+        "words": [
+          "Ach"
+        ],
+        "hint": "ah",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "nur"
+        ],
+        "hint": "only",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "ach"
+        ],
+        "hint": "ah",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "nur"
+        ],
+        "hint": "only",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Ein"
+        ],
+        "hint": "a",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Viertelstündchen"
+        ],
+        "hint": "quarter of an hour",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "lang"
+        ],
+        "hint": "long",
+        "kind": "word"
+      }
+    ]
+  },
+  {
+    "id": "C-4bf92b90db87",
+    "source": {
+      "id": "V06",
+      "source": "Ach! aber ach! das Mädchen kam Und nicht in Acht das Veilchen nahm, Ertrat das arme Veilchen."
+    },
+    "hints": [
+      {
+        "words": [
+          "Ach"
+        ],
+        "hint": "Alas!",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "aber"
+        ],
+        "hint": "but",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "ach"
+        ],
+        "hint": "alas!",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "das"
+        ],
+        "hint": "the",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Mädchen"
+        ],
+        "hint": "girl",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "kam"
+        ],
+        "hint": "came",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Und"
+        ],
+        "hint": "and",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "nicht",
+          "in",
+          "Acht",
+          "das",
+          "Veilchen",
+          "nahm"
+        ],
+        "hint": "did not heed the violet",
+        "kind": "construction"
+      },
+      {
+        "words": [
+          "Ertrat",
+          "das",
+          "arme",
+          "Veilchen"
+        ],
+        "hint": "stepped on the poor violet",
+        "kind": "construction"
+      }
+    ]
+  },
+  {
+    "id": "C-97ef7f7e9bd3",
+    "source": {
+      "id": "V08",
+      "source": "Das arme Veilchen Es war ein herzigs Veilchen!"
+    },
+    "hints": [
+      {
+        "words": [
+          "Das",
+          "arme",
+          "Veilchen"
+        ],
+        "hint": "the poor violet",
+        "kind": "construction"
+      },
+      {
+        "words": [
+          "Es",
+          "war",
+          "ein",
+          "herzigs",
+          "Veilchen"
+        ],
+        "hint": "it was a darling violet",
+        "kind": "construction"
+      }
+    ]
+  },
+  {
+    "id": "C-240359832df7",
+    "source": {
+      "id": "V03",
+      "source": "Da kam ein’ junge Schäferin Mit leichtem Schritt und muntrem Sinn Daher, daher, Die Wiese her, und sang."
+    },
+    "hints": [
+      {
+        "words": [
+          "Da"
+        ],
+        "hint": "Then",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "kam"
+        ],
+        "hint": "came",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "ein"
+        ],
+        "hint": "a",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "junge"
+        ],
+        "hint": "young",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Schäferin"
+        ],
+        "hint": "shepherdess",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Mit"
+        ],
+        "hint": "with",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "leichtem"
+        ],
+        "hint": "light",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Schritt"
+        ],
+        "hint": "step",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "und"
+        ],
+        "hint": "and",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "muntrem"
+        ],
+        "hint": "merry",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Sinn"
+        ],
+        "hint": "spirit",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Daher"
+        ],
+        "hint": "there",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "daher"
+        ],
+        "hint": "there",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Die"
+        ],
+        "hint": "the",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "Wiese"
+        ],
+        "hint": "meadow",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "her"
+        ],
+        "hint": "hither",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "und"
+        ],
+        "hint": "and",
+        "kind": "word"
+      },
+      {
+        "words": [
+          "sang"
+        ],
+        "hint": "sang",
+        "kind": "word"
+      }
+    ]
+  },
+  {
+    "id": "C-c795b3e6ed25",
+    "source": {
+      "id": "V07",
+      "source": "Es sank und starb und freut’ sich noch: Und sterb’ ich denn, so sterb’ ich doch Durch sie, durch sie, Zu ihren Füßen doch."
+    },
+    "hints": [
+      {
+        "words": [
+          "Es",
+          "sank"
+        ],
+        "hint": "it fell",
+        "kind": "construction"
+      },
+      {
+        "words": [
+          "und",
+          "starb"
+        ],
+        "hint": "and died",
+        "kind": "construction"
+      },
+      {
+        "words": [
+          "und",
+          "freut",
+          "sich",
+          "noch"
+        ],
+        "hint": "and still rejoices",
+        "kind": "construction"
+      },
+      {
+        "words": [
+          "Und",
+          "sterb",
+          "ich",
+          "denn"
+        ],
+        "hint": "and if I die",
+        "kind": "construction"
+      },
+      {
+        "words": [
+          "so",
+          "sterb",
+          "ich",
+          "doch"
+        ],
+        "hint": "then I still die",
+        "kind": "construction"
+      },
+      {
+        "words": [
+          "Durch",
+          "sie",
+          "durch",
+          "sie"
+        ],
+        "hint": "through her, through her",
+        "kind": "construction"
+      },
+      {
+        "words": [
+          "Zu",
+          "ihren",
+          "Füßen",
+          "doch"
+        ],
+        "hint": "at her feet indeed",
+        "kind": "construction"
+      }
+    ]
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "source_sha256": "e14e1e1aa5618c23963ead234583edcb48f8fa8af0673b35f343e642e3003d3f",
+  "title": "Das Veilchen",
+  "body": "Ein Veilchen auf der Wiese stand,\nGebückt in sich und unbekannt;\nEs war ein herzigs Veilchen.\nDa kam ein’ junge Schäferin\nMit leichtem Schritt und muntrem Sinn\nDaher, daher,\nDie Wiese her, und sang.\nAch! denkt das Veilchen, wär ich nur\nDie schönste Blume der Natur,\nAch, nur ein kleines Weilchen,\nBis mich das Liebchen abgepflückt\nUnd an dem Busen matt gedrückt!\nAch nur, ach nur\nEin Viertelstündchen lang!\nAch! aber ach! das Mädchen kam\nUnd nicht in Acht das Veilchen nahm,\nErtrat das arme Veilchen.\nEs sank und starb und freut’ sich noch:\nUnd sterb’ ich denn, so sterb’ ich doch\nDurch sie, durch sie,\nZu ihren Füßen doch.\nDas arme Veilchen\nEs war ein herzigs Veilchen!\n",
+  "cases": [
+    {
+      "id": "V01",
+      "source": "Ein Veilchen auf der Wiese stand, Gebückt in sich und unbekannt;"
+    },
+    {
+      "id": "V02",
+      "source": "Es war ein herzigs Veilchen."
+    },
+    {
+      "id": "V03",
+      "source": "Da kam ein’ junge Schäferin Mit leichtem Schritt und muntrem Sinn Daher, daher, Die Wiese her, und sang."
+    },
+    {
+      "id": "V04",
+      "source": "Ach! denkt das Veilchen, wär ich nur Die schönste Blume der Natur, Ach, nur ein kleines Weilchen, Bis mich das Liebchen abgepflückt Und an dem Busen matt gedrückt!"
+    },
+    {
+      "id": "V05",
+      "source": "Ach nur, ach nur Ein Viertelstündchen lang!"
+    },
+    {
+      "id": "V06",
+      "source": "Ach! aber ach! das Mädchen kam Und nicht in Acht das Veilchen nahm, Ertrat das arme Veilchen."
+    },
+    {
+      "id": "V07",
+      "source": "Es sank und starb und freut’ sich noch: Und sterb’ ich denn, so sterb’ ich doch Durch sie, durch sie, Zu ihren Füßen doch."
+    },
+    {
+      "id": "V08",
+      "source": "Das arme Veilchen Es war ein herzigs Veilchen!"
+    }
+  ],
+  "nmt_characters_per_provider": 1334,
+  "context_policy": "NMT segmented items are independent; full text is a separate condition. LLM baseline receives the complete body as context."
+}

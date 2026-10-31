@@ -1,0 +1,11 @@
+{
+  "source": "Die Katze sitzt im Garten. Am Abend geht sie nach Hause.",
+  "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "owner": "simple-prototype-2026-10-31",
+  "limits": {
+    "reservations": 16,
+    "tokens": 80000
+  },
+  "started_at": 1793469742.896399,
+  "purpose": "Synthetic original annotation + five fully annotated exercises + metadata; no personal texts"
+}

@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, create_model
 
 
 QUALITY_POLICY_VERSION = "semantic-review-v6-indexed"
+GENERATION_POLICY_VERSION = "structural-generation-v1"
 
 
 class QualityIssue(BaseModel):
@@ -71,6 +72,28 @@ class ExerciseCheck(BaseModel):
 
 class PracticeQualityReview(LearningQualityReview):
     item_assessments: list[ExerciseCheck] = Field(min_length=5, max_length=5)
+
+
+class SimpleIndexedHint(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    word_indices: list[int] = Field(min_length=1)
+    hint: str = Field(min_length=1)
+
+
+class SimpleIndexedTranslation(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    translation: str = Field(min_length=1)
+    translation_hints: list[SimpleIndexedHint] = Field(min_length=1)
+
+
+def simple_annotation_schema(tokens: list[str]) -> type[SimpleIndexedTranslation]:
+    if not tokens:
+        raise ValueError("Annotation needs source occurrences")
+    index_type = Annotated[int, Field(strict=True, ge=0, lt=len(tokens))]
+    hint_type = create_model("SimpleHint", __base__=SimpleIndexedHint,
+        word_indices=(list.__class_getitem__(index_type), Field(min_length=1, max_length=len(tokens))))
+    return cast(type[SimpleIndexedTranslation], create_model("SimpleAnnotation", __base__=SimpleIndexedTranslation,
+        translation_hints=(list.__class_getitem__(hint_type), Field(min_length=1, max_length=len(tokens)))))
 
 
 class IndexedHint(BaseModel):

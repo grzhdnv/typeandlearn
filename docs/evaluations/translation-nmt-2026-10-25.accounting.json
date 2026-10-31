@@ -1,0 +1,277 @@
+{
+  "calls": [
+    {
+      "id": "f89c976c6f3a424f8db355291488ecb5",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "succeeded",
+      "tokens": 1496,
+      "cost_microusd": 0
+    },
+    {
+      "id": "b41eb74ca3db4331b94a1c71437203a6",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "succeeded",
+      "tokens": 2685,
+      "cost_microusd": 0
+    },
+    {
+      "id": "79cefa6a12e74ee192ba1d23adc7bab8",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "succeeded",
+      "tokens": 3597,
+      "cost_microusd": 0
+    },
+    {
+      "id": "a76c88693ab3417faa4818c336ddb87c",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "succeeded",
+      "tokens": 1185,
+      "cost_microusd": 0
+    },
+    {
+      "id": "b0af8f25e513448e83a9391f05a0e145",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "succeeded",
+      "tokens": 1550,
+      "cost_microusd": 0
+    },
+    {
+      "id": "df6598971e75454ba8c044356c2cb0a3",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "succeeded",
+      "tokens": 2988,
+      "cost_microusd": 0
+    },
+    {
+      "id": "15618f38778740abbebfa489827d3910",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "succeeded",
+      "tokens": 1545,
+      "cost_microusd": 0
+    },
+    {
+      "id": "57a62eba30984f3e8545bfb0c59fdf01",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "succeeded",
+      "tokens": 3879,
+      "cost_microusd": 0
+    },
+    {
+      "id": "0ac48d26bfe543b69cafb045a0f365b3",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "succeeded",
+      "tokens": 4903,
+      "cost_microusd": 0
+    },
+    {
+      "id": "3619452bc54a4c009204b552780ef21b",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "succeeded",
+      "tokens": 2294,
+      "cost_microusd": 0
+    },
+    {
+      "id": "332d439591f449039133f28dc34d2072",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "succeeded",
+      "tokens": 2311,
+      "cost_microusd": 0
+    },
+    {
+      "id": "5d830731490a457e9a060b23fcf5aa76",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "succeeded",
+      "tokens": 5041,
+      "cost_microusd": 0
+    },
+    {
+      "id": "46386d89f8a0459e94a36b843a51ff05",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "succeeded",
+      "tokens": 2108,
+      "cost_microusd": 0
+    },
+    {
+      "id": "0945b2ab816f4f638e2020aa25c70534",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "succeeded",
+      "tokens": 5159,
+      "cost_microusd": 0
+    },
+    {
+      "id": "60104d5a52494dbba2fd907120aadb82",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "succeeded",
+      "tokens": 5710,
+      "cost_microusd": 0
+    },
+    {
+      "id": "35f47956193d457eb53b23a3555a7af3",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "succeeded",
+      "tokens": 2869,
+      "cost_microusd": 0
+    },
+    {
+      "id": "3a2b987f38fe47faa0f3b39b5fe372ba",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "succeeded",
+      "tokens": 5531,
+      "cost_microusd": 0
+    },
+    {
+      "id": "42fa2d1027dd4bfab8a07f7d76464f1d",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "succeeded",
+      "tokens": 1321,
+      "cost_microusd": 0
+    },
+    {
+      "id": "6e62865fad874a97889cf9cbf6b884ed",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "succeeded",
+      "tokens": 1429,
+      "cost_microusd": 0
+    },
+    {
+      "id": "7eb18382895648768efb63ef3b2f6ac8",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "succeeded",
+      "tokens": 1977,
+      "cost_microusd": 0
+    },
+    {
+      "id": "c9b6bcb39cee4ea98779cacd844c1025",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "succeeded",
+      "tokens": 2945,
+      "cost_microusd": 0
+    },
+    {
+      "id": "c66eea1ff78b4d47924d620264493e2a",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "succeeded",
+      "tokens": 1531,
+      "cost_microusd": 0
+    },
+    {
+      "id": "a0b03f7281d142caa7a8673a0d6fee00",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "succeeded",
+      "tokens": 2367,
+      "cost_microusd": 0
+    },
+    {
+      "id": "3b96643ed8b04205bb33082c521e0c11",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "succeeded",
+      "tokens": 4023,
+      "cost_microusd": 0
+    },
+    {
+      "id": "4fa5ea8df83a4ff4ab36a650fb8684ba",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "succeeded",
+      "tokens": 1733,
+      "cost_microusd": 0
+    },
+    {
+      "id": "e857442e6f05469a8718d34fb8894c44",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "succeeded",
+      "tokens": 2255,
+      "cost_microusd": 0
+    },
+    {
+      "id": "6dc7d461486940c591fc92edbc3fb650",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "succeeded",
+      "tokens": 4422,
+      "cost_microusd": 0
+    },
+    {
+      "id": "605b0b5ff003401a92e2618dcefe59a1",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "succeeded",
+      "tokens": 1489,
+      "cost_microusd": 0
+    },
+    {
+      "id": "f6e52af52edb46ddaec250d077540fca",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "succeeded",
+      "tokens": 3106,
+      "cost_microusd": 0
+    },
+    {
+      "id": "e77a681a5d14474e949fce15a388648d",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "succeeded",
+      "tokens": 5685,
+      "cost_microusd": 0
+    },
+    {
+      "id": "3005bcd610f34534a1bdbbf506ecd801",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "succeeded",
+      "tokens": 5547,
+      "cost_microusd": 0
+    },
+    {
+      "id": "f274ac367db8472e9955b27b2340e564",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "succeeded",
+      "tokens": 1260,
+      "cost_microusd": 0
+    },
+    {
+      "id": "42be36ddb5084ca4ae55012c30d21d0d",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "succeeded",
+      "tokens": 2245,
+      "cost_microusd": 0
+    },
+    {
+      "id": "08f94ebe2ca64c608f48b6b0ef2bf1af",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "succeeded",
+      "tokens": 3345,
+      "cost_microusd": 0
+    }
+  ],
+  "note": "Unknown reservations retained; NMT uses the separate character reservations in results.json."
+}

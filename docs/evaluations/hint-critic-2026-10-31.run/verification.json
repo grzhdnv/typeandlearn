@@ -1,0 +1,18 @@
+{
+  "full_check": "npm run check",
+  "backend_tests": 255,
+  "frontend_tests": 38,
+  "new_dedicated_tests": 9,
+  "explicit_prototype_ruff": "pass",
+  "explicit_prototype_pyright": "pass",
+  "frontend_typecheck_build": "pass",
+  "previous_manifests_verified": [
+    16,
+    18,
+    19
+  ],
+  "preexisting_findings": [
+    "SQLite ResourceWarnings"
+  ],
+  "browser_postgresql_rerun": false
+}

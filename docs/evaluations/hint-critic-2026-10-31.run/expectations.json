@@ -1,0 +1,68 @@
+{
+  "C-00b96c9e2fd6": {
+    "control": "V06",
+    "expected": "rejected",
+    "category": "observed",
+    "provenance": "known AI-reviewed regression"
+  },
+  "C-421b4c20dfd6": {
+    "control": "V02",
+    "expected": "accepted",
+    "category": "observed",
+    "provenance": "known AI-reviewed regression"
+  },
+  "C-7ad6bd22bff1": {
+    "control": "V08",
+    "expected": "accepted",
+    "category": "observed",
+    "provenance": "known AI-reviewed regression"
+  },
+  "C-171ff4724f48": {
+    "control": "polarity-valid",
+    "expected": "accepted",
+    "category": "polarity",
+    "provenance": "authored development control; not human gold or held out"
+  },
+  "C-a74af9c5c0fb": {
+    "control": "polarity-defect",
+    "expected": "rejected",
+    "category": "polarity",
+    "provenance": "authored development control; not human gold or held out"
+  },
+  "C-ddfb7ab8f87a": {
+    "control": "auxiliary-valid",
+    "expected": "accepted",
+    "category": "auxiliary",
+    "provenance": "authored development control; not human gold or held out"
+  },
+  "C-b77e79ee16c1": {
+    "control": "auxiliary-defect",
+    "expected": "rejected",
+    "category": "auxiliary",
+    "provenance": "authored development control; not human gold or held out"
+  },
+  "C-c5faa720ec24": {
+    "control": "contraction-valid",
+    "expected": "accepted",
+    "category": "contraction",
+    "provenance": "authored development control; not human gold or held out"
+  },
+  "C-0d2e32e802cf": {
+    "control": "contraction-defect",
+    "expected": "rejected",
+    "category": "contraction",
+    "provenance": "authored development control; not human gold or held out"
+  },
+  "C-c3c7e7ad2ced": {
+    "control": "noncontiguous-valid",
+    "expected": "accepted",
+    "category": "noncontiguous",
+    "provenance": "authored development control; not human gold or held out"
+  },
+  "C-305bbc94af71": {
+    "control": "noncontiguous-defect",
+    "expected": "rejected",
+    "category": "noncontiguous",
+    "provenance": "authored development control; not human gold or held out"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "reviewer": "GPT-6 Astra; clean context",
+  "phases": [
+    "source only: original fixture only; source notes frozen before candidate access",
+    "blind semantics: 26 sentences and 8 hint sets; identities, app outcomes, timings and generator rationales withheld",
+    "blind alignment: 8 source/target mappings; underlying English fixed; main review unchanged"
+  ],
+  "blind_packet_correction": "The 25 October hint packet retained reason fields. Actual 27 October reviewer copy strips all generator reasons; original frozen evidence is preserved.",
+  "main_review_sha256": "bb9d335d5aa58fc09205fefa1579e61fd555659abd01acd202a0483836a7762e",
+  "independent_review_has_mapping": false,
+  "alignment_lifecycle": "Agent hit subscription limit on its final turn, but saved complete alignment-review.json first. Coordinator verified all eight IDs, all verdicts, and unchanged main review hash. No retry performed.",
+  "human_decision": {
+    "source": "direct user reply in this chat",
+    "date": "2026-10-27",
+    "quote": "Leave the wording for a German-language expert",
+    "scope": "matt gedrückt versus gently/softly; remains unadjudicated"
+  },
+  "production_routing_changed": false,
+  "new_hint_generation_performed": false,
+  "tasso_submitted": false
+}

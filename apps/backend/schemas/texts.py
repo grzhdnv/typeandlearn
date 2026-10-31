@@ -2,7 +2,7 @@
 
 from typing import List, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator
 
 from core.metadata import OptionalMetadata
 
@@ -12,7 +12,7 @@ class HintGroup(BaseModel):
 
     words: List[str]
     hint: str
-    kind: Literal["word", "separable_verb", "idiom", "construction"] = "word"
+    kind: Literal["word", "separable_verb", "idiom", "construction", "group"] = "word"
     reason: Optional[str] = None
     _source_indices: list[int] | None = PrivateAttr(default=None)
 
@@ -137,6 +137,33 @@ class TextUpdateRequest(BaseModel):
     difficulty_level: Optional[str] = None
     author: OptionalMetadata = None
     category: OptionalMetadata = None
+
+
+class AnnotationUpdateRequest(BaseModel):
+    """Edit text only; source occurrences and grouping stay server-owned."""
+
+    model_config = ConfigDict(extra="forbid")
+    target_type: Literal["original", "generated"]
+    sentence_index: int = Field(ge=0)
+    source: str = Field(min_length=1)
+    expected_translation: str
+    expected_hints: list[str]
+    translation: str = Field(min_length=1, max_length=10000)
+    hints: list[str] = Field(max_length=2000)
+
+    @field_validator("translation")
+    @classmethod
+    def valid_translation(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("Translation cannot be empty")
+        return value.strip()
+
+    @field_validator("hints")
+    @classmethod
+    def valid_hints(cls, values: list[str]) -> list[str]:
+        if any(not value.strip() or len(value) > 2000 for value in values):
+            raise ValueError("Each hint needs nonempty text of at most 2000 characters")
+        return [value.strip() for value in values]
 
 
 class RegenerateWordsRequest(BaseModel):

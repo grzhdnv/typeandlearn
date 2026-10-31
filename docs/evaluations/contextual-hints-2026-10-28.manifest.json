@@ -1,0 +1,81 @@
+{
+  "base_commit": "59abf5b",
+  "files": [
+    {
+      "path": "docs/evaluations/contextual-hints-2026-10-28.source.json",
+      "sha256": "44b151e06b051c565824ffc6e5708eeac48689eac2e52f1bef5a8ec57d6106ad"
+    },
+    {
+      "path": "docs/evaluations/contextual-hints-2026-10-28.results.json",
+      "sha256": "66b0093ad6cb7e9fe19eb511dcbc936ad111e0430b9e0f615a180e2535786f68"
+    },
+    {
+      "path": "docs/evaluations/contextual-hints-2026-10-28.prompts.json",
+      "sha256": "4d1ea93631abc2d4fa379fc10bbcc9634396009eb3afa6320dd72e6e36a4fb32"
+    },
+    {
+      "path": "docs/evaluations/contextual-hints-2026-10-28.free-models.preflight.json",
+      "sha256": "0d2b34bee8f4977724b0c36ffa6320423cb7f7cf08d0a1f6188564b866f5c977"
+    },
+    {
+      "path": "docs/evaluations/contextual-hints-2026-10-28.accounting.json",
+      "sha256": "f577072fafc48e643c785329cb9b94b2dc659a1199af47d5937afa4e07002275"
+    },
+    {
+      "path": "docs/evaluations/contextual-hints-2026-10-28.blind-hints.json",
+      "sha256": "7093ac69712caaab64e865976f313d444bd9960271884b40796e6c0d05616f1a"
+    },
+    {
+      "path": "docs/evaluations/contextual-hints-2026-10-28.blind-mapping.json",
+      "sha256": "868c9c1eb4b2440e7ec8efaedf6b93b1a2b1564c36313a525ced1630f27e8244"
+    },
+    {
+      "path": "docs/evaluations/contextual-hints-2026-10-28.coverage-check.json",
+      "sha256": "507d0bfdd7d5ba84ecfdf06d790f2010100f79d139ce918b3a23fc74f32f81fe"
+    },
+    {
+      "path": "docs/evaluations/contextual-hints-2026-10-28.request-summary.json",
+      "sha256": "fb5820f88496a1bfcf2bb60e0b1072601a7e0d4059618aaa58a1d862666dfeb8"
+    },
+    {
+      "path": "docs/evaluations/contextual-hints-2026-10-28.regression-V02.json",
+      "sha256": "a894bc6709837426504f3e9c6903ab3d3a0fa421006a1c559df8b641f4103c62"
+    },
+    {
+      "path": "docs/evaluations/contextual-hints-2026-10-28.regression-V06.json",
+      "sha256": "d176345ddaf1a637aeca2fde6a2dd2598605b124b2e55643c33b7e261ad522b5"
+    },
+    {
+      "path": "docs/evaluations/contextual-hints-2026-10-28.regression-V08.json",
+      "sha256": "840f431798ca845c4d3cbb1bb5e0da37e6c5375598aaa39df58ace6649b38dfe"
+    },
+    {
+      "path": "docs/evaluations/contextual-hints-2026-10-28.astra-review.json",
+      "sha256": "124a839874a16a776fcb565633adfc272836a6bc897f8e9a6b01daae52910be5"
+    },
+    {
+      "path": "docs/evaluations/contextual-hints-2026-10-28.executed-source.json",
+      "sha256": "8508e86fcd8c4d4f2af5a66aad6d28742637aab343b1257af1057a8be6c75503"
+    },
+    {
+      "path": "docs/evaluations/contextual-hints-2026-10-28.method.json",
+      "sha256": "8330574518755b31fd2837501c6cb5bc7434a8ef73be96c66b02bb4e5353ff8d"
+    },
+    {
+      "path": "docs/contextual-hints-results-2026-10-28.md",
+      "sha256": "9406fa4cf263b90d1ef68cfe7bcda9ba435b96b5096c4b3896cf0fb40a3f9023"
+    },
+    {
+      "path": "scripts/prototype_contextual_hints.py",
+      "sha256": "cc0aa2eb51f5ba6998b7a1842b77517eb51f37db686f5862094965c3a7e4f12b"
+    },
+    {
+      "path": "tests/backend/test_contextual_hints.py",
+      "sha256": "7cab573cf121ad5ae3ea29703ae42d85e429084e55b2f52e6aa9c2931487b9a1"
+    },
+    {
+      "path": "docs/contextual-hints-plan-2026-10-28.md",
+      "sha256": "fe284d039b7a9f488012a35bc67d328e5a66d373799d4fa6742a075837efd79f"
+    }
+  ]
+}

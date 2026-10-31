@@ -1,0 +1,1011 @@
+[
+  {
+    "id": "994debca4eb64309b2887cf475fa5149",
+    "task": "translation",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "openai/gpt-oss-120b",
+    "response_model": "openai/gpt-oss-120b",
+    "created_at": 1792948199.6254752,
+    "duration_ms": 1598,
+    "error_type": null,
+    "source_sentence": "Ein Veilchen auf der Wiese stand, Gebückt in sich und unbekannt;",
+    "choices": [
+      {
+        "content": "{\n  \"translation\": \"A violet stood on the meadow, bowed in itself and unknown;\",\n  \"translation_hints\": [\n    {\n      \"word_indices\": [0],\n      \"hint\": \"a\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [1],\n      \"hint\": \"violet\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [2],\n      \"hint\": \"on\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [3],\n      \"hint\": \"the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [4],\n      \"hint\": \"meadow\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [5],\n      \"hint\": \"stood\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [6],\n      \"hint\": \"bowed\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [7],\n      \"hint\": \"in\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [8],\n      \"hint\": \"itself\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [9],\n      \"hint\": \"and\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [10],\n      \"hint\": \"unknown\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+        "tool_calls": null
+      }
+    ]
+  },
+  {
+    "id": "e5685b017ac64622aefb565a78f15940",
+    "task": "translation_source",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "openai/gpt-oss-120b",
+    "response_model": "openai/gpt-oss-120b",
+    "created_at": 1792948201.276403,
+    "duration_ms": 2353,
+    "error_type": null,
+    "source_sentence": "Ein Veilchen auf der Wiese stand, Gebückt in sich und unbekannt;",
+    "choices": [
+      {
+        "content": "{\n  \"source_meaning\": \"A violet stood on the meadow, bowed inward and unknown.\",\n  \"words\": {\n    \"0\": { \"lemma\": \"ein\", \"role\": \"determiner\", \"meaning\": \"indefinite article introducing a singular noun\" },\n    \"1\": { \"lemma\": \"Veilchen\", \"role\": \"noun_subject\", \"meaning\": \"the flower called violet\" },\n    \"2\": { \"lemma\": \"auf\", \"role\": \"preposition_location\", \"meaning\": \"indicates location on\" },\n    \"3\": { \"lemma\": \"der\", \"role\": \"determiner\", \"meaning\": \"definite article (feminine dative) for Wiese\" },\n    \"4\": { \"lemma\": \"Wiese\", \"role\": \"noun_location\", \"meaning\": \"meadow\" },\n    \"5\": { \"lemma\": \"stehen\", \"role\": \"verb_predicate_past\", \"meaning\": \"stood\" },\n    \"6\": { \"lemma\": \"gebückt\", \"role\": \"adjective_predicative\", \"meaning\": \"bowed, bent\" },\n    \"7\": { \"lemma\": \"in\", \"role\": \"preposition_manner\", \"meaning\": \"within, inside\" },\n    \"8\": { \"lemma\": \"sich\", \"role\": \"reflexive_pronoun\", \"meaning\": \"itself\" },\n    \"9\": { \"lemma\": \"und\", \"role\": \"coordinator\", \"meaning\": \"connects two descriptors\" },\n    \"10\": { \"lemma\": \"unbekannt\", \"role\": \"adjective_predicative\", \"meaning\": \"unknown, unnoticed\" }\n  },\n  \"relations\": [\n    {\n      \"meaning\": \"Determiner introduces the subject noun.\",\n      \"word_indices\": [0, 1]\n    },\n    {\n      \"meaning\": \"Prepositional phrase locates the standing violet on the meadow.\",\n      \"word_indices\": [2, 3, 4]\n    },\n    {\n      \"meaning\": \"Verb ‘stand’ links subject and location; core clause predicate.\",\n      \"word_indices\": [1, 5, 2, 3, 4]\n    },\n    {\n      \"meaning\": \"Adjective ‘gebückt’ describes the violet’s posture, with a complement ‘in sich’ specifying inward bending.\",\n      \"word_indices\": [6, 7, 8]\n    },\n    {\n      \"meaning\": \"Coordinator ‘und’ joins two adjectival predicates describing the violet.\",\n      \"word_indices\": [9, 10]\n    },\n    {\n      \"meaning\": \"Adjective ‘unbekannt’ describes the violet’s state, coordinated with ‘gebückt’.\",\n      \"word_indices\": [10]\n    }\n  ],\n  \"unresolved_references\": []\n}",
+        "tool_calls": null
+      }
+    ]
+  },
+  {
+    "id": "9f927e544d3b4511a06ac25825db3534",
+    "task": "translation_review",
+    "status": "blocked",
+    "status_code": 429,
+    "model": "openai/gpt-oss-120b",
+    "response_model": null,
+    "created_at": 1792948203.652035,
+    "duration_ms": 3,
+    "error_type": null,
+    "source_sentence": null
+  },
+  {
+    "id": "803b25ff22114683a2624b2e4b33d773",
+    "task": "translation_review",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "response_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "created_at": 1792948203.883122,
+    "duration_ms": 15958,
+    "error_type": null,
+    "source_sentence": null,
+    "choices": [
+      {
+        "content": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "redacted-64ca3379e1c2",
+            "function": {
+              "name": "final_result",
+              "arguments": "{\"source_meaning\": \"A violet stood on the meadow, bowed inward and unknown.\", \"hint_checks\": {\"0\": {\"english_meaning\": \"a\", \"language\": \"english\", \"meaning_supported\": true}, \"1\": {\"english_meaning\": \"violet\", \"language\": \"english\", \"meaning_supported\": true}, \"2\": {\"english_meaning\": \"on\", \"language\": \"english\", \"meaning_supported\": true}, \"3\": {\"english_meaning\": \"the\", \"language\": \"english\", \"meaning_supported\": true}, \"4\": {\"english_meaning\": \"meadow\", \"language\": \"english\", \"meaning_supported\": true}, \"5\": {\"english_meaning\": \"stood\", \"language\": \"english\", \"meaning_supported\": true}, \"6\": {\"english_meaning\": \"bowed\", \"language\": \"english\", \"meaning_supported\": true}, \"7\": {\"english_meaning\": \"in\", \"language\": \"english\", \"meaning_supported\": true}, \"8\": {\"english_meaning\": \"itself\", \"language\": \"english\", \"meaning_supported\": true}, \"9\": {\"english_meaning\": \"and\", \"language\": \"english\", \"meaning_supported\": true}, \"10\": {\"english_meaning\": \"unknown\", \"language\": \"english\", \"meaning_supported\": true}}, \"chunk_checks\": [], \"relation_checks\": {\"0\": {\"meaning_supported\": true, \"explanation\": \"The determiner 'Ein' correctly introduces the subject noun 'Veilchen'.\"}, \"1\": {\"meaning_supported\": true, \"explanation\": \"The prepositional phrase 'auf der Wiese' correctly locates the violet on the meadow.\"}, \"2\": {\"meaning_supported\": true, \"explanation\": \"The verb 'stand' links the subject and location as the core predicate.\"}, \"3\": {\"meaning_supported\": true, \"explanation\": \"The adjective 'gebückt' with the complement 'in sich' describes the violet's posture of bending inward.\"}, \"4\": {\"meaning_supported\": true, \"explanation\": \"The coordinator 'und' joins the two adjectival predicates 'gebückt' and 'unbekannt'.\"}, \"5\": {\"meaning_supported\": true, \"explanation\": \"The adjective 'unbekannt' describes the violet's state, coordinated with 'gebückt'.\"}}, \"translation_supported\": true, \"english_hints_supported\": true, \"issues\": [], \"uncertainties\": [], \"approved\": true}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "6cc08a64d1f0464fba7e39ed80bec725",
+    "task": "translation",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "openai/gpt-oss-120b",
+    "response_model": "openai/gpt-oss-120b",
+    "created_at": 1792948219.873852,
+    "duration_ms": 1015,
+    "error_type": null,
+    "source_sentence": "Es war ein herzigs Veilchen.",
+    "choices": [
+      {
+        "content": "{\n  \"translation\": \"It was a sweet violet.\",\n  \"translation_hints\": [\n    {\n      \"word_indices\": [0],\n      \"hint\": \"It\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [1],\n      \"hint\": \"was\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [2],\n      \"hint\": \"a\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [3],\n      \"hint\": \"sweet\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [4],\n      \"hint\": \"violet\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+        "tool_calls": null
+      }
+    ]
+  },
+  {
+    "id": "b248c07350074eb888e851dc895cb4a3",
+    "task": "translation_source",
+    "status": "blocked",
+    "status_code": 429,
+    "model": "openai/gpt-oss-120b",
+    "response_model": null,
+    "created_at": 1792948220.949474,
+    "duration_ms": 2,
+    "error_type": null,
+    "source_sentence": "Es war ein herzigs Veilchen."
+  },
+  {
+    "id": "0291dcd2dcfb44a9a20228f3926c0f27",
+    "task": "translation_source",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "response_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "created_at": 1792948220.962681,
+    "duration_ms": 35627,
+    "error_type": null,
+    "source_sentence": "Es war ein herzigs Veilchen.",
+    "choices": [
+      {
+        "content": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "redacted-3df0219aec97",
+            "function": {
+              "name": "final_result",
+              "arguments": "{\"source_meaning\":\"A small violet is described as 'herzig' (sweet/dear) in a poetic narrative setting.\",\"words\":{\"0\":{\"lemma\":\"es\",\"role\":\"correlative/es-expletive subject\",\"meaning\":\"anticipatory placeholder subject for the following indefinite noun phrase\"},\"1\":{\"lemma\":\"sein\",\"role\":\"copula, preterite 3rd sg\",\"meaning\":\"predicates existence/state in past tense\"},\"2\":{\"lemma\":\"ein\",\"role\":\"indefinite article, neuter nominative/accusative\",\"meaning\":\"introduces a non-specific singular referent\"},\"3\":{\"lemma\":\"herzig\",\"role\":\"predicate adjective, neuter nominative singular strong\",\"meaning\":\"sweet, dear, lovely — positive affective qualification\"},\"4\":{\"lemma\":\"Veilchen\",\"role\":\"predicate noun, neuter nominative/accusative singular\",\"meaning\":\"the flower violet, the poem's protagonist\"}}, \"relations\":[{\"word_indices\":[1,3,4],\"meaning\":\"copular predication: the violet (4) is characterized as sweet (3) in past tense (1)\"},{\"word_indices\":[2,4],\"meaning\":\"indefinite reference: a single, non-specific violet (4) introduced by article (2)\"},{\"word_indices\":[0,1],\"meaning\":\"correlative syntax: expletive es (0) occupies pre-field before finite verb (1) in V2 declarative\"}],\"unresolved_references\":[]}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f70f77555cc44bc69731257d723e1d0b",
+    "task": "translation_review",
+    "status": "blocked",
+    "status_code": 429,
+    "model": "openai/gpt-oss-120b",
+    "response_model": null,
+    "created_at": 1792948256.6069078,
+    "duration_ms": 3,
+    "error_type": null,
+    "source_sentence": null
+  },
+  {
+    "id": "beed4468305749b389036e8ba2a90809",
+    "task": "translation_review",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "response_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "created_at": 1792948256.62181,
+    "duration_ms": 13308,
+    "error_type": null,
+    "source_sentence": null,
+    "choices": [
+      {
+        "content": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "redacted-2293b56acaa2",
+            "function": {
+              "name": "final_result",
+              "arguments": "{\"source_meaning\": \"In a poetic narrative, a small violet is described as having been sweet/dear/lovely in the past. The sentence uses an expletive 'es' as anticipatory subject, the preterite copula 'war', an indefinite article 'ein', the strong neuter nominative adjective 'herzigs' (sweet/dear/lovely), and the neuter noun 'Veilchen' (violet) as predicate noun.\", \"hint_checks\": {\"0\": {\"english_meaning\": \"It\", \"language\": \"english\", \"meaning_supported\": true}, \"1\": {\"english_meaning\": \"was\", \"language\": \"english\", \"meaning_supported\": true}, \"2\": {\"english_meaning\": \"a\", \"language\": \"english\", \"meaning_supported\": true}, \"3\": {\"english_meaning\": \"sweet\", \"language\": \"english\", \"meaning_supported\": true}, \"4\": {\"english_meaning\": \"violet\", \"language\": \"english\", \"meaning_supported\": true}}, \"chunk_checks\": [], \"relation_checks\": {\"0\": {\"meaning_supported\": true, \"explanation\": \"The candidate 'It was a sweet violet' correctly renders the copular predication: the violet (Veilchen) is characterized as sweet (herzigs) in past tense (war).\"}, \"1\": {\"meaning_supported\": true, \"explanation\": \"The candidate preserves indefinite reference: 'a violet' corresponds to 'ein Veilchen', introducing a single, non-specific violet.\"}, \"2\": {\"meaning_supported\": true, \"explanation\": \"The candidate reflects the correlative syntax: English 'It' occupies the subject position before the finite verb 'was', mirroring the German V2 structure with expletive 'es' in pre-field.\"}}, \"translation_supported\": true, \"english_hints_supported\": true, \"issues\": [], \"uncertainties\": [\"The adjective 'herzigs' could also be rendered as 'dear', 'lovely', or 'charming'; 'sweet' is a valid choice but not the only one.\"], \"approved\": true}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "351adb048d694663a6248a104cfbbb57",
+    "task": "translation",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "openai/gpt-oss-120b",
+    "response_model": "openai/gpt-oss-120b",
+    "created_at": 1792948269.950541,
+    "duration_ms": 1551,
+    "error_type": null,
+    "source_sentence": "Da kam ein’ junge Schäferin Mit leichtem Schritt und muntrem Sinn Daher, daher, Die Wiese her, und sang.",
+    "choices": [
+      {
+        "content": "{\n  \"translation\": \"Then a young shepherdess came, with a light step and lively spirit, \\\"Here, here,\\\" she brought the meadow, and sang.\",\n  \"translation_hints\": [\n    {\n      \"word_indices\": [0],\n      \"hint\": \"Then\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [1],\n      \"hint\": \"came\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [2, 3, 4],\n      \"hint\": \"a young shepherdess\",\n      \"kind\": \"construction\",\n      \"reason\": \"indefinite article + adjective + noun\"\n    },\n    {\n      \"word_indices\": [5, 6, 7, 8, 9, 10],\n      \"hint\": \"with a light step and lively spirit\",\n      \"kind\": \"construction\",\n      \"reason\": \"prepositional phrase describing manner\"\n    },\n    {\n      \"word_indices\": [11, 12],\n      \"hint\": \"\\\"Here, here,\\\"\",\n      \"kind\": \"idiom\",\n      \"reason\": \"repeated adverb used as a call\"\n    },\n    {\n      \"word_indices\": [13, 14],\n      \"hint\": \"the meadow\",\n      \"kind\": \"construction\",\n      \"reason\": \"determiner + noun\"\n    },\n    {\n      \"word_indices\": [15],\n      \"hint\": \"here (movement towards the speaker)\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [16, 17],\n      \"hint\": \"and sang\",\n      \"kind\": \"construction\",\n      \"reason\": \"coordinating conjunction + verb\"\n    }\n  ]\n}",
+        "tool_calls": null
+      }
+    ]
+  },
+  {
+    "id": "7f18a89a44574c1da8d2f3ecc6064ec1",
+    "task": "translation_source",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "openai/gpt-oss-120b",
+    "response_model": "openai/gpt-oss-120b",
+    "created_at": 1792948271.519613,
+    "duration_ms": 3680,
+    "error_type": null,
+    "source_sentence": "Da kam ein’ junge Schäferin Mit leichtem Schritt und muntrem Sinn Daher, daher, Die Wiese her, und sang.",
+    "choices": [
+      {
+        "content": "{\n  \"source_meaning\": \"A young shepherdess came, with a light step and cheerful spirit, then went to the meadow and sang.\",\n  \"words\": {\n    \"0\": { \"lemma\": \"da\", \"role\": \"adverbial of place\", \"meaning\": \"there, indicating point of arrival\" },\n    \"1\": { \"lemma\": \"kommen\", \"role\": \"finite verb (simple past)\", \"meaning\": \"arrived\" },\n    \"2\": { \"lemma\": \"ein\", \"role\": \"indefinite article, determiner\", \"meaning\": \"a (feminine)\" },\n    \"3\": { \"lemma\": \"jung\", \"role\": \"adjective, attributive\", \"meaning\": \"young\" },\n    \"4\": { \"lemma\": \"Schäferin\", \"role\": \"noun, subject, feminine\", \"meaning\": \"shepherdess\" },\n    \"5\": { \"lemma\": \"mit\", \"role\": \"preposition (instrumental)\", \"meaning\": \"with\" },\n    \"6\": { \"lemma\": \"leicht\", \"role\": \"adjective, instrumental\", \"meaning\": \"light\" },\n    \"7\": { \"lemma\": \"Schritt\", \"role\": \"noun, object of preposition, masculine\", \"meaning\": \"step\" },\n    \"8\": { \"lemma\": \"und\", \"role\": \"coordinating conjunction\", \"meaning\": \"and (joining two instrumentals)\" },\n    \"9\": { \"lemma\": \"munter\", \"role\": \"adjective, instrumental\", \"meaning\": \"cheerful\" },\n    \"10\": { \"lemma\": \"Sinn\", \"role\": \"noun, object of preposition, masculine\", \"meaning\": \"mind/spirit\" },\n    \"11\": { \"lemma\": \"daher\", \"role\": \"sentence adverb / discourse marker\", \"meaning\": \"therefore, hence\" },\n    \"12\": { \"lemma\": \"daher\", \"role\": \"repetition for emphasis\", \"meaning\": \"again, therefore\" },\n    \"13\": { \"lemma\": \"die\", \"role\": \"definite article, accusative\", \"meaning\": \"the (feminine)\" },\n    \"14\": { \"lemma\": \"Wiese\", \"role\": \"noun, object of motion, feminine\", \"meaning\": \"meadow\" },\n    \"15\": { \"lemma\": \"her\", \"role\": \"directional particle\", \"meaning\": \"toward speaker / here\" },\n    \"16\": { \"lemma\": \"und\", \"role\": \"coordinating conjunction\", \"meaning\": \"and (linking two predicates)\" },\n    \"17\": { \"lemma\": \"singen\", \"role\": \"finite verb (simple past)\", \"meaning\": \"sang\" }\n  },\n  \"relations\": [\n    {\n      \"meaning\": \"Da modifies kam, marking the point of arrival\",\n      \"word_indices\": [0, 1]\n    },\n    {\n      \"meaning\": \"kam is the main predicate; its subject is the noun phrase \\\"ein junge Schäferin\\\"\",\n      \"word_indices\": [1, 2, 3, 4]\n    },\n    {\n      \"meaning\": \"Mit introduces an instrumental phrase comprising \\\"leichtem Schritt\\\" and \\\"muntrem Sinn\\\"\",\n      \"word_indices\": [5, 6, 7, 8, 9, 10]\n    },\n    {\n      \"meaning\": \"\\\"leichtem\\\" agrees with \\\"Schritt\\\" in case, number, gender (instrumental singular)\",\n      \"word_indices\": [6, 7]\n    },\n    {\n      \"meaning\": \"\\\"muntrem\\\" agrees with \\\"Sinn\\\" in case, number, gender (instrumental singular)\",\n      \"word_indices\": [9, 10]\n    },\n    {\n      \"meaning\": \"\\\"Daher, daher\\\" functions as a repeated discourse marker, not syntactically attached to other tokens\",\n      \"word_indices\": [11, 12]\n    },\n    {\n      \"meaning\": \"\\\"Die Wiese\\\" is the destination noun phrase; \\\"her\\\" is a directional particle attached to the implied motion toward the meadow\",\n      \"word_indices\": [13, 14, 15]\n    },\n    {\n      \"meaning\": \"und (index 16) coordinates the two main predicates \\\"kam\\\" and \\\"sang\\\"\",\n      \"word_indices\": [1, 16, 17]\n    },\n    {\n      \"meaning\": \"\\\"sang\\\" is a second finite verb coordinated with \\\"kam\\\"\",\n      \"word_indices\": [16, 17]\n    }\n  ],\n  \"unresolved_references\": []\n}",
+        "tool_calls": null
+      }
+    ]
+  },
+  {
+    "id": "64b706d871ed43dbbae71803ad82368b",
+    "task": "translation_review",
+    "status": "blocked",
+    "status_code": 429,
+    "model": "openai/gpt-oss-120b",
+    "response_model": null,
+    "created_at": 1792948275.220608,
+    "duration_ms": 2,
+    "error_type": null,
+    "source_sentence": null
+  },
+  {
+    "id": "9adea241dad642ee8ec02656aef350ef",
+    "task": "translation_review",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "response_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "created_at": 1792948275.23595,
+    "duration_ms": 35850,
+    "error_type": null,
+    "source_sentence": null,
+    "choices": [
+      {
+        "content": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "redacted-56ce869cb8d0",
+            "function": {
+              "name": "final_result",
+              "arguments": "{\n      \"source_meaning\": \"A young shepherdess arrived there, with a light step and cheerful spirit; the words 'Daher, daher' serve as a repeated discourse marker (roughly 'so, so' or 'there, there'), then she went toward the meadow and sang.\",\n      \"hint_checks\": {\n        \"0\": {\n          \"english_meaning\": \"Then / there\",\n          \"language\": \"english\",\n          \"meaning_supported\": true\n        },\n        \"1\": {\n          \"english_meaning\": \"came / arrived\",\n          \"language\": \"english\",\n          \"meaning_supported\": true\n        },\n        \"2\": {\n          \"english_meaning\": \"a young shepherdess\",\n          \"language\": \"english\",\n          \"meaning_supported\": true\n        },\n        \"3\": {\n          \"english_meaning\": \"with a light step and cheerful spirit\",\n          \"language\": \"english\",\n          \"meaning_supported\": true\n        },\n        \"4\": {\n          \"english_meaning\": \"Here, here\",\n          \"language\": \"english\",\n          \"meaning_supported\": false\n        },\n        \"5\": {\n          \"english_meaning\": \"the meadow\",\n          \"language\": \"english\",\n          \"meaning_supported\": true\n        },\n        \"6\": {\n          \"english_meaning\": \"here (movement towards the speaker)\",\n          \"language\": \"english\",\n          \"meaning_supported\": true\n        },\n        \"7\": {\n          \"english_meaning\": \"and sang\",\n          \"language\": \"english\",\n          \"meaning_supported\": true\n        }\n      },\n      \"chunk_checks\": {\n        \"2\": {\n          \"judgment\": \"minimal\",\n          \"explanation\": \"The three words form the complete subject noun phrase.\"\n        },\n        \"3\": {\n          \"judgment\": \"minimal\",\n          \"explanation\": \"The prepositional phrase 'Mit leichtem Schritt und muntrem Sinn' is a single instrumental adjunct; splitting it would lose the 'with' that governs both nouns.\"\n        },\n        \"4\": {\n          \"judgment\": \"minimal\",\n          \"explanation\": \"The doubled discourse marker functions as one emphatic unit.\"\n        },\n        \"5\": {\n          \"judgment\": \"minimal\",\n          \"explanation\": \"Die Wiese is the destination noun phrase; 'her' is a separate directional particle (index 6).\"\n        },\n        \"7\": {\n          \"judgment\": \"minimal\",\n          \"explanation\": \"The conjunction 'und' plus the coordinated verb 'sang' form a minimal predicate-coordination unit.\"\n        }\n      },\n      \"relation_checks\": {\n        \"0\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"Da marks the point of arrival for kam.\"\n        },\n        \"1\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"kam is the main verb; its subject is the noun phrase ein junge Schäferin.\"\n        },\n        \"2\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"Mit introduces the instrumental phrase containing both leichtem Schritt and muntrem Sinn.\"\n        },\n        \"3\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"leichtem agrees with Schritt in instrumental singular.\"\n        },\n        \"4\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"muntrem agrees with Sinn in instrumental singular.\"\n        },\n        \"5\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"Daher, daher is a repeated discourse marker, not syntactically bound to other tokens.\"\n        },\n        \"6\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"Die Wiese is the destination; her is the directional particle indicating motion toward it.\"\n        },\n        \"7\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"und coordinates the two main predicates kam and sang.\"\n        },\n        \"8\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"sang is the second finite verb coordinated with kam.\"\n        }\n      },\n      \"translation_supported\": false,\n      \"english_hints_supported\": false,\n      \"issues\": [\n        {\n          \"item_index\": 0,\n          \"dimension\": \"meaning\",\n          \"explanation\": \"The translation misreads the discourse marker 'Daher, daher' as quoted speech 'Here, here' and makes the meadow its object ('she brought the meadow'). The source has no verb of bringing; 'her' is a directional particle on an implied motion verb, and 'Daher, daher' is a particle, not direct speech. The candidate also inserts quotation marks not present in the source.\"\n        },\n        {\n          \"item_index\": 0,\n          \"dimension\": \"hints\",\n          \"explanation\": \"Hint 4 glosses 'Daher, daher' as 'Here, here' with quotation marks, which is not a meaning of the German discourse marker. The actual meaning is 'so, so' or 'there, there' as a filler/emphatic particle.\"\n        },\n        {\n          \"item_index\": 0,\n          \"dimension\": \"naturalness\",\n          \"explanation\": \"The translation produces the ungrammatical/unnatural clause 'she brought the meadow' and treats the discourse marker as spoken words, breaking narrative flow.\"\n        }\n      ],\n      \"uncertainties\": [\n        \"The exact pragmatic force of 'Daher, daher' (could be 'so then', 'there she went', etc.) is context-dependent, but it is not direct speech.\"\n      ],\n      \"approved\": false\n    }"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "6a7c6418b85f462c8c925df8d827c7fc",
+    "task": "translation",
+    "status": "blocked",
+    "status_code": 429,
+    "model": "openai/gpt-oss-120b",
+    "response_model": null,
+    "created_at": 1792948311.0945039,
+    "duration_ms": 1,
+    "error_type": null,
+    "source_sentence": "Da kam ein’ junge Schäferin Mit leichtem Schritt und muntrem Sinn Daher, daher, Die Wiese her, und sang."
+  },
+  {
+    "id": "cc9d55abcfc64c178754846119e651c4",
+    "task": "translation",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "response_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "created_at": 1792948311.102116,
+    "duration_ms": 7770,
+    "error_type": null,
+    "source_sentence": "Da kam ein’ junge Schäferin Mit leichtem Schritt und muntrem Sinn Daher, daher, Die Wiese her, und sang.",
+    "choices": [
+      {
+        "content": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "redacted-63ccb4d66ef1",
+            "function": {
+              "name": "final_result",
+              "arguments": "{\n      \"translation\": \"Then a young shepherdess came along, with a light step and lively spirit, on and on, across the meadow, and sang.\",\n      \"translation_hints\": [\n        {\n          \"word_indices\": [0],\n          \"hint\": \"Then\",\n          \"kind\": \"word\",\n          \"reason\": null\n        },\n        {\n          \"word_indices\": [1],\n          \"hint\": \"came\",\n          \"kind\": \"word\",\n          \"reason\": null\n        },\n        {\n          \"word_indices\": [2, 3, 4],\n          \"hint\": \"a young shepherdess\",\n          \"kind\": \"word\",\n          \"reason\": \"compositional phrase\"\n        },\n        {\n          \"word_indices\": [5],\n          \"hint\": \"with\",\n          \"kind\": \"word\",\n          \"reason\": null\n        },\n        {\n          \"word_indices\": [6, 7],\n          \"hint\": \"light step\",\n          \"kind\": \"word\",\n          \"reason\": \"compositional phrase\"\n        },\n        {\n          \"word_indices\": [8],\n          \"hint\": \"and\",\n          \"kind\": \"word\",\n          \"reason\": null\n        },\n        {\n          \"word_indices\": [9, 10],\n          \"hint\": \"lively spirit\",\n          \"kind\": \"word\",\n          \"reason\": \"compositional phrase\"\n        },\n        {\n          \"word_indices\": [11, 12],\n          \"hint\": \"on and on\",\n          \"kind\": \"idiom\",\n          \"reason\": \"repeated directional particle for emphasis/continuation\"\n        },\n        {\n          \"word_indices\": [13, 14],\n          \"hint\": \"the meadow\",\n          \"kind\": \"word\",\n          \"reason\": \"compositional phrase\"\n        },\n        {\n          \"word_indices\": [15],\n          \"hint\": \"along\",\n          \"kind\": \"word\",\n          \"reason\": null\n        },\n        {\n          \"word_indices\": [16],\n          \"hint\": \"and\",\n          \"kind\": \"word\",\n          \"reason\": null\n        },\n        {\n          \"word_indices\": [17],\n          \"hint\": \"sang\",\n          \"kind\": \"word\",\n          \"reason\": null\n        }\n      ]\n    }"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "69710add4ec845b58786a3643e63d4aa",
+    "task": "translation",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "response_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "created_at": 1792948318.877517,
+    "duration_ms": 7559,
+    "error_type": null,
+    "source_sentence": "Da kam ein’ junge Schäferin Mit leichtem Schritt und muntrem Sinn Daher, daher, Die Wiese her, und sang.",
+    "choices": [
+      {
+        "content": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "redacted-634b7466a555",
+            "function": {
+              "name": "final_result",
+              "arguments": "{\"translation\":\"Then came a young shepherdess, with light step and merry spirit, therefore, therefore, toward the meadow, and sang.\",\"translation_hints\":[{\"word_indices\":[0],\"hint\":\"Then\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[1],\"hint\":\"came\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[2],\"hint\":\"a\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[3],\"hint\":\"young\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[4],\"hint\":\"shepherdess\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[5],\"hint\":\"with\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[6],\"hint\":\"light\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[7],\"hint\":\"step\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[8],\"hint\":\"and\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[9],\"hint\":\"merry\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[10],\"hint\":\"spirit\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[11],\"hint\":\"there\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[12],\"hint\":\"there\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[13],\"hint\":\"the\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[14],\"hint\":\"meadow\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[15],\"hint\":\"hither\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[16],\"hint\":\"and\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[17],\"hint\":\"sang\",\"kind\":\"word\",\"reason\":null}]}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ade7ddd859ad43d0ab00c3af9e8331ad",
+    "task": "translation_review",
+    "status": "blocked",
+    "status_code": 429,
+    "model": "openai/gpt-oss-120b",
+    "response_model": null,
+    "created_at": 1792948326.4496021,
+    "duration_ms": 2,
+    "error_type": null,
+    "source_sentence": null
+  },
+  {
+    "id": "02b384db4e6f4fea9566eed399561e85",
+    "task": "translation_review",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "response_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "created_at": 1792948326.465364,
+    "duration_ms": 33168,
+    "error_type": null,
+    "source_sentence": null,
+    "choices": [
+      {
+        "content": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "redacted-5aa94c35258f",
+            "function": {
+              "name": "final_result",
+              "arguments": "{\"source_meaning\": \"A young shepherdess came, with a light step and cheerful spirit; then she went toward the meadow and sang.\", \"hint_checks\": {\"0\": {\"english_meaning\": \"Then / there (marking point of arrival)\", \"language\": \"english\", \"meaning_supported\": true}, \"1\": {\"english_meaning\": \"came (arrived)\", \"language\": \"english\", \"meaning_supported\": true}, \"2\": {\"english_meaning\": \"a (indefinite article)\", \"language\": \"english\", \"meaning_supported\": true}, \"3\": {\"english_meaning\": \"young\", \"language\": \"english\", \"meaning_supported\": true}, \"4\": {\"english_meaning\": \"shepherdess\", \"language\": \"english\", \"meaning_supported\": true}, \"5\": {\"english_meaning\": \"with\", \"language\": \"english\", \"meaning_supported\": true}, \"6\": {\"english_meaning\": \"light\", \"language\": \"english\", \"meaning_supported\": true}, \"7\": {\"english_meaning\": \"step\", \"language\": \"english\", \"meaning_supported\": true}, \"8\": {\"english_meaning\": \"and\", \"language\": \"english\", \"meaning_supported\": true}, \"9\": {\"english_meaning\": \"merry / cheerful\", \"language\": \"english\", \"meaning_supported\": true}, \"10\": {\"english_meaning\": \"spirit / mind\", \"language\": \"english\", \"meaning_supported\": true}, \"11\": {\"english_meaning\": \"therefore / hence\", \"language\": \"english\", \"meaning_supported\": false}, \"12\": {\"english_meaning\": \"again, therefore (repeated)\", \"language\": \"english\", \"meaning_supported\": false}, \"13\": {\"english_meaning\": \"the\", \"language\": \"english\", \"meaning_supported\": true}, \"14\": {\"english_meaning\": \"meadow\", \"language\": \"english\", \"meaning_supported\": true}, \"15\": {\"english_meaning\": \"hither / toward here\", \"language\": \"english\", \"meaning_supported\": true}, \"16\": {\"english_meaning\": \"and\", \"language\": \"english\", \"meaning_supported\": true}, \"17\": {\"english_meaning\": \"sang\", \"language\": \"english\", \"meaning_supported\": true}}, \"chunk_checks\": [], \"relation_checks\": {\"0\": {\"meaning_supported\": true, \"explanation\": \"Da modifies kam as a temporal/locative adverbial; translation uses 'Then' which preserves the function.\"}, \"1\": {\"meaning_supported\": true, \"explanation\": \"Subject 'ein junge Schäferin' is correctly rendered as 'a young shepherdess'.\"}, \"2\": {\"meaning_supported\": true, \"explanation\": \"Instrumental phrase 'Mit leichtem Schritt und muntrem Sinn' correctly translated as 'with light step and merry spirit'.\"}, \"3\": {\"meaning_supported\": true, \"explanation\": \"Adjective agreement for 'leichtem Schritt' correctly conveyed.\"}, \"4\": {\"meaning_supported\": true, \"explanation\": \"Adjective agreement for 'muntrem Sinn' correctly conveyed.\"}, \"5\": {\"meaning_supported\": false, \"explanation\": \"The hint 'therefore' for 'Daher' (indices 11,12) wrongly treats it as a discourse marker; the context requires a spatial particle 'there' (or omitted) attached to motion toward the meadow, not a causal 'therefore'.\"}, \"6\": {\"meaning_supported\": true, \"explanation\": \"'Die Wiese her' correctly treated as destination with directional 'her' → 'toward the meadow'.\"}, \"7\": {\"meaning_supported\": true, \"explanation\": \"Coordination of 'kam' and 'sang' via 'und' correctly rendered.\"}, \"8\": {\"meaning_supported\": true, \"explanation\": \"'sang' correctly rendered as second finite verb.\"}}, \"translation_supported\": false, \"english_hints_supported\": false, \"issues\": [{\"item_index\": 0, \"dimension\": \"meaning\", \"explanation\": \"The full translation incorrectly renders 'Daher, daher' as 'therefore, therefore', introducing a causal sense absent from the source. The tokens are spatial particles meaning 'there/hither' (emphasized by repetition), indicating movement toward the meadow, not logical consequence.\", \"hint_index\": 11}, {\"item_index\": 0, \"dimension\": \"hints\", \"explanation\": \"Hints 11 and 12 gloss 'Daher'/'daher' as 'there', which is correct spatially, but the translation writes 'therefore' (causal). The hints themselves are acceptable; the translation misapplies them.\", \"hint_index\": 11}, {\"item_index\": 0, \"dimension\": \"hints\", \"explanation\": \"Hint 12 repeats 'there' for the second 'daher'; acceptable for repetition, though 'thither' or omission might be more idiomatic.\", \"hint_index\": 12}], \"uncertainties\": [\"Whether 'Daher, daher' could be read as a discourse marker in some poetic contexts; however the following 'Die Wiese her' strongly favors a spatial reading.\"], \"approved\": false}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "17b3dfaf6b7c41fc990c3c7da017d114",
+    "task": "translation",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "openai/gpt-oss-120b",
+    "response_model": "openai/gpt-oss-120b",
+    "created_at": 1792948359.653502,
+    "duration_ms": 3904,
+    "error_type": null,
+    "source_sentence": "Ach! denkt das Veilchen, wär ich nur Die schönste Blume der Natur, Ach, nur ein kleines Weilchen, Bis mich das Liebchen abgepflückt Und an dem Busen matt gedrückt!",
+    "choices": [
+      {
+        "content": "{\n  \"translation\": \"Ah! thinks the violet, if only I were the most beautiful flower of nature, ah, just a little while, until the darling plucks me and presses me gently against the bosom!\",\n  \"translation_hints\": [\n    {\n      \"word_indices\": [0],\n      \"hint\": \"Ah!\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [1],\n      \"hint\": \"thinks\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [2],\n      \"hint\": \"the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [3],\n      \"hint\": \"violet\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [4, 5, 6],\n      \"hint\": \"if only\",\n      \"kind\": \"idiom\",\n      \"reason\": \"conditional wish\"\n    },\n    {\n      \"word_indices\": [7],\n      \"hint\": \"the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [8],\n      \"hint\": \"most beautiful\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [9],\n      \"hint\": \"flower\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [10],\n      \"hint\": \"of\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [11],\n      \"hint\": \"nature\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [12],\n      \"hint\": \"Ah\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [13],\n      \"hint\": \"just\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [14],\n      \"hint\": \"a\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [15],\n      \"hint\": \"little\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [16],\n      \"hint\": \"while\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [17],\n      \"hint\": \"until\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [18],\n      \"hint\": \"me\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [19],\n      \"hint\": \"the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [20],\n      \"hint\": \"darling\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [21],\n      \"hint\": \"plucked\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [22],\n      \"hint\": \"and\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [23],\n      \"hint\": \"against\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [24],\n      \"hint\": \"the\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [25],\n      \"hint\": \"bosom\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [26],\n      \"hint\": \"gently\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [27],\n      \"hint\": \"pressed\",\n      \"kind\": \"word\",\n      \"reason\": null\n    }\n  ]\n}",
+        "tool_calls": null
+      }
+    ]
+  },
+  {
+    "id": "ccd1b79221f44131bd967f622f82e61c",
+    "task": "translation_source",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "openai/gpt-oss-120b",
+    "response_model": "openai/gpt-oss-120b",
+    "created_at": 1792948363.5803058,
+    "duration_ms": 4716,
+    "error_type": null,
+    "source_sentence": "Ach! denkt das Veilchen, wär ich nur Die schönste Blume der Natur, Ach, nur ein kleines Weilchen, Bis mich das Liebchen abgepflückt Und an dem Busen matt gedrückt!",
+    "choices": [
+      {
+        "content": "{\n  \"source_meaning\": \"The violet exclaims and wishes it were the most beautiful flower of nature, hoping only for a brief moment until it is plucked by its beloved and pressed against the bosom.\",\n  \"unresolved_references\": [],\n  \"words\": {\n    \"0\": { \"lemma\": \"ach\", \"role\": \"interjection\", \"meaning\": \"exclamation of feeling\" },\n    \"1\": { \"lemma\": \"denken\", \"role\": \"verb_main\", \"meaning\": \"the violet thinks / wishes\" },\n    \"2\": { \"lemma\": \"der\", \"role\": \"determiner_definite\", \"meaning\": \"the (referring to Veilchen)\" },\n    \"3\": { \"lemma\": \"Veilchen\", \"role\": \"noun_subject_feminine\", \"meaning\": \"the violet (flower)\" },\n    \"4\": { \"lemma\": \"sein\", \"role\": \"verb_aux_subjunctive\", \"meaning\": \"would be (wishful conditional)\" },\n    \"5\": { \"lemma\": \"ich\", \"role\": \"pronoun_subject\", \"meaning\": \"I (the violet speaking)\" },\n    \"6\": { \"lemma\": \"nur\", \"role\": \"adverb_modifier\", \"meaning\": \"only\" },\n    \"7\": { \"lemma\": \"die\", \"role\": \"determiner_definite\", \"meaning\": \"the (referring to Blume)\" },\n    \"8\": { \"lemma\": \"schön\", \"role\": \"adjective_superlative\", \"meaning\": \"most beautiful\" },\n    \"9\": { \"lemma\": \"Blume\", \"role\": \"noun_object_feminine\", \"meaning\": \"flower\" },\n    \"10\": { \"lemma\": \"der\", \"role\": \"determiner_genitive\", \"meaning\": \"of the\" },\n    \"11\": { \"lemma\": \"Natur\", \"role\": \"noun_genitive_feminine\", \"meaning\": \"nature\" },\n    \"12\": { \"lemma\": \"ach\", \"role\": \"interjection\", \"meaning\": \"another exclamation of feeling\" },\n    \"13\": { \"lemma\": \"nur\", \"role\": \"adverb_modifier\", \"meaning\": \"only\" },\n    \"14\": { \"lemma\": \"ein\", \"role\": \"determiner_indefinite\", \"meaning\": \"a\" },\n    \"15\": { \"lemma\": \"klein\", \"role\": \"adjective\", \"meaning\": \"small\" },\n    \"16\": { \"lemma\": \"Weilchen\", \"role\": \"noun_object_neuter\", \"meaning\": \"a short while\" },\n    \"17\": { \"lemma\": \"bis\", \"role\": \"conjunction_subordinator\", \"meaning\": \"until\" },\n    \"18\": { \"lemma\": \"mich\", \"role\": \"pronoun_object_accusative\", \"meaning\": \"me\" },\n    \"19\": { \"lemma\": \"das\", \"role\": \"determiner_definite\", \"meaning\": \"the (referring to Liebchen)\" },\n    \"20\": { \"lemma\": \"Liebchen\", \"role\": \"noun_object_neuter\", \"meaning\": \"beloved\" },\n    \"21\": { \"lemma\": \"abpflücken\", \"role\": \"verb_participle_past\", \"meaning\": \"plucked\" },\n    \"22\": { \"lemma\": \"und\", \"role\": \"conjunction_coordination\", \"meaning\": \"and\" },\n    \"23\": { \"lemma\": \"an\", \"role\": \"preposition\", \"meaning\": \"against / on\" },\n    \"24\": { \"lemma\": \"der\", \"role\": \"determiner_dative\", \"meaning\": \"the\" },\n    \"25\": { \"lemma\": \"Busen\", \"role\": \"noun_object_masculine\", \"meaning\": \"bosom\" },\n    \"26\": { \"lemma\": \"matt\", \"role\": \"adjective\", \"meaning\": \"limp, dull\" },\n    \"27\": { \"lemma\": \"drücken\", \"role\": \"verb_participle_past\", \"meaning\": \"pressed\" }\n  },\n  \"relations\": [\n    {\n      \"meaning\": \"The violet wishes to be the most beautiful flower of nature.\",\n      \"word_indices\": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]\n    },\n    {\n      \"meaning\": \"The violet imagines a brief moment until it is plucked by its beloved and pressed against the bosom.\",\n      \"word_indices\": [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]\n    },\n    {\n      \"meaning\": \"Exclamation marker indicating emotional intensity.\",\n      \"word_indices\": [0]\n    },\n    {\n      \"meaning\": \"Second exclamation marker reinforcing the wish.\",\n      \"word_indices\": [12]\n    },\n    {\n      \"meaning\": \"Conditional/subjunctive modality expressing unreal wish.\",\n      \"word_indices\": [4, 5, 6]\n    },\n    {\n      \"meaning\": \"Temporal subordination linking the wish to the eventual plucking and pressing.\",\n      \"word_indices\": [17, 21, 27]\n    }\n  ]\n}",
+        "tool_calls": null
+      }
+    ]
+  },
+  {
+    "id": "f9a08d416e5b4d5ba4e1265221f5d375",
+    "task": "translation_review",
+    "status": "blocked",
+    "status_code": 429,
+    "model": "openai/gpt-oss-120b",
+    "response_model": null,
+    "created_at": 1792948368.321399,
+    "duration_ms": 2,
+    "error_type": null,
+    "source_sentence": null
+  },
+  {
+    "id": "c9af9225dca647489da24edcff87b956",
+    "task": "translation_review",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "response_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "created_at": 1792948368.340168,
+    "duration_ms": 23042,
+    "error_type": null,
+    "source_sentence": null,
+    "choices": [
+      {
+        "content": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "redacted-2c9fdf6f8c3a",
+            "function": {
+              "name": "final_result",
+              "arguments": "{\"source_meaning\": \"The violet exclaims and wishes it were the most beautiful flower of nature, hoping only for a brief moment until it is plucked by its beloved and pressed against the bosom.\", \"hint_checks\": {\"0\": {\"english_meaning\": \"Ah!\", \"language\": \"english\", \"meaning_supported\": true}, \"1\": {\"english_meaning\": \"thinks\", \"language\": \"english\", \"meaning_supported\": true}, \"2\": {\"english_meaning\": \"the\", \"language\": \"english\", \"meaning_supported\": true}, \"3\": {\"english_meaning\": \"violet\", \"language\": \"english\", \"meaning_supported\": true}, \"4\": {\"english_meaning\": \"if only\", \"language\": \"english\", \"meaning_supported\": true}, \"5\": {\"english_meaning\": \"the\", \"language\": \"english\", \"meaning_supported\": true}, \"6\": {\"english_meaning\": \"most beautiful\", \"language\": \"english\", \"meaning_supported\": true}, \"7\": {\"english_meaning\": \"flower\", \"language\": \"english\", \"meaning_supported\": true}, \"8\": {\"english_meaning\": \"of\", \"language\": \"english\", \"meaning_supported\": true}, \"9\": {\"english_meaning\": \"nature\", \"language\": \"english\", \"meaning_supported\": true}, \"10\": {\"english_meaning\": \"Ah\", \"language\": \"english\", \"meaning_supported\": true}, \"11\": {\"english_meaning\": \"just\", \"language\": \"english\", \"meaning_supported\": true}, \"12\": {\"english_meaning\": \"a\", \"language\": \"english\", \"meaning_supported\": true}, \"13\": {\"english_meaning\": \"little\", \"language\": \"english\", \"meaning_supported\": true}, \"14\": {\"english_meaning\": \"while\", \"language\": \"english\", \"meaning_supported\": true}, \"15\": {\"english_meaning\": \"until\", \"language\": \"english\", \"meaning_supported\": true}, \"16\": {\"english_meaning\": \"me\", \"language\": \"english\", \"meaning_supported\": true}, \"17\": {\"english_meaning\": \"the\", \"language\": \"english\", \"meaning_supported\": true}, \"18\": {\"english_meaning\": \"darling\", \"language\": \"english\", \"meaning_supported\": true}, \"19\": {\"english_meaning\": \"plucked\", \"language\": \"english\", \"meaning_supported\": true}, \"20\": {\"english_meaning\": \"and\", \"language\": \"english\", \"meaning_supported\": true}, \"21\": {\"english_meaning\": \"against\", \"language\": \"english\", \"meaning_supported\": true}, \"22\": {\"english_meaning\": \"the\", \"language\": \"english\", \"meaning_supported\": true}, \"23\": {\"english_meaning\": \"bosom\", \"language\": \"english\", \"meaning_supported\": true}, \"24\": {\"english_meaning\": \"gently\", \"language\": \"english\", \"meaning_supported\": false}, \"25\": {\"english_meaning\": \"pressed\", \"language\": \"english\", \"meaning_supported\": true}}, \"chunk_checks\": {\"4\": {\"judgment\": \"minimal\", \"explanation\": \"The multiword hint 'wär ich nur' (indices 4-6) correctly groups the subjunctive verb 'wär', the subject pronoun 'ich', and the modal particle 'nur' into the single idiomatic unit 'if only'. Splitting these would lose the conditional-wish meaning.\"}}, \"relation_checks\": {\"0\": {\"meaning_supported\": true, \"explanation\": \"The candidate translation preserves the violet's wish to be the most beautiful flower of nature.\"}, \"1\": {\"meaning_supported\": true, \"explanation\": \"The candidate translation preserves the imagined brief moment until plucking and pressing against the bosom.\"}, \"2\": {\"meaning_supported\": true, \"explanation\": \"The candidate translation preserves the exclamation marker indicating emotional intensity.\"}, \"3\": {\"meaning_supported\": true, \"explanation\": \"The candidate translation preserves the second exclamation marker reinforcing the wish.\"}, \"4\": {\"meaning_supported\": true, \"explanation\": \"The candidate translation preserves the conditional/subjunctive modality expressing an unreal wish via 'if only'.\"}, \"5\": {\"meaning_supported\": true, \"explanation\": \"The candidate translation preserves the temporal subordination linking the wish to the eventual plucking and pressing.\"}}, \"translation_supported\": true, \"english_hints_supported\": false, \"issues\": [{\"item_index\": 0, \"dimension\": \"hints\", \"explanation\": \"Hint 24 gives 'gently' for 'matt'. The source lemma 'matt' means 'limp, dull, faint' (source_evidence word_index 26), not 'gently'. The candidate translation uses 'gently', which is unsupported by the German. This is a material meaning error in the hint gloss.\", \"hint_index\": 24}], \"uncertainties\": [\"The precise nuance of 'matt' in poetic context (limp, lifeless, faint) is not captured by 'gently'; alternative glosses like 'limply' or 'faintly' might be more faithful but are stylistic choices.\"], \"approved\": false}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2bbe0e0d79ba436387434c471cbda38e",
+    "task": "translation",
+    "status": "blocked",
+    "status_code": 429,
+    "model": "openai/gpt-oss-120b",
+    "response_model": null,
+    "created_at": 1792948391.403141,
+    "duration_ms": 2,
+    "error_type": null,
+    "source_sentence": "Ach! denkt das Veilchen, wär ich nur Die schönste Blume der Natur, Ach, nur ein kleines Weilchen, Bis mich das Liebchen abgepflückt Und an dem Busen matt gedrückt!"
+  },
+  {
+    "id": "9e0e4a3a966d4d19bc06b721a436db6e",
+    "task": "translation",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "response_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "created_at": 1792948391.415052,
+    "duration_ms": 11262,
+    "error_type": null,
+    "source_sentence": "Ach! denkt das Veilchen, wär ich nur Die schönste Blume der Natur, Ach, nur ein kleines Weilchen, Bis mich das Liebchen abgepflückt Und an dem Busen matt gedrückt!",
+    "choices": [
+      {
+        "content": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "redacted-25505ff66c3f",
+            "function": {
+              "name": "final_result",
+              "arguments": "{\"translation\": \"Ah! thinks the violet, if only I were the most beautiful flower of nature, ah, just a little while, until the darling plucks me and presses me limp against the bosom!\", \"translation_hints\": [{\"word_indices\": [0], \"hint\": \"Ah!\", \"kind\": \"word\", \"reason\": null}, {\"word_indices\": [1], \"hint\": \"thinks\", \"kind\": \"word\", \"reason\": null}, {\"word_indices\": [2], \"hint\": \"the\", \"kind\": \"word\", \"reason\": null}, {\"word_indices\": [3], \"hint\": \"violet\", \"kind\": \"word\", \"reason\": null}, {\"word_indices\": [4, 5, 6], \"hint\": \"if only I were\", \"kind\": \"construction\", \"reason\": \"subjunctive 'wär' + 'ich' + 'nur' expresses counterfactual wish\"}, {\"word_indices\": [7], \"hint\": \"the\", \"kind\": \"word\", \"reason\": null}, {\"word_indices\": [8], \"hint\": \"most beautiful\", \"kind\": \"word\", \"reason\": null}, {\"word_indices\": [9], \"hint\": \"flower\", \"kind\": \"word\", \"reason\": null}, {\"word_indices\": [10], \"hint\": \"of\", \"kind\": \"word\", \"reason\": null}, {\"word_indices\": [11], \"hint\": \"nature\", \"kind\": \"word\", \"reason\": null}, {\"word_indices\": [12], \"hint\": \"Ah\", \"kind\": \"word\", \"reason\": null}, {\"word_indices\": [13], \"hint\": \"just\", \"kind\": \"word\", \"reason\": null}, {\"word_indices\": [14], \"hint\": \"a\", \"kind\": \"word\", \"reason\": null}, {\"word_indices\": [15], \"hint\": \"little\", \"kind\": \"word\", \"reason\": null}, {\"word_indices\": [16], \"hint\": \"while\", \"kind\": \"word\", \"reason\": null}, {\"word_indices\": [17], \"hint\": \"until\", \"kind\": \"word\", \"reason\": null}, {\"word_indices\": [18], \"hint\": \"me\", \"kind\": \"word\", \"reason\": null}, {\"word_indices\": [19], \"hint\": \"the\", \"kind\": \"word\", \"reason\": null}, {\"word_indices\": [20], \"hint\": \"darling\", \"kind\": \"word\", \"reason\": null}, {\"word_indices\": [21], \"hint\": \"plucked\", \"kind\": \"word\", \"reason\": null}, {\"word_indices\": [22], \"hint\": \"and\", \"kind\": \"word\", \"reason\": null}, {\"word_indices\": [23, 24, 25], \"hint\": \"against the bosom\", \"kind\": \"construction\", \"reason\": \"prepositional phrase 'an dem Busen'\"}, {\"word_indices\": [26], \"hint\": \"limp\", \"kind\": \"word\", \"reason\": null}, {\"word_indices\": [27], \"hint\": \"pressed\", \"kind\": \"word\", \"reason\": null}]}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2ff5537bfff34db3b83b0e5a04cc83dc",
+    "task": "translation_review",
+    "status": "blocked",
+    "status_code": 429,
+    "model": "openai/gpt-oss-120b",
+    "response_model": null,
+    "created_at": 1792948402.691872,
+    "duration_ms": 3,
+    "error_type": null,
+    "source_sentence": null
+  },
+  {
+    "id": "11385c01d9ee407c8c2c881e18732ac2",
+    "task": "translation_review",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "response_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "created_at": 1792948402.71083,
+    "duration_ms": 17586,
+    "error_type": null,
+    "source_sentence": null,
+    "choices": [
+      {
+        "content": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "redacted-ad425527a988",
+            "function": {
+              "name": "final_result",
+              "arguments": "{\"source_meaning\": \"The violet (speaker) exclaims and wishes it were the most beautiful flower of nature, hoping only for a brief moment until it is plucked by its beloved and pressed limp against the bosom.\", \"hint_checks\": {\"0\": {\"english_meaning\": \"Ah!\", \"language\": \"english\", \"meaning_supported\": true}, \"1\": {\"english_meaning\": \"thinks\", \"language\": \"english\", \"meaning_supported\": true}, \"2\": {\"english_meaning\": \"the\", \"language\": \"english\", \"meaning_supported\": true}, \"3\": {\"english_meaning\": \"violet\", \"language\": \"english\", \"meaning_supported\": true}, \"4\": {\"english_meaning\": \"if only I were\", \"language\": \"english\", \"meaning_supported\": true}, \"5\": {\"english_meaning\": \"the\", \"language\": \"english\", \"meaning_supported\": true}, \"6\": {\"english_meaning\": \"most beautiful\", \"language\": \"english\", \"meaning_supported\": true}, \"7\": {\"english_meaning\": \"flower\", \"language\": \"english\", \"meaning_supported\": true}, \"8\": {\"english_meaning\": \"of\", \"language\": \"english\", \"meaning_supported\": true}, \"9\": {\"english_meaning\": \"nature\", \"language\": \"english\", \"meaning_supported\": true}, \"10\": {\"english_meaning\": \"Ah\", \"language\": \"english\", \"meaning_supported\": true}, \"11\": {\"english_meaning\": \"just\", \"language\": \"english\", \"meaning_supported\": true}, \"12\": {\"english_meaning\": \"a\", \"language\": \"english\", \"meaning_supported\": true}, \"13\": {\"english_meaning\": \"little\", \"language\": \"english\", \"meaning_supported\": true}, \"14\": {\"english_meaning\": \"while\", \"language\": \"english\", \"meaning_supported\": true}, \"15\": {\"english_meaning\": \"until\", \"language\": \"english\", \"meaning_supported\": true}, \"16\": {\"english_meaning\": \"me\", \"language\": \"english\", \"meaning_supported\": true}, \"17\": {\"english_meaning\": \"the\", \"language\": \"english\", \"meaning_supported\": true}, \"18\": {\"english_meaning\": \"darling\", \"language\": \"english\", \"meaning_supported\": true}, \"19\": {\"english_meaning\": \"plucked\", \"language\": \"english\", \"meaning_supported\": true}, \"20\": {\"english_meaning\": \"and\", \"language\": \"english\", \"meaning_supported\": true}, \"21\": {\"english_meaning\": \"against the bosom\", \"language\": \"english\", \"meaning_supported\": true}, \"22\": {\"english_meaning\": \"limp\", \"language\": \"english\", \"meaning_supported\": true}, \"23\": {\"english_meaning\": \"pressed\", \"language\": \"english\", \"meaning_supported\": true}}, \"chunk_checks\": {\"4\": {\"judgment\": \"minimal\", \"explanation\": \"The group 'wär ich nur' ('if only I were') is the smallest unit conveying the subjunctive wish; splitting would lose the conditional force.\"}, \"21\": {\"judgment\": \"minimal\", \"explanation\": \"The prepositional phrase 'an dem Busen' ('against the bosem') is kept together; splitting would separate the spatial target from the preposition.\"}}, \"relation_checks\": {\"0\": {\"meaning_supported\": true, \"explanation\": \"The candidate preserves the violet's wish to be the most beautiful flower of nature.\"}, \"1\": {\"meaning_supported\": true, \"explanation\": \"The candidate preserves the imagined brief moment until plucking and pressing against the bosom.\"}, \"2\": {\"meaning_supported\": true, \"explanation\": \"The first 'Ah!' is kept as an exclamation marker.\"}, \"3\": {\"meaning_supported\": true, \"explanation\": \"The second 'Ah' is kept as a reinforcing exclamation.\"}, \"4\": {\"meaning_supported\": true, \"explanation\": \"The conditional wish 'wär ich nur' is rendered as 'if only I were', preserving subjunctive modality.\"}, \"5\": {\"meaning_supported\": true, \"explanation\": \"The temporal link 'Bis ... abgepflückt ... gedrückt' is rendered as 'until ... plucks ... and presses', preserving subordination.\"}}, \"translation_supported\": true, \"english_hints_supported\": true, \"issues\": [], \"uncertainties\": [\"The English 'plucks' is present tense while the source participle 'abgepflückt' is past; the candidate uses present for vivid narrative, which is acceptable but shifts aspect.\"], \"approved\": true}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "28d7f5f6aca54733ac7e0f9d4523af79",
+    "task": "translation",
+    "status": "blocked",
+    "status_code": 429,
+    "model": "openai/gpt-oss-120b",
+    "response_model": null,
+    "created_at": 1792948420.320991,
+    "duration_ms": 2,
+    "error_type": null,
+    "source_sentence": "Ach nur, ach nur Ein Viertelstündchen lang!"
+  },
+  {
+    "id": "95c591bde0a54eb482b29daaa405d265",
+    "task": "translation",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "response_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "created_at": 1792948420.332685,
+    "duration_ms": 12411,
+    "error_type": null,
+    "source_sentence": "Ach nur, ach nur Ein Viertelstündchen lang!",
+    "choices": [
+      {
+        "content": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "redacted-ea645e6ceb88",
+            "function": {
+              "name": "final_result",
+              "arguments": "{\"translation\":\"Ah, only, ah, only for a little quarter of an hour!\",\"translation_hints\":[{\"word_indices\":[0],\"hint\":\"ah\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[1],\"hint\":\"only\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[2],\"hint\":\"ah\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[3],\"hint\":\"only\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[4,5],\"hint\":\"a little quarter of an hour\",\"kind\":\"word\",\"reason\":\"diminutive noun phrase: 'Ein Viertelstündchen' functions as a single time expression\"},{\"word_indices\":[6],\"hint\":\"long\",\"kind\":\"word\",\"reason\":null}]}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "5ef9e828b63c494abb650a11e89f9ab7",
+    "task": "translation",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "response_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "created_at": 1792948432.7558668,
+    "duration_ms": 4838,
+    "error_type": null,
+    "source_sentence": "Ach nur, ach nur Ein Viertelstündchen lang!",
+    "choices": [
+      {
+        "content": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "redacted-2565c342d707",
+            "function": {
+              "name": "final_result",
+              "arguments": "{\"translation\":\"Ah, only, ah, only a quarter of an hour long!\",\"translation_hints\":[{\"word_indices\":[0],\"hint\":\"ah\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[1],\"hint\":\"only\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[2],\"hint\":\"ah\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[3],\"hint\":\"only\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[4],\"hint\":\"a\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[5],\"hint\":\"quarter of an hour\",\"kind\":\"word\",\"reason\":null},{\"word_indices\":[6],\"hint\":\"long\",\"kind\":\"word\",\"reason\":null}]}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "8bcca8a1e03c4356bc40319d9228f69e",
+    "task": "translation_source",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "openai/gpt-oss-120b",
+    "response_model": "openai/gpt-oss-120b",
+    "created_at": 1792948437.6121678,
+    "duration_ms": 1816,
+    "error_type": null,
+    "source_sentence": "Ach nur, ach nur Ein Viertelstündchen lang!",
+    "choices": [
+      {
+        "content": "{\n  \"source_meaning\": \"Ah, only, ah, only—a quarter‑hour long!\",\n  \"words\": {\n    \"0\": {\n      \"lemma\": \"ach\",\n      \"role\": \"interjection\",\n      \"meaning\": \"expression of lament or exclamation\"\n    },\n    \"1\": {\n      \"lemma\": \"nur\",\n      \"role\": \"adverb\",\n      \"meaning\": \"restriction, 'only'\"\n    },\n    \"2\": {\n      \"lemma\": \"ach\",\n      \"role\": \"interjection\",\n      \"meaning\": \"repetition of the exclamation\"\n    },\n    \"3\": {\n      \"lemma\": \"nur\",\n      \"role\": \"adverb\",\n      \"meaning\": \"second occurrence of restriction, 'only'\"\n    },\n    \"4\": {\n      \"lemma\": \"ein\",\n      \"role\": \"indefinite article\",\n      \"meaning\": \"introduces a singular count noun\"\n    },\n    \"5\": {\n      \"lemma\": \"Viertelstündchen\",\n      \"role\": \"noun (diminutive)\",\n      \"meaning\": \"a short period of fifteen minutes\"\n    },\n    \"6\": {\n      \"lemma\": \"lang\",\n      \"role\": \"adjective/adverb\",\n      \"meaning\": \"denotes duration, 'long'\"\n    }\n  },\n  \"relations\": [\n    {\n      \"meaning\": \"restriction 'only' applying to the duration phrase\",\n      \"word_indices\": [1, 4, 5, 6]\n    },\n    {\n      \"meaning\": \"second restriction 'only' reinforcing the same limitation\",\n      \"word_indices\": [3, 4, 5, 6]\n    }\n  ],\n  \"unresolved_references\": []\n}",
+        "tool_calls": null
+      }
+    ]
+  },
+  {
+    "id": "2326e5d71820421998e0a1cc6feea041",
+    "task": "translation_review",
+    "status": "blocked",
+    "status_code": 429,
+    "model": "openai/gpt-oss-120b",
+    "response_model": null,
+    "created_at": 1792948439.450294,
+    "duration_ms": 3,
+    "error_type": null,
+    "source_sentence": null
+  },
+  {
+    "id": "44aed6bb23524ef094e0d870ef91f8ec",
+    "task": "translation_review",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "response_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "created_at": 1792948439.4666922,
+    "duration_ms": 6192,
+    "error_type": null,
+    "source_sentence": null,
+    "choices": [
+      {
+        "content": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "redacted-d4d3451f7d70",
+            "function": {
+              "name": "final_result",
+              "arguments": "{\n      \"source_meaning\": \"Ah, only, ah, only — a quarter‑hour long! The violet repeats its yearning: it would be content to be picked and pressed to the beloved’s breast for just fifteen minutes.\",\n      \"hint_checks\": {\n        \"0\": {\"english_meaning\": \"ah\", \"language\": \"english\", \"meaning_supported\": true},\n        \"1\": {\"english_meaning\": \"only\", \"language\": \"english\", \"meaning_supported\": true},\n        \"2\": {\"english_meaning\": \"ah\", \"language\": \"english\", \"meaning_supported\": true},\n        \"3\": {\"english_meaning\": \"only\", \"language\": \"english\", \"meaning_supported\": true},\n        \"4\": {\"english_meaning\": \"a\", \"language\": \"english\", \"meaning_supported\": true},\n        \"5\": {\"english_meaning\": \"quarter of an hour\", \"language\": \"english\", \"meaning_supported\": true},\n        \"6\": {\"english_meaning\": \"long\", \"language\": \"english\", \"meaning_supported\": true}\n      },\n      \"chunk_checks\": [],\n      \"relation_checks\": {\n        \"0\": {\"meaning_supported\": true, \"explanation\": \"The first 'nur' restricts the following duration phrase 'ein Viertelstündchen lang' to just fifteen minutes.\"},\n        \"1\": {\"meaning_supported\": true, \"explanation\": \"The second 'nur' again restricts the same duration phrase, reinforcing the limitation.\"}\n      },\n      \"translation_supported\": true,\n      \"english_hints_supported\": true,\n      \"issues\": [],\n      \"uncertainties\": [\"The translation omits the em‑dash / pause marked by punctuation in the source, but the meaning is preserved.\"],\n      \"approved\": true\n    }"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "73f3ee5a9fd74de7aa6c86e8bc2220e0",
+    "task": "translation",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "openai/gpt-oss-120b",
+    "response_model": "openai/gpt-oss-120b",
+    "created_at": 1792948445.6765409,
+    "duration_ms": 2512,
+    "error_type": null,
+    "source_sentence": "Ach! aber ach! das Mädchen kam Und nicht in Acht das Veilchen nahm, Ertrat das arme Veilchen.",
+    "choices": [
+      {
+        "content": "{\n  \"translation\": \"Alas! but alas! the girl came and did not notice the violet, she stepped on the poor violet.\",\n  \"translation_hints\": [\n    {\n      \"word_indices\": [0, 1, 2],\n      \"hint\": \"Alas! but alas!\",\n      \"kind\": \"idiom\",\n      \"reason\": \"exclamatory phrase\"\n    },\n    {\n      \"word_indices\": [3, 4, 5],\n      \"hint\": \"the girl came\",\n      \"kind\": \"construction\",\n      \"reason\": \"subject‑verb phrase\"\n    },\n    {\n      \"word_indices\": [6, 7, 8, 9],\n      \"hint\": \"and did not notice\",\n      \"kind\": \"idiom\",\n      \"reason\": \"phrase meaning ‘failed to notice’\"\n    },\n    {\n      \"word_indices\": [10, 11, 12],\n      \"hint\": \"the violet took\",\n      \"kind\": \"construction\",\n      \"reason\": \"object‑verb phrase\"\n    },\n    {\n      \"word_indices\": [13, 14, 15, 16],\n      \"hint\": \"stepped on the poor violet\",\n      \"kind\": \"construction\",\n      \"reason\": \"verb with object and adjective\"\n    }\n  ]\n}",
+        "tool_calls": null
+      }
+    ]
+  },
+  {
+    "id": "3a99a4d3624740eea2c4ce0ed59598f2",
+    "task": "translation_source",
+    "status": "blocked",
+    "status_code": 429,
+    "model": "openai/gpt-oss-120b",
+    "response_model": null,
+    "created_at": 1792948448.206099,
+    "duration_ms": 3,
+    "error_type": null,
+    "source_sentence": "Ach! aber ach! das Mädchen kam Und nicht in Acht das Veilchen nahm, Ertrat das arme Veilchen."
+  },
+  {
+    "id": "56c8cf867f0f425a9cd8c9d0feadd7f7",
+    "task": "translation_source",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "response_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "created_at": 1792948448.220372,
+    "duration_ms": 27656,
+    "error_type": null,
+    "source_sentence": "Ach! aber ach! das Mädchen kam Und nicht in Acht das Veilchen nahm, Ertrat das arme Veilchen.",
+    "choices": [
+      {
+        "content": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "redacted-1ff99ff69efa",
+            "function": {
+              "name": "final_result",
+              "arguments": "{\"source_meaning\": \"The violet expresses disappointment as the girl approaches without noticing it and tramples it. The girl arrives, fails to take heed of the violet, and crushes the poor violet.\", \"words\": {\"0\": {\"lemma\": \"Ach\", \"role\": \"interjection\", \"meaning\": \"exclamation of dismay or lament\"}, \"1\": {\"lemma\": \"aber\", \"role\": \"particle\", \"meaning\": \"contrastive marker, 'however' or 'but'\"}, \"2\": {\"lemma\": \"ach\", \"role\": \"interjection\", \"meaning\": \"repeated lament, intensifies the dismay\"}, \"3\": {\"lemma\": \"der\", \"role\": \"definite article\", \"meaning\": \"specifies the following noun as known, nominative singular neuter\"}, \"4\": {\"lemma\": \"Mädchen\", \"role\": \"subject noun\", \"meaning\": \"the girl, the shepherdess from earlier context\"}, \"5\": {\"lemma\": \"kommen\", \"role\": \"finite verb\", \"meaning\": \"arrives, comes onto the scene, present tense narrative\"}, \"6\": {\"lemma\": \"und\", \"role\": \"coordinating conjunction\", \"meaning\": \"links the arrival with the subsequent neglect\"}, \"7\": {\"lemma\": \"nicht\", \"role\": \"negation particle\", \"meaning\": \"negates the following verbal complex\"}, \"8\": {\"lemma\": \"in\", \"role\": \"preposition\", \"meaning\": \"governs accusative 'Acht', part of fixed phrase 'in Acht nehmen'\"}, \"9\": {\"lemma\": \"Acht\", \"role\": \"noun (accusative)\", \"meaning\": \"attention, heed, care; object of the fixed phrase\"}, \"10\": {\"lemma\": \"der\", \"role\": \"definite article\", \"meaning\": \"specifies the following noun as known, accusative singular neuter\"}, \"11\": {\"lemma\": \"Veilchen\", \"role\": \"object noun\", \"meaning\": \"the violet, the flower that is not noticed\"}, \"12\": {\"lemma\": \"nehmen\", \"role\": \"infinitive verb\", \"meaning\": \"to take heed of, to notice; combines with 'in Acht' to form 'fail to notice'\"}, \"13\": {\"lemma\": \"ertreten\", \"role\": \"finite verb (preterite)\", \"meaning\": \"tramples, crushes underfoot; separable prefix verb with 'er-' indicating resultative action\"}, \"14\": {\"lemma\": \"der\", \"role\": \"definite article\", \"meaning\": \"specifies the following noun as known, accusative singular neuter\"}, \"15\": {\"lemma\": \"arm\", \"role\": \"adjective\", \"meaning\": \"poor, pitiable; modifies 'Veilchen' with sympathy\"}, \"16\": {\"lemma\": \"Veilchen\", \"role\": \"object noun\", \"meaning\": \"the violet, the flower that is trampled\"}}, \"relations\": [{\"word_indices\": [4, 5], \"meaning\": \"The girl arrives on the scene as the subject of 'kam'.\"}, {\"word_indices\": [7, 8, 9, 10, 11, 12], \"meaning\": \"Negated fixed phrase 'nicht in Acht nehmen': the girl fails to take heed of the violet.\"}, {\"word_indices\": [4, 13, 14, 15, 16], \"meaning\": \"The girl (subject of 'Ertrat') tramples the poor violet (object).\"}, {\"word_indices\": [1, 2], \"meaning\": \"'aber ach' marks a contrastive lament: the hoped-for picking does not happen; instead harm occurs.\"}], \"unresolved_references\": []}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "7d500c6cf49046659a44a7959e36011f",
+    "task": "translation_review",
+    "status": "blocked",
+    "status_code": 429,
+    "model": "openai/gpt-oss-120b",
+    "response_model": null,
+    "created_at": 1792948475.8940318,
+    "duration_ms": 2,
+    "error_type": null,
+    "source_sentence": null
+  },
+  {
+    "id": "491937a165b8455090e23a97b362ae22",
+    "task": "translation_review",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "response_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "created_at": 1792948475.908758,
+    "duration_ms": 34568,
+    "error_type": null,
+    "source_sentence": null,
+    "choices": [
+      {
+        "content": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "redacted-592664e72236",
+            "function": {
+              "name": "final_result",
+              "arguments": "{\"source_meaning\": \"The violet's lament contrasts the hoped-for picking with the actual outcome: the girl arrives, fails to notice the violet, and tramples the poor violet.\", \"hint_checks\": {\"0\": {\"english_meaning\": \"Alas! but alas!\", \"language\": \"english\", \"meaning_supported\": true}, \"1\": {\"english_meaning\": \"the girl came\", \"language\": \"english\", \"meaning_supported\": true}, \"2\": {\"english_meaning\": \"and did not notice\", \"language\": \"english\", \"meaning_supported\": true}, \"3\": {\"english_meaning\": \"the violet took\", \"language\": \"english\", \"meaning_supported\": false}, \"4\": {\"english_meaning\": \"stepped on the poor violet\", \"language\": \"english\", \"meaning_supported\": true}}, \"chunk_checks\": {\"0\": {\"judgment\": \"minimal\", \"explanation\": \"The three interjections form a fixed lamentation formula.\"}, \"1\": {\"judgment\": \"minimal\", \"explanation\": \"Subject, article, and finite verb form the core arrival clause.\"}, \"2\": {\"judgment\": \"minimal\", \"explanation\": \"The fixed phrase 'nicht in Acht nehmen' (fail to notice) must stay together; splitting it loses the idiomatic meaning.\"}, \"3\": {\"judgment\": \"overgrouped\", \"explanation\": \"The hint groups object article, object noun, and infinitive 'nahm' as 'the violet took', but 'nahm' belongs with the earlier fixed phrase 'in Acht nehmen' (to notice); the object 'das Veilchen' is the target of noticing, not the subject of taking.\"}, \"4\": {\"judgment\": \"minimal\", \"explanation\": \"Finite verb 'Ertrat' with its object phrase 'das arme Veilchen' forms the trampling clause.\"}}, \"relation_checks\": {\"0\": {\"meaning_supported\": true, \"explanation\": \"The candidate correctly renders the girl as subject of arrival.\"}, \"1\": {\"meaning_supported\": false, \"explanation\": \"Candidate hints 2 and 3 jointly distort the relation: hint 2 gives 'did not notice' (correct for the fixed phrase) but hint 3 isolates 'nahm' as 'took', breaking the idiom and implying the violet performed the taking.\"}, \"2\": {\"meaning_supported\": true, \"explanation\": \"Candidate hint 4 correctly captures the subject (girl) trampling the object (poor violet).\"}, \"3\": {\"meaning_supported\": true, \"explanation\": \"Candidate hint 0 preserves the contrastive lament marking the shift from hope to harm.\"}}, \"translation_supported\": true, \"english_hints_supported\": false, \"issues\": [{\"item_index\": 0, \"dimension\": \"hints\", \"explanation\": \"Hint 3 ('the violet took') misrepresents the source grammar and meaning: 'nahm' is the infinitive of 'nehmen' in the fixed phrase 'in Acht nehmen' (to notice/heed) with 'das Veilchen' as its object, not a separate clause where the violet takes something.\", \"hint_index\": 3}], \"uncertainties\": [], \"approved\": false}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f7938efa2fee43338407116cf241459b",
+    "task": "translation",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "openai/gpt-oss-120b",
+    "response_model": "openai/gpt-oss-120b",
+    "created_at": 1792948510.4912949,
+    "duration_ms": 1489,
+    "error_type": null,
+    "source_sentence": "Ach! aber ach! das Mädchen kam Und nicht in Acht das Veilchen nahm, Ertrat das arme Veilchen.",
+    "choices": [
+      {
+        "content": "{\n  \"translation\": \"Alas! but alas! the girl came and did not take the violet into heed, stepping on the poor violet.\",\n  \"translation_hints\": [\n    {\n      \"word_indices\": [0, 1, 2],\n      \"hint\": \"Alas! but alas!\",\n      \"kind\": \"idiom\",\n      \"reason\": \"exclamatory repetition\"\n    },\n    {\n      \"word_indices\": [3, 4, 5],\n      \"hint\": \"the girl came\",\n      \"kind\": \"word\",\n      \"reason\": null\n    },\n    {\n      \"word_indices\": [6, 7, 8, 9, 10, 11, 12],\n      \"hint\": \"did not take the violet into heed\",\n      \"kind\": \"construction\",\n      \"reason\": \"fixed phrase 'nicht in Acht … nehmen' meaning 'not notice/heed'\"\n    },\n    {\n      \"word_indices\": [13, 14, 15, 16],\n      \"hint\": \"stepped on the poor violet\",\n      \"kind\": \"construction\",\n      \"reason\": \"verb phrase with object\"\n    }\n  ]\n}",
+        "tool_calls": null
+      }
+    ]
+  },
+  {
+    "id": "2a1f54b2ac6d437eafaf5dee93858654",
+    "task": "translation",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "openai/gpt-oss-120b",
+    "response_model": "openai/gpt-oss-120b",
+    "created_at": 1792948511.994858,
+    "duration_ms": 2248,
+    "error_type": null
+  },
+  {
+    "id": "33aa1c401b024293aaaecb8ca3dd0b44",
+    "task": "translation_review",
+    "status": "blocked",
+    "status_code": 429,
+    "model": "openai/gpt-oss-120b",
+    "response_model": null,
+    "created_at": 1792948514.2630012,
+    "duration_ms": 2,
+    "error_type": null,
+    "source_sentence": null
+  },
+  {
+    "id": "668719d677cb4660bdf860cfd29b93eb",
+    "task": "translation_review",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "response_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "created_at": 1792948514.27942,
+    "duration_ms": 37487,
+    "error_type": null,
+    "source_sentence": null,
+    "choices": [
+      {
+        "content": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "redacted-054373f839aa",
+            "function": {
+              "name": "final_result",
+              "arguments": "{\n      \"source_meaning\": \"The violet laments: the hoped-for picking by the girl does not happen; instead the girl arrives, fails to take heed of the violet, and tramples the poor violet underfoot.\",\n      \"hint_checks\": {\n        \"0\": {\n          \"english_meaning\": \"Alas! (exclamation of dismay/lament)\",\n          \"language\": \"english\",\n          \"meaning_supported\": true\n        },\n        \"1\": {\n          \"english_meaning\": \"but (contrastive particle)\",\n          \"language\": \"english\",\n          \"meaning_supported\": true\n        },\n        \"2\": {\n          \"english_meaning\": \"alas! (repeated lament intensifying dismay)\",\n          \"language\": \"english\",\n          \"meaning_supported\": true\n        },\n        \"3\": {\n          \"english_meaning\": \"the (definite article, nominative/accusative neuter singular)\",\n          \"language\": \"english\",\n          \"meaning_supported\": true\n        },\n        \"4\": {\n          \"english_meaning\": \"girl (subject noun, the shepherdess from context)\",\n          \"language\": \"english\",\n          \"meaning_supported\": true\n        },\n        \"5\": {\n          \"english_meaning\": \"came (finite verb, present tense narrative)\",\n          \"language\": \"english\",\n          \"meaning_supported\": true\n        },\n        \"6\": {\n          \"english_meaning\": \"and (coordinating conjunction linking arrival with subsequent neglect)\",\n          \"language\": \"english\",\n          \"meaning_supported\": true\n        },\n        \"7\": {\n          \"english_meaning\": \"did not heed the violet (negated fixed phrase 'nicht in Acht nehmen': fails to take notice of the violet)\",\n          \"language\": \"english\",\n          \"meaning_supported\": true\n        },\n        \"8\": {\n          \"english_meaning\": \"stepped on the poor violet (preterite of 'ertreten': tramples/crushes underfoot the pitiable violet)\",\n          \"language\": \"english\",\n          \"meaning_supported\": true\n        }\n      },\n      \"chunk_checks\": {\n        \"7\": {\n          \"judgment\": \"minimal\",\n          \"explanation\": \"The six-word unit 'nicht in Acht das Veilchen nahm' is the minimal idiomatic chunk: 'nicht in Acht nehmen' is a fixed phrase meaning 'fail to heed/notice', and splitting it would obscure the idiomatic meaning; the object 'das Veilchen' is naturally included.\"\n        },\n        \"8\": {\n          \"judgment\": \"minimal\",\n          \"explanation\": \"The four-word unit 'Ertrat das arme Veilchen' is the minimal grammatical chunk: 'Ertrat' is the preterite finite verb with resultative prefix 'er-', and 'das arme Veilchen' is its direct object; separating verb from object would break the clause.\"\n        }\n      },\n      \"relation_checks\": {\n        \"0\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"Relation 0 (girl arrives) is preserved: 'the girl came' matches subject 'das Mädchen' and finite verb 'kam'.\"\n        },\n        \"1\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"Relation 1 (negated fixed phrase 'nicht in Acht nehmen') is preserved: 'did not heed the violet' correctly renders the girl's failure to notice the violet.\"\n        },\n        \"2\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"Relation 2 (girl tramples the poor violet) is preserved: 'she stepped on the poor violet' matches subject 'das Mädchen' (via pronoun 'she'), preterite verb 'Ertrat', and object 'das arme Veilchen'.\"\n        },\n        \"3\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"Relation 3 ('aber ach' as contrastive lament) is preserved: 'Alas! but alas!' captures the contrastive particle 'aber' and the repeated lament 'ach', marking the turn from hope to harm.\"\n        }\n      },\n      \"translation_supported\": true,\n      \"english_hints_supported\": true,\n      \"issues\": [],\n      \"uncertainties\": [\n        \"The translation uses 'she stepped on' for 'Ertrat'; 'trampled' or 'crushed underfoot' would be slightly more precise for the resultative 'er-' prefix, but 'stepped on' is acceptable in context.\",\n        \"The pronoun 'she' for 'das Mädchen' is grammatically natural in English; the neuter German noun does not force a meaning change.\"\n      ],\n      \"approved\": true\n    }"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "50fe60dab9714019831217b91478bb04",
+    "task": "translation",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "openai/gpt-oss-120b",
+    "response_model": "openai/gpt-oss-120b",
+    "created_at": 1792948551.7888372,
+    "duration_ms": 2195,
+    "error_type": null,
+    "source_sentence": "Es sank und starb und freut’ sich noch: Und sterb’ ich denn, so sterb’ ich doch Durch sie, durch sie, Zu ihren Füßen doch.",
+    "choices": [
+      {
+        "content": "{\n  \"translation\": \"It fell and died, yet it still rejoiced: and if I die, then I still die because of her, because of her, at her feet indeed.\",\n  \"translation_hints\": [\n    {\n      \"word_indices\": [0, 1],\n      \"hint\": \"it fell\",\n      \"kind\": \"construction\",\n      \"reason\": \"subject pronoun + verb\"\n    },\n    {\n      \"word_indices\": [2, 3],\n      \"hint\": \"and died\",\n      \"kind\": \"construction\",\n      \"reason\": \"coordinating conjunction + verb\"\n    },\n    {\n      \"word_indices\": [4, 5, 6, 7],\n      \"hint\": \"and still rejoices\",\n      \"kind\": \"construction\",\n      \"reason\": \"conjunction + verb + reflexive pronoun + adverb\"\n    },\n    {\n      \"word_indices\": [8, 9, 10, 11],\n      \"hint\": \"and if I die\",\n      \"kind\": \"construction\",\n      \"reason\": \"conjunction + verb + pronoun + particle\"\n    },\n    {\n      \"word_indices\": [12, 13, 14, 15],\n      \"hint\": \"then I still die\",\n      \"kind\": \"construction\",\n      \"reason\": \"adverb + verb + pronoun + adverb\"\n    },\n    {\n      \"word_indices\": [16, 17, 18, 19],\n      \"hint\": \"through her, through her\",\n      \"kind\": \"construction\",\n      \"reason\": \"preposition + pronoun repeated\"\n    },\n    {\n      \"word_indices\": [20, 21, 22, 23],\n      \"hint\": \"at her feet indeed\",\n      \"kind\": \"construction\",\n      \"reason\": \"preposition + possessive + noun + adverb\"\n    }\n  ]\n}",
+        "tool_calls": null
+      }
+    ]
+  },
+  {
+    "id": "d9a802664ccb4acb8512f07f5fd87a0a",
+    "task": "translation_source",
+    "status": "blocked",
+    "status_code": 429,
+    "model": "openai/gpt-oss-120b",
+    "response_model": null,
+    "created_at": 1792948554.000433,
+    "duration_ms": 2,
+    "error_type": null,
+    "source_sentence": "Es sank und starb und freut’ sich noch: Und sterb’ ich denn, so sterb’ ich doch Durch sie, durch sie, Zu ihren Füßen doch."
+  },
+  {
+    "id": "0a938544683d416db999e8c738b1e9b5",
+    "task": "translation_source",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "response_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "created_at": 1792948554.014561,
+    "duration_ms": 36018,
+    "error_type": null,
+    "source_sentence": "Es sank und starb und freut’ sich noch: Und sterb’ ich denn, so sterb’ ich doch Durch sie, durch sie, Zu ihren Füßen doch.",
+    "choices": [
+      {
+        "content": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "redacted-aad7a743337f",
+            "function": {
+              "name": "final_result",
+              "arguments": "{\n      \"source_meaning\": \"The violet sank and died yet still rejoiced: if it must die, then it dies because of her, because of her, at her feet nonetheless.\",\n      \"words\": {\n        \"0\": {\"lemma\": \"es\", \"role\": \"subject pronoun\", \"meaning\": \"the violet (grammatically neuter)\"},\n        \"1\": {\"lemma\": \"sinken\", \"role\": \"finite verb, preterite\", \"meaning\": \"sank (physically collapsed)\"},\n        \"2\": {\"lemma\": \"und\", \"role\": \"coordinating conjunction\", \"meaning\": \"and (linking verbs)\"},\n        \"3\": {\"lemma\": \"sterben\", \"role\": \"finite verb, preterite\", \"meaning\": \"died\"},\n        \"4\": {\"lemma\": \"und\", \"role\": \"coordinating conjunction\", \"meaning\": \"and (linking verbs)\"},\n        \"5\": {\"lemma\": \"freuen\", \"role\": \"finite verb, preterite (apocopated)\", \"meaning\": \"rejoiced / was glad\"},\n        \"6\": {\"lemma\": \"sich\", \"role\": \"reflexive pronoun, accusative\", \"meaning\": \"itself (reflexive object of freuen)\"},\n        \"7\": {\"lemma\": \"noch\", \"role\": \"adverbial particle\", \"meaning\": \"still / yet (persisting up to that point)\"},\n        \"8\": {\"lemma\": \"und\", \"role\": \"coordinating conjunction\", \"meaning\": \"and (introduces conditional clause)\"},\n        \"9\": {\"lemma\": \"sterben\", \"role\": \"finite verb, present 1st sg. (apocopated subjunctive)\", \"meaning\": \"die (subjunctive in protasis)\"},\n        \"10\": {\"lemma\": \"ich\", \"role\": \"subject pronoun, 1st sg.\", \"meaning\": \"I (the violet speaking)\"},\n        \"11\": {\"lemma\": \"denn\", \"role\": \"modal particle\", \"meaning\": \"then / in that case (marks conditional consequence)\"},\n        \"12\": {\"lemma\": \"so\", \"role\": \"correlative adverb\", \"meaning\": \"then (apodosis marker responding to protasis)\"},\n        \"13\": {\"lemma\": \"sterben\", \"role\": \"finite verb, present 1st sg. (apocopated indicative)\", \"meaning\": \"die (indicative in apodosis)\"},\n        \"14\": {\"lemma\": \"ich\", \"role\": \"subject pronoun, 1st sg.\", \"meaning\": \"I (the violet)\"},\n        \"15\": {\"lemma\": \"doch\", \"role\": \"modal particle\", \"meaning\": \"after all / indeed (affirms inevitability)\"},\n        \"16\": {\"lemma\": \"durch\", \"role\": \"preposition, accusative\", \"meaning\": \"through / by (marks agentive cause)\"},\n        \"17\": {\"lemma\": \"sie\", \"role\": \"personal pronoun, 3rd sg. fem. accusative\", \"meaning\": \"her (the shepherdess)\"},\n        \"18\": {\"lemma\": \"durch\", \"role\": \"preposition, accusative\", \"meaning\": \"through / by (repeated for emphasis)\"},\n        \"19\": {\"lemma\": \"sie\", \"role\": \"personal pronoun, 3rd sg. fem. accusative\", \"meaning\": \"her (the shepherdess, repeated)\"},\n        \"20\": {\"lemma\": \"zu\", \"role\": \"preposition, dative\", \"meaning\": \"to / at (locative goal)\"},\n        \"21\": {\"lemma\": \"ihr\", \"role\": \"possessive pronoun, 3rd sg. fem., dative plural\", \"meaning\": \"her (possessor of feet)\"},\n        \"22\": {\"lemma\": \"Fuß\", \"role\": \"noun, dative plural\", \"meaning\": \"feet (location of death)\"},\n        \"23\": {\"lemma\": \"doch\", \"role\": \"modal particle\", \"meaning\": \"nonetheless / still (concessive: despite everything, death occurs there)\"}\n      },\n      \"relations\": [\n        {\"word_indices\": [0, 1, 3, 5], \"meaning\": \"Es is the shared subject of sank, starb, and freut' sich; the violet performs all three actions.\"},\n        {\"word_indices\": [5, 6], \"meaning\": \"freut' sich is a reflexive verb; sich refers back to the subject es.\"},\n        {\"word_indices\": [7, 0], \"meaning\": \"noch modifies the whole clause, indicating the violet rejoiced up to the moment of death.\"},\n        {\"word_indices\": [9, 10, 11, 12, 13, 14], \"meaning\": \"Conditional construction: 'Und sterb' ich denn, so sterb' ich doch' – if I die, then I do die after all.\"},\n        {\"word_indices\": [9, 13], \"meaning\": \"sterb' (subjunctive) in protasis and sterb' (indicative) in apodosis form a conditional pair with denn/so.\"},\n        {\"word_indices\": [15, 13], \"meaning\": \"doch in the apodosis affirms the certainty of dying.\"},\n        {\"word_indices\": [16, 17, 18, 19], \"meaning\": \"durch sie, durch sie – doubled prepositional phrases marking the shepherdess as the cause/agent of death; repetition adds emotional intensity.\"},\n        {\"word_indices\": [20, 21, 22], \"meaning\": \"Zu ihren Füßen – prepositional phrase giving the location where the violet dies.\"},\n        {\"word_indices\": [23, 20], \"meaning\": \"doch at the end adds a concessive nuance: the violet dies at her feet nonetheless / after all.\"}\n      ],\n      \"unresolved_references\": [\"sie (indices 17, 19) refers to the shepherdess introduced earlier in the poem; ihr (21) is co-referential with sie.\"]\n    }"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f818cb189ba24b00b20d462dc8bad358",
+    "task": "translation_review",
+    "status": "blocked",
+    "status_code": 429,
+    "model": "openai/gpt-oss-120b",
+    "response_model": null,
+    "created_at": 1792948590.0516238,
+    "duration_ms": 3,
+    "error_type": null,
+    "source_sentence": null
+  },
+  {
+    "id": "30b44f9940504381a09f36b248e1b721",
+    "task": "translation_review",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "response_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "created_at": 1792948590.069029,
+    "duration_ms": 58461,
+    "error_type": null,
+    "source_sentence": null,
+    "choices": [
+      {
+        "content": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "redacted-e49686e78212",
+            "function": {
+              "name": "final_result",
+              "arguments": "{\n      \"source_meaning\": \"The violet (personified as 'I') sank and died, yet still rejoiced: and if I die, then I still die after all because of her, because of her, at her feet nonetheless.\",\n      \"hint_checks\": {\n        \"0\": {\n          \"english_meaning\": \"it fell\",\n          \"language\": \"english\",\n          \"meaning_supported\": false\n        },\n        \"1\": {\n          \"english_meaning\": \"and died\",\n          \"language\": \"english\",\n          \"meaning_supported\": true\n        },\n        \"2\": {\n          \"english_meaning\": \"and still rejoices\",\n          \"language\": \"english\",\n          \"meaning_supported\": false\n        },\n        \"3\": {\n          \"english_meaning\": \"and if I die\",\n          \"language\": \"english\",\n          \"meaning_supported\": true\n        },\n        \"4\": {\n          \"english_meaning\": \"then I still die\",\n          \"language\": \"english\",\n          \"meaning_supported\": true\n        },\n        \"5\": {\n          \"english_meaning\": \"through her, through her\",\n          \"language\": \"english\",\n          \"meaning_supported\": false\n        },\n        \"6\": {\n          \"english_meaning\": \"at her feet indeed\",\n          \"language\": \"english\",\n          \"meaning_supported\": false\n        }\n      },\n      \"chunk_checks\": {\n        \"0\": {\n          \"judgment\": \"minimal\",\n          \"explanation\": \"Es sank is the smallest grammatical unit for 'it sank/collapsed'.\"\n        },\n        \"1\": {\n          \"judgment\": \"minimal\",\n          \"explanation\": \"und starb is the smallest unit for 'and died'.\"\n        },\n        \"2\": {\n          \"judgment\": \"minimal\",\n          \"explanation\": \"und freut' sich noch is the smallest unit for 'and still rejoiced' (reflexive verb + particle).\"\n        },\n        \"3\": {\n          \"judgment\": \"minimal\",\n          \"explanation\": \"Und sterb' ich denn is the smallest unit for the protasis 'and if I die'.\"\n        },\n        \"4\": {\n          \"judgment\": \"minimal\",\n          \"explanation\": \"so sterb' ich doch is the smallest unit for the apodosis 'then I still die'.\"\n        },\n        \"5\": {\n          \"judgment\": \"minimal\",\n          \"explanation\": \"Durch sie, durch sie is the smallest unit for the doubled causal phrase 'through her, through her'.\"\n        },\n        \"6\": {\n          \"judgment\": \"minimal\",\n          \"explanation\": \"Zu ihren Füßen doch is the smallest unit for the locative/concessive phrase 'at her feet nonetheless'.\"\n        }\n      },\n      \"relation_checks\": {\n        \"0\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"The candidate correctly treats 'it' as the shared subject of sank, died, and rejoiced, matching the source where the violet performs all three actions.\"\n        },\n        \"1\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"The reflexive 'itself' in 'rejoiced' correctly reflects the source reflexive 'sich'.\"\n        },\n        \"2\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"The candidate's 'yet it still rejoiced' captures the persistent 'noch' up to the moment of death.\"\n        },\n        \"3\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"The conditional 'and if I die, then I still die' preserves the denn/so construction and the subjunctive/indicative contrast.\"\n        },\n        \"4\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"The paired verbs 'if I die ... then I die' reflect the protasis/apodosis structure.\"\n        },\n        \"5\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"The candidate's 'still die' renders the apodosis 'doch' as affirmation of inevitability.\"\n        },\n        \"6\": {\n          \"meaning_supported\": false,\n          \"explanation\": \"The source 'durch sie' marks the shepherdess as agentive cause ('by her'), but the candidate uses 'because of her' (causal reason) rather than 'through/by her' (agentive instrument). This changes the grammatical relation from agentive prepp\" \n        },\n        \"7\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"The location 'at her feet' is correctly rendered.\"\n        },\n        \"8\": {\n          \"meaning_supported\": false,\n          \"explanation\": \"The final 'doch' is concessive ('nonetheless/still'), but the candidate uses 'indeed' (affirmative), losing the concessive nuance that the violet dies at her feet despite everything.\"\n        }\n      },\n      \"translation_supported\": false,\n      \"english_hints_supported\": false,\n      \"issues\": [\n        {\n          \"item_index\": 0,\n          \"dimension\": \"meaning\",\n          \"explanation\": \"The translation 'It fell' for 'Es sank' misrepresents the physical action. 'Sank' (from sinken) means the violet collapsed or sank down, not 'fell' (fallen). This changes the manner of dying.\",\n          \"hint_index\": 0\n        },\n        {\n          \"item_index\": 0,\n          \"dimension\": \"meaning\",\n          \"explanation\": \"The hint 'and still rejoices' uses present tense 'rejoices' for the preterite 'freut'' (rejoiced/was glad). The violet rejoiced at the moment of death, not as a present-state description.\",\n          \"hint_index\": 2\n        },\n        {\n          \"item_index\": 0,\n          \"dimension\": \"meaning\",\n          \"explanation\": \"The hint 'through her, through her' for 'Durch sie, durch sie' is acceptable as a gloss, but the full translation renders it as 'because of her', which shifts the agentive 'through/by her' (instrumental/agentive preposition) to a causal reason. The source marks the shepherdess as the agent of death.\",\n          \"hint_index\": 5\n        },\n        {\n          \"item_index\": 0,\n          \"dimension\": \"meaning\",\n          \"explanation\": \"The hint 'at her feet indeed' and the translation 'at her feet indeed' render the final 'doch' as affirmative 'indeed', but the source 'doch' is concessive: 'nonetheless/still' — the violet dies at her feet despite everything. This changes the pragmatic force.\",\n          \"hint_index\": 6\n        }\n      ],\n      \"uncertainties\": [\n        \"The poem personifies the violet as 'I' in the conditional clause; the translation's switch from 'it' to 'I' is faithful to the source shift.\",\n        \"The doubled 'durch sie' could be rendered as 'by her, by her' or 'through her, through her'; both capture the agentive repetition, though 'by her' is more natural for an agent.\"\n      ],\n      \"approved\": false\n    }"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "00bf8c93208c4923809aedddcf51ecf4",
+    "task": "translation_review",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "response_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "created_at": 1792948648.5455098,
+    "duration_ms": 39109,
+    "error_type": null,
+    "source_sentence": null,
+    "choices": [
+      {
+        "content": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "redacted-2e8c7319e430",
+            "function": {
+              "name": "final_result",
+              "arguments": "{\"source_meaning\": \"The violet (it) sank and died and still rejoiced: And if I die, then I die after all through her, through her, at her feet nonetheless.\", \"hint_checks\": {\"0\": {\"english_meaning\": \"it fell\", \"language\": \"english\", \"meaning_supported\": false}, \"1\": {\"english_meaning\": \"and died\", \"language\": \"english\", \"meaning_supported\": true}, \"2\": {\"english_meaning\": \"and still rejoices\", \"language\": \"english\", \"meaning_supported\": false}, \"3\": {\"english_meaning\": \"and if I die\", \"language\": \"english\", \"meaning_supported\": true}, \"4\": {\"english_meaning\": \"then I still die\", \"language\": \"english\", \"meaning_supported\": true}, \"5\": {\"english_meaning\": \"through her, through her\", \"language\": \"english\", \"meaning_supported\": true}, \"6\": {\"english_meaning\": \"at her feet indeed\", \"language\": \"english\", \"meaning_supported\": false}}, \"chunk_checks\": {\"0\": {\"judgment\": \"minimal\", \"explanation\": \"Es sank is a minimal subject-verb unit; sank (sinken) is intransitive 'sank/collapsed', not 'fell'.\"}, \"1\": {\"judgment\": \"minimal\", \"explanation\": \"und starb is a minimal coordinate verb phrase sharing the subject Es.\"}, \"2\": {\"judgment\": \"minimal\", \"explanation\": \"und freut' sich noch is a minimal reflexive verb complex; freut' is preterite (apocopated), noch means 'still/yet', not present 'rejoices'.\"}, \"3\": {\"judgment\": \"minimal\", \"explanation\": \"Und sterb' ich denn is a minimal conditional protasis with subject-verb inversion and particle denn; sterb' is subjunctive.\"}, \"4\": {\"judgment\": \"minimal\", \"explanation\": \"so sterb' ich doch is a minimal apodosis with correlative so and modal particle doch; sterb' is indicative.\"}, \"5\": {\"judgment\": \"minimal\", \"explanation\": \"Durch sie, durch sie is a minimal doubled prepositional phrase marking agentive cause; repetition is emphatic.\"}, \"6\": {\"judgment\": \"minimal\", \"explanation\": \"Zu ihren Füßen doch is a minimal locative phrase with final concessive particle doch.\"}}, \"relation_checks\": {\"0\": {\"meaning_supported\": false, \"explanation\": \"Candidate translation uses first-person 'I' for the first clause (it fell and died) but the source has third-person 'Es' (the violet) as subject of sank, starb, and freut' sich. The shift of person distorts the narrative perspective.\"}, \"1\": {\"meaning_supported\": true, \"explanation\": \"Reflexive freut' sich correctly maps to 'rejoiced' with implicit self-reference; candidate uses 'it still rejoiced' which preserves the reflexive sense.\"}, \"2\": {\"meaning_supported\": true, \"explanation\": \"Candidate 'yet it still rejoiced' captures the concessive 'noch' linking the rejoicing to the moment of death.\"}, \"3\": {\"meaning_supported\": true, \"explanation\": \"Conditional 'and if I die, then I still die' matches the denn/so construction with subjunctive protasis and indicative apodosis.\"}, \"4\": {\"meaning_supported\": true, \"explanation\": \"Pair of sterb' forms (subjunctive then indicative) with denn/so is preserved in candidate's 'if I die, then I still die'.\"}, \"5\": {\"meaning_supported\": true, \"explanation\": \"Apodosis particle doch rendered as 'still'/'after all' in 'then I still die'.\"}, \"6\": {\"meaning_supported\": true, \"explanation\": \"Doubled 'through her, through her' matches the emphatic repetition of durch sie.\"}, \"7\": {\"meaning_supported\": true, \"explanation\": \"Locative 'at her feet' matches Zu ihren Füßen.\"}, \"8\": {\"meaning_supported\": false, \"explanation\": \"Final doch is concessive 'nonetheless/still' (death occurs at her feet despite everything), but candidate renders it as 'indeed' which is affirmative, not concessive.\"}}, \"translation_supported\": false, \"english_hints_supported\": false, \"issues\": [{\"item_index\": 0, \"dimension\": \"meaning\", \"explanation\": \"First clause changes subject from third-person 'it' (the violet) to first-person 'I', and uses 'fell' for sank (sinken = sank/collapsed, not fell).\", \"hint_index\": 0}, {\"item_index\": 0, \"dimension\": \"meaning\", \"explanation\": \"Hint 0 'it fell' misrepresents sinken as 'fall'; sinken means 'sank' or 'subsided' intransitively.\", \"hint_index\": 0}, {\"item_index\": 0, \"dimension\": \"meaning\", \"explanation\": \"Hint 2 'and still rejoices' uses present tense 'rejoices' for preterite freut' (apocopated freute); also omits reflexive sich.\", \"hint_index\": 2}, {\"item_index\": 0, \"dimension\": \"meaning\", \"explanation\": \"Hint 6 'at her feet indeed' renders final concessive doch as affirmative 'indeed'; doch here means 'nonetheless/still'.\", \"hint_index\": 6}, {\"item_index\": 0, \"dimension\": \"meaning\", \"explanation\": \"Full translation shifts from third-person narrative to first-person in the opening clause ('It fell and died, yet it still rejoiced' vs source 'Es sank und starb und freut' sich noch'), then switches to first-person conditional; the subject of the first three verbs is the violet (Es), not 'I'.\", \"hint_index\": null}], \"uncertainties\": [\"Poetic license might allow 'fell' as a dramatic equivalent of 'sank', but sinken is not fallen; the person shift in the translation's first clause is a clear meaning change.\"], \"approved\": false}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cd7bf363952944ebbd24986ef69e87f9",
+    "task": "translation",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "openai/gpt-oss-120b",
+    "response_model": "openai/gpt-oss-120b",
+    "created_at": 1792948687.6733,
+    "duration_ms": 1168,
+    "error_type": null,
+    "source_sentence": "Das arme Veilchen Es war ein herzigs Veilchen!",
+    "choices": [
+      {
+        "content": "{\n  \"translation\": \"The poor violet — it was a darling violet!\",\n  \"translation_hints\": [\n    {\n      \"word_indices\": [0, 1, 2],\n      \"hint\": \"the poor violet\",\n      \"kind\": \"construction\",\n      \"reason\": \"determiner + adjective + noun forming a descriptive noun phrase\"\n    },\n    {\n      \"word_indices\": [3, 4, 5, 6, 7],\n      \"hint\": \"it was a darling violet\",\n      \"kind\": \"construction\",\n      \"reason\": \"pronoun + verb + article + adjective + noun forming a complete clause\"\n    }\n  ]\n}",
+        "tool_calls": null
+      }
+    ]
+  },
+  {
+    "id": "9aa3b17a1a97425da870c6de662f8973",
+    "task": "translation_source",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "openai/gpt-oss-120b",
+    "response_model": "openai/gpt-oss-120b",
+    "created_at": 1792948688.8593678,
+    "duration_ms": 1953,
+    "error_type": null,
+    "source_sentence": "Das arme Veilchen Es war ein herzigs Veilchen!",
+    "choices": [
+      {
+        "content": "{\n  \"source_meaning\": \"The poor violet; it was a dear violet!\",\n  \"words\": {\n    \"0\": {\n      \"lemma\": \"der\",\n      \"role\": \"determiner\",\n      \"meaning\": \"the\"\n    },\n    \"1\": {\n      \"lemma\": \"arm\",\n      \"role\": \"adjective\",\n      \"meaning\": \"poor\"\n    },\n    \"2\": {\n      \"lemma\": \"Veilchen\",\n      \"role\": \"noun\",\n      \"meaning\": \"violet (flower)\"\n    },\n    \"3\": {\n      \"lemma\": \"es\",\n      \"role\": \"pronoun\",\n      \"meaning\": \"it (refers to the violet)\"\n    },\n    \"4\": {\n      \"lemma\": \"sein\",\n      \"role\": \"verb\",\n      \"meaning\": \"was\"\n    },\n    \"5\": {\n      \"lemma\": \"ein\",\n      \"role\": \"determiner\",\n      \"meaning\": \"a\"\n    },\n    \"6\": {\n      \"lemma\": \"herzig\",\n      \"role\": \"adjective\",\n      \"meaning\": \"dear, cute\"\n    },\n    \"7\": {\n      \"lemma\": \"Veilchen\",\n      \"role\": \"noun\",\n      \"meaning\": \"violet (flower)\"\n    }\n  },\n  \"relations\": [\n    {\n      \"meaning\": \"determiner ‘Das’ modifies ‘Veilchen’\",\n      \"word_indices\": [0, 2]\n    },\n    {\n      \"meaning\": \"adjective ‘arme’ modifies ‘Veilchen’\",\n      \"word_indices\": [1, 2]\n    },\n    {\n      \"meaning\": \"pronoun ‘Es’ corefers with ‘Veilchen’ (index 2)\",\n      \"word_indices\": [3, 2]\n    },\n    {\n      \"meaning\": \"verb ‘war’ links subject ‘Es’ to predicate noun phrase ‘ein herzigs Veilchen’\",\n      \"word_indices\": [4, 3, 5, 6, 7]\n    },\n    {\n      \"meaning\": \"determiner ‘ein’ modifies ‘Veilchen’ (index 7)\",\n      \"word_indices\": [5, 7]\n    },\n    {\n      \"meaning\": \"adjective ‘herzigs’ modifies ‘Veilchen’ (index 7)\",\n      \"word_indices\": [6, 7]\n    }\n  ],\n  \"unresolved_references\": []\n}",
+        "tool_calls": null
+      }
+    ]
+  },
+  {
+    "id": "ad6b83d7fb454f09ad53d529314c8678",
+    "task": "translation_review",
+    "status": "blocked",
+    "status_code": 429,
+    "model": "openai/gpt-oss-120b",
+    "response_model": null,
+    "created_at": 1792948690.827921,
+    "duration_ms": 2,
+    "error_type": null,
+    "source_sentence": null
+  },
+  {
+    "id": "2f3e7f1e80a641018089a7dc2de899b6",
+    "task": "translation_review",
+    "status": "succeeded",
+    "status_code": 200,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "response_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "created_at": 1792948690.842147,
+    "duration_ms": 18067,
+    "error_type": null,
+    "source_sentence": null,
+    "choices": [
+      {
+        "content": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "redacted-16b9086c6246",
+            "function": {
+              "name": "final_result",
+              "arguments": "{\n      \"source_meaning\": \"The poor violet; it was a dear violet!\",\n      \"hint_checks\": {\n        \"0\": {\n          \"english_meaning\": \"the poor violet\",\n          \"language\": \"english\",\n          \"meaning_supported\": true\n        },\n        \"1\": {\n          \"english_meaning\": \"it was a darling violet\",\n          \"language\": \"english\",\n          \"meaning_supported\": true\n        }\n      },\n      \"chunk_checks\": {\n        \"0\": {\n          \"judgment\": \"minimal\",\n          \"explanation\": \"Das arme Veilchen is a minimal noun phrase: determiner + adjective + noun. Splitting it would lose the cohesive referent.\"\n        },\n        \"1\": {\n          \"judgment\": \"minimal\",\n          \"explanation\": \"Es war ein herzigs Veilchen is a minimal clause: pronoun + copula + indefinite article + adjective + noun. It forms a complete predication and should stay together.\"\n        }\n      },\n      \"relation_checks\": {\n        \"0\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"Hint 0 ('the poor violet') correctly reflects determiner 'Das' modifying 'Veilchen' (index 2).\"\n        },\n        \"1\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"Hint 0 ('the poor violet') correctly reflects adjective 'arme' modifying 'Veilchen' (index 2).\"\n        },\n        \"2\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"Hint 1 ('it was a darling violet') uses 'it', which corefers with the violet from hint 0, matching pronoun 'Es' coreferring with 'Veilchen' (index 2).\"\n        },\n        \"3\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"Hint 1 ('it was a darling violet') matches the copular clause linking subject 'Es' to predicate 'ein herzigs Veilchen' via 'war'.\"\n        },\n        \"4\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"Hint 1 includes 'a', reflecting determiner 'ein' modifying the second 'Veilchen' (index 7).\"\n        },\n        \"5\": {\n          \"meaning_supported\": true,\n          \"explanation\": \"Hint 1 uses 'darling', a valid gloss for adjective 'herzigs' modifying 'Veilchen' (index 7).\"\n        }\n      },\n      \"translation_supported\": true,\n      \"english_hints_supported\": true,\n      \"issues\": [],\n      \"uncertainties\": [\n        \"herzigs could also be rendered as 'dear', 'cute', 'sweet'; 'darling' is a valid choice but not the only one.\"\n      ],\n      \"approved\": true\n    }"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

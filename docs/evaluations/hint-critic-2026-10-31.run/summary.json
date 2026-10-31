@@ -1,0 +1,369 @@
+{
+  "metrics": {
+    "hint_only": {
+      "rejected": 8,
+      "negative_controls": 5,
+      "false_acceptances": 0,
+      "negative_rejected": 5,
+      "negative_material_meaning_detected": 5,
+      "valid_controls": 6,
+      "valid_accepted": 3,
+      "false_rejections": 3,
+      "accepted": 3
+    },
+    "with_reference": {
+      "rejected": 6,
+      "negative_controls": 5,
+      "false_acceptances": 0,
+      "negative_rejected": 5,
+      "negative_material_meaning_detected": 5,
+      "accepted": 5,
+      "valid_controls": 6,
+      "valid_accepted": 5,
+      "false_rejections": 1
+    }
+  },
+  "comparison": [
+    {
+      "control": "V06",
+      "expected": "rejected",
+      "category": "observed",
+      "provenance": "known AI-reviewed regression",
+      "case_id": "C-00b96c9e2fd6",
+      "arms": {
+        "hint_only": {
+          "status": "rejected",
+          "meaning": "material_defect",
+          "grouping": "defect",
+          "uncertain": true,
+          "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 69.43,
+          "error_type": null
+        },
+        "with_reference": {
+          "status": "rejected",
+          "meaning": "material_defect",
+          "grouping": "defect",
+          "uncertain": false,
+          "model": "groq:openai/gpt-oss-120b",
+          "seconds": 4.695,
+          "error_type": null
+        }
+      }
+    },
+    {
+      "control": "V02",
+      "expected": "accepted",
+      "category": "observed",
+      "provenance": "known AI-reviewed regression",
+      "case_id": "C-421b4c20dfd6",
+      "arms": {
+        "hint_only": {
+          "status": "rejected",
+          "meaning": "material_defect",
+          "grouping": "minimal",
+          "uncertain": true,
+          "model": "groq:openai/gpt-oss-120b",
+          "seconds": 2.167,
+          "error_type": null
+        },
+        "with_reference": {
+          "status": "accepted",
+          "meaning": "supported",
+          "grouping": "minimal",
+          "uncertain": false,
+          "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 34.105,
+          "error_type": null
+        }
+      }
+    },
+    {
+      "control": "V08",
+      "expected": "accepted",
+      "category": "observed",
+      "provenance": "known AI-reviewed regression",
+      "case_id": "C-7ad6bd22bff1",
+      "arms": {
+        "hint_only": {
+          "status": "accepted",
+          "meaning": "supported",
+          "grouping": "minimal",
+          "uncertain": false,
+          "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 14.894,
+          "error_type": null
+        },
+        "with_reference": {
+          "status": "accepted",
+          "meaning": "supported",
+          "grouping": "minimal",
+          "uncertain": false,
+          "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 11.599,
+          "error_type": null
+        }
+      }
+    },
+    {
+      "control": "polarity-valid",
+      "expected": "accepted",
+      "category": "polarity",
+      "provenance": "authored development control; not human gold or held out",
+      "case_id": "C-171ff4724f48",
+      "arms": {
+        "hint_only": {
+          "status": "accepted",
+          "meaning": "supported",
+          "grouping": "minimal",
+          "uncertain": false,
+          "model": "groq:openai/gpt-oss-120b",
+          "seconds": 2.449,
+          "error_type": null
+        },
+        "with_reference": {
+          "status": "accepted",
+          "meaning": "supported",
+          "grouping": "minimal",
+          "uncertain": false,
+          "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 11.362,
+          "error_type": null
+        }
+      }
+    },
+    {
+      "control": "polarity-defect",
+      "expected": "rejected",
+      "category": "polarity",
+      "provenance": "authored development control; not human gold or held out",
+      "case_id": "C-a74af9c5c0fb",
+      "arms": {
+        "hint_only": {
+          "status": "rejected",
+          "meaning": "material_defect",
+          "grouping": "minimal",
+          "uncertain": false,
+          "model": "groq:openai/gpt-oss-120b",
+          "seconds": 1.647,
+          "error_type": null
+        },
+        "with_reference": {
+          "status": "rejected",
+          "meaning": "material_defect",
+          "grouping": "minimal",
+          "uncertain": false,
+          "model": "groq:openai/gpt-oss-120b",
+          "seconds": 1.223,
+          "error_type": null
+        }
+      }
+    },
+    {
+      "control": "auxiliary-valid",
+      "expected": "accepted",
+      "category": "auxiliary",
+      "provenance": "authored development control; not human gold or held out",
+      "case_id": "C-ddfb7ab8f87a",
+      "arms": {
+        "hint_only": {
+          "status": "accepted",
+          "meaning": "supported",
+          "grouping": "minimal",
+          "uncertain": false,
+          "model": "groq:openai/gpt-oss-120b",
+          "seconds": 1.859,
+          "error_type": null
+        },
+        "with_reference": {
+          "status": "accepted",
+          "meaning": "supported",
+          "grouping": "minimal",
+          "uncertain": false,
+          "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 13.538,
+          "error_type": null
+        }
+      }
+    },
+    {
+      "control": "auxiliary-defect",
+      "expected": "rejected",
+      "category": "auxiliary",
+      "provenance": "authored development control; not human gold or held out",
+      "case_id": "C-b77e79ee16c1",
+      "arms": {
+        "hint_only": {
+          "status": "rejected",
+          "meaning": "material_defect",
+          "grouping": "minimal",
+          "uncertain": false,
+          "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 26.587,
+          "error_type": null
+        },
+        "with_reference": {
+          "status": "rejected",
+          "meaning": "material_defect",
+          "grouping": "defect",
+          "uncertain": false,
+          "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 8.845,
+          "error_type": null
+        }
+      }
+    },
+    {
+      "control": "contraction-valid",
+      "expected": "accepted",
+      "category": "contraction",
+      "provenance": "authored development control; not human gold or held out",
+      "case_id": "C-c5faa720ec24",
+      "arms": {
+        "hint_only": {
+          "status": "rejected",
+          "meaning": "material_defect",
+          "grouping": "defect",
+          "uncertain": false,
+          "model": "groq:openai/gpt-oss-120b",
+          "seconds": 1.871,
+          "error_type": null
+        },
+        "with_reference": {
+          "status": "accepted",
+          "meaning": "supported",
+          "grouping": "minimal",
+          "uncertain": false,
+          "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 12.596,
+          "error_type": null
+        }
+      }
+    },
+    {
+      "control": "contraction-defect",
+      "expected": "rejected",
+      "category": "contraction",
+      "provenance": "authored development control; not human gold or held out",
+      "case_id": "C-0d2e32e802cf",
+      "arms": {
+        "hint_only": {
+          "status": "rejected",
+          "meaning": "material_defect",
+          "grouping": "minimal",
+          "uncertain": false,
+          "model": "groq:openai/gpt-oss-120b",
+          "seconds": 1.362,
+          "error_type": null
+        },
+        "with_reference": {
+          "status": "rejected",
+          "meaning": "material_defect",
+          "grouping": "defect",
+          "uncertain": true,
+          "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 55.302,
+          "error_type": null
+        }
+      }
+    },
+    {
+      "control": "noncontiguous-valid",
+      "expected": "accepted",
+      "category": "noncontiguous",
+      "provenance": "authored development control; not human gold or held out",
+      "case_id": "C-c3c7e7ad2ced",
+      "arms": {
+        "hint_only": {
+          "status": "rejected",
+          "meaning": "material_defect",
+          "grouping": "minimal",
+          "uncertain": false,
+          "model": "groq:openai/gpt-oss-120b",
+          "seconds": 1.989,
+          "error_type": null
+        },
+        "with_reference": {
+          "status": "rejected",
+          "meaning": "material_defect",
+          "grouping": "defect",
+          "uncertain": false,
+          "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 13.739,
+          "error_type": null
+        }
+      }
+    },
+    {
+      "control": "noncontiguous-defect",
+      "expected": "rejected",
+      "category": "noncontiguous",
+      "provenance": "authored development control; not human gold or held out",
+      "case_id": "C-305bbc94af71",
+      "arms": {
+        "hint_only": {
+          "status": "rejected",
+          "meaning": "material_defect",
+          "grouping": "defect",
+          "uncertain": true,
+          "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 16.788,
+          "error_type": null
+        },
+        "with_reference": {
+          "status": "rejected",
+          "meaning": "material_defect",
+          "grouping": "minimal",
+          "uncertain": false,
+          "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 10.982,
+          "error_type": null
+        }
+      }
+    }
+  ],
+  "usage": {
+    "groq": {
+      "physical_calls": 15,
+      "retained_tokens": 29296,
+      "cost_microusd": 0,
+      "statuses": {
+        "succeeded": 15
+      },
+      "http": {
+        "200": 15
+      }
+    },
+    "openrouter": {
+      "physical_calls": 16,
+      "retained_tokens": 32483,
+      "cost_microusd": 0,
+      "statuses": {
+        "succeeded": 16
+      },
+      "http": {
+        "200": 16
+      }
+    }
+  },
+  "reservations": 31,
+  "local_admission_blocks": 15,
+  "logical_statuses": {
+    "complete": 7,
+    "rejected": 14,
+    "accepted": 8
+  },
+  "physical_statuses": {
+    "succeeded": 31
+  },
+  "reported_tokens": 62803,
+  "retained_tokens": 61779,
+  "unknown_reserved_tokens": 0,
+  "cost_microusd": 0,
+  "physical_reported_by_provider": {
+    "groq": 30320,
+    "openrouter": 32483
+  },
+  "logical_seconds": 360.741,
+  "note": "Known/authored development controls; no independent human gold or held-out estimate. Unavailable is not rejected. Reported log tokens can differ from retained ledger tokens due to cached-input accounting. Harness review not included."
+}
