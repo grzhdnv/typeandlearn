@@ -29,7 +29,7 @@ with mock.patch.dict(os.environ, {
 }):
     import app
     import app_state
-    from api.routes import texts
+    from api.routes import texts, vocabulary
     from core.settings import Settings
     from worker import Worker
     from models.jobs import BackgroundJobRecord, utc_now
@@ -40,6 +40,7 @@ with mock.patch.dict(os.environ, {
     from services import llm_service
     from services import preprocessing_service
     from services import text_service
+    from services.vocabulary_service import VocabularyService
 
 
 class TextApiTests(unittest.TestCase):
@@ -78,6 +79,7 @@ class TextApiTests(unittest.TestCase):
         )
         dictionary = mock.Mock(spec=dictionary_service.DictionaryService)
         dictionary.translate_word.return_value = "A test definition."
+        self.dictionary = dictionary
         self.preprocessing = preprocessing_service.PreprocessingService()
         self.job_repo = job_repository.JobRepository(self.engine)
         service = text_service.TextService(
@@ -88,6 +90,9 @@ class TextApiTests(unittest.TestCase):
             job_repository=self.job_repo,
         )
         self.worker = Worker(self.job_repo, service, poll_interval=.02)
+        self.enterContext(mock.patch.object(vocabulary, "vocabulary_service", VocabularyService(
+            text_repository.TextRepository(self.engine), dictionary,
+        )))
         self.enterContext(mock.patch.object(app_state, "job_repository", self.job_repo))
         self.enterContext(mock.patch.object(database, "engine", self.engine))
         self.enterContext(mock.patch.object(app_state, "text_service", service))
@@ -160,7 +165,7 @@ class TextApiTests(unittest.TestCase):
         self.assertEqual([s.id for s in app_state.text_service._repository.load_sentences(response.json()["id"], "owner_local_default")], sentence_ids)
         self.assertEqual(self.client.get(path).json()["data"]["completed_sentence_indices"], [0])
 
-    def test_ai_regeneration_is_queued_and_failure_preserves_previous_vocabulary(self) -> None:
+    def test_legacy_ai_filter_choice_uses_local_extraction_without_filter_call(self) -> None:
         text_id = self._upload()
         path = f"/texts/{text_id}"
         before = self.client.get(path).json()["data"]
@@ -170,8 +175,8 @@ class TextApiTests(unittest.TestCase):
         self.llm.filter_meaningful_words.assert_not_called()
         self.worker.process_one_job()
         data = self.client.get(path).json()["data"]
-        self.assertEqual(data["status"], "failed")
-        self.assertIn("AI word filtering is unavailable", data["error_message"])
+        self.assertEqual(data["status"], "processed")
+        self.llm.filter_meaningful_words.assert_not_called()
         self.assertEqual(data["top_words"], before["top_words"])
         self.assertEqual(data["practice_sentences"], before["practice_sentences"])
 
@@ -296,6 +301,382 @@ class TextApiTests(unittest.TestCase):
             self.assertEqual(jobs[0].status, "completed")
             self.assertEqual(client.get(f"/texts/{text_id}").status_code, 404)
         self.assertEqual(self.llm.translate_sentence_async.call_count, 1)
+
+    def test_learned_state_is_reversible_account_language_global_and_preserves_counts(self) -> None:
+        repo, first, second, german, foreign = self._seed_account_vocabulary()
+        assert first.id and second.id and german.id and foreign.id
+        original_rows = [row.model_dump() for row in repo.load_vocabulary_rows(first.owner_id, "French")]
+        response = self.client.patch("/vocabulary/learned", json={"language":" French ", "word":"e\u0301cole", "learned":True})
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertTrue(response.json()["learned"])
+        self.client.patch("/vocabulary/learned", json={"language":"French", "word":"école", "learned":True})
+        self.assertEqual(repo.load_learned_words(first.owner_id, "French"), {"école"})
+        self.assertEqual(self.client.get("/vocabulary?language=French&q=école").json()["total"], 0)
+        learned = self.client.get(f"/vocabulary?language=French&text_id={second.id}&status=learned").json()
+        self.assertEqual(learned["words"][0]["count"],5)
+        self.assertEqual(learned["words"][0]["language_count"],8)
+        self.assertTrue(learned["words"][0]["learned"])
+        self.assertEqual(self.client.get("/vocabulary?language=German&q=école").json()["total"],1)
+        self.assertEqual(self.client.get("/vocabulary?language=French&q=école", headers={"X-Owner-Id":"other-reader"}).json()["total"],1)
+        self.assertEqual(original_rows,[row.model_dump() for row in repo.load_vocabulary_rows(first.owner_id,"French")])
+        self.assertEqual(self.client.patch("/vocabulary/learned", json={"language":"French", "word":"absent", "learned":True}).status_code,404)
+        self.assertEqual(self.client.patch("/vocabulary/learned", json={"language":"French", "word":"mot00", "learned":True}, headers={"X-Owner-Id":"other-reader"}).status_code,404)
+        response = self.client.patch("/vocabulary/learned", json={"language":"French", "word":"école", "learned":False})
+        self.assertFalse(response.json()["learned"])
+        self.assertEqual(self.client.get("/vocabulary?language=French&q=école").json()["words"][0]["count"],8)
+        self.assertEqual(self.llm.mock_calls,[])
+        self.dictionary.translate_word.assert_not_called()
+
+    def test_learned_words_leave_preview_and_future_exercise_seeds_but_keep_saved_exercises(self) -> None:
+        text_id = self._upload()
+        before = self.client.get(f"/texts/{text_id}").json()["data"]
+        word = "Hund"
+        self.assertIn(word,[item["word"] for item in before["top_words"]])
+        calls_before = self.llm.generate_practice_sentences_async.call_count
+        response = self.client.patch("/vocabulary/learned", json={"language":"German", "word":word, "learned":True})
+        self.assertEqual(response.status_code,200)
+        after = self.client.get(f"/texts/{text_id}").json()["data"]
+        self.assertNotIn(word,[item["word"] for item in after["top_words"]])
+        for key in before:
+            if key != "top_words":
+                self.assertEqual(before[key],after[key],key)
+        self.assertEqual(self.llm.generate_practice_sentences_async.call_count,calls_before)
+        self.client.post(f"/texts/{text_id}/regenerate-words")
+        self.worker.process_one_job()
+        seeds = self.llm.generate_practice_sentences_async.call_args.args[0]
+        self.assertNotIn(word,seeds)
+        self.assertNotIn("der",seeds)
+        context = self.llm.generate_practice_sentences_async.call_args.kwargs["learning_context"]
+        self.assertEqual(context["learned_words"],[word])
+        self.assertNotIn([word],[unit["words"] for unit in context["lexical_units"]])
+        self.client.patch("/vocabulary/learned", json={"language":"German", "word":word, "learned":False})
+        self.assertIn(word,[item["word"] for item in self.client.get(f"/texts/{text_id}").json()["data"]["top_words"]])
+
+    def test_all_content_words_learned_skips_new_exercises_without_erasing_saved_ones(self) -> None:
+        text_id = self._upload()
+        path = f"/texts/{text_id}"
+        before = self.client.get(path).json()["data"]
+        for item in before["top_words"]:
+            self.client.patch("/vocabulary/learned",json={"language":"German","word":item["word"],"learned":True})
+        calls = self.llm.generate_practice_sentences_async.call_count
+        self.client.post(path+"/regenerate-words")
+        self.worker.process_one_job()
+        after = self.client.get(path).json()["data"]
+        self.assertEqual(after["top_words"],[])
+        self.assertEqual(after["practice_sentences"],before["practice_sentences"])
+        self.assertEqual(self.llm.generate_practice_sentences_async.call_count,calls)
+        self.assertTrue(self.client.get("/vocabulary?language=German&status=all").json()["total"])
+
+    def test_learning_survives_source_deletion_and_applies_to_a_new_source(self) -> None:
+        from models.texts import WordFrequencyRecord
+        repo, first, second, _, _ = self._seed_account_vocabulary()
+        self.client.patch("/vocabulary/learned",json={"language":"French","word":"école","learned":True})
+        self.client.delete(f"/texts/{first.id}")
+        self.client.delete(f"/texts/{second.id}")
+        self.assertIn("école",repo.load_learned_words(first.owner_id,"French"))
+        fresh = repo.save_text(text_repository.TextRecord(title="New source",language="French"))
+        assert fresh.id
+        repo.save_word_frequencies([WordFrequencyRecord(text_id=fresh.id,word="école",count=4)])
+        self.assertEqual(self.client.get("/vocabulary?language=French&q=école").json()["total"],0)
+        learned = self.client.get("/vocabulary?language=French&q=école&status=learned").json()
+        self.assertEqual(learned["words"][0]["count"],4)
+
+    def test_elided_adjectives_and_unclassified_forms_survive_full_api_readback(self) -> None:
+        source = "Eine düst’re Wolke mir. Eine foo’bar Wolke."
+        response = self.client.post("/texts",json={"text":source,"language":"German","title":"Elision regression"})
+        self.assertEqual(response.status_code,200)
+        text_id = response.json()["id"]
+        self.worker.process_one_job()
+        page = self.client.get(f"/vocabulary?language=German&text_id={text_id}&kind=content").json()
+        entry = next(word for word in page["words"] if word["word"]=="düster")
+        self.assertEqual(entry["word_kinds"],["content"])
+        detail = self.client.get("/vocabulary/word?language=German&word=düster").json()
+        self.assertEqual(detail["forms"],[{"form":"düst’re","pos":"ADJ","count":1,"analysis_form":"düstere"}])
+        unknown = self.client.get(f"/vocabulary?language=German&text_id={text_id}&kind=unclassified").json()
+        self.assertEqual([word["word"] for word in unknown["words"]],["foo’bar"])
+        self.assertEqual(self.client.get(f"/vocabulary?language=German&text_id={text_id}&kind=other").json()["words"],[])
+        before = self.client.get(f"/texts/{text_id}").json()["data"]
+        self.assertEqual(before["original_paragraphs"][0]["sentences"][0]["text"],"Eine düst’re Wolke mir.")
+        self.client.patch("/vocabulary/learned",json={"language":"German","word":"düster","learned":True})
+        self.assertNotIn("düster",[word["word"] for word in self.client.get(f"/texts/{text_id}").json()["data"]["top_words"]])
+        refreshed = self.client.post(f"/texts/{text_id}/vocabulary/rebuild")
+        self.assertEqual(refreshed.status_code,200,refreshed.text)
+        after = refreshed.json()["data"]
+        for key in before:
+            if key != "top_words":
+                self.assertEqual(before[key],after[key],key)
+        self.assertTrue(self.client.get("/vocabulary/word?language=German&word=düster").json()["learned"])
+
+    def test_word_type_filters_count_occurrences_by_role_and_keep_source_forms(self) -> None:
+        from models.texts import WordFrequencyRecord
+        repo = text_repository.TextRepository(self.engine)
+        record = repo.save_text(text_repository.TextRecord(title="Mixed grammar",language="English"))
+        assert record.id
+        repo.save_word_frequencies([
+            WordFrequencyRecord(text_id=record.id,word="that",count=3, forms=[{"form":"That","pos":"DET","count":1},{"form":"that","pos":"SCONJ","count":2}]),
+            WordFrequencyRecord(text_id=record.id,word="have",count=4, forms=[{"form":"has","pos":"AUX","count":3},{"form":"have","pos":"VERB","count":1}]),
+            WordFrequencyRecord(text_id=record.id,word="cat",count=2, forms=[{"form":"cats","pos":"NOUN","count":2}]),
+        ])
+        content = self.client.get("/vocabulary?language=English&kind=content").json()
+        function = self.client.get("/vocabulary?language=English&kind=function").json()
+        everything = self.client.get("/vocabulary?language=English").json()
+        self.assertEqual(sum(w["count"] for w in content["words"]),3)
+        self.assertEqual(sum(w["count"] for w in function["words"]),6)
+        self.assertEqual(everything["occurrences"],9)
+        self.assertEqual(next(w for w in content["words"] if w["word"]=="have")["count"],1)
+        detail = self.client.get("/vocabulary/word?language=English&word=have").json()
+        self.assertEqual(sum(form["count"] for form in detail["forms"]),4)
+        preview = self.client.get(f"/texts/{record.id}").json()["data"]["top_words"]
+        self.assertEqual([(w["word"],w["count"]) for w in preview],[("have",4),("cat",2)])
+
+    def test_local_vocabulary_refresh_preserves_other_content_definitions_and_learning(self) -> None:
+        text_id = self._upload()
+        path = f"/texts/{text_id}"
+        self.client.post(path+"/progress",json={"sentence_index":0})
+        before = self.client.get(path).json()["data"]
+        word = before["top_words"][0]["word"]
+        self.client.patch("/vocabulary/learned",json={"language":"German","word":word,"learned":True})
+        self.llm.reset_mock()
+        self.dictionary.translate_word.reset_mock()
+        response = self.client.post(path+"/vocabulary/rebuild")
+        self.assertEqual(response.status_code,200,response.text)
+        after = response.json()["data"]
+        for key in before:
+            if key != "top_words":
+                self.assertEqual(before[key],after[key],key)
+        full = self.client.get(f"/vocabulary?language=German&text_id={text_id}&status=all").json()
+        self.assertEqual(full["incomplete_texts"],0)
+        self.assertTrue(any("function" in item["word_kinds"] for item in full["words"]))
+        saved_word = next(item for item in full["words"] if item["word"]==word)
+        self.assertTrue(saved_word["learned"])
+        self.assertTrue(saved_word["translation"])
+        self.assertEqual(self.llm.mock_calls,[])
+        self.dictionary.translate_word.assert_not_called()
+        self.assertEqual(self.client.post(path+"/vocabulary/rebuild",headers={"X-Owner-Id":"other-reader"}).status_code,404)
+        self.client.post(path+"/regenerate-words")
+        self.assertEqual(self.client.post(path+"/vocabulary/rebuild").status_code,409)
+
+    def test_dictionary_survives_deletion_last_source_refresh_and_readdition(self) -> None:
+        from models.texts import WordFrequencyRecord
+        repo, first, second, german, foreign = self._seed_account_vocabulary()
+        # Only the second source owns the legacy definition; the first has none.
+        self.assertTrue(self.client.delete(f"/texts/{second.id}").is_success)
+        detail = self.client.get("/vocabulary/word?language=French&word=école").json()
+        self.assertEqual(detail["translation"], "school")
+        self.assertEqual([(row["text_id"], row["count"]) for row in detail["sources"]], [(first.id, 3)])
+        page = self.client.get("/vocabulary?language=French&q=école").json()
+        self.assertEqual((page["words"][0]["count"], page["words"][0]["text_count"]), (3, 1))
+        self.assertEqual(self.client.get(f"/texts/{first.id}").json()["data"]["top_words"][0]["translation"], "school")
+        self.assertEqual(self.client.post("/vocabulary/lookup",json={"language":"French","word":"école"}).json()["translation"],"school")
+        self.dictionary.translate_word.assert_not_called()
+        self.client.delete(f"/texts/{first.id}")
+        self.assertEqual(self.client.get("/vocabulary?language=French").json()["total"], 0)
+        self.assertEqual(repo.load_definitions(first.owner_id, "French")["école"], "school")
+        self.assertNotIn("école", repo.load_definitions(first.owner_id, "German"))
+        self.assertEqual(repo.load_definitions(foreign.owner_id, "French")["école"], "Private definition")
+        fresh = repo.save_text(text_repository.TextRecord(title="Re-added", language="French", source_text="Une école."))
+        assert fresh.id
+        repo.save_word_frequencies([WordFrequencyRecord(text_id=fresh.id, word="école", count=1)])
+        self.assertEqual(self.client.post(f"/texts/{fresh.id}/vocabulary/rebuild").status_code, 200)
+        self.assertEqual(self.client.get("/vocabulary/word?language=French&word=école").json()["translation"], "school")
+        self.dictionary.translate_word.assert_not_called()
+
+    def test_dictionary_lookup_is_reused_in_other_texts_without_another_call(self) -> None:
+        repo, first, second, _, _ = self._seed_account_vocabulary()
+        self.dictionary.translate_word.return_value = "missing"
+        response = self.client.post("/vocabulary/lookup",json={"language":"French","word":"manquant"})
+        self.assertEqual(response.json()["translation"], "missing")
+        self.assertEqual(self.dictionary.translate_word.call_count, 1)
+        self.client.delete(f"/texts/{first.id}")
+        self.client.delete(f"/texts/{second.id}")
+        from models.texts import WordFrequencyRecord
+        fresh = repo.save_text(text_repository.TextRecord(title="New",language="French"))
+        assert fresh.id
+        repo.save_word_frequencies([WordFrequencyRecord(text_id=fresh.id,word="manquant",count=1)])
+        result = self.client.post("/vocabulary/lookup",json={"language":"French","word":"manquant"})
+        self.assertEqual(result.json()["translation"], "missing")
+        self.assertEqual(self.dictionary.translate_word.call_count, 1)
+        self.client.post(f"/texts/{fresh.id}/dictionary/repair")
+        self.assertEqual(self.dictionary.translate_word.call_count, 1)
+
+    def _seed_account_vocabulary(self):
+        from models.texts import WordFrequencyRecord
+        repo = text_repository.TextRepository(self.engine)
+        first = repo.save_text(text_repository.TextRecord(title="First French", language="French"))
+        second = repo.save_text(text_repository.TextRecord(title="Second French", language=" french "))
+        german = repo.save_text(text_repository.TextRecord(title="German", language="German"))
+        foreign = repo.save_text(text_repository.TextRecord(owner_id="other-reader", title="Private source", language="French"))
+        assert first.id and second.id and german.id and foreign.id
+        rows = [WordFrequencyRecord(text_id=first.id, word="école", count=2),
+                WordFrequencyRecord(text_id=first.id, word="e\u0301cole", count=1),
+                WordFrequencyRecord(text_id=second.id, word="école", count=5, translation="school"),
+                WordFrequencyRecord(text_id=german.id, word="école", count=90),
+                WordFrequencyRecord(text_id=foreign.id, owner_id="other-reader", word="école", count=500, translation="Private definition"),
+                WordFrequencyRecord(text_id=first.id, word="manquant", count=1),
+                WordFrequencyRecord(text_id=second.id, word="manquant", count=1),
+                WordFrequencyRecord(text_id=foreign.id, owner_id="other-reader", word="manquant", count=500),
+                *[WordFrequencyRecord(text_id=first.id, word=f"mot{index:02}", count=1) for index in range(60)]]
+        repo.save_word_frequencies(rows)
+        return repo, first, second, german, foreign
+
+    def test_vocabulary_account_and_text_views_share_counts_beyond_top_15(self) -> None:
+        repo, first, second, german, foreign = self._seed_account_vocabulary()
+        response = self.client.get("/vocabulary?language=French")
+        self.assertEqual(response.status_code, 200, response.text)
+        page = response.json()
+        self.assertEqual(page["total"], 62)
+        self.assertEqual(len(page["words"]), 50)
+        self.assertEqual(page["occurrences"], 70)
+        self.assertEqual(page["words"][0], {"word":"école", "count":8, "language_count":8, "text_count":2, "translation":"school", "learned":False, "word_kinds":["unclassified"]})
+        self.assertEqual(page["languages"], ["French", "German"])
+        self.assertEqual({text["id"] for text in page["texts"]}, {first.id, second.id})
+        tail = self.client.get("/vocabulary?language=French&offset=50").json()
+        self.assertEqual(len(tail["words"]), 12)
+        self.assertFalse({w["word"] for w in page["words"]} & {w["word"] for w in tail["words"]})
+        local = self.client.get(f"/vocabulary?text_id={first.id}").json()
+        self.assertEqual(local["words"][0], {"word":"école", "count":3, "language_count":8, "text_count":2, "translation":"school", "learned":False, "word_kinds":["unclassified"]})
+        self.assertEqual(local["total"], 62)
+        self.assertEqual(self.client.get(f"/vocabulary?language=German&text_id={first.id}").status_code, 400)
+        self.assertEqual(self.client.get(f"/vocabulary?text_id={foreign.id}").status_code, 404)
+        self.dictionary.translate_word.assert_not_called()
+        self.assertEqual(self.llm.mock_calls, [])
+        self.client.delete(f"/texts/{second.id}")
+        self.assertEqual(self.client.get("/vocabulary?language=French&q=école").json()["words"][0]["language_count"], 3)
+
+    def test_vocabulary_search_sort_unicode_and_source_links_are_owner_scoped(self) -> None:
+        _, first, second, _, _ = self._seed_account_vocabulary()
+        page = self.client.get("/vocabulary", params={"language":"french", "q":"E\u0301COLE"}).json()
+        self.assertEqual(page["total"], 1)
+        detail = self.client.get("/vocabulary/word", params={"language":"French", "word":"e\u0301cole"}).json()
+        self.assertEqual(detail["translation"], "school")
+        self.assertEqual([(source["text_id"],source["count"]) for source in detail["sources"]], [(second.id,5),(first.id,3)])
+        alphabetical = self.client.get("/vocabulary?language=French&sort=alphabetical&limit=100").json()["words"]
+        self.assertEqual([w["word"] for w in alphabetical], sorted(w["word"] for w in alphabetical))
+        self.assertEqual(self.client.get("/vocabulary/word?language=French&word=absent").status_code, 404)
+        self.assertEqual(self.client.get(f"/vocabulary?text_id={first.id}", headers={"X-Owner-Id":"other-reader"}).status_code, 404)
+        self.dictionary.translate_word.assert_not_called()
+
+    def test_vocabulary_lookup_reuses_account_language_definition_and_saves_only_missing(self) -> None:
+        repo, first, second, _, foreign = self._seed_account_vocabulary()
+        cached = self.client.post("/vocabulary/lookup", json={"language":"French", "word":"école"})
+        self.assertEqual(cached.json()["translation"], "school")
+        self.dictionary.translate_word.assert_not_called()
+        self.dictionary.translate_word.return_value = None
+        unavailable = self.client.post("/vocabulary/lookup", json={"language":"French", "word":"manquant"})
+        self.assertEqual(unavailable.status_code, 200)
+        self.assertTrue(unavailable.json()["message"])
+        self.dictionary.translate_word.return_value = "missing"
+        response = self.client.post("/vocabulary/lookup", json={"language":"French", "word":"manquant"})
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["translation"], "missing")
+        for tid in (first.id,second.id):
+            assert tid is not None
+            row = next(row for row in repo.load_word_frequencies(tid, first.owner_id) if row.word=="manquant")
+            self.assertEqual(row.translation, "missing")
+            self.assertEqual(row.count, 1)
+        assert foreign.id is not None
+        foreign_row = next(row for row in repo.load_word_frequencies(foreign.id, foreign.owner_id) if row.word=="manquant")
+        self.assertIsNone(foreign_row.translation)
+        self.dictionary.translate_word.reset_mock()
+        self.client.post("/vocabulary/lookup", json={"language":"French", "word":"manquant"})
+        denied = self.client.post("/vocabulary/lookup", json={"language":"German", "word":"manquant"})
+        self.assertEqual(denied.status_code, 404)
+        self.dictionary.translate_word.assert_not_called()
+        self.assertEqual(self.llm.mock_calls, [])
+
+    def test_vocabulary_empty_account_and_input_validation(self) -> None:
+        empty = self.client.get("/vocabulary").json()
+        self.assertEqual(empty["words"], [])
+        self.assertEqual(empty["languages"], [])
+        self.assertEqual(empty["total"], 0)
+        self.assertEqual(self.client.get("/vocabulary?language=Unknown").status_code, 400)
+        for query in ("limit=101", "offset=-1", "text_id=0", "sort=unsupported"):
+            self.assertEqual(self.client.get("/vocabulary?"+query).status_code, 422)
+        self.assertEqual(self.client.post("/vocabulary/lookup", json={"language":"French", "word":""}).status_code, 422)
+
+    def test_top_word_selection_agrees_across_display_dictionary_and_drills(self) -> None:
+        # Reverse lexical insertion order, >15 tied rows, and an NFC/NFD merge
+        # that must happen before limiting. External responses alone are fixtures.
+        words = [{"word": "Wort" + chr(65 + index), "count": 1} for index in reversed(range(17))]
+        words.extend([{"word": "école", "count": 1}, {"word": "e\u0301cole", "count": 1}])
+        paragraphs = [{"index": 0, "sentences": [{"index": 0, "text": "Der Hund spielt."}]}]
+        with mock.patch.object(self.preprocessing, "process_text", return_value=(paragraphs, words)):
+            text_id = self._upload()
+        data = self.client.get(f"/texts/{text_id}").json()["data"]
+        expected = ["école", *["Wort" + chr(65 + index) for index in range(14)]]
+        self.assertEqual([word["word"] for word in data["top_words"]], expected)
+        self.assertEqual(data["top_words"][0]["count"], 2)
+        self.assertEqual(self.llm.generate_practice_sentences_async.call_args.args[0], expected)
+        self.assertCountEqual([call.args[0] for call in self.dictionary.translate_word.call_args_list], expected)
+        self.assertEqual(self.dictionary.translate_word.call_count, 15)
+        self.assertTrue(all(word["translation"] for word in data["top_words"]))
+        self.dictionary.translate_word.reset_mock()
+        self.client.post(f"/texts/{text_id}/dictionary/repair")
+        self.dictionary.translate_word.assert_not_called()
+
+    def test_dictionary_repair_preserves_content_progress_and_owner_boundary(self) -> None:
+        from models.texts import WordFrequencyRecord
+        text_id = self._upload()
+        path = f"/texts/{text_id}"
+        repo = text_repository.TextRepository(self.engine)
+        rows = repo.load_word_frequencies(int(text_id), "owner_local_default")
+        displayed = self.client.get(path).json()["data"]["top_words"][0]["word"]
+        selected = next(row for row in rows if row.word == displayed)
+        selected.translation = None
+        repo.update_word_frequency(selected)
+        # Model a genuinely missing dictionary entry, not just an empty legacy copy.
+        from models.texts import DictionaryEntryRecord
+        with sqlmodel.Session(self.engine) as session:
+            entry = session.get(DictionaryEntryRecord, (selected.owner_id, "german", displayed))
+            assert entry is not None
+            session.delete(entry)
+            session.commit()
+        # Equivalent legacy row also gets repaired, with its own count intact.
+        repo.save_word_frequencies([WordFrequencyRecord(
+            owner_id=selected.owner_id, text_id=int(text_id), word=selected.word, count=2,
+        )])
+        self.client.post(path + "/progress", json={"sentence_index": 0})
+        before = self.client.get(path).json()["data"]
+        jobs_before = [(job.id, job.status, job.attempt_count) for job in self.job_repo.load_jobs_by_text(int(text_id), selected.owner_id)]
+        self.dictionary.translate_word.reset_mock()
+        self.llm.reset_mock()
+        denied = self.client.post(path + "/dictionary/repair", headers={"X-Owner-Id": "another-reader"})
+        self.assertEqual(denied.status_code, 404)
+        self.dictionary.translate_word.assert_not_called()
+        self.assertEqual(self.client.post("/texts/invalid/dictionary/repair").status_code, 400)
+        self.dictionary.translate_word.return_value = None
+        unavailable = self.client.post(path + "/dictionary/repair")
+        self.assertEqual(unavailable.status_code, 200)
+        self.assertEqual(unavailable.json()["data"], before)
+        self.dictionary.translate_word.return_value = "Repaired definition"
+        response = self.client.post(path + "/dictionary/repair")
+        self.assertEqual(response.status_code, 200, response.text)
+        after = response.json()["data"]
+        for key in before:
+            if key != "top_words":
+                self.assertEqual(after[key], before[key], key)
+        self.assertEqual([(w["word"], w["count"], w["language_count"]) for w in after["top_words"]],
+                         [(w["word"], w["count"], w["language_count"]) for w in before["top_words"]])
+        self.assertTrue(all(word["translation"] for word in after["top_words"]))
+        self.assertEqual([(job.id, job.status, job.attempt_count) for job in self.job_repo.load_jobs_by_text(int(text_id), selected.owner_id)], jobs_before)
+        self.assertEqual(self.llm.mock_calls, [])
+        self.assertTrue(all(row.translation for row in repo.load_word_frequencies(int(text_id), selected.owner_id) if row.word == displayed))
+
+    def test_late_dictionary_result_cannot_overwrite_definition_or_changed_language(self) -> None:
+        from models.texts import WordFrequencyRecord
+        repo = text_repository.TextRepository(self.engine)
+        record = repo.save_text(text_repository.TextRecord(title="Synthetic", language="German"))
+        assert record.id
+        repo.save_word_frequencies([WordFrequencyRecord(text_id=record.id, word="Bitte", translation="Saved definition", count=3)])
+        repo.fill_missing_word_definition(record.id, record.owner_id, "German", "Bitte", "Late result")
+        self.assertEqual(repo.load_word_frequencies(record.id, record.owner_id)[0].translation, "Saved definition")
+        row = repo.load_word_frequencies(record.id, record.owner_id)[0]
+        row.translation = None
+        repo.update_word_frequency(row)
+        repo.apply_metadata(record.id, record.owner_id, {"language": "French"})
+        repo.fill_missing_word_definition(record.id, record.owner_id, "German", "Bitte", "Wrong language")
+        self.assertIsNone(repo.load_word_frequencies(record.id, record.owner_id)[0].translation)
+        self.assertEqual(repo.load_word_frequencies(record.id, record.owner_id)[0].count, 3)
 
     def test_frequency_api_exposes_local_and_account_language_counts(self) -> None:
         owner = "owner_local_default"

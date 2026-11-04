@@ -7,7 +7,7 @@ import unicodedata
 from itertools import groupby
 from typing import Callable, Optional
 
-from core.metadata import normalize_optional_metadata
+from core.metadata import normalize_category, normalize_optional_metadata
 from models.cache import compute_translation_hash
 from models.texts import PracticeSentenceRecord, SentenceRecord, TextRecord, WordFrequencyRecord
 from repositories.cache_repository import CacheRepository, DailyBudgetExceededError
@@ -22,6 +22,7 @@ from schemas.quality import GENERATION_POLICY_VERSION
 from services.dictionary_service import DictionaryService
 from services.llm_service import LlmService
 from services.preprocessing_service import PreprocessingService
+from services.word_selection import EXERCISE_SEED_LIMIT, select_top_words
 
 
 logger = logging.getLogger(__name__)
@@ -175,18 +176,13 @@ class TextService:
         s_records = self._repository.load_sentences(record.id, owner_id)
         p_records = self._repository.load_practice_sentences(record.id, owner_id)
         frequencies = self._repository.load_word_frequencies(record.id, owner_id)
-        local_words: dict[str, TopWord] = {}
-        for frequency in frequencies:
-            word = unicodedata.normalize("NFC", frequency.word)
-            item = local_words.setdefault(word, TopWord(word=word))
-            item.count += frequency.count
-            if not item.translation:
-                item.translation = frequency.translation
-        top_words = sorted(local_words.values(), key=lambda word: (-word.count, word.word))[:15]
+        top_words = select_top_words(frequencies, learned=self._repository.load_learned_words(owner_id, record.language))
         language_counts = self._repository.load_language_word_counts(
             owner_id, record.language, [word.word for word in top_words]
         )
+        definitions = self._repository.load_definitions(owner_id, record.language)
         for word in top_words:
+            word.translation = definitions.get(word.word, word.translation)
             word.language_count = language_counts.get(word.word, 0)
 
         return self._build_text_data(record, s_records, p_records, top_words)
@@ -219,7 +215,7 @@ class TextService:
         if not text.strip():
             raise ValueError("Text cannot be empty")
         author = normalize_optional_metadata(author)
-        category = normalize_optional_metadata(category)
+        category = normalize_category(category)
         provided = {
             "language": final_language,
             "title": title,
@@ -327,8 +323,7 @@ class TextService:
                 current.language,
                 frequencies,
                 sentences=sentences,
-                words_pending=(current.intake_options or {}).get("filtering_method")
-                == "llm",
+                words_pending=False,
                 practice_body_start=body_start if header_policy else None,
             )
 
@@ -392,21 +387,6 @@ class TextService:
             )
             method = (record.intake_options or {}).get("filtering_method", "spacy")
             _, words = self._preprocessing.process_text(source[body_start:], record.language, method)
-            if method == "llm":
-                try:
-                    result = self._llm.filter_meaningful_words(
-                        words, record.language, owner_id=owner_id
-                    )
-                    words = [word.model_dump() for word in result.words]
-                except Exception as error:
-                    if (record.intake_options or {}).get("strict_filtering"):
-                        raise RuntimeError(
-                            "AI word filtering is unavailable; retry later or use spaCy. "
-                            + (enrichment_failure_message(error) or "Your previous vocabulary is saved.")
-                        ) from error
-                    _, words = self._preprocessing.process_text(
-                        source[body_start:], record.language, "spacy"
-                    )
             check_lease()
             record = self._repository.save_preparation(
                 text_id,
@@ -713,8 +693,9 @@ class TextService:
             record = self._repository.update_processing_state(text_id, owner_id, "processing", "generating_practice")
 
             frequencies = self._repository.load_word_frequencies(text_id, owner_id)
-            # Take the top 15 words to seed the practice sentence generator
-            top_words = [f.word for f in frequencies[:15]]
+            learned_words = self._repository.load_learned_words(owner_id, record.language)
+            selected_words = select_top_words(frequencies, EXERCISE_SEED_LIMIT, learned_words)
+            top_words = [word.word for word in selected_words]
             
             if top_words and (not self._repository.load_practice_sentences(text_id, owner_id)
                               or (record.intake_options or {}).get("regenerate_practice")):
@@ -730,11 +711,19 @@ class TextService:
                     other_units = []
                     seen_units = set()
                     seed_forms = {unicodedata.normalize("NFC", word).casefold() for word in top_words}
+                    source_learned_words = learned_words & {unicodedata.normalize("NFC", row.word) for row in frequencies}
+                    learned_forms = source_learned_words | {
+                        unicodedata.normalize("NFC", form["form"])
+                        for row in frequencies if unicodedata.normalize("NFC", row.word) in source_learned_words
+                        for form in row.forms or []
+                    }
                     for sentence in s_records:
                         for hint in sentence.translation_hints or []:
                             words = hint.get("words", [])
                             meaning = hint.get("hint", "")
                             key = (tuple(words), meaning)
+                            if words and all(unicodedata.normalize("NFC", word) in learned_forms for word in words):
+                                continue
                             if words and meaning and key not in seen_units:
                                 seen_units.add(key)
                                 unit = {"words": words, "meaning": meaning}
@@ -745,6 +734,7 @@ class TextService:
                         "source": LlmService._source_sample(self._practice_source(record) or " ".join(s.original_text for s in s_records), 4000),
                         "target_reading_level": record.difficulty_level,
                         "lexical_units": lexical_units[:20],
+                        "learned_words": sorted(source_learned_words),
                     }
                     practice_result = asyncio.run(self._llm.generate_practice_sentences_async(
                         top_words, owner_id=owner_id, source_language=record.language, learning_context=learning_context))
@@ -797,25 +787,8 @@ class TextService:
                                        + (detail + " " if detail else "You can retry enrichment. ")
                                        + "Your source and completed translations are saved; original-text practice is available.") from error
 
-            # 3. Fetch Dictionary Translations for Top Words
-            logger.info("Fetching dictionary translations for top words...")
-            def _fetch_dict_translation(freq):
-                if not freq.translation:
-                    try:
-                        translation = self._dictionary.translate_word(freq.word, record.language)
-                        if translation:
-                            freq.translation = translation
-                            check_lease()
-                            self._repository.update_word_frequency(freq)
-                    except LeaseLostError:
-                        raise
-                    except Exception:
-                        logger.info("Dictionary lookup unavailable.")
-
-            with concurrent.futures.ThreadPoolExecutor(max_workers=25) as executor:
-                futures = [executor.submit(_fetch_dict_translation, freq) for freq in frequencies[:15]]
-                for future in futures:
-                    future.result()
+            # Dictionary repair shares the exact selection used by display and drills.
+            self._fill_missing_definitions(record, select_top_words(frequencies, learned=learned_words), check_lease)
 
             # 4. Mark text as fully processed
             check_lease()
@@ -831,6 +804,62 @@ class TextService:
             message = message or (str(err) if known or type(err) is RuntimeError else "Text preparation failed; your source is saved. Retry enrichment.")
             self._repository.update_processing_state(text_id, owner_id, "failed", "failed", message)
             raise
+
+    def _fill_missing_definitions(
+        self, record: TextRecord, words: list[TopWord],
+        check_lease: Callable[[], None] = lambda: None,
+    ) -> None:
+        """Fetch only missing definitions, without regenerating any learning content."""
+        assert record.id is not None
+        text_id = record.id
+        definitions = self._repository.load_definitions(record.owner_id, record.language)
+        for word in words:
+            word.translation = definitions.get(word.word, word.translation)
+
+        def fetch(word: TopWord) -> None:
+            check_lease()
+            try:
+                definition = self._dictionary.translate_word(word.word, record.language)
+            except LeaseLostError:
+                raise
+            except Exception:
+                logger.info("Dictionary lookup unavailable.")
+                return
+            if definition and definition.strip():
+                check_lease()
+                self._repository.fill_missing_word_definition(
+                    text_id, record.owner_id, record.language, word.word, definition,
+                )
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
+            futures = [executor.submit(fetch, word) for word in words if not word.translation]
+            for future in futures:
+                future.result()
+
+    def rebuild_vocabulary(self, text_id: str, owner_id: str) -> TextData:
+        """Re-extract all words locally without replacing sentences or exercises."""
+        record = self._repository.load_one_text(int(text_id), owner_id)
+        if record is None or record.id is None:
+            raise IndexError("Text not found")
+        source = self._practice_source(record) if record.source_text is not None else " ".join(
+            sentence.original_text for sentence in self._repository.load_sentences(record.id, owner_id)
+        )
+        from services.vocabulary_service import canonical_language
+        _, words = self._preprocessing.process_text(source, canonical_language(record.language))
+        rows = [WordFrequencyRecord(owner_id=owner_id, text_id=record.id, **word) for word in words]
+        self._repository.replace_vocabulary_only(record, rows)
+        return self.get_one(text_id, owner_id)
+
+    def repair_dictionary(self, text_id: str, owner_id: str) -> TextData:
+        """Backfill the displayed vocabulary only; never enqueue AI enrichment."""
+        tid = int(text_id)
+        record = self._repository.load_one_text(tid, owner_id)
+        if record is None:
+            raise IndexError("Text not found")
+        words = select_top_words(self._repository.load_word_frequencies(tid, owner_id),
+                                 learned=self._repository.load_learned_words(owner_id, record.language))
+        self._fill_missing_definitions(record, words)
+        return self.get_one(text_id, owner_id)
 
     def retry_enrichment(self, text_id: str, owner_id: str) -> TextData:
         """Reset failed status/stage and re-enqueue background processing."""

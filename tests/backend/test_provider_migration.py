@@ -29,6 +29,63 @@ class ProviderMigrationTests(unittest.TestCase):
         self.config = Config("alembic.ini")
         self.config.set_main_option("script_location", "apps/backend/alembic")
 
+    def test_shared_dictionary_migration_retains_conflicts_and_survives_source_deletion(self):
+        from models.texts import DictionaryEntryRecord, WordFrequencyRecord
+        from repositories.text_repository import TextRepository
+        command.upgrade(self.config, "0008_complete_vocabulary")
+        with Session(self.engine) as session:
+            session.add_all([TextRecord(id=1,title="First",language=" French ",owner_id="reader"),
+                             TextRecord(id=2,title="Second",language="french",owner_id="reader"),
+                             TextRecord(id=3,title="Private",language="French",owner_id="other")])
+            session.flush()
+            session.add_all([
+                WordFrequencyRecord(id=1,text_id=1,owner_id="reader",word="e\u0301cole",count=2,translation="school alternate"),
+                WordFrequencyRecord(id=2,text_id=2,owner_id="reader",word="école",count=3,translation="school"),
+                WordFrequencyRecord(id=3,text_id=2,owner_id="reader",word="École",count=1,translation="Capital"),
+                WordFrequencyRecord(id=4,text_id=3,owner_id="other",word="école",count=1,translation="Private"),
+                WordFrequencyRecord(id=5,text_id=2,owner_id="reader",word="vide",count=1,translation="  "),
+            ])
+            session.commit()
+        command.upgrade(self.config, "head")
+        with Session(self.engine) as session:
+            entry = session.get(DictionaryEntryRecord,("reader","french","école"))
+            assert entry is not None
+            self.assertEqual(entry.definition,"school")
+            self.assertEqual(entry.alternate_definitions,["school alternate"])
+            self.assertEqual(len(session.exec(select(DictionaryEntryRecord)).all()),3)
+            legacy = session.get(WordFrequencyRecord,1)
+            assert legacy is not None
+            self.assertEqual(legacy.translation,"school alternate")
+        repo = TextRepository(self.engine)
+        repo.delete_text(1,"reader")
+        repo.delete_text(2,"reader")
+        command.downgrade(self.config,"0008_complete_vocabulary")
+        command.upgrade(self.config,"head")
+        self.assertEqual(repo.load_definitions("reader","French"),{"école":"school","École":"Capital"})
+        with Session(self.engine) as session:
+            entry = session.get(DictionaryEntryRecord,("reader","french","école"))
+            assert entry is not None
+            self.assertEqual(entry.alternate_definitions,["school alternate"])
+
+    def test_complete_vocabulary_upgrade_and_rollback_preserve_old_rows_and_learning(self):
+        from models.texts import LearnedWordRecord, WordFrequencyRecord
+        command.upgrade(self.config,"0007_llm_request_logs")
+        with self.engine.begin() as connection:
+            connection.execute(text("INSERT INTO texts (id,title,language,owner_id,status,difficulty_level,word_count,completed_sentences,total_sentences,estimated_time_minutes) VALUES (1,'Keep','French','reader','processed','A1',1,0,1,1)"))
+            connection.execute(text("INSERT INTO word_frequencies (id,text_id,owner_id,word,count,translation) VALUES (1,1,'reader','école',2,'school')"))
+        command.upgrade(self.config,"head")
+        with Session(self.engine) as session:
+            row = session.get(WordFrequencyRecord,1)
+            assert row is not None
+            self.assertEqual((row.count,row.translation,row.forms),(2,"school",None))
+            session.add(LearnedWordRecord(owner_id="reader",language="french",word="école",learned_at=1))
+            session.commit()
+        command.downgrade(self.config,"0007_llm_request_logs")
+        command.upgrade(self.config,"head")
+        with Session(self.engine) as session:
+            self.assertIsNotNone(session.get(LearnedWordRecord,("reader","french","école")))
+            self.assertEqual(session.exec(select(WordFrequencyRecord)).one().translation,"school")
+
     def test_upgrade_and_rollback_preserve_existing_library(self):
         previous = "0004_practice_sessions_and_weak_words"
         command.upgrade(self.config, previous)

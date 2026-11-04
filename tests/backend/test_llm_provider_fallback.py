@@ -553,7 +553,7 @@ class LlmProviderFallbackTests(unittest.TestCase):
         service.process_pending_text(record.id, "reader")
         with Session(self.engine) as session:
             rows = session.exec(select(LlmLogRecord)).all()
-            self.assertEqual({row.task for row in rows}, {"metadata", "metadata_review", "filter", "translation", "translation_source", "translation_review", "practice", "practice_review"})
+            self.assertEqual({row.task for row in rows}, {"metadata", "metadata_review", "translation", "translation_source", "translation_review", "practice", "practice_review"})
             self.assertTrue(all(row.text_id == record.id and row.owner_id == "reader" for row in rows))
             self.assertTrue(all(row.status == "succeeded" for row in rows))
         self.assertIsNone(llm_text_id.get())

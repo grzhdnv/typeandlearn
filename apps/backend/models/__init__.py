@@ -8,6 +8,8 @@ from models.texts import (
     SentenceRecord,
     TextRecord,
     WordFrequencyRecord,
+    LearnedWordRecord,
+    DictionaryEntryRecord,
 )
 
 __all__ = [
@@ -18,6 +20,8 @@ __all__ = [
     "TextRecord",
     "SentenceRecord",
     "WordFrequencyRecord",
+    "LearnedWordRecord",
+    "DictionaryEntryRecord",
     "PracticeSentenceRecord",
     "TranslationCacheRecord",
     "TokenUsageRecord",

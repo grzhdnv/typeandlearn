@@ -4,7 +4,7 @@ from typing import List, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator
 
-from core.metadata import OptionalMetadata
+from core.metadata import CategoryMetadata, OptionalMetadata
 
 
 class HintGroup(BaseModel):
@@ -61,7 +61,7 @@ class TextData(BaseModel):
     language: str = "Unknown"
     difficulty_level: str = "Unrated"
     author: OptionalMetadata = None
-    category: OptionalMetadata = None
+    category: CategoryMetadata = None
     word_count: int = 0
     completed_sentences: int = 0
     total_sentences: int = 0
@@ -102,7 +102,7 @@ class GeneratedMetadata(BaseModel):
     difficulty_level: str
     language: str = "Unknown"
     author: OptionalMetadata = None
-    category: OptionalMetadata = None
+    category: CategoryMetadata = None
     header_lines: list[str] = Field(default_factory=list, max_length=4)
 
 
@@ -125,7 +125,7 @@ class TextUploadRequest(BaseModel):
     title: Optional[str] = None
     difficulty_level: Optional[str] = None
     author: OptionalMetadata = None
-    category: OptionalMetadata = None
+    category: CategoryMetadata = None
     filtering_method: str = "spacy"
 
 
@@ -136,7 +136,7 @@ class TextUpdateRequest(BaseModel):
     language: Optional[str] = None
     difficulty_level: Optional[str] = None
     author: OptionalMetadata = None
-    category: OptionalMetadata = None
+    category: CategoryMetadata = None
 
 
 class AnnotationUpdateRequest(BaseModel):
@@ -187,7 +187,7 @@ class TextTitle(BaseModel):
     language: str = "Unknown"
     difficulty_level: str = "Unrated"
     author: OptionalMetadata = None
-    category: OptionalMetadata = None
+    category: CategoryMetadata = None
     word_count: int = 0
     completed_sentences: int = 0
     total_sentences: int = 0

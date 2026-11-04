@@ -8,6 +8,7 @@ import App from './app/App';
 import LibraryPage from './features/library/pages/LibraryPage';
 import PracticePage from './features/practice/pages/PracticePage';
 import PracticeRedirect from './features/practice/pages/PracticeRedirect';
+import VocabularyPage from "./features/vocabulary/pages/VocabularyPage";
 import AnalyticsPage from './features/analytics/pages/AnalyticsPage';
 
 import LogsPage from "./features/logs/pages/LogsPage";
@@ -25,6 +26,7 @@ render(() => (
     <Route path="/" component={LibraryPage} />
     <Route path="/practice" component={PracticeRedirect} />
     <Route path="/practice/:id" component={PracticePage} />
+    <Route path="/vocabulary" component={VocabularyPage} />
     <Route path="/analytics" component={AnalyticsPage} />
     <Route path="/logs" component={LogsPage} />
   </Router>

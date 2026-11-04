@@ -170,6 +170,32 @@ def update_annotations(text_id: str, payload: AnnotationUpdateRequest,
         raise HTTPException(status_code=404, detail="Text or sentence not found") from error
 
 
+@router.post("/{text_id}/vocabulary/rebuild", response_model=TextResponse)
+def rebuild_vocabulary(text_id: str, owner_id: str = Depends(get_current_owner_id)) -> TextResponse:
+    """Refresh only local vocabulary; preserve annotations, exercises and progress."""
+    try:
+        return TextResponse(message="Vocabulary refreshed", data=text_service.rebuild_vocabulary(text_id, owner_id))
+    except AnnotationConflictError as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+    except preprocessing_service.MissingLanguageModelError as error:
+        raise HTTPException(status_code=503, detail=str(error)) from error
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error)) from error
+    except IndexError as error:
+        raise HTTPException(status_code=404, detail="Text not found") from error
+
+
+@router.post("/{text_id}/dictionary/repair", response_model=TextResponse)
+def repair_dictionary(text_id: str, owner_id: str = Depends(get_current_owner_id)) -> TextResponse:
+    """Fetch missing definitions without translating or regenerating exercises."""
+    try:
+        return TextResponse(message="Dictionary lookup finished", data=text_service.repair_dictionary(text_id, owner_id))
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail="Invalid text ID format") from error
+    except IndexError as error:
+        raise HTTPException(status_code=404, detail="Text not found") from error
+
+
 @router.post("/{text_id}/progress")
 def update_progress(
     text_id: str,

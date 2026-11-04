@@ -67,6 +67,28 @@ class WordFrequencyRecord(SQLModel, table=True):
     word: str = Field(index=True)
     count: int = Field(default=1)
     translation: Optional[str] = Field(default=None)
+    forms: Optional[List[Dict[str, Any]]] = Field(default=None, sa_column=Column(JSON))
+
+
+class DictionaryEntryRecord(SQLModel, table=True):
+    """Saved account-language definition, independent of any source text."""
+
+    __tablename__ = "dictionary_entries"  # pyright: ignore[reportAssignmentType]
+    owner_id: str = Field(primary_key=True)
+    language: str = Field(primary_key=True)
+    word: str = Field(primary_key=True)
+    definition: str
+    alternate_definitions: List[str] = Field(default_factory=list, sa_column=Column(JSON, nullable=False))
+
+
+class LearnedWordRecord(SQLModel, table=True):
+    """Account-language learning state independent of source texts and counts."""
+
+    __tablename__ = "learned_words"  # pyright: ignore[reportAssignmentType]
+    owner_id: str = Field(primary_key=True)
+    language: str = Field(primary_key=True)
+    word: str = Field(primary_key=True)
+    learned_at: float
 
 
 class PracticeSentenceRecord(SQLModel, table=True):

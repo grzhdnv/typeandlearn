@@ -7,6 +7,7 @@ import {
   normalizeText,
   segmentGraphemes,
 } from "./unicode.ts";
+import { isAccentBaseOf } from "./nativeInput.ts";
 import type {
   InputEventRecord,
   TypingAction,
@@ -87,7 +88,8 @@ export function typingReducer(state: TypingState, action: TypingAction): TypingS
       }
 
       const isCompleted =
-        currentCursor >= state.targetGraphemes.length && !state.isComposing;
+        currentCursor >= state.targetGraphemes.length && !state.isComposing &&
+        !isAccentBaseOf(newTyped.at(-1), state.targetGraphemes.at(-1));
 
       return {
         ...state,
@@ -102,6 +104,35 @@ export function typingReducer(state: TypingState, action: TypingAction): TypingS
         correctKeystrokes: newCorrectKeystrokes,
         mistakeCount: newMistakeCount,
       };
+    }
+
+    case "NATIVE_REPLACE": {
+      if (state.status === "completed" || action.start < 0 || action.deleteCount < 0 ||
+          action.start + action.deleteCount > state.typedGraphemes.length) return state;
+      const inserted = segmentGraphemes(action.text);
+      const removed = state.typedGraphemes.slice(action.start, action.start + action.deleteCount);
+      const removedCorrect = removed.filter((g, i) => g === state.targetGraphemes[action.start + i]).length;
+      const insertedCorrect = inserted.filter((g, i) => g === state.targetGraphemes[action.start + i]).length;
+      const typed = [...state.typedGraphemes.slice(0, action.start), ...inserted,
+        ...state.typedGraphemes.slice(action.start + action.deleteCount)];
+      const completed = typed.length >= state.targetGraphemes.length && !state.isComposing &&
+        !isAccentBaseOf(typed.at(-1), state.targetGraphemes.at(-1));
+      // Native replacement refines the original glyph (u -> ü), rather than
+      // counting its provisional base and picker number as separate mistakes.
+      return { ...state, typedGraphemes: typed, cursorIndex: typed.length,
+        totalKeystrokes: state.totalKeystrokes - removed.length + inserted.length,
+        correctKeystrokes: state.correctKeystrokes - removedCorrect + insertedCorrect,
+        mistakeCount: state.mistakeCount - (removed.length - removedCorrect) + (inserted.length - insertedCorrect),
+        events: [...state.events, { type: "composition", data: action.text, timestampMs: action.timestampMs,
+          cursorIndex: typed.length, isCorrect: insertedCorrect === inserted.length }],
+        status: completed ? "completed" : "active", startTimeMs: state.startTimeMs ?? action.timestampMs,
+        lastEventTimeMs: action.timestampMs, completedTimeMs: completed ? action.timestampMs : null };
+    }
+
+    case "FINISH": {
+      if (state.status === "completed" || state.isComposing || state.cursorIndex < state.targetGraphemes.length) return state;
+      return { ...state, status: "completed", completedTimeMs: action.timestampMs, lastEventTimeMs: action.timestampMs,
+        events: [...state.events, { type: "finish", cursorIndex: state.cursorIndex, timestampMs: action.timestampMs }] };
     }
 
     case "BACKSPACE": {

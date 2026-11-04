@@ -2,11 +2,13 @@
 
 from collections import Counter
 from typing import Any, Dict, List, Tuple
+import unicodedata
 
 import spacy
 from spacy.pipeline import Sentencizer
 from spacy.util import compile_infix_regex
 from services.text_sanitizer import TextSanitizer
+from services.vocabulary_tokens import vocabulary_tokens
 
 
 class MissingLanguageModelError(RuntimeError):
@@ -60,7 +62,8 @@ class PreprocessingService:
             word_frequencies is a list of {"word": str, "count": int} sorted by frequency.
         """
         paragraphs_data = []
-        word_counts = Counter()
+        word_counts: Counter[str] = Counter()
+        word_forms: dict[str, Counter[tuple[str, str, str | None]]] = {}
 
         text = TextSanitizer.sanitize(text)
 
@@ -106,40 +109,27 @@ class PreprocessingService:
                 }
             )
 
-            # Count word frequencies
-            for token in doc:
-                if filtering_method == "llm":
-                    # For LLM filtering, just collect raw alphabetic tokens
-                    if not token.is_punct and not token.is_space and token.is_alpha:
-                        text = token.text
-                        if language.lower() == "german" and text[0].isupper():
-                            word_counts[text] += 1
-                        else:
-                            word_counts[text.lower()] += 1
+            # Counts are local and complete. The legacy filtering_method argument
+            # remains accepted for saved intake options; it no longer discards words.
+            for token in vocabulary_tokens(doc, nlp, language):
+                lemma = unicodedata.normalize("NFC", token.lemma)
+                if lemma == "-PRON-":
+                    lemma = token.form
+                if language.strip().lower() == "german" and token.pos in {"NOUN", "PROPN"}:
+                    lemma = lemma.capitalize() if token.pos == "NOUN" else lemma
                 else:
-                    # For spacy filtering, do full POS and stop word filtering
-                    if (
-                        not token.is_stop
-                        and not token.is_punct
-                        and not token.is_space
-                        and token.is_alpha
-                        and token.pos_ in {"NOUN", "PROPN", "VERB", "ADJ", "ADV"}
-                    ):
-                        lemma = token.lemma_
-                        if language.lower() == "german" and token.pos_ in {"NOUN", "PROPN"}:
-                            lemma = lemma.capitalize()
-                        else:
-                            lemma = lemma.lower()
-                        word_counts[lemma] += 1
+                    lemma = lemma.lower()
+                word_counts[lemma] += 1
+                form = unicodedata.normalize("NFC", token.form)
+                word_forms.setdefault(lemma, Counter())[(form, token.pos, token.analysis_form)] += 1
 
-        if filtering_method == "llm":
-            # Just return top 50 raw tokens for LLM to process further
-            word_frequencies = [
-                {"word": word, "count": count} for word, count in word_counts.most_common(50)
-            ]
-        else:
-            word_frequencies = [
-                {"word": word, "count": count} for word, count in word_counts.most_common()
-            ]
-
+        word_frequencies = [
+            {"word": word, "count": count, "forms": [
+                {"form": form, "pos": pos, "count": occurrences,
+                 **({"analysis_form": analysis_form} if analysis_form else {})}
+                for (form, pos, analysis_form), occurrences in sorted(
+                    word_forms[word].items(), key=lambda item: (item[0][0], item[0][1], item[0][2] or ""))
+            ]}
+            for word, count in sorted(word_counts.items(), key=lambda item: (-item[1], item[0]))
+        ]
         return paragraphs_data, word_frequencies

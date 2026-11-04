@@ -20,6 +20,8 @@ from models.texts import (
     SentenceRecord,
     TextRecord,
     WordFrequencyRecord,
+    LearnedWordRecord,
+    DictionaryEntryRecord,
 )
 
 router = APIRouter(prefix="/user", tags=["user"])
@@ -35,6 +37,8 @@ def export_user_data(
         sentences = list(session.exec(select(SentenceRecord).where(col(SentenceRecord.owner_id) == owner_id)).all())
         practice_sentences = list(session.exec(select(PracticeSentenceRecord).where(col(PracticeSentenceRecord.owner_id) == owner_id)).all())
         word_frequencies = list(session.exec(select(WordFrequencyRecord).where(col(WordFrequencyRecord.owner_id) == owner_id)).all())
+        dictionary_entries = list(session.exec(select(DictionaryEntryRecord).where(DictionaryEntryRecord.owner_id == owner_id)).all())
+        learned_words = list(session.exec(select(LearnedWordRecord).where(LearnedWordRecord.owner_id == owner_id)).all())
         practice_sessions = list(session.exec(select(PracticeSessionRecord).where(col(PracticeSessionRecord.owner_id) == owner_id)).all())
         weak_words = list(session.exec(select(WeakWordRecord).where(col(WeakWordRecord.owner_id) == owner_id)).all())
         llm_logs = list(session.exec(select(LlmLogRecord).where(LlmLogRecord.owner_id == owner_id)).all())
@@ -51,6 +55,8 @@ def export_user_data(
                 "sentences": len(sentences),
                 "practice_sentences": len(practice_sentences),
                 "word_frequencies": len(word_frequencies),
+                "learned_words": len(learned_words),
+                "dictionary_entries": len(dictionary_entries),
                 "practice_sessions": len(practice_sessions),
                 "weak_words": len(weak_words),
                 "token_usage_records": len(token_usage),
@@ -62,6 +68,8 @@ def export_user_data(
         "sentences": [s.model_dump() for s in sentences],
         "practice_sentences": [ps.model_dump() for ps in practice_sentences],
         "word_frequencies": [wf.model_dump() for wf in word_frequencies],
+        "learned_words": [word.model_dump() for word in learned_words],
+        "dictionary_entries": [entry.model_dump() for entry in dictionary_entries],
         "practice_sessions": [
             {**rec.model_dump(), "completed_at": rec.completed_at.isoformat()}
             for rec in practice_sessions
@@ -99,7 +107,9 @@ def delete_user_account(
         # Preserve account-wide quota/spend reservations without retaining the owner's ID.
         session.exec(update(ProviderCallRecord).where(col(ProviderCallRecord.owner_id) == owner_id).values(owner_id=f"erased:{uuid4().hex}"))
         session.exec(delete(LlmLogRecord).where(col(LlmLogRecord.owner_id) == owner_id))
+        session.exec(delete(DictionaryEntryRecord).where(col(DictionaryEntryRecord.owner_id) == owner_id))
         # Cascade-delete all records belonging to owner
+        session.exec(delete(LearnedWordRecord).where(col(LearnedWordRecord.owner_id) == owner_id))
         session.exec(delete(WeakWordRecord).where(col(WeakWordRecord.owner_id) == owner_id))  # pyright: ignore[reportCallIssue]
         session.exec(delete(PracticeSessionRecord).where(col(PracticeSessionRecord.owner_id) == owner_id))  # pyright: ignore[reportCallIssue]
         session.exec(delete(TokenUsageRecord).where(col(TokenUsageRecord.owner_id) == owner_id))  # pyright: ignore[reportCallIssue]

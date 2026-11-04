@@ -48,7 +48,7 @@ jobs:
         run: uv run pyright
 
       - name: Run Backend Integration Tests
-        run: uv run python -m unittest discover -s tests/backend -p 'test_*.py'
+        run: uv run python scripts/test_backend.py
 
       - name: Compile Python
         run: uv run python -m compileall apps/backend

@@ -21,6 +21,7 @@ import type {
 
 import { SpecialCharacterHelp } from "./SpecialCharacterHelp";
 
+import { nativeInputEdit } from "../core/nativeInput.ts";
 import { buildHintSpans, hintAt } from "../core/hints.ts";
 
 interface TypingInterfaceProps {
@@ -46,7 +47,8 @@ export const TypingInterface: Component<TypingInterfaceProps> = (props) => {
   );
   const [optionPressed, setOptionPressed] = createSignal(false);
   const [commandPressed, setCommandPressed] = createSignal(false);
-  let inputRef: HTMLInputElement | undefined;
+  let inputRef: HTMLTextAreaElement | undefined;
+  let compositionRange: { value: string; start: number; end: number } | null = null;
   // Some browsers send the final input after compositionend in the same event turn.
   let compositionCommitPending = false;
   let compositionCommitTimer: ReturnType<typeof setTimeout> | undefined;
@@ -68,6 +70,26 @@ export const TypingInterface: Component<TypingInterfaceProps> = (props) => {
     if (next.status === "completed" && previous.status !== "completed") {
       props.onComplete?.(metrics);
     }
+  };
+
+  const restoreNativeBuffer = () => {
+    if (inputRef) {
+      inputRef.value = typingState().typedGraphemes.join("");
+      inputRef.setSelectionRange(inputRef.value.length, inputRef.value.length);
+    }
+  };
+
+  const applyNativeValue = (value: string) => {
+    const previous = typingState().typedGraphemes.join("");
+    const edit = nativeInputEdit(previous, value);
+    if (!edit.deleteCount && !edit.text) return;
+    if (edit.start === typingState().cursorIndex && !edit.deleteCount) {
+      dispatch({ type: "KEY_DOWN", char: edit.text, timestampMs: Date.now() });
+    } else {
+      dispatch({ type: "NATIVE_REPLACE", ...edit, timestampMs: Date.now() });
+    }
+    // Preserve the browser's selection and text during ordinary native editing.
+    if (inputRef && inputRef.value !== typingState().typedGraphemes.join("")) restoreNativeBuffer();
   };
 
   let lastTargetText = props.targetText;
@@ -253,7 +275,7 @@ export const TypingInterface: Component<TypingInterfaceProps> = (props) => {
           </div>
 
           {/* Hidden Input to capture keystrokes and IME composition */}
-          <input
+          <textarea
             ref={inputRef}
             aria-label="Type the displayed text"
             disabled={props.disabled}
@@ -264,22 +286,11 @@ export const TypingInterface: Component<TypingInterfaceProps> = (props) => {
             }}
             onInput={(e) => {
               if (e.isComposing || typingState().isComposing) return;
-              // Composition text is committed by compositionend, regardless of
-              // whether the browser emits its final input before or after it.
-              if (compositionCommitPending || e.inputType === "insertFromComposition" ||
-                  e.inputType === "insertCompositionText") {
-                e.currentTarget.value = "";
+              if (compositionCommitPending || e.inputType === "insertFromComposition" || e.inputType === "insertCompositionText") {
+                restoreNativeBuffer();
                 return;
               }
-              const val = e.currentTarget.value;
-              if (val.length > 0) {
-                dispatch({
-                  type: "KEY_DOWN",
-                  char: val,
-                  timestampMs: Date.now(),
-                });
-                e.currentTarget.value = "";
-              }
+              applyNativeValue(e.currentTarget.value);
             }}
             onKeyDown={(e) => {
               if (ownsCompositionKey(e)) return;
@@ -299,7 +310,12 @@ export const TypingInterface: Component<TypingInterfaceProps> = (props) => {
                   if (!e.repeat) props.onContinue();
                   return;
                 }
-                dispatch({ type: "KEY_DOWN", char: "\n", timestampMs: Date.now() });
+                if (typingState().cursorIndex >= typingState().targetGraphemes.length) {
+                  dispatch({ type: "FINISH", timestampMs: Date.now() });
+                } else {
+                  dispatch({ type: "KEY_DOWN", char: "\n", timestampMs: Date.now() });
+                }
+                restoreNativeBuffer();
               }
               if (e.key === "Backspace") {
                 e.preventDefault();
@@ -308,10 +324,14 @@ export const TypingInterface: Component<TypingInterfaceProps> = (props) => {
                   mode: e.ctrlKey || e.altKey ? "word" : "char",
                   timestampMs: Date.now(),
                 });
+                restoreNativeBuffer();
               }
             }}
             onCompositionStart={() => {
               resetCompositionCommit();
+              const value = typingState().typedGraphemes.join("");
+              compositionRange = { value, start: Math.min(inputRef?.selectionStart ?? value.length, value.length),
+                end: Math.min(inputRef?.selectionEnd ?? value.length, value.length) };
               dispatch({ type: "COMPOSITION_START", timestampMs: Date.now() });
             }}
             onCompositionUpdate={(e) => {
@@ -323,20 +343,24 @@ export const TypingInterface: Component<TypingInterfaceProps> = (props) => {
             }}
             onCompositionEnd={(e) => {
               resetCompositionCommit();
+              const range = compositionRange;
+              compositionRange = null;
+              const current = e.currentTarget.value;
+              const fallback = range ? range.value.slice(0, range.start) + e.data + range.value.slice(range.end) : e.data;
+              const committed = !e.data ? (range?.value ?? typingState().typedGraphemes.join(""))
+                : current !== range?.value && current.normalize("NFC").includes(e.data.normalize("NFC")) ? current : fallback;
+              dispatch({ type: "COMPOSITION_END", data: "", timestampMs: Date.now() });
+              if (e.data) applyNativeValue(committed);
+              restoreNativeBuffer();
               compositionCommitPending = true;
               compositionCommitTimer = setTimeout(resetCompositionCommit, 0);
-              dispatch({
-                type: "COMPOSITION_END",
-                data: e.data,
-                timestampMs: Date.now(),
-              });
-              if (inputRef) inputRef.value = "";
             }}
+            autocapitalize="off"
+            autocorrect="off"
             autocomplete="off"
             autofocus
             class="absolute inset-0 opacity-0 cursor-default"
             spellcheck={false}
-            type="text"
             id="typing-hidden-input"
           />
         </div>

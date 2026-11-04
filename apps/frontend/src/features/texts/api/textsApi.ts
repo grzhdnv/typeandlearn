@@ -102,3 +102,8 @@ export type AnnotationUpdate = {
 
 export const updateAnnotations = async (id: string, payload: AnnotationUpdate): Promise<TextResponse> =>
   patchJson<TextResponse>(`/api/texts/${id}/annotations`, payload);
+
+export const repairDictionary = async (id: string): Promise<TextData> => {
+  const response = await postJson<TextResponse>(`/api/texts/${id}/dictionary/repair`, {});
+  return response.data;
+};

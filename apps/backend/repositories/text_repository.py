@@ -2,8 +2,11 @@
 
 from typing import Any, Dict, List, Optional
 import unicodedata
+from time import time
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+from sqlalchemy.dialects.postgresql import insert as postgres_insert
 
-from core.metadata import normalize_optional_metadata
+from core.metadata import normalize_category, normalize_optional_metadata
 from schemas.texts import AnnotationUpdateRequest
 
 from models.analytics import PracticeSessionRecord
@@ -14,8 +17,10 @@ from models.texts import (
     SentenceRecord,
     TextRecord,
     WordFrequencyRecord,
+    LearnedWordRecord,
+    DictionaryEntryRecord,
 )
-from sqlalchemy import Engine, delete, func, text
+from sqlalchemy import Engine, delete, func, or_, text, update
 from sqlmodel import Session, col, select
 
 
@@ -84,9 +89,116 @@ class TextRepository:
                     WordFrequencyRecord.text_id == text_id,
                     WordFrequencyRecord.owner_id == owner_id,
                 )
-                .order_by(WordFrequencyRecord.count.desc())  # pyright: ignore
+                .order_by(WordFrequencyRecord.count.desc(), WordFrequencyRecord.word, WordFrequencyRecord.id)  # pyright: ignore
             )
             return list(session.exec(statement).all())
+
+    def load_definitions(self, owner_id: str, language: str) -> dict[str, str]:
+        """Read saved definitions even when their original source no longer exists."""
+        with Session(self._engine) as session:
+            rows = session.exec(select(DictionaryEntryRecord).where(
+                DictionaryEntryRecord.owner_id == owner_id,
+                DictionaryEntryRecord.language == language.strip().lower(),
+            )).all()
+            return {row.word: row.definition for row in rows}
+
+    def _retain_definition(self, session: Session, owner_id: str, language: str,
+                           word: str, definition: str) -> None:
+        """First saved definition wins; preserve differing legacy definitions too."""
+        if not definition.strip():
+            return
+        language, word = language.strip().lower(), unicodedata.normalize("NFC", word)
+        insert = postgres_insert if self._engine.dialect.name == "postgresql" else sqlite_insert
+        session.execute(insert(DictionaryEntryRecord).values(
+            owner_id=owner_id, language=language, word=word, definition=definition,
+            alternate_definitions=[],
+        ).on_conflict_do_nothing(index_elements=["owner_id", "language", "word"]))
+        entry = session.exec(select(DictionaryEntryRecord).where(
+            DictionaryEntryRecord.owner_id == owner_id,
+            DictionaryEntryRecord.language == language, DictionaryEntryRecord.word == word,
+        ).with_for_update()).one()
+        if definition != entry.definition and definition not in entry.alternate_definitions:
+            entry.alternate_definitions = [*entry.alternate_definitions, definition]
+            session.add(entry)
+
+    def load_learned_words(self, owner_id: str, language: str) -> set[str]:
+        with Session(self._engine) as session:
+            words = session.exec(select(LearnedWordRecord.word).where(
+                LearnedWordRecord.owner_id == owner_id,
+                LearnedWordRecord.language == language.strip().lower(),
+            )).all()
+            return {unicodedata.normalize("NFC", word) for word in words}
+
+    def set_word_learned(self, owner_id: str, language: str, word: str, learned: bool) -> None:
+        language, word = language.strip().lower(), unicodedata.normalize("NFC", word)
+        with Session(self._engine) as session:
+            if learned:
+                insert = postgres_insert if self._engine.dialect.name == "postgresql" else sqlite_insert
+                session.execute(insert(LearnedWordRecord).values(
+                    owner_id=owner_id, language=language, word=word, learned_at=time(),
+                ).on_conflict_do_nothing(index_elements=["owner_id", "language", "word"]))
+            else:
+                session.exec(delete(LearnedWordRecord).where(
+                    col(LearnedWordRecord.owner_id) == owner_id,
+                    col(LearnedWordRecord.language) == language,
+                    col(LearnedWordRecord.word) == word,
+                ))
+            session.commit()
+
+    def replace_vocabulary_only(self, expected: TextRecord, frequencies: list[WordFrequencyRecord]) -> None:
+        """Refresh local extraction atomically, retaining all other saved content."""
+        from services.word_selection import rank_words
+        with Session(self._engine) as session:
+            if self._engine.dialect.name == "sqlite":
+                session.connection().exec_driver_sql("BEGIN IMMEDIATE")
+            current = session.exec(select(TextRecord).where(
+                TextRecord.id == expected.id, TextRecord.owner_id == expected.owner_id,
+            ).with_for_update()).first()
+            if current is None:
+                raise IndexError("Text not found")
+            if (current.language != expected.language or current.source_text != expected.source_text
+                    or (current.intake_options or {}).get("practice_body_start") != (expected.intake_options or {}).get("practice_body_start")):
+                raise AnnotationConflictError("Text changed during vocabulary refresh. Try again.")
+            active = session.exec(select(BackgroundJobRecord.id).where(
+                BackgroundJobRecord.text_id == expected.id,
+                BackgroundJobRecord.owner_id == expected.owner_id,
+                col(BackgroundJobRecord.status).in_(["pending", "leased"]),
+            )).first()
+            if active is not None:
+                raise AnnotationConflictError("Wait for text preparation to finish before refreshing vocabulary.")
+            if any(row.text_id != expected.id or row.owner_id != expected.owner_id for row in frequencies):
+                raise ValueError("Vocabulary must belong to this text and owner")
+            existing = list(session.exec(select(WordFrequencyRecord).where(
+                WordFrequencyRecord.text_id == expected.id,
+                WordFrequencyRecord.owner_id == expected.owner_id,
+            )).all())
+            definitions = {word.word: word.translation for word in rank_words(existing) if word.translation}
+            for row in frequencies:
+                row.translation = definitions.get(unicodedata.normalize("NFC", row.word))
+            session.exec(delete(WordFrequencyRecord).where(
+                col(WordFrequencyRecord.text_id) == expected.id,
+                col(WordFrequencyRecord.owner_id) == expected.owner_id,
+            ))
+            session.add_all(frequencies)
+            session.commit()
+
+    def load_vocabulary_texts(self, owner_id: str) -> list[tuple[int, str, str]]:
+        """Read account text selectors without loading sources or annotations."""
+        with Session(self._engine) as session:
+            rows = session.exec(select(TextRecord.id, TextRecord.title, TextRecord.language)
+                                .where(TextRecord.owner_id == owner_id)).all()
+            return [(tid, title, language) for tid, title, language in rows if tid is not None]
+
+    def load_vocabulary_rows(self, owner_id: str, language: str) -> list[WordFrequencyRecord]:
+        """Load every saved vocabulary row in one owner's selected language."""
+        with Session(self._engine) as session:
+            rows = session.exec(select(WordFrequencyRecord)
+                .join(TextRecord, (col(WordFrequencyRecord.text_id) == col(TextRecord.id))
+                      & (col(WordFrequencyRecord.owner_id) == col(TextRecord.owner_id)))
+                .where(WordFrequencyRecord.owner_id == owner_id,
+                       TextRecord.owner_id == owner_id,
+                       func.lower(func.trim(TextRecord.language)) == language.strip().lower()))
+            return list(rows.all())
 
     def load_language_word_counts(
         self, owner_id: str, language: str, words: list[str]
@@ -343,8 +455,9 @@ class TextRepository:
                 value = values[name]
                 current = getattr(record, name)
                 if name in {"author", "category"}:
-                    value = normalize_optional_metadata(value)
-                    current = normalize_optional_metadata(current)
+                    normalize = normalize_category if name == "category" else normalize_optional_metadata
+                    value = normalize(value)
+                    current = normalize(current)
                 elif value is None:
                     continue
                 if not inferred or (name in missing and current == defaults[name]):
@@ -498,6 +611,53 @@ class TextRepository:
             session.add(parent)
             session.commit()
 
+    def fill_missing_word_definition(
+        self, text_id: int, owner_id: str, language: str, word: str, definition: str,
+    ) -> None:
+        """Update only blank definitions on current rows, preserving concurrent edits.
+
+        Lock the parent like vocabulary regeneration; stale language results and
+        deleted texts cannot recreate rows or overwrite learning content.
+        """
+        with Session(self._engine) as session:
+            parent = session.exec(select(TextRecord).where(
+                TextRecord.id == text_id, TextRecord.owner_id == owner_id,
+            ).with_for_update()).first()
+            if parent is None or parent.language.strip().lower() != language.strip().lower():
+                return
+            rows = session.exec(select(WordFrequencyRecord).where(
+                WordFrequencyRecord.text_id == text_id,
+                WordFrequencyRecord.owner_id == owner_id,
+            )).all()
+            word = unicodedata.normalize("NFC", word)
+            if not any(unicodedata.normalize("NFC", row.word) == word for row in rows):
+                return
+            # Save independently, but only while the requesting source is valid.
+            # Legacy row copies remain for compatibility with older exports.
+            existing = next((row.translation for row in rows
+                             if unicodedata.normalize("NFC", row.word) == word
+                             and (row.translation or "").strip()), None)
+            if existing:
+                self._retain_definition(session, owner_id, language, word, existing)
+            if definition.strip():
+                self._retain_definition(session, owner_id, language, word, definition)
+            for row in rows:
+                if (unicodedata.normalize("NFC", row.word) == word
+                        and not (row.translation or "").strip()):
+                    session.execute(update(WordFrequencyRecord).where(
+                        col(WordFrequencyRecord.id) == row.id,
+                        col(WordFrequencyRecord.owner_id) == owner_id,
+                        col(WordFrequencyRecord.text_id) == text_id,
+                        col(WordFrequencyRecord.word) == row.word,
+                        or_(col(WordFrequencyRecord.translation).is_(None),
+                            func.trim(WordFrequencyRecord.translation) == ""),
+                        select(TextRecord.id).where(
+                            TextRecord.id == text_id, TextRecord.owner_id == owner_id,
+                            func.lower(func.trim(TextRecord.language)) == language.strip().lower(),
+                        ).exists(),
+                    ).values(translation=definition))
+            session.commit()
+
     def update_word_frequency(self, record: WordFrequencyRecord) -> WordFrequencyRecord:
         """Update an existing word frequency record in the database."""
         with Session(self._engine) as session:
@@ -522,6 +682,12 @@ class TextRepository:
         """Bulk save word frequencies to the database."""
         with Session(self._engine) as session:
             session.add_all(frequencies)
+            session.flush()
+            for row in frequencies:
+                if row.translation:
+                    parent = session.get(TextRecord, row.text_id)
+                    if parent is not None and parent.owner_id == row.owner_id:
+                        self._retain_definition(session, row.owner_id, parent.language, row.word, row.translation)
             session.commit()
 
     def delete_word_frequencies(self, text_id: int, owner_id: str) -> None:

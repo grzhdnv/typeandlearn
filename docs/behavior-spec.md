@@ -91,7 +91,7 @@ Computed as the coefficient of variation ($100\% - \sigma / \mu$) of rolling 1-s
 ## 6. Caret Dynamics & Focus Recovery
 
 1. **Caret Positioning**: The visual caret coordinates are tied to the bounding rect of the active target grapheme. On newline wrap, the caret animates smoothly to the start of the next line.
-2. **Focus Stealing Guard**: Clicking anywhere within the typing card focuses the hidden `<input>` element.
+2. **Focus Stealing Guard**: Clicking anywhere within the typing card focuses the hidden `<textarea>` element.
 3. **Blur Suppression**: If the browser window loses focus, the engine immediately transitions to `PAUSED` and displays a subtle "Click or press any key to focus" overlay.
 
 ---
@@ -226,9 +226,16 @@ composition cancellation leaves committed progress intact.
 
 A final composition-specific input or same-turn input echo must not commit twice.
 An ordinary following key resumes normal input, including another identical letter.
-Five browser regressions cover these cases, including Chromium's real IME path.
-Actual macOS accent-panel acceptance remains open; this section does not establish
-hold-and-number replacement behavior. See `ime-input-acceptance-2026-10-21.md`.
+The native textarea retains committed text instead of clearing each input. Native
+replacement is diffed in NFC graphemes, so selecting an accent refines its base
+letter once, including accuracy accounting. Earlier genuine mistakes remain.
+A final base letter that can become the target accent does not seal results;
+native replacement completes it, or Enter finishes an intentionally unaccented answer.
+Eight browser regressions cover composition, replacement after a prefix and final
+accent completion. The user confirmed both macOS Option+U and hold-letter/number accent input work.
+Automation could not invoke the picker even in a plain control field; physical
+acceptance is based on that user confirmation. See
+`ime-input-acceptance-2026-10-21.md` for the earlier baseline.
 
 ## 13. Minimal meaningful hint chunks
 

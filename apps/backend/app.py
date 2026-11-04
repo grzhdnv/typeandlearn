@@ -14,6 +14,7 @@ from api.routes.llm_logs import router as llm_logs_router
 from api.routes.metrics import router as metrics_router
 from api.routes.texts import router as texts_router
 from api.routes.user import router as user_router
+from api.routes.vocabulary import router as vocabulary_router
 from core.database import engine, init_db
 from core.logging import setup_logging
 from core.settings import Settings
@@ -88,6 +89,7 @@ def create_app(custom_settings: Optional[Any] = None) -> FastAPI:
         }
 
     application.include_router(texts_router)
+    application.include_router(vocabulary_router)
     application.include_router(auth_router)
     application.include_router(analytics_router)
     application.include_router(user_router)
