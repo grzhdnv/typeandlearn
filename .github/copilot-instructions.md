@@ -60,7 +60,7 @@ These instructions guide code review, suggestions, and automated checks across t
 - **Local Verification Gate**:
   - Run `bash scripts/check.sh` before committing:
     - Python: `uv run ruff check apps/backend tests` and `uv run pyright`.
-    - Unit Tests: `uv run python -m unittest discover -s tests/backend -p 'test_*.py'`.
+    - Unit Tests: `uv run python scripts/test_backend.py`.
     - Frontend: `npm --prefix apps/frontend run check` and `npm run test:frontend`.
 - **End-to-End Testing**:
   - Run `npm run test:e2e` for Playwright browser automation tests covering full user journeys.

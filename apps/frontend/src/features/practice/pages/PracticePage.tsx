@@ -1,6 +1,6 @@
 import { Component, createResource, createSignal, createMemo, Show, createEffect, onMount, onCleanup } from 'solid-js';
-import { useNavigate, useParams } from '@solidjs/router';
-import { fetchStory, updateProgress, resetProgress, regenerateTopWords, retryEnrichment } from '../../../features/texts/api/textsApi';
+import { A, useNavigate, useParams } from '@solidjs/router';
+import { fetchStory, updateProgress, resetProgress, retryEnrichment, repairDictionary } from '../../../features/texts/api/textsApi';
 import { recordPracticeSession } from '../../../features/analytics/api/analyticsApi';
 import { AnnotationEditor } from "../components/AnnotationEditor";
 import { StatusBadge } from '../../../features/texts/components/StatusBadge';
@@ -18,9 +18,9 @@ const PracticePage: Component = () => {
   const params = useParams();
   const navigate = useNavigate();
   const [storyData, { refetch: refetchStory }] = createResource(() => params.id, fetchStory);
-  const [isRegenerating, setIsRegenerating] = createSignal(false);
   const [isRetrying, setIsRetrying] = createSignal(false);
-  const [filteringMethod, setFilteringMethod] = createSignal<"spacy" | "llm">("spacy");
+  const [isRepairingDictionary, setIsRepairingDictionary] = createSignal(false);
+  const [dictionaryMessage, setDictionaryMessage] = createSignal("");
 
   const [activeTab, setActiveTab] = createSignal<"original" | "generated">("original");
   const [originalIndex, setOriginalIndex] = createSignal(0);
@@ -35,6 +35,7 @@ const PracticePage: Component = () => {
     const story = storyData();
     if (story && story.id !== lastStoryId) {
       lastStoryId = story.id;
+      setDictionaryMessage("");
       const completed = new Set(story.completed_sentence_indices ?? []);
       const firstIncomplete = Array.from({ length: story.total_sentences }, (_, index) => index)
         .find(index => !completed.has(index));
@@ -201,19 +202,20 @@ const PracticePage: Component = () => {
     }
   };
 
-  const handleRegenerateWords = async () => {
+  const handleRepairDictionary = async () => {
     if (!params.id) return;
-    setIsRegenerating(true);
+    setIsRepairingDictionary(true);
+    setDictionaryMessage("");
     try {
-      await regenerateTopWords(params.id, filteringMethod());
-      refetchStory();
-      setOriginalIndex(0);
-      setGeneratedIndex(0);
+      const result = await repairDictionary(params.id);
+      await refetchStory();
+      setDictionaryMessage(result.top_words?.some(word => !word.translation)
+        ? "Some definitions remain unavailable. You can try again later."
+        : "Definitions are up to date.");
     } catch (error) {
-      console.error("Failed to regenerate words:", error);
-      alert(error instanceof Error ? error.message : "Failed to regenerate words.");
+      setDictionaryMessage(error instanceof Error ? error.message : "Dictionary lookup failed. Try again later.");
     } finally {
-      setIsRegenerating(false);
+      setIsRepairingDictionary(false);
     }
   };
 
@@ -483,43 +485,24 @@ const PracticePage: Component = () => {
           <Show when={storyData()}>
             <div class="mt-16 flex flex-col gap-4">
               <div class="flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
-                <span class="text-mono-sm font-mono-sm text-on-surface-variant uppercase tracking-wider">Top Frequency Words</span>
-                <div class="flex items-center gap-4">
-                  <div class="flex items-center gap-2">
-                    <span class="text-mono-sm font-mono-sm text-on-surface-variant">Filter with:</span>
-                    <div class="flex bg-surface-container border border-outline-variant p-0.5">
-                      <button 
-                        onClick={handleControlClick(() => setFilteringMethod("spacy"))}
-                        class={`px-3 py-1 text-[11px] font-mono-label uppercase tracking-wider transition-colors ${filteringMethod() === "spacy" ? "bg-primary text-on-primary" : "text-on-surface-variant hover:text-primary"}`}
-                      >
-                        spaCy
-                      </button>
-                      <button 
-                        onClick={handleControlClick(() => setFilteringMethod("llm"))}
-                        class={`px-3 py-1 text-[11px] font-mono-label uppercase tracking-wider transition-colors ${filteringMethod() === "llm" ? "bg-primary text-on-primary" : "text-on-surface-variant hover:text-primary"}`}
-                      >
-                        AI
-                      </button>
-                    </div>
-                  </div>
-                  <button
-                    onClick={handleControlClick(handleRegenerateWords)}
-                    disabled={isRegenerating()}
-                    class="text-outline-variant hover:text-primary transition-colors flex items-center justify-center disabled:opacity-50"
-                    title="Regenerate Words & Practice Sentences"
-                  >
-                    <span class={`material-symbols-outlined text-[18px] ${isRegenerating() ? 'animate-spin' : ''}`}>autorenew</span>
-                  </button>
-                </div>
+                <span class="text-mono-sm font-mono-sm text-on-surface-variant uppercase tracking-wider">Frequent content words</span>
               </div>
+              <A class="text-sm underline self-start" href={`/vocabulary?language=${encodeURIComponent(storyData()?.language ?? "German")}&text_id=${params.id}`}>View full text vocabulary</A>
               <Show when={storyData()?.top_words && storyData()!.top_words.length > 0} fallback={
                 <div class="text-mono-sm font-mono-sm text-on-surface-variant italic mt-2">
-                  No frequency list available. Select a filter and regenerate to extract the top words.
+                  No unlearned content words to show. Open the full vocabulary to view all words or change learning status.
                 </div>
               }>
                 <p class="text-xs font-mono-sm text-on-surface-variant">
                   Top right: this text · Bottom right: your {storyData()?.language} library, including this text.
                 </p>
+                <Show when={storyData()?.top_words?.some(word => !word.translation)}>
+                  <button onClick={handleControlClick(handleRepairDictionary)} disabled={isRepairingDictionary()}
+                    class="text-xs text-primary disabled:opacity-50">
+                    {isRepairingDictionary() ? "Fetching definitions…" : "Fetch missing definitions"}
+                  </button>
+                </Show>
+                <p role="status" class="text-xs text-on-surface-variant">{dictionaryMessage()}</p>
                 <div class="flex flex-wrap gap-3">
                   {storyData()!.top_words.map(item => (
                     <div class="relative group inline-block max-w-full" data-frequency-word={item.word}>
@@ -542,7 +525,7 @@ const PracticePage: Component = () => {
                       
                       {/* Immediate Custom Tooltip */}
                       <div class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-[300px] p-3 bg-[#1e1e1e] text-white text-[12px] leading-relaxed rounded opacity-0 group-hover:opacity-100 transition-opacity duration-150 z-50 shadow-xl whitespace-pre-wrap">
-                        {item.translation || "Translation unavailable"}
+                        {item.translation || "Dictionary definition unavailable"}
                         
                         {/* Tooltip arrow */}
                         <div class="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[#1e1e1e]"></div>

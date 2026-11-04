@@ -7,9 +7,19 @@ translations, and practice-sentence generation.
 
 ## Status
 
+Saved dictionary definitions now belong to the account and language, independently
+of texts. Deleting a text updates vocabulary counts/source links while preserving
+shared definitions and learned status; definitions are reused when a word returns.
+Existing definitions were migrated with conflicting entries retained. Real deletion
+of three texts was verified against a snapshot: counts and sources updated, all
+50 saved definitions preserved, and unrelated data unchanged. Latest checks: **299 backend / 43 frontend / 62 Chromium**. Backend checks and CI now use
+a disposable default database with provider credentials disabled.
+
 The [simpler local prototype](docs/simple-prototype-2026-10-31.md) uses Nemotron Ultra free by default, with no automatic fallback. Translations/hints and metadata are generated without semantic critics; five exercises use one drafting call plus five annotation calls. Structural checks and bounded format repair remain. Original and generated translations/hints can be corrected and saved from the practice page. Groq fast-task routing is deferred.
 
-Full checks pass: **270 backend / 38 frontend / 54 Chromium**. The approved live synthetic flow completes; prior critic experiments are parked research, not prototype acceptance gates. Next: use complete practice sessions and fix concrete issues. Saved texts/progress are preserved.
+Reviewed translations and hints are saved. Poetic forms now use the broad Poetry category, including legacy labels on readback. Native text replacement preserves accent selection and corrects provisional base-letter scoring; the user confirmed both Option+U and macOS hold-letter/number accent input work.
+
+Previous elision checkpoint: **296 backend / 43 frontend / 62 Chromium**. **Vocabulary** retains all locally extracted words, including articles and prepositions, with original forms/POS, account-language totals and text filtering. Word-type and learning-status filters separate browsing from target selection. The visible word types are All, Content, Function and Unclassified. **Mark learned** hides a word from frequency previews and future exercise targets across the account's texts in that language; **Learn again** restores it. Counts and saved exercises are preserved. Existing vocabulary was refreshed locally with a private backup and exact preservation checks; no AI/dictionary requests were made. German internal adjective elisions now preserve source spelling and recover supported full-form analyses; unresolved words are labeled Unclassified. Next: continue real practice.
 
 ## Historical implementation and quality experiments
 

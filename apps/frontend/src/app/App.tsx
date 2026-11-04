@@ -32,11 +32,11 @@ const App: Component<AppProps> = (props) => {
         class="w-full min-h-16 py-3 bg-surface border-b border-outline-variant flex justify-between items-start sm:items-center px-margin-mobile md:px-margin-desktop max-w-max-width-content mx-auto sticky top-0 z-40"
         aria-label="Main Navigation"
       >
-        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-8">
+        <div class="flex-1 min-w-0 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-8">
           <span class="font-headline-md text-headline-md font-bold text-primary tracking-tight">
             typeandlearn
           </span>
-          <div class="flex gap-4 sm:gap-6 items-center">
+          <div class="flex flex-wrap gap-x-4 sm:gap-x-6 gap-y-3 items-center">
             <A
               class="font-body-md text-body-md"
               href="/"
@@ -54,6 +54,11 @@ const App: Component<AppProps> = (props) => {
             >
               Practice
             </A>
+            <A class="font-body-md text-body-md" href="/vocabulary"
+              activeClass="border-primary text-primary font-bold border-b-2 pb-1"
+              inactiveClass="text-on-surface-variant font-medium hover:text-primary">
+              Vocabulary
+            </A>
             <A
               class="font-body-md text-body-md"
               href="/analytics"
@@ -69,7 +74,7 @@ const App: Component<AppProps> = (props) => {
             </A>
           </div>
         </div>
-        <div class="flex items-center gap-4">
+        <div class="shrink-0 flex items-center gap-4">
           <button
             class="material-symbols-outlined text-on-surface-variant hover:text-primary p-2 transition-colors cursor-pointer"
             title="Account & Privacy"

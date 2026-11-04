@@ -17,7 +17,7 @@ from app_state import (
     cache_repository,
     text_repository,
 )
-from models.texts import SentenceRecord, TextRecord
+from models.texts import DictionaryEntryRecord, SentenceRecord, TextRecord
 from models.providers import ProviderCallRecord
 from api.routes.user import engine
 from schemas.analytics import PracticeSessionCreate
@@ -81,6 +81,14 @@ class TestUserPrivacy(unittest.TestCase):
             estimated_cost_usd=0.0001,
         )
 
+        text_repository.set_word_learned(self.owner_a,"German","Tag",True)
+        text_repository.set_word_learned(self.owner_b,"German","Tag",True)
+
+        with Session(engine) as session:
+            session.add_all([DictionaryEntryRecord(owner_id=self.owner_a, language="german", word="Tag", definition="day", alternate_definitions=["a day"]),
+                             DictionaryEntryRecord(owner_id=self.owner_b, language="german", word="Tag", definition="private day")])
+            session.commit()
+
         # Setup data for owner_b to test non-interference
         self.text_b = text_repository.save_text(
             TextRecord(
@@ -130,6 +138,11 @@ class TestUserPrivacy(unittest.TestCase):
 
         self.assertEqual(payload["texts"][0]["title"], "Privacy Test Text A")
         self.assertEqual(payload["weak_words"][0]["word"], "Tag")
+        self.assertEqual(payload["learned_words"][0]["word"],"Tag")
+        self.assertEqual(payload["export_metadata"]["entity_counts"]["learned_words"],1)
+        self.assertEqual(payload["dictionary_entries"][0]["definition"], "day")
+        self.assertEqual(payload["dictionary_entries"][0]["alternate_definitions"], ["a day"])
+        self.assertEqual(payload["export_metadata"]["entity_counts"]["dictionary_entries"],1)
 
     def test_delete_user_account_purges_all_records_safely(self):
         """DELETE /user/account purges all owned records without affecting other owners."""
@@ -158,6 +171,8 @@ class TestUserPrivacy(unittest.TestCase):
         ).json()
         self.assertEqual(export_b["export_metadata"]["entity_counts"]["texts"], 1)
         self.assertEqual(export_b["texts"][0]["title"], "Privacy Test Text B")
+        self.assertEqual(export_b["export_metadata"]["entity_counts"]["learned_words"],1)
+        self.assertEqual(export_b["dictionary_entries"][0]["definition"], "private day")
 
 
 if __name__ == "__main__":

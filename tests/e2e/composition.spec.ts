@@ -107,3 +107,59 @@ test("same-turn final insertText echo is ignored without losing the next real in
   await page.keyboard.insertText("a.");
   await expect(page.locator("#results-accuracy")).toHaveText("75%");
 });
+
+test("accent-menu native replacement retains the base in the input and replaces it once", async ({ page }) => {
+  await openCompositionStory(page);
+  const input = page.locator("#typing-hidden-input");
+  await page.keyboard.type("e");
+  await expect(input).toHaveValue("e");
+  // A native picker chooses a glyph by number, then replaces its selected base.
+  await input.evaluate(element => {
+    const input = element as HTMLTextAreaElement;
+    input.setSelectionRange(0, 1);
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "1", bubbles: true }));
+    input.dispatchEvent(new InputEvent("beforeinput", { inputType: "insertReplacementText", data: "é", bubbles: true }));
+    input.setRangeText("é", 0, 1, "end");
+    input.dispatchEvent(new InputEvent("input", { inputType: "insertReplacementText", data: "é", bubbles: true }));
+    input.dispatchEvent(new KeyboardEvent("keyup", { key: "1", bubbles: true }));
+  });
+  await expect(input).toHaveValue("é");
+  await expect(page.locator("#typing-canvas span.text-completed")).toHaveCount(1);
+  await expect(page.locator("#typing-canvas span.text-error")).toHaveCount(0);
+  await page.keyboard.insertText("a.");
+  await expect(page.locator("#results-accuracy")).toHaveText("100%");
+});
+
+test("Chromium selection replacement after a prefix keeps native text and completion accurate", async ({ page }) => {
+  await openCompositionStory(page);
+  const input = page.locator("#typing-hidden-input");
+  await page.keyboard.insertText("é");
+  await page.keyboard.type("b");
+  await input.evaluate(element => (element as HTMLTextAreaElement).setSelectionRange(1, 2));
+  await page.keyboard.insertText("a");
+  await expect(input).toHaveValue("éa");
+  await expect(page.locator("#typing-canvas span.text-completed")).toHaveCount(2);
+  await page.keyboard.insertText(".");
+  await expect(page.locator("#results-accuracy")).toHaveText("100%");
+});
+
+test("an accent on the last target character does not complete on the provisional base", async ({ page }) => {
+  let sessions = 0;
+  await page.route(/\/api\/texts\/1$/, route => route.fulfill({ json: { data: {
+    id: 1, title: "Final accent", status: "processed", language: "German", total_sentences: 1,
+    completed_sentences: 0, enrichment_stage: "completed", top_words: [], practice_sentences: [],
+    original_paragraphs: [{ index: 0, sentences: [{ index: 0, text: "ü", translation: "", translation_hints: [] }] }],
+  } } }));
+  await page.route(/\/api\/analytics\/sessions$/, route => { sessions++; return route.fulfill({ json: {} }); });
+  await page.route(/\/api\/texts\/1\/progress$/, route => route.fulfill({ json: {} }));
+  await page.goto("/practice/1");
+  const input = page.locator("#typing-hidden-input");
+  await input.focus();
+  await page.keyboard.type("u");
+  await expect(page.locator("#results-modal")).not.toBeVisible();
+  expect(sessions).toBe(0);
+  await input.evaluate(element => (element as HTMLTextAreaElement).setSelectionRange(0, 1));
+  await page.keyboard.insertText("ü");
+  await expect(page.locator("#results-accuracy")).toHaveText("100%");
+  await expect.poll(() => sessions).toBe(1);
+});

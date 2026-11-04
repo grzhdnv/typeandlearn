@@ -1,6 +1,6 @@
 # TypeAndLearn Roadmap
 
-Updated: 31 October 2026
+Updated: 3 November 2026
 
 This is the current backlog. The production plan records the target architecture;
 checkmarks in the historical issue map do not establish production readiness.
@@ -16,6 +16,20 @@ This supersedes the critic/NMT acceptance tasks in the historical sections below
 - [x] Keep exact occurrence coverage, bounded format repair, provider limits, logs and separate cache provenance.
 - [x] Save owner-scoped original/generated annotation corrections without resetting progress; protect stale edits.
 - [x] Verify the real Ultra original/exercise/metadata flow and browser save/reload/practice flows.
+- [x] Share deterministic, Unicode-normalized top-word selection across display, dictionary and exercise seeds.
+- [x] Add dictionary-only repair with saved-content/progress preservation and browser regression.
+- [x] Backfill the four existing missing definitions after explicit Wiktionary approval; verify every other field/table is unchanged.
+- [x] Add account-language vocabulary with text filtering, search, sorting, source links and pagination beyond the practice preview.
+- [x] Reuse saved account-language definitions and offer explicit word-only lookup without automatic external requests on browsing.
+- [x] Separate practice preview and exercise seed limits from complete saved-vocabulary ranking.
+- [x] Make complete local extraction/counting canonical, retain source forms/POS, and remove AI arithmetic/truncation from the normal vocabulary path.
+- [x] Add occurrence-based content/function filters and reversible account-language learned status, with preview/future-target exclusion and preserved counts/exercises.
+- [x] Add safe local-only vocabulary refresh and migration/export/erasure coverage; refresh existing saved texts with backup and exact data-preservation checks.
+- [x] Preserve German internal apostrophe forms, recover supported omitted-e adjectives, and distinguish unclassified words from other grammatical categories.
+- [x] Remove the vague Other words filter; retain miscellaneous data under All and preserve Unclassified for unknown analyses.
+- [x] Separate saved definitions from text occurrences with an account-language dictionary; retain legacy conflicts and verify deletion, re-addition, reuse, export and erasure.
+- [x] Isolate backend checks/CI from the development database and provider credentials.
+- [x] Verify the user's real deletion of three texts against a snapshot and live API: correct counts/source links, preserved definitions, and no unrelated changes.
 - [ ] Use complete practice sessions and collect specific usability/content defects.
 - Deferred research: critic redesign, broad model comparisons, NMT alignment and linguistic acceptance scoring.
 

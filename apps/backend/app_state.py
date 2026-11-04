@@ -12,6 +12,7 @@ from services.llm_service import LlmService
 from services.provider_governor import ProviderGovernor
 from services.preprocessing_service import PreprocessingService
 from services.text_service import TextService
+from services.vocabulary_service import VocabularyService
 
 text_repository = TextRepository(engine)
 cache_repository = CacheRepository(engine)
@@ -42,3 +43,6 @@ analytics_service = AnalyticsService(
     analytics_repo=analytics_repository,
     text_repo=text_repository,
 )
+
+
+vocabulary_service = VocabularyService(text_repository, DictionaryService())
