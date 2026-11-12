@@ -68,6 +68,7 @@ class TextApiTests(unittest.TestCase):
                 )],
             )
         )
+        llm.translate_text_async = llm.translate_sentence_async
         llm.generate_practice_sentences_async = mock.AsyncMock(
             return_value=schemas.PracticeSentencesResponse.model_validate({
                 "sentences": [{
@@ -102,6 +103,126 @@ class TextApiTests(unittest.TestCase):
         ))
         self.client = self.enterContext(testclient.TestClient(app.create_app(Settings(embedded_worker_enabled=False))))
 
+    def enable_batch_fixture(self):
+        from services.translation_batches import plan_batches
+        self.llm.supports_sentence_batches = True
+        self.llm.plan_translation_batches.side_effect = lambda items, title, context, paragraphs, language: plan_batches(
+            items, title, context, paragraphs, language, max_input_tokens=6000,
+            max_request_bytes=32000, max_output_tokens=8192)
+
+    def test_paragraph_batch_saves_valid_siblings_and_retry_only_targets_unfinished_sentence(self):
+        from services.translation_batches import BatchResult
+        from services.hint_validation import source_tokens
+        self.enable_batch_fixture()
+        def batch(**kwargs):
+            items = kwargs["items"]
+            return BatchResult(translations={s.sentence_id: schemas.SentenceTranslation(
+                translation=f"Saved {s.sentence_id}", translation_hints=[schemas.HintGroup(words=[word], hint="meaning") for word in source_tokens(s.text)])
+                for s in items if s.sentence_id != 1}, failed_ids={1})
+        self.llm.translate_batch_async.side_effect = batch
+        self.llm.translate_sentence_async.side_effect = RuntimeError("Synthetic failed sentence")
+        response = self.client.post("/texts", json={"text": "Der Hund läuft. Die Katze schläft. Das Kind lacht.", "language": "German"})
+        ident = response.json()["id"]
+        self.worker.process_one_job()
+        data = self.client.get(f"/texts/{ident}").json()["data"]
+        sentences = data["original_paragraphs"][0]["sentences"]
+        self.assertEqual([s["translation"] for s in sentences], ["Saved 0", "", "Saved 2"])
+        self.assertEqual(self.llm.translate_batch_async.await_count, 1)
+        self.assertEqual(self.llm.translate_sentence_async.await_count, 1)
+        self.assertEqual(self.llm.translate_sentence_async.call_args.kwargs["target_sentence"], "Die Katze schläft.")
+        self.client.post(f"/texts/{ident}/progress", json={"sentence_index": 0})
+        self.llm.translate_sentence_async.side_effect = None
+        self.llm.translate_sentence_async.return_value = schemas.SentenceTranslation(translation="Recovered", translation_hints=[])
+        self.client.post(f"/texts/{ident}/retry")
+        self.worker.process_one_job()
+        after = self.client.get(f"/texts/{ident}").json()["data"]
+        self.assertEqual([s["translation"] for s in after["original_paragraphs"][0]["sentences"]], ["Saved 0", "Recovered", "Saved 2"])
+        self.assertEqual(self.llm.translate_batch_async.await_count, 1)
+        self.assertEqual(after["completed_sentence_indices"], [0])
+        self.assertEqual(self.llm.translate_sentence_async.await_count, 2)
+        self.assertIn("Der Hund läuft.", self.llm.translate_sentence_async.call_args.kwargs["context"])
+
+    def test_batch_save_rejects_hints_for_a_different_destination_sentence(self):
+        from services.translation_batches import BatchResult
+        self.enable_batch_fixture()
+        self.llm.translate_batch_async.return_value = BatchResult(translations={
+            0: schemas.SentenceTranslation(translation="Wrong row", translation_hints=[schemas.HintGroup(words=["Katze"], hint="cat")]),
+            1: schemas.SentenceTranslation(translation="Wrong row", translation_hints=[schemas.HintGroup(words=["Hund"], hint="dog")]),
+        })
+        response = self.client.post("/texts", json={"text": "Der Hund läuft. Die Katze schläft.", "language": "German"})
+        ident = response.json()["id"]
+        self.worker.process_one_job()
+        data = self.client.get(f"/texts/{ident}").json()["data"]
+        self.assertTrue(all(not sentence["translation"] for p in data["original_paragraphs"] for sentence in p["sentences"]))
+        self.assertEqual(data["status"], "failed")
+
+    def test_batch_transport_failure_does_not_fan_out_and_preserves_source(self):
+        self.enable_batch_fixture()
+        self.llm.translate_batch_async.side_effect = RuntimeError("Synthetic outage")
+        response = self.client.post("/texts", json={"text": "Der Hund läuft. Die Katze schläft.", "language": "German"})
+        ident = response.json()["id"]
+        self.worker.process_one_job()
+        data = self.client.get(f"/texts/{ident}").json()["data"]
+        self.assertEqual(data["source_text"], "Der Hund läuft. Die Katze schläft.")
+        self.assertEqual(self.llm.translate_batch_async.await_count, 1)
+        self.llm.translate_sentence_async.assert_not_called()
+        self.assertEqual(data["status"], "failed")
+
+    def test_singleton_translation_pressure_is_bounded_to_three_and_context_is_local(self):
+        from services.hint_validation import source_tokens
+        active = 0
+        peak = 0
+        contexts = []
+        async def translate(**kwargs):
+            nonlocal active, peak
+            active += 1
+            peak = max(peak, active)
+            contexts.append(kwargs["context"])
+            try:
+                await asyncio.sleep(.01)
+                return schemas.SentenceTranslation(translation="Test translation.", translation_hints=[
+                    schemas.HintGroup(words=[word], hint="meaning") for word in source_tokens(kwargs["target_sentence"])])
+            finally:
+                active -= 1
+        self.llm.translate_sentence_async.side_effect = translate
+        text = "Der Hund läuft. Die Katze schläft. Das Kind lacht. Der Vogel singt. Die Sonne scheint. Der Baum wächst."
+        response = self.client.post("/texts", json={"text": text, "language": "German"})
+        ident = response.json()["id"]
+        self.worker.process_one_job()
+        data = self.client.get(f"/texts/{ident}").json()["data"]
+        self.assertEqual(data["status"], "processed")
+        self.assertEqual(peak, 3)
+        self.assertTrue(all(len(context) <= 1000 for context in contexts))
+        self.assertEqual(contexts[0], "After target: Die Katze schläft.")
+        self.assertNotIn("Der Baum wächst.", contexts[0])
+
+    def test_import_preview_has_no_saved_text_or_provider_calls(self):
+        from schemas.imports import ImportPreview, SourceImport
+        draft = ImportPreview(text="Hallo Welt.", source=SourceImport(url="https://example.com/news", kind="article", original_text="Hallo Welt."))
+        with mock.patch.object(texts, "preview_url", return_value=draft):
+            response = self.client.post("/texts/import-preview", json={"url": "https://example.com/news", "language": "German"})
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(self.client.get("/texts/titles").json()["titles"], [])
+        self.llm.extract_metadata.assert_not_called()
+
+    def test_import_retains_extracted_source_and_edited_practice_after_processing(self):
+        evidence = {"url": "https://www.youtube.com/watch?v=abcdefghijk", "kind": "youtube", "original_text": "Der Hund läuft.", "title": "News", "author": "SZ", "language": "German", "caption_type": "automatic", "cues": [{"start": 0, "end": 2, "text": "Der Hund läuft."}]}
+        response = self.client.post("/texts", json={"text": "Der kleine Hund läuft.", "language": "German", "title": "My excerpt", "author": "SZ", "source_import": evidence})
+        self.assertEqual(response.status_code, 200, response.text)
+        self.worker.process_one_job()
+        data = self.client.get(f"/texts/{response.json()['id']}").json()["data"]
+        self.assertEqual(data["source_import"], evidence)
+        self.assertEqual(data["source_text"], "Der kleine Hund läuft.")
+        self.assertEqual(data["title"], "My excerpt")
+
+    def test_import_errors_are_actionable_and_do_not_save(self):
+        from services.web_import import ImportFailure
+        with mock.patch.object(texts, "preview_url", side_effect=ImportFailure("No captions found")):
+            response = self.client.post("/texts/import-preview", json={"url": "https://youtu.be/abcdefghijk"})
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("No captions", response.json()["detail"])
+        self.assertEqual(self.client.get("/texts/titles").json()["titles"], [])
+
     def _upload(self) -> str:
         response = self.client.post("/texts", json={
             "text": "Der kleine Hund läuft im Garten. Die Sonne scheint.",
@@ -124,6 +245,7 @@ class TextApiTests(unittest.TestCase):
         self.assertEqual(data["source_text"], source)
         self.assertEqual(data["original_paragraphs"], [])
         jobs = self.job_repo.load_jobs_by_text(response.json()["id"], "owner_local_default")
+        jobs = [job for job in jobs if job.task_type == "process_text"]
         self.assertEqual([(job.status, job.attempt_count) for job in jobs], [("pending", 0)])
         self.assertNotIn(source, str(jobs[0].payload))
 
@@ -243,6 +365,7 @@ class TextApiTests(unittest.TestCase):
         self.assertFalse(thread.is_alive())
         self.assertEqual(self.client.get(f"/texts/{text_id}").json()["data"]["status"], "processed")
         jobs = self.job_repo.load_jobs_by_text(text_id, "owner_local_default")
+        jobs = [job for job in jobs if job.task_type == "process_text"]
         self.assertEqual([(j.status, j.attempt_count) for j in jobs], [("completed", 1)])
         self.assertEqual(self.llm.translate_sentence_async.call_count, 1)
         self.assertEqual(self.llm.generate_practice_sentences_async.call_count, 1)
@@ -265,6 +388,7 @@ class TextApiTests(unittest.TestCase):
         try:
             self.assertTrue(started.wait(10))
             jobs = self.job_repo.load_jobs_by_text(text_id, "owner_local_default")
+            jobs = [job for job in jobs if job.task_type == "process_text"]
             with sqlmodel.Session(self.engine) as session:
                 row = session.get(BackgroundJobRecord, jobs[0].id)
                 assert row is not None
@@ -282,6 +406,7 @@ class TextApiTests(unittest.TestCase):
         self.assertEqual(data["status"], "processed")
         self.assertEqual(data["original_paragraphs"][0]["sentences"][0]["translation"], "Replacement translation")
         jobs = self.job_repo.load_jobs_by_text(text_id, "owner_local_default")
+        jobs = [job for job in jobs if job.task_type == "process_text"]
         self.assertEqual([(j.status, j.attempt_count) for j in jobs], [("completed", 2)])
         self.assertEqual(self.llm.generate_practice_sentences_async.call_count, 1)
 
@@ -292,9 +417,11 @@ class TextApiTests(unittest.TestCase):
         # Start a fresh API lifespan; recovery comes from the queue, not an owner-specific text scan.
         with testclient.TestClient(app.create_app(Settings(embedded_worker_enabled=True))) as client:
             jobs = self.job_repo.load_jobs_by_text(text_id, "other-owner")
+            jobs = [job for job in jobs if job.task_type == "process_text"]
             deadline = time.monotonic() + 10
             while time.monotonic() < deadline:
                 jobs = self.job_repo.load_jobs_by_text(text_id, "other-owner")
+                jobs = [job for job in jobs if job.task_type == "process_text"]
                 if jobs[0].status == "completed":
                     break
                 time.sleep(.02)
@@ -711,6 +838,7 @@ class TextApiTests(unittest.TestCase):
 
         # Verify durable background job was created and marked completed
         jobs = self.job_repo.load_jobs_by_text(int(text_id), "owner_local_default")
+        jobs = [job for job in jobs if job.task_type == "process_text"]
         self.assertEqual(len(jobs), 1)
         self.assertEqual(jobs[0].task_type, "process_text")
         self.assertEqual(jobs[0].status, "completed")
@@ -872,7 +1000,7 @@ class TextApiTests(unittest.TestCase):
     def test_translation_validation_and_auth_failures_keep_safe_actionable_reasons(self) -> None:
         from pydantic_ai.exceptions import ModelHTTPError, UnexpectedModelBehavior
         for failure, expected in (
-            (UnexpectedModelBehavior("PRIVATE source content"), "word-hint validation"),
+            (UnexpectedModelBehavior("PRIVATE source content"), "response validation"),
             (ModelHTTPError(status_code=401, model_name="synthetic", body={"error": {"message": "PRIVATE key"}}), "credentials"),
         ):
             with self.subTest(expected=expected):
@@ -1038,6 +1166,24 @@ class TextApiTests(unittest.TestCase):
         self.assertNotIn("PRIVATE", after["error_message"])
         self.assertEqual(after["original_paragraphs"], before["original_paragraphs"])
         self.assertEqual(after["practice_sentences"], before["practice_sentences"])
+
+    def test_waiting_request_active_check_detects_deleted_text_and_clears_context(self):
+        from core.llm_context import llm_check_active
+        from repositories.job_repository import LeaseLostError
+        service = self.worker.text_service
+        record = service.upload("Der Hund läuft.", "owner_local_default", language="German")
+        assert record.id is not None
+        def process(*args, **kwargs):
+            check = llm_check_active.get()
+            assert check is not None
+            check()
+            service.delete(str(record.id), record.owner_id)
+            with self.assertRaises(LeaseLostError):
+                check()
+        with mock.patch.object(service, "_process_pending_text", side_effect=process):
+            service.process_pending_text(record.id, record.owner_id)
+        self.assertIsNone(llm_check_active.get())
+        self.assertEqual(self.client.get("/texts/titles").json()["titles"], [])
 
     def test_capacity_status_tracks_multiple_waiters_and_restores_stage(self):
         from core.llm_context import llm_capacity_wait

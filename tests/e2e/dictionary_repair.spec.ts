@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("dictionary repair updates hover definitions and preserves an in-progress answer", async ({ page }) => {
   const story = { id: 992, title: "Synthetic vocabulary", language: "German", status: "processed", enrichment_stage: "completed", total_sentences: 1, completed_sentences: 0,
-    original_paragraphs: [{ index: 0, sentences: [{ index: 0, text: "Bitte warten.", translation: "Please wait.", translation_hints: [] }] }],
+    original_paragraphs: [{ index: 0, sentences: [{ index: 0, text: "Bitte warten.", translation: "Please wait.", translation_hints: [{ words: ["Bitte"], hint: "please" }, { words: ["warten"], hint: "wait" }] }] }],
     practice_sentences: [], top_words: [{ word: "Bitte", count: 2, language_count: 4, translation: "" }] };
   await page.route("**/api/texts/992", route => route.fulfill({ json: { data: story } }));
   let attempts = 0;

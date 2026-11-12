@@ -4,7 +4,7 @@ import { getStatusBadgeInfo } from "../utils/status";
 interface StatusBadgeProps {
   status: string;
   stage?: string | null;
-  completedCount?: number;
+  translatedCount?: number;
   totalCount?: number;
   errorMessage?: string | null;
   showErrorDetails?: boolean;
@@ -17,7 +17,7 @@ export const StatusBadge: Component<StatusBadgeProps> = (props) => {
     getStatusBadgeInfo(
       props.status,
       props.stage,
-      props.completedCount,
+      props.translatedCount,
       props.totalCount
     )
   );

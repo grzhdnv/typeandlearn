@@ -1,0 +1,26 @@
+[
+  {
+    "id": "opening",
+    "source": "Eines der wichtigsten und wertvollsten Unternehmen der Welt steckt in der Krise, weil sein Chef eine Affäre mit einer mutmaßlichen chinesischen Spionin hatte.",
+    "translation": "One of the most important and valuable companies in the world is in crisis because its boss had an affair with an alleged Chinese spy.",
+    "projection": "0:4-0:2 6:8-4:5 6:8-7:9 10:20-11:14 10:20-16:24 22:24-26:28 26:37-30:37 39:49-39:47 51:53-52:54 55:58-56:60 60:65-62:63 60:65-65:66 74:78-68:73 81:84-75:81 86:89-83:85 91:94-87:90 96:99-96:97 101:106-99:104 108:110-106:109 112:116-111:112 118:129-114:120 131:142-122:128 144:150-130:132 152:156-92:94 157:157-133:133"
+  },
+  {
+    "id": "separable",
+    "source": "Sie bringt ihrem Freund morgen ein Buch mit.",
+    "translation": "She will bring her boyfriend a book tomorrow.",
+    "projection": "0:2-0:2 4:9-4:7 4:9-9:13 11:15-15:17 17:22-19:27 24:29-36:43 31:33-29:29 35:38-31:34 43:43-44:44"
+  },
+  {
+    "id": "idiom",
+    "source": "Er steht heute auf dem Schlauch.",
+    "translation": "He is on the hose today.",
+    "projection": "0:1-0:1 3:7-3:4 9:13-18:22 15:17-6:7 19:21-9:11 23:30-13:16 31:31-23:23"
+  },
+  {
+    "source": "Was ihr über die Venusfalle und die Aufregung rund um den KI-Chip-Hersteller Nvidia wissen sollt, das erklärt hier gleich US-Wirtschaftskorrespondentin Ann-Kathrin Nezik.",
+    "translation": "What you should know about the Venus trap and the excitement surrounding the AI chip manufacturer Nvidia is explained here by US business correspondent Ann-Kathrin Nezik.",
+    "projection": "0:2-0:3 4:6-5:7 8:11-21:25 13:15-27:29 17:26-31:35 17:26-37:40 28:30-42:44 32:34-46:48 36:44-50:59 46:49-61:71 54:56-73:75 58:59-77:78 61:64-80:83 66:75-85:96 77:82-98:103 84:89-16:19 91:95-9:14 102:108-105:106 102:108-108:116 110:113-118:121 122:123-126:127 125:150-123:124 125:150-129:136 125:150-138:150 152:154-152:154 155:155-155:155 156:162-156:162 164:168-164:168 169:169-169:169",
+    "id": "second_omitted_links"
+  }
+]

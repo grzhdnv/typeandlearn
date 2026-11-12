@@ -1,6 +1,6 @@
 # TypeAndLearn Roadmap
 
-Updated: 3 November 2026
+Updated: 11 November 2026
 
 This is the current backlog. The production plan records the target architecture;
 checkmarks in the historical issue map do not establish production readiness.
@@ -30,6 +30,19 @@ This supersedes the critic/NMT acceptance tasks in the historical sections below
 - [x] Separate saved definitions from text occurrences with an account-language dictionary; retain legacy conflicts and verify deletion, re-addition, reuse, export and erasure.
 - [x] Isolate backend checks/CI from the development database and provider credentials.
 - [x] Verify the user's real deletion of three texts against a snapshot and live API: correct counts/source links, preserved definitions, and no unrelated changes.
+- [x] Import public article URLs and individual YouTube caption tracks through an editable preview, retaining source evidence and using the existing intake pipeline; see [web import](web-import.md).
+- [x] Queue local OpenRouter minute-limit waits across resets without failed attempts or fallback; retain caps and check deletion/job ownership during waits; see [request pacing](request-pacing.md).
+- [x] Restore one-sentence-per-request original enrichment after unusable live batch output; retain local-minute queueing and paragraph display.
+- Parked experiment: paragraph-aware batching; disabled in normal processing pending live quality/reliability work; see [paragraph batching](paragraph-batching.md).
+- [x] Narrow singleton context to immediate neighbors, compact target-only instructions, reduce concurrency to three and validate marked hint positions; see [focused requests](focused-singleton-2026-11-11.md).
+- [x] Evaluate focused requests: format/speed improved, 1/3 fully valid; remaining English marker indices need work before full resume; see [pilot results](focused-real-pilot-2026-11-11.md).
+- [x] Generate English spans using only source-token IDs and compile highlight markers locally; validate complete in-group links, preserve old display/storage; see [source-ID spans](source-id-spans-2026-11-11.md).
+- [x] Separate immediate translation saves from optional durable hint jobs; prioritize current Practice hints, reuse saved hints, retry hints independently and highlight whole groups; see [optional hints](optional-hints.md).
+- [x] Reject observed one-character translations/hints, remove the suspect regex output-schema constraint, invalidate old cache provenance and quarantine invalid output; see [incident](single-character-output-2026-11-11.md).
+- [x] Test fixed local chunks with Azure plus a full-sentence alignment comparison: direct chunks lose context; aligned hints improve reference/verb cases but idiom and missing-link failures remain; see [Azure pilot](azure-chunks-2026-11-12.md).
+- [x] Implement and locally enable opt-in Azure German sentence translation/local hints, missing-link broadening/fallback, exact source occurrences, known-idiom review and character accounting; verify fresh invented smoke, worker persistence and browser behavior; see [pipeline](azure-translation-pipeline.md).
+- [x] Replace the unhelpful whole-sentence fallback with explicit partial hints, preserve usable groups, and repair saved fallbacks from cache without retranslating or resetting progress; see [partial hints](partial-azure-hints-2026-11-12.md).
+- [ ] Evaluate broader German/idiom quality and unresolved source words; hint availability is not semantic acceptance. Source-span alignment is retained as historical research, not required for normal processing.
 - [ ] Use complete practice sessions and collect specific usability/content defects.
 - Deferred research: critic redesign, broad model comparisons, NMT alignment and linguistic acceptance scoring.
 

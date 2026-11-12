@@ -7,6 +7,7 @@ import unicodedata
 from itertools import groupby
 from typing import Callable, Optional
 
+from schemas.imports import SourceImport
 from core.metadata import normalize_category, normalize_optional_metadata
 from models.cache import compute_translation_hash
 from models.texts import PracticeSentenceRecord, SentenceRecord, TextRecord, WordFrequencyRecord
@@ -14,15 +15,20 @@ from repositories.cache_repository import CacheRepository, DailyBudgetExceededEr
 from repositories.job_repository import JobRepository, LeaseLostError
 from repositories.text_repository import TextRepository
 from schemas.texts import AnnotationUpdateRequest, HintGroup, Paragraph, PracticeSentence, Sentence, TextData, TextTitle, TextUpdateRequest, TopWord
-from core.llm_context import llm_text_id, llm_capacity_wait
+from core.llm_context import llm_text_id, llm_capacity_wait, llm_check_active
 from services.enrichment_errors import enrichment_failure_message
 from services.hint_validation import normalize_hints
 from services.intake_headers import HEADER_POLICY, local_headers, confirmed_headers, could_have_headers
 from schemas.quality import GENERATION_POLICY_VERSION
+from schemas.optional_hints import validate_translation_text
 from services.dictionary_service import DictionaryService
 from services.llm_service import LlmService
+from services.azure_translation_service import AzureTranslationService
+from services.azure_alignment import TranslationNeedsReview
 from services.preprocessing_service import PreprocessingService
 from services.word_selection import EXERCISE_SEED_LIMIT, select_top_words
+from services.translation_batches import BatchSentence, CACHE_SUFFIX, paragraph_context
+from services.translation_context import CACHE_SUFFIX as FOCUSED_CACHE_SUFFIX, nearby_context
 
 
 logger = logging.getLogger(__name__)
@@ -40,16 +46,23 @@ class TextService:
         cache_repository: Optional[CacheRepository] = None,
         daily_token_limit: int = 50_000,
         prompt_version: str = "v1",
+        translation_concurrency: int = 3,
+        translation_engine: AzureTranslationService | None = None,
     ) -> None:
         """Bind storage, generation, caching, and background job dependencies."""
         self._repository = repository
         self._llm = llm
+        self._translation_engine = translation_engine
         self._preprocessing = preprocessing
         self._dictionary = dictionary
         self._job_repository = job_repository
         self._cache_repository = cache_repository
         self._daily_token_limit = daily_token_limit
         self._prompt_version = prompt_version
+        if not 1 <= translation_concurrency <= 15:
+            raise ValueError("Translation concurrency must be between 1 and 15")
+        self._translation_concurrency = translation_concurrency
+        self.priority_hint_checkpoint: Callable[[], None] | None = None
 
     @staticmethod
     def _effective_stage(record: TextRecord) -> str:
@@ -69,6 +82,13 @@ class TextService:
     ) -> TextData:
         """Reconstruct the nested API response from flat database records."""
 
+        hint_statuses = self._repository.hint_statuses(record.id, record.owner_id) if record.id is not None else {}
+        def hint_status(hints, kind, sentence_id):
+            if not hints:
+                return hint_statuses.get((kind, sentence_id), "missing")
+            usable = sum(bool(h.get("available", True) and h.get("hint", "").strip()) for h in hints)
+            return "ready" if usable == len(hints) else "partial" if usable else "unavailable"
+
         paragraphs = []
         # Group sentences by paragraph_index
         for p_idx, s_group in groupby(
@@ -83,6 +103,7 @@ class TextService:
                 sentences.append(
                     Sentence(
                         index=s.sentence_index,
+                        hint_status=hint_status(hints, "original", s.id),
                         text=s.original_text,
                         translation=s.translation or "",
                         translation_hints=[HintGroup(**h) for h in hints] if hints else [],
@@ -99,6 +120,7 @@ class TextService:
             practice_sentences.append(
                 PracticeSentence(
                     index=p.sentence_index,
+                    hint_status=hint_status(hints, "generated", p.id),
                     sentence=p.sentence,
                     translation=p.translation,
                     translation_hints=[HintGroup(**h) for h in hints] if hints else [],
@@ -110,6 +132,7 @@ class TextService:
         return TextData(
             id=record.id,
             source_text=record.source_text,
+            source_import=(record.intake_options or {}).get("source_import"),
             title=record.title,
             status=record.status,
             language=record.language,
@@ -197,6 +220,7 @@ class TextService:
         author: str | None = None,
         category: str | None = None,
         filtering_method: str = "spacy",
+        source_import: SourceImport | None = None,
     ) -> TextRecord:
         """Persist immutable source and its durable job without NLP or provider work."""
         languages = {
@@ -228,6 +252,7 @@ class TextService:
             owner_id=owner_id,
             source_text=text,
             intake_options={
+                "source_import": source_import.model_dump() if source_import else None,
                 "prepared": False,
                 "header_policy": HEADER_POLICY,
                 "intake_title": title,
@@ -519,10 +544,18 @@ class TextService:
                     if waiters == 0 and current.enrichment_stage == "waiting_for_capacity":
                         self._repository.update_processing_state(text_id, owner_id, "processing", resume_stage)
 
+        def check_active() -> None:
+            if ensure_lease:
+                ensure_lease()
+            if self._repository.load_one_text(text_id, owner_id) is None:
+                raise LeaseLostError("Text was deleted while waiting for provider capacity")
+
         wait_token = llm_capacity_wait.set(capacity_wait)
+        active_token = llm_check_active.set(check_active)
         try:
             self._process_pending_text(text_id, owner_id, ensure_lease=ensure_lease)
         finally:
+            llm_check_active.reset(active_token)
             llm_capacity_wait.reset(wait_token)
             llm_text_id.reset(token)
 
@@ -536,7 +569,8 @@ class TextService:
         try:
             check_lease()
             record = self._prepare_intake(record, check_lease)
-            if getattr(self._llm, "is_configured", True) is False:
+            translator = self._translation_engine if self._translation_engine and record.language.lower() == "german" else self._llm
+            if getattr(translator, "is_configured", True) is False:
                 raise RuntimeError("AI enrichment is unavailable. Configure a provider key to enable translations and generated drills; original-text practice is available.")
             record = self._repository.update_processing_state(text_id, owner_id, "processing", "translating")
 
@@ -557,26 +591,66 @@ class TextService:
             import asyncio
             
             translation_failures: list[str] = []
+            review_failures: list[str] = []
 
             async def _translate_all():
-                sem = asyncio.Semaphore(15)
-                
-                async def _translate_and_update(s, idx):
+                sem = asyncio.Semaphore(self._translation_concurrency)
+                batching = getattr(translator, "supports_sentence_batches", False) is True
+                paragraphs: dict[int, str] = {}
+                for sentence in s_records:
+                    paragraphs.setdefault(sentence.paragraph_index, "")
+                    paragraphs[sentence.paragraph_index] += (" " if paragraphs[sentence.paragraph_index] else "") + sentence.original_text
+                contexts = {p: LlmService._input_json({"document": translation_context,
+                            "paragraph": paragraph_context(body)}) for p, body in paragraphs.items()}
+                source_sentences = [s.original_text for s in s_records]
+                local_contexts = {s.id: nearby_context(source_sentences, index)
+                                  for index, s in enumerate(s_records)}
+                cache_version = self._prompt_version + (CACHE_SUFFIX if batching else FOCUSED_CACHE_SUFFIX + ":translation-only-v2")
+
+                async def record_usage(result):
+                    usage = getattr(result, "usage", None)
+                    if self._cache_repository and usage is not None and getattr(self._llm, "usage_recorded_at_transport", False) is not True:
+                        prompt_tokens = getattr(usage, "input_tokens", None)
+                        if prompt_tokens is None:
+                            prompt_tokens = getattr(usage, "request_tokens", 0) or 0
+                        completion_tokens = getattr(usage, "output_tokens", None)
+                        if completion_tokens is None:
+                            completion_tokens = getattr(usage, "response_tokens", 0) or 0
+                        total_tokens = getattr(usage, "total_tokens", 0) or (prompt_tokens + completion_tokens)
+
+                        if total_tokens > 0:
+                            spec = getattr(self._llm, "model_name", getattr(self._llm, "_model_name", "unknown"))
+                            provider, model = spec.split(":", 1) if ":" in spec else ("unknown", spec)
+                            provider = getattr(result, "provider", provider)
+                            model = getattr(result, "model", model)
+                            est_cost = getattr(result, "estimated_cost_usd", 0.0)
+                            await asyncio.to_thread(
+                                self._cache_repository.record_usage,
+                                owner_id=owner_id,
+                                provider=provider,
+                                model=model,
+                                prompt_tokens=prompt_tokens,
+                                completion_tokens=completion_tokens,
+                                total_tokens=total_tokens,
+                                estimated_cost_usd=est_cost,
+                            )
+
+                async def _translate_and_update(s, idx, supplied=None, cache_only=False):
                     check_lease()
                     if s.status != "pending":
                         return
 
-                    context = translation_context
+                    context = contexts[s.paragraph_index] if batching else local_contexts[s.id]
                     sentence_hash = compute_translation_hash(s.original_text, context, record.title)
 
                     # Check translation cache before invoking LLM
-                    if self._cache_repository:
+                    if self._cache_repository and supplied is None and translator is self._llm:
                         cached = await asyncio.to_thread(
                             self._cache_repository.get_translation,
                             source_language=record.language,
                             target_language="English",
                             sentence_hash=sentence_hash,
-                            prompt_version=self._prompt_version,
+                            prompt_version=cache_version,
                         )
                         if cached:
                             cache_body = cached.translation_hints
@@ -586,9 +660,11 @@ class TextService:
                                     raise ValueError("Cache uses a different generation policy")
                                 if not isinstance(hints, list) or not cached.translation.strip():
                                     raise ValueError("Invalid cached translation")
-                                validated_hints = normalize_hints(
+                                if not batching:
+                                    validate_translation_text(s.original_text, cached.translation)
+                                validated_hints = (normalize_hints(
                                     s.original_text, [HintGroup.model_validate(h) for h in hints], require_group_reasons=False
-                                )
+                                ) if hints else [])
                             except (ValueError, TypeError):
                                 logger.info("Ignoring invalid translation cache for sentence %s.", s.id)
                             else:
@@ -600,8 +676,12 @@ class TextService:
                                 logger.info(f"Translation cache hit for sentence {s.id}.")
                                 return
 
-                    # Check daily budget before invoking LLM on cache miss
-                    if self._cache_repository:
+                    if cache_only:
+                        return
+
+                    # Already generated valid outputs must save even if that call
+                    # consumed the remaining budget. Admission guarded the request.
+                    if self._cache_repository and supplied is None and translator is self._llm:
                         has_budget = await asyncio.to_thread(
                             self._cache_repository.check_daily_budget,
                             owner_id=owner_id,
@@ -617,15 +697,25 @@ class TextService:
                     async with sem:
                         check_lease()
                         try:
-                            result = await self._llm.translate_sentence_async(
-                                title=record.title,
-                                context=context,
-                                target_sentence=s.original_text,
-                                owner_id=owner_id,
-                                source_language=record.language,
-                            )
-                            usage = getattr(result, "usage", None)
+                            result = supplied
+                            if result is None:
+                                result = await (self._llm.translate_sentence_async if batching else translator.translate_text_async)(
+                                    title=record.title,
+                                    context=context,
+                                    target_sentence=s.original_text,
+                                    owner_id=owner_id,
+                                    source_language=record.language,
+                                )
 
+                            if supplied is not None:
+                                if not result.translation.strip():
+                                    raise ValueError("Batch translation cannot be empty")
+                                # Validate against the actual destination row too,
+                                # before any persistence or cache write.
+                                result.translation_hints = normalize_hints(
+                                    s.original_text, result.translation_hints, require_group_reasons=False)
+                            if not batching:
+                                validate_translation_text(s.original_text, result.translation)
                             s.translation = result.translation
                             s.translation_hints = [hg.model_dump() for hg in result.translation_hints]
                             s.status = "processed"
@@ -634,7 +724,7 @@ class TextService:
                             logger.info(f"Saved translation for sentence {s.id}.")
 
                             # Store translation in cache
-                            if self._cache_repository:
+                            if self._cache_repository and translator is self._llm:
                                 await asyncio.to_thread(
                                     self._cache_repository.store_translation,
                                     source_language=record.language,
@@ -643,50 +733,86 @@ class TextService:
                                     translation=result.translation,
                                     translation_hints={"hints": s.translation_hints,
                                                        "quality_policy": getattr(result, "quality_policy", None)},
-                                    prompt_version=self._prompt_version,
+                                    prompt_version=cache_version,
                                 )
 
-                            # Record token usage
-                            if self._cache_repository and usage is not None and getattr(self._llm, "usage_recorded_at_transport", False) is not True:
-                                prompt_tokens = getattr(usage, "input_tokens", None)
-                                if prompt_tokens is None:
-                                    prompt_tokens = getattr(usage, "request_tokens", 0) or 0
-                                completion_tokens = getattr(usage, "output_tokens", None)
-                                if completion_tokens is None:
-                                    completion_tokens = getattr(usage, "response_tokens", 0) or 0
-                                total_tokens = getattr(usage, "total_tokens", 0) or (prompt_tokens + completion_tokens)
-
-                                if total_tokens > 0:
-                                    spec = getattr(self._llm, "model_name", getattr(self._llm, "_model_name", "unknown"))
-                                    provider, model = spec.split(":", 1) if ":" in spec else ("unknown", spec)
-                                    provider = getattr(result, "provider", provider)
-                                    model = getattr(result, "model", model)
-                                    est_cost = getattr(result, "estimated_cost_usd", 0.0)
-                                    await asyncio.to_thread(
-                                        self._cache_repository.record_usage,
-                                        owner_id=owner_id,
-                                        provider=provider,
-                                        model=model,
-                                        prompt_tokens=prompt_tokens,
-                                        completion_tokens=completion_tokens,
-                                        total_tokens=total_tokens,
-                                        estimated_cost_usd=est_cost,
-                                    )
+                            await record_usage(result)
+                            if self.priority_hint_checkpoint:
+                                await asyncio.to_thread(self.priority_hint_checkpoint)
                         except (DailyBudgetExceededError, LeaseLostError):
                             raise
                         except Exception as error:
+                            if isinstance(error, TranslationNeedsReview):
+                                review_failures.append(str(error))
                             detail = enrichment_failure_message(error)
                             if detail:
                                 translation_failures.append(detail)
                             logger.info(f"Translation attempt failed for sentence {s.id}; use retry enrichment to try again.")
 
-                await asyncio.gather(*[_translate_and_update(s, idx) for idx, s in enumerate(s_records, start=1)])
+                if not batching:
+                    await asyncio.gather(*[_translate_and_update(s, idx) for idx, s in enumerate(s_records, start=1)])
+                    return
+
+                # Cache hits and already completed sentences never enter a batch.
+                # Keep full paragraph context even when only some sentences need work.
+                for idx, sentence in enumerate(s_records, start=1):
+                    await _translate_and_update(sentence, idx, cache_only=True)
+                # Stored sentence_index restarts within EACH paragraph. Use a
+                # document-global ordinal over the complete frozen sentence list,
+                # including completed/cache-hit rows, so retry IDs stay unique/stable.
+                records = dict(enumerate(s_records))
+                pending = [BatchSentence(index, s.paragraph_index, s.original_text)
+                           for index, s in records.items() if s.status == "pending"]
+                batches = self._llm.plan_translation_batches(pending, record.title, translation_context,
+                                                            paragraphs, record.language)
+
+                async def translate_batch(items):
+                    check_lease()
+                    if len(items) == 1:
+                        sentence = records[items[0].sentence_id]
+                        await _translate_and_update(sentence, sentence.sentence_index + 1)
+                        return
+                    try:
+                        async with sem:
+                            check_lease()
+                            if self._cache_repository and not self._cache_repository.check_daily_budget(owner_id, self._daily_token_limit):
+                                raise DailyBudgetExceededError("Daily application token budget exhausted")
+                            outcome = await self._llm.translate_batch_async(
+                                title=record.title, context=translation_context, items=items,
+                                paragraphs=paragraphs, owner_id=owner_id, source_language=record.language)
+                    except (DailyBudgetExceededError, LeaseLostError):
+                        raise
+                    except Exception as error:
+                        # A transport/malformed-response failure stays pending for normal
+                        # retry enrichment. Do not fan an outage into N singleton calls.
+                        detail = enrichment_failure_message(error)
+                        if detail:
+                            translation_failures.append(detail)
+                        logger.info("Translation batch failed; its %s sentences remain pending.", len(items))
+                        return
+                    # The transport normally records this once. Compatibility
+                    # adapters without transport accounting record aggregate usage here.
+                    await record_usage(outcome)
+                    # Save every valid item before retrying only missing/invalid ones.
+                    for item in items:
+                        result = outcome.translations.get(item.sentence_id)
+                        if result is not None:
+                            await _translate_and_update(records[item.sentence_id], item.sentence_id + 1, supplied=result)
+                    for item in items:
+                        if item.sentence_id not in outcome.translations:
+                            await _translate_and_update(records[item.sentence_id], item.sentence_id + 1)
+
+                await asyncio.gather(*(translate_batch(batch) for batch in batches))
 
             asyncio.run(_translate_all())
             if any(sentence.status != "processed" for sentence in s_records):
+                if review_failures:
+                    raise TranslationNeedsReview(review_failures[0] + " Other completed translations are saved.")
                 detail = translation_failures[0] + " " if translation_failures else ""
                 raise RuntimeError("Some sentences could not be translated. " + detail
                                    + "Your source and completed translations are saved; original-text practice is available.")
+
+            self.queue_background_hints(text_id, owner_id)
 
             # 2. Generate Practice Sentences
             check_lease()
@@ -697,7 +823,7 @@ class TextService:
             selected_words = select_top_words(frequencies, EXERCISE_SEED_LIMIT, learned_words)
             top_words = [word.word for word in selected_words]
             
-            if top_words and (not self._repository.load_practice_sentences(text_id, owner_id)
+            if getattr(self._llm, "is_configured", True) is not False and top_words and (not self._repository.load_practice_sentences(text_id, owner_id)
                               or (record.intake_options or {}).get("regenerate_practice")):
                 if self._cache_repository and not self._cache_repository.check_daily_budget(owner_id, self._daily_token_limit):
                     raise DailyBudgetExceededError(
@@ -779,13 +905,15 @@ class TextService:
                                 total_tokens=tot_tokens,
                                 estimated_cost_usd=est_cost,
                             )
-                except (DailyBudgetExceededError, LeaseLostError):
+                except (DailyBudgetExceededError, LeaseLostError, TranslationNeedsReview):
                     raise
                 except Exception as error:
                     detail = enrichment_failure_message(error)
                     raise RuntimeError("Practice drills could not be generated. "
                                        + (detail + " " if detail else "You can retry enrichment. ")
                                        + "Your source and completed translations are saved; original-text practice is available.") from error
+
+            self.queue_background_hints(text_id, owner_id)
 
             # Dictionary repair shares the exact selection used by display and drills.
             self._fill_missing_definitions(record, select_top_words(frequencies, learned=learned_words), check_lease)
@@ -799,11 +927,43 @@ class TextService:
         except Exception as err:
             check_lease()
             from services.preprocessing_service import MissingLanguageModelError
-            known = isinstance(err, (ValueError, MissingLanguageModelError, DailyBudgetExceededError))
+            known = isinstance(err, (ValueError, MissingLanguageModelError, DailyBudgetExceededError, TranslationNeedsReview))
             message = (enrichment_failure_message(err) if isinstance(err, DailyBudgetExceededError) else None)
             message = message or (str(err) if known or type(err) is RuntimeError else "Text preparation failed; your source is saved. Retry enrichment.")
             self._repository.update_processing_state(text_id, owner_id, "failed", "failed", message)
             raise
+
+    def queue_background_hints(self, text_id: int, owner_id: str) -> None:
+        if self._job_repository:
+            self._repository.queue_hints(text_id, owner_id)
+
+    def request_hints(self, text_id: int, owner_id: str, target_type: str, sentence_index: int,
+                      retry: bool = False) -> None:
+        self._repository.queue_hints(text_id, owner_id, target_type=target_type,
+                                     sentence_index=sentence_index, retry=retry)
+
+    def process_hints(self, text_id: int, owner_id: str, payload: dict,
+                      ensure_lease: Callable[[], None]) -> None:
+        import asyncio
+        ensure_lease()
+        snapshot = self._repository.hint_snapshot(text_id, owner_id, payload)
+        if snapshot is None:
+            return
+        source, translation, language = snapshot
+        translator = self._translation_engine if self._translation_engine and language.lower() == "german" else self._llm
+        if translator is self._llm and self._cache_repository and not self._cache_repository.check_daily_budget(owner_id, self._daily_token_limit):
+            raise DailyBudgetExceededError("Daily token budget exceeded")
+        token = llm_text_id.set(text_id)
+        active = llm_check_active.set(ensure_lease)
+        try:
+            hints = asyncio.run(translator.generate_hints_async(source, translation, language, owner_id))
+            hints = normalize_hints(source, hints, require_group_reasons=False)
+            ensure_lease()
+            if not self._repository.save_hints(text_id, owner_id, payload, source, translation, hints):
+                raise RuntimeError("Sentence changed while hints were generated; retry hints for its saved translation")
+        finally:
+            llm_check_active.reset(active)
+            llm_text_id.reset(token)
 
     def _fill_missing_definitions(
         self, record: TextRecord, words: list[TopWord],

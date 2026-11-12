@@ -2,6 +2,8 @@
  * Sentence item in original text paragraphs.
  */
 export type HintGroup = {
+  available?: boolean;
+  source_indices?: number[] | null;
   words: string[];
   hint: string;
 };
@@ -14,6 +16,7 @@ export type Sentence = {
   text: string;
   translation: string;
   translation_hints: HintGroup[];
+  hint_status?: "missing" | "queued" | "generating" | "failed" | "ready" | "partial" | "unavailable";
 };
 
 /**
@@ -32,6 +35,7 @@ export type PracticeSentence = {
   sentence: string;
   translation: string;
   translation_hints: HintGroup[];
+  hint_status?: "missing" | "queued" | "generating" | "failed" | "ready" | "partial" | "unavailable";
 };
 
 /**
@@ -47,7 +51,21 @@ export type TopWord = {
 /**
  * Canonical text payload returned by the backend.
  */
+export type CaptionCue = { start: number; end: number; text: string };
+export type SourceImport = {
+  url: string;
+  kind: "article" | "youtube";
+  title: string;
+  author: string;
+  language: string;
+  caption_type?: "manual" | "automatic" | null;
+  original_text: string;
+  cues: CaptionCue[];
+};
+export type ImportPreview = { text: string; source: SourceImport; warning: string };
+
 export type TextData = {
+  source_import?: SourceImport | null;
   source_text?: string | null;
   id?: number;
   title: string;
@@ -72,6 +90,7 @@ export type TextData = {
  * Lightweight title record used in text selection lists.
  */
 export type TextTitle = {
+  translated_sentences?: number;
   id: string;
   title: string;
   status: string;

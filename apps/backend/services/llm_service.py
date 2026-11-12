@@ -31,17 +31,21 @@ from pydantic_ai.providers.deepseek import DeepSeekProvider
 from pydantic_ai.providers.groq import GroqProvider
 from pydantic_ai.providers.openrouter import OpenRouterProvider
 
+from services.translation_batches import BatchAnnotations, BatchResult, BatchSentence, batch_payload, decode_batch
 from services.openrouter_policy import FREE_ROUTING, reasoning_settings, uses_native_output, uses_prompted_output, validate_free_model
 
 from core.settings import Settings
+from schemas.optional_hints import PlainTranslation, GroupHints, validate_translation_text
+from services.azure_translation_service import AzureTranslationService
+from services.hint_validation import bind_group_hints
 from schemas.texts import FilteredWordsResponse, GeneratedMetadata, PracticeSentencesResponse, SentenceTranslation
-from core.llm_context import llm_run_id, llm_capacity_wait
+from core.llm_context import llm_run_id, llm_capacity_wait, llm_check_active
 from uuid import uuid4
 from repositories.llm_log_repository import LlmLogRepository
 from services.provider_governor import ProviderBudgetExceeded, ProviderGovernor, QuotaUnavailable
-from services.hint_validation import bind_simple_translation, normalize_hints, source_tokens, bind_indexed_translation
+from services.hint_validation import bind_source_aligned_translation, bind_simple_translation, normalize_hints, source_tokens, bind_indexed_translation
 from services.provider_errors import is_structured_output_failure
-from schemas.quality import LearningQualityError, LearningQualityReview, PracticeDrafts, PracticeQualityReview, TranslationQualityReview, SourceEvidence, SimpleIndexedTranslation, simple_annotation_schema, QUALITY_POLICY_VERSION, GENERATION_POLICY_VERSION, source_bound_translation_schema, single_item_review_schema, IndexedSentenceTranslation, IndexedSourceEvidence, source_bound_evidence_schema, decode_source_evidence, IndexedTranslationReview, source_bound_review_schema, decode_translation_review
+from schemas.quality import SourceAlignedTranslation, source_aligned_schema, LearningQualityError, LearningQualityReview, PracticeDrafts, PracticeQualityReview, TranslationQualityReview, SourceEvidence, SimpleIndexedTranslation, QUALITY_POLICY_VERSION, GENERATION_POLICY_VERSION, source_bound_translation_schema, single_item_review_schema, IndexedSentenceTranslation, IndexedSourceEvidence, source_bound_evidence_schema, decode_source_evidence, IndexedTranslationReview, source_bound_review_schema, decode_translation_review
 
 logger = logging.getLogger("typeandlearn.llm")
 _owner: ContextVar[str] = ContextVar("provider_owner", default="owner_local_default")
@@ -129,18 +133,29 @@ class _GovernedTransport(httpx.AsyncBaseTransport):
         estimate = math.ceil(len(body_bytes) / 3) + 128
         call_id = None
         if self.governor:
-            deadline = time.monotonic() + (self.settings.groq_max_wait_seconds if provider == "groq" else self.settings.openrouter_max_wait_seconds if provider == "openrouter" else 0)
+            wait_limit = (self.settings.groq_max_wait_seconds if provider == "groq"
+                          else self.settings.openrouter_max_wait_seconds if provider == "openrouter" else 0)
+            deadline: float | None = None
             waiting = False
             callback = llm_capacity_wait.get()
+            check_active = llm_check_active.get()
             try:
                 while True:
+                    if check_active:
+                        await asyncio.to_thread(check_active)
                     try:
                         call_id = await asyncio.to_thread(self.governor.reserve, provider, model, _owner.get(), _task.get(), input_bound, estimate, max_output)
                         if self.audit and log_id:
                             await asyncio.to_thread(self.audit.attach_call, log_id, call_id)
                         break
                     except QuotaUnavailable as error:
-                        remaining = deadline - time.monotonic()
+                        # Local OpenRouter minute windows are normal queue admission:
+                        # keep waiting without retries, fallback or failed log entries.
+                        # Daily allowances and upstream cooldowns retain bounded policy.
+                        queued = provider == "openrouter" and error.scope == "minute"
+                        if not queued and deadline is None:
+                            deadline = time.monotonic() + wait_limit
+                        remaining = math.inf if queued else cast(float, deadline) - time.monotonic()
                         if remaining <= 0 or error.wait_seconds > remaining:
                             return httpx.Response(429, request=request, headers={"retry-after": str(math.ceil(error.wait_seconds))},
                                                   json={"error": {"type": "typeandlearn_policy", "code": "provider_quota", "retry_after_seconds": math.ceil(error.wait_seconds), "message": "Provider quota is unavailable; try fallback or retry later"}})
@@ -258,9 +273,13 @@ class LlmService:
         self._model_name, self._structured_model_name = model_name, structured_model_name
         self._fallbacks = fallback_models or []
         self._governor = governor
+        self.translation_engine: AzureTranslationService | None = None
         self._settings = governor.settings if governor else Settings()
         self._prompts = {
             "translation": self._read_prompt(translation_prompt_path),
+            "translation_plain": self._read_prompt("apps/backend/prompts/translate_only.md"),
+            "hint_groups": self._read_prompt("apps/backend/prompts/group_hints.md"),
+            "translation_batch": self._read_prompt("apps/backend/prompts/annotate_batch.md") + "\n\n" + self._read_prompt(translation_prompt_path),
             "practice": self._read_prompt(practice_prompt_path),
             "metadata": self._read_prompt("apps/backend/prompts/metadata_prompt.txt"),
             "translation_source": self._read_prompt("apps/backend/prompts/analyze_source.md"),
@@ -321,7 +340,7 @@ class LlmService:
             raise LlmNotConfiguredError("LLM provider credentials are not configured.")
         owner_token, task_token = _owner.set(owner_id), _task.set(task)
         run_token = llm_run_id.set(llm_run_id.get() or uuid4().hex)
-        primary = self._model_name if task == "translation" else self._structured_model_name
+        primary = self._model_name if task in {"translation", "translation_plain", "hint_groups", "translation_batch"} else self._structured_model_name
         specs = [spec for spec in dict.fromkeys([primary, *self._fallbacks]) if spec in self._models]
         try:
             for index, spec in enumerate(specs):
@@ -342,7 +361,13 @@ class LlmService:
                     if isinstance(result, IndexedTranslationReview):
                         result = cast(T, decode_translation_review(result, review_relation_hints or []))
                     try:
-                        if isinstance(result, SimpleIndexedTranslation):
+                        if isinstance(result, PlainTranslation):
+                            validate_translation_text(source_text or "", result.translation)
+                        elif isinstance(result, GroupHints):
+                            bind_group_hints(source_text or "", result)
+                        elif isinstance(result, SourceAlignedTranslation):
+                            bind_source_aligned_translation(source_text or "", result)
+                        elif isinstance(result, SimpleIndexedTranslation):
                             bind_simple_translation(source_text or "", result)
                         elif isinstance(result, IndexedSentenceTranslation):
                             bind_indexed_translation(source_text or "", result)
@@ -426,8 +451,10 @@ class LlmService:
                 try:
                     output_tokens = self._settings.llm_max_output_tokens
                     annotation_items = 0
-                    if task == "translation":
+                    if task in {"translation", "hint_groups"}:
                         annotation_items = len(source_tokens(source_text or ""))
+                    elif task == "translation_batch":
+                        annotation_items = review_items or 0
                     elif task == "translation_source":
                         annotation_items = review_items or 0
                     elif task == "translation_review":
@@ -438,7 +465,7 @@ class LlmService:
                     elif task == "practice":
                         output_tokens = min(self._settings.llm_practice_max_output_tokens, output_tokens)
                     result = await agent.run(prompt, model_settings={"max_tokens": output_tokens})
-                    decoded = bind_simple_translation(source_text or "", result.output) if isinstance(result.output, SimpleIndexedTranslation) else bind_indexed_translation(source_text or "", result.output) if isinstance(result.output, IndexedSentenceTranslation) else result.output
+                    decoded = bind_source_aligned_translation(source_text or "", result.output) if isinstance(result.output, SourceAlignedTranslation) else bind_simple_translation(source_text or "", result.output) if isinstance(result.output, SimpleIndexedTranslation) else bind_indexed_translation(source_text or "", result.output) if isinstance(result.output, IndexedSentenceTranslation) else result.output
                     if isinstance(result.output, IndexedSourceEvidence):
                         decoded = decode_source_evidence(result.output)
                     if isinstance(result.output, IndexedTranslationReview):
@@ -536,7 +563,7 @@ class LlmService:
         """Generate with structural validation and the existing bounded format repair."""
         token = llm_run_id.set(llm_run_id.get() or uuid4().hex)
         try:
-            wire_type = simple_annotation_schema(source_tokens(source_text or "")) if output_type is SentenceTranslation else output_type
+            wire_type = source_aligned_schema(source_tokens(source_text or "")) if output_type is SentenceTranslation else output_type
             output, usage, spec = await self._execute(task, prompt, cast(type[T], wire_type), owner_id, source_text)
             if isinstance(output, (SentenceTranslation, PracticeSentencesResponse)):
                 setattr(output, "quality_policy", GENERATION_POLICY_VERSION)
@@ -583,6 +610,38 @@ class LlmService:
         return LlmService._input_json({"language": source_language, "title": title,
             "context": context, "sentence": target_sentence, "source_tokens": {str(i): word for i, word in enumerate(source_tokens(target_sentence))}})
 
+    @property
+    def supports_sentence_batches(self) -> bool:
+        # Paragraph batching is parked after unusable live provider output.
+        # Normal enrichment uses the validated one-sentence request path.
+        return False
+
+    def plan_translation_batches(self, items: list[BatchSentence], title: str, context: str,
+                                 paragraphs: dict[int, str], language: str) -> list[list[BatchSentence]]:
+        from services.translation_batches import plan_batches
+        return plan_batches(items, title, context, paragraphs, language,
+                            max_input_tokens=self._settings.translation_batch_input_tokens,
+                            max_request_bytes=self._settings.llm_max_request_bytes,
+                            max_output_tokens=self._settings.llm_annotation_max_output_tokens)
+
+    async def _translate_batch(self, title: str, context: str, items: list[BatchSentence],
+                               paragraphs: dict[int, str], owner_id: str, source_language: str) -> BatchResult:
+        prompt = self._input_json(batch_payload(items, title, context, paragraphs, source_language))
+        output, usage, spec = await self._execute("translation_batch", prompt, BatchAnnotations, owner_id,
+            review_items=sum(len(source_tokens(s.text)) for s in items) + 2 * len(items))
+        result = decode_batch(output, items)
+        result.usage, result.provider, result.model = usage, *spec.split(":", 1)
+        for translated in result.translations.values():
+            setattr(translated, "provider", result.provider)
+            setattr(translated, "model", result.model)
+        return result
+
+    async def translate_batch_async(self, title: str, context: str, items: list[BatchSentence],
+                                    paragraphs: dict[int, str], owner_id: str = "owner_local_default",
+                                    source_language: str = "German") -> BatchResult:
+        return await asyncio.wrap_future(self._submit(self._translate_batch(
+            title, context, items, paragraphs, owner_id, source_language)))
+
     async def translate_sentence_with_usage_async(self, title: str, context: str, target_sentence: str,
                                                   owner_id: str = "owner_local_default", source_language: str = "German") -> tuple[SentenceTranslation, Any]:
         result, usage, spec = await asyncio.wrap_future(self._submit(self._generate_once("translation",
@@ -601,6 +660,28 @@ class LlmService:
                            owner_id: str = "owner_local_default", source_language: str = "German") -> SentenceTranslation:
         return asyncio.run(self.translate_sentence_async(title, context, target_sentence, owner_id, source_language))
 
+    async def translate_text_async(self, title: str, context: str, target_sentence: str,
+                                   owner_id: str = "owner_local_default", source_language: str = "German") -> SentenceTranslation:
+        """Saveable translation with no dependency on optional hint generation."""
+        prompt = self._input_json({"language": source_language, "title": title,
+                                  "context": context, "sentence": target_sentence})
+        output, usage, spec = await asyncio.wrap_future(self._submit(self._generate_once(
+            "translation_plain", prompt, PlainTranslation, owner_id, target_sentence)))
+        result = SentenceTranslation(translation=output.translation.strip(), translation_hints=[])
+        setattr(result, "usage", usage)
+        setattr(result, "quality_policy", GENERATION_POLICY_VERSION)
+        setattr(result, "provider", spec.split(":", 1)[0])
+        setattr(result, "model", spec.split(":", 1)[1])
+        return result
+
+    async def generate_hints_async(self, source: str, translation: str, language: str,
+                                   owner_id: str) -> list:
+        prompt = self._input_json({"language": language, "sentence": source, "translation": translation,
+                                  "source_tokens": {str(i): word for i, word in enumerate(source_tokens(source))}})
+        output, _, _ = await asyncio.wrap_future(self._submit(self._generate_once(
+            "hint_groups", prompt, GroupHints, owner_id, source)))
+        return bind_group_hints(source, output)
+
     @staticmethod
     def _practice_source(context: dict | None) -> str:
         sample = (context or {}).get("source", {})
@@ -614,15 +695,20 @@ class LlmService:
                 self._input_json({"language": source_language, "words": words, "learning_context": learning_context or {}}),
                 PracticeDrafts, owner_id, self._practice_source(learning_context))
             sentences = []
-            # Each exercise uses the same structural annotation path as
-            # originals. Do not ask one model response to invent and annotate a set.
+            # Translate each draft independently; optional hints use the durable queue.
             for draft in drafts.sentences:
-                translated, annotation_usage, _ = await self._generate_once("translation",
-                    self._translation_prompt("Practice exercise", "", draft.sentence, source_language),
-                    SentenceTranslation, owner_id, draft.sentence)
-                usage.incr(annotation_usage)
+                hints = []
+                if self.translation_engine and source_language.lower() == "german":
+                    translated = await self.translation_engine.translate_text_async("Practice exercise", "", draft.sentence, owner_id, source_language)
+                    hints = translated.translation_hints
+                else:
+                    translated, annotation_usage, _ = await self._generate_once("translation_plain",
+                        self._input_json({"language": source_language, "title": "Practice exercise",
+                                          "context": "", "sentence": draft.sentence}),
+                        PlainTranslation, owner_id, draft.sentence)
+                    usage.incr(annotation_usage)
                 sentences.append({"sentence": draft.sentence, "translation": translated.translation,
-                                  "translation_hints": translated.translation_hints})
+                                  "translation_hints": hints})
             output = PracticeSentencesResponse.model_validate({"sentences": sentences})
             setattr(output, "quality_policy", GENERATION_POLICY_VERSION)
             return output, usage, spec

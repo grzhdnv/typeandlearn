@@ -45,22 +45,29 @@ test("hint editor retains a failed draft and sends only annotation text", async 
     const body = route.request().postDataJSON();
     expect(body.source).toBe("Sie ruft an.");
     expect(body.expected_hints).toEqual(["she", "calls"]);
-    expect(body.hints).toEqual(["she", "calls by phone"]);
+    expect(body.hints).toEqual(["she", "[1,2:calls by phone]"]);
     expect(body).not.toHaveProperty("words");
     attempts += 1;
     if (attempts === 1) await route.fulfill({ status: 503, json: { detail: "Temporary save failure" } });
     else {
-      story.original_paragraphs[0].sentences[0].translation_hints[1].hint = "calls by phone";
+      story.original_paragraphs[0].sentences[0].translation_hints[1].hint = "[1,2:calls by phone]";
       await route.fulfill({ json: { data: story } });
     }
   });
   await page.goto("/practice/991");
   await page.getByRole("button", { name: "Edit translation & hints" }).click();
   const hint = page.getByLabel("Hint 2: ruft an", { exact: true });
-  await hint.fill("calls by phone");
+  await hint.fill("[1,2:calls by phone]");
   await page.getByRole("button", { name: "Save corrections" }).click();
   await expect(page.getByRole("alert")).toContainText("Temporary save failure");
-  await expect(hint).toHaveValue("calls by phone");
+  await expect(hint).toHaveValue("[1,2:calls by phone]");
   await page.getByRole("button", { name: "Save corrections" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Corrections saved" })).toBeVisible();
+  await page.reload();
+  await page.locator("#typing-hidden-input").focus();
+  await page.keyboard.insertText("Sie ");
+  await page.keyboard.down("Alt");
+  await expect(page.locator("#word-hint [data-hint-source] mark")).toHaveText(["ruft", "an."]);
+  await expect(page.locator("#word-hint [data-hint-translation] mark")).toHaveText(["calls by phone"]);
+  await page.keyboard.up("Alt");
 });

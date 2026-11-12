@@ -3,7 +3,7 @@
 from datetime import datetime, timedelta
 from typing import Any, Dict, List, Optional
 
-from sqlalchemy import Engine, text
+from sqlalchemy import Engine, case, text
 from sqlmodel import Session, col, select
 from sqlalchemy.orm import aliased
 
@@ -68,7 +68,7 @@ class JobRepository:
         ).first()
 
     def claim_next_job(
-        self, worker_id: str, lease_duration_seconds: int = 60
+        self, worker_id: str, lease_duration_seconds: int = 60, *, urgent_only: bool = False
     ) -> Optional[BackgroundJobRecord]:
         """Serialize SQLite claims; skip locked PostgreSQL rows across all tenants.
 
@@ -86,13 +86,20 @@ class JobRepository:
                     active.owner_id == BackgroundJobRecord.owner_id,
                     active.text_id == BackgroundJobRecord.text_id,
                     active.status == "leased",
+                    ((BackgroundJobRecord.task_type != "practice_hints") | (active.task_type != "process_text")),
                 )
                 .exists()
             )
+            conditions = [BackgroundJobRecord.task_type == "practice_hints"] if urgent_only else []
+            important = aliased(BackgroundJobRecord)
+            source_work = select(important.id).where(important.task_type == "process_text",
+                col(important.status).in_(["pending", "leased"])).exists()
             job = session.exec(
                 select(BackgroundJobRecord)
                 .where(
                     BackgroundJobRecord.status == "pending",
+                    *conditions,
+                    ((col(BackgroundJobRecord.task_type) != "background_hints") | ~source_work),
                     ~busy_text,
                     (
                         col(BackgroundJobRecord.leased_until).is_(None)  # pyright: ignore
@@ -100,7 +107,8 @@ class JobRepository:
                     ),  # pyright: ignore
                     BackgroundJobRecord.attempt_count < BackgroundJobRecord.max_retries,
                 )
-                .order_by(col(BackgroundJobRecord.id))
+                .order_by(case((col(BackgroundJobRecord.task_type) == "practice_hints", 0),
+                               (col(BackgroundJobRecord.task_type) == "process_text", 1), else_=2), col(BackgroundJobRecord.id))
                 .limit(1)
                 .with_for_update(skip_locked=True)
             ).first()  # pyright: ignore
@@ -120,6 +128,7 @@ class JobRepository:
                             BackgroundJobRecord.owner_id == job.owner_id,
                             BackgroundJobRecord.text_id == job.text_id,
                             BackgroundJobRecord.status == "leased",
+                            ((job.task_type != "practice_hints") | (BackgroundJobRecord.task_type != "process_text")),
                         )
                     ).first()
                     is not None
@@ -182,6 +191,7 @@ class JobRepository:
         worker_id: str,
         error_message: str,
         backoff_base_seconds: int = 2,
+        retryable: bool = True,
     ) -> bool:
         with Session(self._engine) as session:
             job = self._leased_job(session, job_id, worker_id)
@@ -191,7 +201,7 @@ class JobRepository:
             job.error_message = error_message
             job.updated_at = now
             job.worker_id = None
-            if job.attempt_count >= job.max_retries:
+            if not retryable or job.attempt_count >= job.max_retries:
                 job.status = "dead_letter"
                 job.leased_until = None
             else:
@@ -234,7 +244,7 @@ class JobRepository:
                         TextRecord.owner_id == job.owner_id,
                     )
                 ).first()
-                if record is not None and record.status != "processed":
+                if job.task_type == "process_text" and record is not None and record.status != "processed":
                     record.status = "failed"
                     record.enrichment_stage = "failed"
                     record.error_message = job.error_message

@@ -22,7 +22,7 @@ import type {
 import { SpecialCharacterHelp } from "./SpecialCharacterHelp";
 
 import { nativeInputEdit } from "../core/nativeInput.ts";
-import { buildHintSpans, hintAt } from "../core/hints.ts";
+import { buildHintSpans, hintAt, presentHint } from "../core/hints.ts";
 
 interface TypingInterfaceProps {
   targetText: string;
@@ -117,10 +117,10 @@ export const TypingInterface: Component<TypingInterfaceProps> = (props) => {
   const currentWord = () => currentSpan()?.word ?? "";
   const currentHintGroup = () => currentSpan()?.group ?? null;
 
-  const currentHint = () => {
-    const group = currentHintGroup();
-    return group ? group.hint : null;
-  };
+  const hintPresentation = createMemo(() => {
+    const span = currentSpan();
+    return span ? presentHint(hintSpans(), span) : null;
+  });
 
   const hintVisible = () => optionPressed();
   const fullTranslationVisible = () => optionPressed() && commandPressed();
@@ -374,7 +374,19 @@ export const TypingInterface: Component<TypingInterfaceProps> = (props) => {
         <div class="text-on-surface font-mono-label text-mono-label">
           <Show when={hintVisible()} fallback={<span class="opacity-0">Placeholder to maintain height</span>}>
             <Show when={fullTranslationVisible()} fallback={
-              <span><strong>{currentWord()}</strong>{currentHint() ? ` → ${currentHint()}` : " (no hint)"}</span>
+              <span id="word-hint" class="break-words" aria-live="polite">
+                <Show when={hintPresentation()} fallback={<span><strong>{currentWord()}</strong> (no reliable hint)</span>}>
+                  {presentation => <>
+                    <span data-hint-source><For each={presentation().source}>{part =>
+                      <Show when={part.highlighted} fallback={part.text}><mark class="bg-primary/15 text-on-surface font-bold rounded px-0.5">{part.text}</mark></Show>
+                    }</For></span>
+                    {" = "}
+                    <span data-hint-translation><For each={presentation().translation}>{part =>
+                      <Show when={part.highlighted} fallback={part.text}><mark class="bg-primary/15 text-on-surface font-bold rounded px-0.5">{part.text}</mark></Show>
+                    }</For></span>
+                  </>}
+                </Show>
+              </span>
             }>
               <span><strong>Translation</strong>{props.fullTranslation ? ` → ${props.fullTranslation}` : " (not available)"}</span>
             </Show>

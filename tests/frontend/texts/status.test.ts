@@ -83,3 +83,10 @@ test("capacity waiting resumes automatically without offering a duplicate retry"
   assert.equal(info.isSpinning, true);
   assert.match(info.description, /resume automatically/);
 });
+
+
+test("capacity waiting retains saved translation progress", () => {
+  const info = getStatusBadgeInfo("processing", "waiting_for_capacity", 57, 113);
+  assert.equal(info.label, "WAITING FOR AI CAPACITY (57/113)...");
+  assert.match(info.description, /app or provider limits/);
+});

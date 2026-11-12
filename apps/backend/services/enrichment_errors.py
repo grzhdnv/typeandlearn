@@ -10,6 +10,7 @@ from pydantic_ai.exceptions import ModelHTTPError, UnexpectedModelBehavior
 
 from repositories.cache_repository import DailyBudgetExceededError
 from schemas.quality import LearningQualityError
+from services.azure_alignment import TranslationNeedsReview
 from services.provider_errors import is_structured_output_failure
 from services.provider_governor import ProviderBudgetExceeded
 
@@ -26,6 +27,10 @@ def _policy_message(data: dict) -> str | None:
     def number(name: str) -> int | None:
         value = data.get(name)
         return value if type(value) is int and 0 <= value <= 10**12 else None
+    if code == "azure_character_limit":
+        return "The configured Azure character allowance cannot fit this request. Your source and saved translations are preserved."
+    if code == "azure_uncertain_request":
+        return "An earlier Azure request has an uncertain outcome. Review its log before retrying; automatic replay is blocked."
     if code == "daily_token_limit":
         values = [number(name) for name in ("used", "pending", "required", "limit")]
         details = ""
@@ -56,6 +61,8 @@ def enrichment_failure_message(error: BaseException) -> str | None:
     connection_error = False
     while cause is not None and id(cause) not in seen:
         seen.add(id(cause))
+        if isinstance(cause, TranslationNeedsReview):
+            return str(cause)
         if isinstance(cause, LearningQualityError):
             return "The AI content did not pass learning-quality review after one revision. Retry enrichment; your source and previously saved results are preserved."
         if isinstance(cause, ProviderBudgetExceeded):
@@ -82,7 +89,7 @@ def enrichment_failure_message(error: BaseException) -> str | None:
                 return "The AI provider is temporarily unavailable. Retry enrichment later."
             return "The AI provider rejected this request. Check the model and provider configuration before retrying."
         if isinstance(cause, UnexpectedModelBehavior):
-            return "The AI response failed format or complete word-hint validation after a repair attempt. Retry enrichment; repeated failures require reviewing the model output."
+            return "The AI response failed response validation after a repair attempt. Retry enrichment; repeated failures require reviewing the model output."
         if isinstance(cause, (httpx.TransportError, GroqConnectionError, OpenAIConnectionError)):
             connection_error = True
         cause = cause.__cause__ or cause.__context__

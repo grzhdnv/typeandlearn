@@ -5,7 +5,14 @@ current application combines a FastAPI backend, a SolidJS frontend, persistent t
 storage, local language processing, and optional LLM-assisted metadata, filtering,
 translations, and practice-sentence generation.
 
-## Status
+## Current features
+
+- Practice highlights matching words in the source and the English hint.
+- Preview an [article or caption track](docs/web-import.md) before saving it. See [request pacing](docs/request-pacing.md) and [Azure translation](docs/azure-translation-pipeline.md) for provider behavior.
+
+Older evaluation records use relative paths and redacted provider request IDs.
+
+## Earlier milestones
 
 Saved dictionary definitions now belong to the account and language, independently
 of texts. Deleting a text updates vocabulary counts/source links while preserving

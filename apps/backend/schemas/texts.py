@@ -2,9 +2,10 @@
 
 from typing import List, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, StrictInt, field_validator
 
 from core.metadata import CategoryMetadata, OptionalMetadata
+from schemas.imports import SourceImport
 
 
 class HintGroup(BaseModel):
@@ -12,8 +13,10 @@ class HintGroup(BaseModel):
 
     words: List[str]
     hint: str
+    available: bool = Field(default=True, exclude_if=lambda value: value is True)
     kind: Literal["word", "separable_verb", "idiom", "construction", "group"] = "word"
     reason: Optional[str] = None
+    source_indices: list[StrictInt] | None = Field(default=None, exclude_if=lambda value: value is None)
     _source_indices: list[int] | None = PrivateAttr(default=None)
 
 
@@ -24,6 +27,7 @@ class Sentence(BaseModel):
     text: str
     translation: str
     translation_hints: List[HintGroup]
+    hint_status: Literal["missing", "queued", "generating", "failed", "ready", "partial", "unavailable"] = "missing"
 
 
 class Paragraph(BaseModel):
@@ -40,6 +44,7 @@ class PracticeSentence(BaseModel):
     sentence: str
     translation: str
     translation_hints: List[HintGroup]
+    hint_status: Literal["missing", "queued", "generating", "failed", "ready", "partial", "unavailable"] = "missing"
 
 
 class TopWord(BaseModel):
@@ -56,6 +61,7 @@ class TextData(BaseModel):
 
     id: Optional[int] = None
     source_text: Optional[str] = None
+    source_import: SourceImport | None = None
     title: str
     status: str
     language: str = "Unknown"
@@ -121,6 +127,7 @@ class TextUploadRequest(BaseModel):
     """Request payload for submitting raw text content."""
 
     text: str
+    source_import: SourceImport | None = None
     language: Optional[str] = None
     title: Optional[str] = None
     difficulty_level: Optional[str] = None
@@ -149,7 +156,7 @@ class AnnotationUpdateRequest(BaseModel):
     expected_translation: str
     expected_hints: list[str]
     translation: str = Field(min_length=1, max_length=10000)
-    hints: list[str] = Field(max_length=2000)
+    hints: list[str | None] = Field(max_length=2000)
 
     @field_validator("translation")
     @classmethod
@@ -160,10 +167,10 @@ class AnnotationUpdateRequest(BaseModel):
 
     @field_validator("hints")
     @classmethod
-    def valid_hints(cls, values: list[str]) -> list[str]:
-        if any(not value.strip() or len(value) > 2000 for value in values):
+    def valid_hints(cls, values: list[str | None]) -> list[str | None]:
+        if any(value is not None and (not value.strip() or len(value) > 2000) for value in values):
             raise ValueError("Each hint needs nonempty text of at most 2000 characters")
-        return [value.strip() for value in values]
+        return [value.strip() if value is not None else None for value in values]
 
 
 class RegenerateWordsRequest(BaseModel):
@@ -230,3 +237,9 @@ class DeleteResponse(BaseModel):
 
     message: str
     deleted_text: TextData
+
+
+class HintRequest(BaseModel):
+    target_type: Literal["original", "generated"] = "original"
+    sentence_index: int = Field(ge=0)
+    retry: bool = False

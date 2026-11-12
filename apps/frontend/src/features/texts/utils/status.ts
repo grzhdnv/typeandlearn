@@ -15,7 +15,7 @@ export interface StatusBadgeInfo {
 export function getStatusBadgeInfo(
   status: string,
   stage?: string | null,
-  completedCount?: number,
+  translatedCount?: number,
   totalCount?: number
 ): StatusBadgeInfo {
   const normStatus = (status || "").toLowerCase();
@@ -31,13 +31,16 @@ export function getStatusBadgeInfo(
     };
   }
 
+  const counter = typeof translatedCount === "number" && typeof totalCount === "number" && totalCount > 0
+    ? ` (${translatedCount}/${totalCount})` : "";
+
   if (normStage === "waiting_for_capacity") {
     return {
-      label: "WAITING FOR AI CAPACITY...",
+      label: `WAITING FOR AI CAPACITY${counter}...`,
       variant: "queue",
       isSpinning: true,
       canRetry: false,
-      description: "Enrichment will resume automatically when the provider allowance resets. Your source and saved results are preserved.",
+      description: "Requests are queued for an available slot under the app or provider limits and will resume automatically. Saved translations are preserved.",
     };
   }
 
@@ -62,16 +65,12 @@ export function getStatusBadgeInfo(
   }
 
   if (normStage === "translating") {
-    const counter =
-      typeof completedCount === "number" && typeof totalCount === "number" && totalCount > 0
-        ? ` (${completedCount}/${totalCount})`
-        : "";
     return {
       label: `TRANSLATING${counter}...`,
       variant: "translating",
       isSpinning: true,
       canRetry: false,
-      description: "Translating sentences and generating lexical hints.",
+      description: "Saving sentence translations. Optional hints are generated separately.",
     };
   }
 

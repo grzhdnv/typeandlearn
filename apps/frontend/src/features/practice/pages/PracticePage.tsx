@@ -1,6 +1,6 @@
 import { Component, createResource, createSignal, createMemo, Show, createEffect, onMount, onCleanup } from 'solid-js';
 import { A, useNavigate, useParams } from '@solidjs/router';
-import { fetchStory, updateProgress, resetProgress, retryEnrichment, repairDictionary } from '../../../features/texts/api/textsApi';
+import { fetchStory, updateProgress, resetProgress, retryEnrichment, repairDictionary, requestHints } from '../../../features/texts/api/textsApi';
 import { recordPracticeSession } from '../../../features/analytics/api/analyticsApi';
 import { AnnotationEditor } from "../components/AnnotationEditor";
 import { StatusBadge } from '../../../features/texts/components/StatusBadge';
@@ -12,6 +12,7 @@ type UiSentence = {
   text: string;
   hints: HintGroup[];
   translation: string;
+  hintStatus?: "missing" | "queued" | "generating" | "failed" | "ready" | "partial" | "unavailable";
 };
 
 const PracticePage: Component = () => {
@@ -29,6 +30,8 @@ const PracticePage: Component = () => {
   const [completedMetrics, setCompletedMetrics] = createSignal<TypingMetrics | null>(null);
   const [srAnnouncement, setSrAnnouncement] = createSignal("");
   const [attempt, setAttempt] = createSignal(0);
+  const [hintMessage, setHintMessage] = createSignal("");
+  const requestedHints = new Set<string>();
 
   let lastStoryId: number | undefined | null = null;
   createEffect(() => {
@@ -36,6 +39,7 @@ const PracticePage: Component = () => {
     if (story && story.id !== lastStoryId) {
       lastStoryId = story.id;
       setDictionaryMessage("");
+      setHintMessage("");
       const completed = new Set(story.completed_sentence_indices ?? []);
       const firstIncomplete = Array.from({ length: story.total_sentences }, (_, index) => index)
         .find(index => !completed.has(index));
@@ -54,7 +58,9 @@ const PracticePage: Component = () => {
       story?.status === "pending" ||
       story?.enrichment_stage === "queued" ||
       story?.enrichment_stage === "translating" ||
-      story?.enrichment_stage === "generating_practice";
+      story?.enrichment_stage === "generating_practice" ||
+      story?.original_paragraphs.some(p => p.sentences.some(s => s.hint_status === "queued" || s.hint_status === "generating")) ||
+      story?.practice_sentences.some(s => s.hint_status === "queued" || s.hint_status === "generating");
 
     if (isJobActive) {
       intervalId = window.setInterval(() => {
@@ -75,6 +81,7 @@ const PracticePage: Component = () => {
         text: sentence.text,
         hints: sentence.translation_hints,
         translation: sentence.translation,
+        hintStatus: sentence.hint_status,
       }))
     );
   });
@@ -86,7 +93,30 @@ const PracticePage: Component = () => {
       text: sentence.sentence,
       hints: sentence.translation_hints,
       translation: sentence.translation,
+      hintStatus: sentence.hint_status,
     }));
+  });
+
+  const currentSentence = () => (activeTab() === "original" ? originalSentences() : generatedSentences())[activeTab() === "original" ? originalIndex() : generatedIndex()];
+  const askForHints = async (retry = false) => {
+    const id = params.id;
+    if (!id) return;
+    requestedHints.add(`${id}:${activeTab()}:${activeTab() === "original" ? originalIndex() : generatedIndex()}:${currentSentence()?.translation}`);
+    setHintMessage("");
+    try {
+      await requestHints(id, activeTab(), activeTab() === "original" ? originalIndex() : generatedIndex(), retry);
+      await refetchStory();
+    } catch {
+      setHintMessage("Could not request hints. You can keep practicing.");
+    }
+  };
+  createEffect(() => {
+    const sentence = currentSentence();
+    if (!sentence?.translation || sentence.hints.length || sentence.hintStatus === "failed") return;
+    const key = `${params.id}:${activeTab()}:${activeTab() === "original" ? originalIndex() : generatedIndex()}:${sentence.translation}`;
+    if (requestedHints.has(key)) return;
+    requestedHints.add(key);
+    void askForHints();
   });
 
   const previousDisabled = () =>
@@ -332,6 +362,8 @@ const PracticePage: Component = () => {
                 <StatusBadge
                   status={storyData()!.status}
                   stage={storyData()!.enrichment_stage}
+                  translatedCount={storyData()!.original_paragraphs.reduce((count, paragraph) => count + paragraph.sentences.filter(sentence => sentence.translation.trim().length > 0).length, 0)}
+                  totalCount={storyData()!.total_sentences}
                   errorMessage={storyData()!.error_message}
                   showErrorDetails={false}
                   onRetry={handleRetry}
@@ -340,6 +372,9 @@ const PracticePage: Component = () => {
               </Show>
             </div>
             <h1 class="font-headline-md text-headline-md leading-tight">{storyData()?.title || "Untitled"}</h1>
+            <Show when={storyData()?.source_import}>{source =>
+              <a href={source().url} target="_blank" rel="noopener noreferrer" class="text-primary font-mono-sm">{source().kind === "youtube" ? "Watch source video" : "Read source article"}</a>
+            }</Show>
             <Show when={storyData()?.author}>
               <div class="text-on-surface-variant font-mono-sm">By {storyData()?.author}</div>
             </Show>
@@ -393,7 +428,7 @@ const PracticePage: Component = () => {
               {storyData()?.enrichment_stage === "waiting_for_capacity"
                 ? "Waiting for AI capacity; enrichment will resume automatically... "
                 : storyData()?.enrichment_stage === "translating"
-                ? "Translating sentences and hints with AI... "
+                ? "Translating sentences with AI... "
                 : storyData()?.enrichment_stage === "generating_practice"
                 ? "Extracting vocabulary and generating practice drills... "
                 : "AI enrichment in progress... "}
@@ -471,6 +506,20 @@ const PracticePage: Component = () => {
               onComplete={handleSentenceComplete}
               onMetricsUpdate={setLiveMetrics}
             />
+          </Show>
+
+          <Show when={currentSentence()?.hints.some(h => h.available === false)}>
+            <p class="text-sm text-on-surface-variant mt-3" role="status">Some words have no reliable phrase hint. The full translation is still available.</p>
+          </Show>
+          <Show when={currentSentence()?.translation && !currentSentence()?.hints.length}>
+            <div class="text-sm text-on-surface-variant mt-3" role="status">
+              <Show when={currentSentence()?.hintStatus === "failed" || hintMessage()} fallback={
+                <span>Hints are preparing. You can keep practicing.</span>
+              }>
+                <span>{hintMessage() || "Hints could not be generated. Your translation is saved."} </span>
+                <button type="button" class="underline" onClick={() => void askForHints(true)}>Retry hints</button>
+              </Show>
+            </div>
           </Show>
 
           <Show when={storyData()?.status !== "processing" && storyData()?.status !== "pending" && !completedMetrics()}>

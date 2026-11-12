@@ -1,7 +1,7 @@
 """Structured, bounded critique of generated learning content."""
 from typing import Annotated, Any, Literal, cast
 
-from pydantic import BaseModel, ConfigDict, Field, create_model
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, create_model
 
 
 
@@ -93,6 +93,38 @@ def simple_annotation_schema(tokens: list[str]) -> type[SimpleIndexedTranslation
     hint_type = create_model("SimpleHint", __base__=SimpleIndexedHint,
         word_indices=(list.__class_getitem__(index_type), Field(min_length=1, max_length=len(tokens))))
     return cast(type[SimpleIndexedTranslation], create_model("SimpleAnnotation", __base__=SimpleIndexedTranslation,
+        translation_hints=(list.__class_getitem__(hint_type), Field(min_length=1, max_length=len(tokens)))))
+
+
+class SourceEnglishSpan(BaseModel):
+    """English unit linked only to sentence-global source occurrence IDs."""
+    model_config = ConfigDict(extra="forbid")
+    source_indices: list[StrictInt]
+    text: str = Field(min_length=1)
+
+
+class SourceAlignedHint(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    word_indices: list[StrictInt] = Field(min_length=1)
+    english_spans: list[SourceEnglishSpan] = Field(min_length=1)
+
+
+class SourceAlignedTranslation(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    translation: str = Field(min_length=1)
+    translation_hints: list[SourceAlignedHint] = Field(min_length=1)
+
+
+def source_aligned_schema(tokens: list[str]) -> type[SourceAlignedTranslation]:
+    if not tokens:
+        raise ValueError("Annotation needs source occurrences")
+    index_type = Annotated[int, Field(strict=True, ge=0, lt=len(tokens))]
+    span_type = create_model("SourceSpan", __base__=SourceEnglishSpan,
+        source_indices=(list.__class_getitem__(index_type), Field(max_length=len(tokens))))
+    hint_type = create_model("SourceHint", __base__=SourceAlignedHint,
+        word_indices=(list.__class_getitem__(index_type), Field(min_length=1, max_length=len(tokens))),
+        english_spans=(list.__class_getitem__(span_type), Field(min_length=1)))
+    return cast(type[SourceAlignedTranslation], create_model("SourceAnnotation", __base__=SourceAlignedTranslation,
         translation_hints=(list.__class_getitem__(hint_type), Field(min_length=1, max_length=len(tokens)))))
 
 

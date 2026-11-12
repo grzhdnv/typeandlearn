@@ -1,6 +1,8 @@
 import { getJson, patchJson, postJson, deleteJson } from "../../../shared/api/http";
 import type {
   TextData,
+  SourceImport,
+  ImportPreview,
   TextResponse,
   TextTitle,
   TitlesResponse,
@@ -17,10 +19,24 @@ export const fetchTextTitles = async (): Promise<TextTitle[]> => {
     const trimmed = value?.trim();
     return trimmed && !/^(null|none|undefined)$/i.test(trimmed) ? trimmed : undefined;
   };
-  return (json.titles ?? []).map(text => ({
+  const titles = (json.titles ?? []).map(text => ({
     ...text,
     author: optionalMetadata(text.author),
     category: optionalMetadata(text.category),
+  }));
+  // The title endpoint contains typing progress, not translation progress.
+  // Read saved sentence checkpoints only for active translation jobs. This works
+  // with the running API without restarting its worker or changing learning data.
+  return Promise.all(titles.map(async text => {
+    if (text.status !== "processing" || !["translating", "waiting_for_capacity"].includes(text.enrichment_stage ?? "")) return text;
+    try {
+      const story = await fetchStory(text.id);
+      return { ...text, translated_sentences: story.original_paragraphs.reduce((count, paragraph) =>
+        count + paragraph.sentences.filter(sentence => sentence.translation.trim().length > 0).length, 0) };
+    } catch {
+      // Keep the title usable; omit an unknown count instead of showing typing progress.
+      return text;
+    }
   }));
 };
 
@@ -39,13 +55,14 @@ export const fetchStory = async (id: string): Promise<TextData> => {
  *
  * @param text Raw user input from the editor.
  */
-export const postText = async (text: string, language?: string, title?: string, difficultyLevel?: string, author?: string, category?: string, filteringMethod: "spacy" | "llm" = "spacy"): Promise<UploadResponse> => {
+export const postText = async (text: string, language?: string, title?: string, difficultyLevel?: string, author?: string, category?: string, filteringMethod: "spacy" | "llm" = "spacy", sourceImport?: SourceImport): Promise<UploadResponse> => {
   const trimmed = text.trim();
   if (!trimmed) {
     throw new Error("Text cannot be empty");
   }
   return postJson<UploadResponse>("/api/texts", { 
     text: trimmed,
+    source_import: sourceImport,
     language: language?.trim() || undefined,
     title: title?.trim() || undefined,
     difficulty_level: difficultyLevel?.trim() || undefined,
@@ -97,7 +114,7 @@ export type AnnotationUpdate = {
   expected_translation: string;
   expected_hints: string[];
   translation: string;
-  hints: string[];
+  hints: (string | null)[];
 };
 
 export const updateAnnotations = async (id: string, payload: AnnotationUpdate): Promise<TextResponse> =>
@@ -107,3 +124,11 @@ export const repairDictionary = async (id: string): Promise<TextData> => {
   const response = await postJson<TextResponse>(`/api/texts/${id}/dictionary/repair`, {});
   return response.data;
 };
+
+/** Fetch an editable draft without creating a library record. */
+export const previewWebImport = (url: string, language: string): Promise<ImportPreview> =>
+  postJson<ImportPreview>("/api/texts/import-preview", { url, language });
+
+
+export const requestHints = (id: string, targetType: "original" | "generated", sentenceIndex: number, retry = false): Promise<{ message: string }> =>
+  postJson(`/api/texts/${id}/hints`, { target_type: targetType, sentence_index: sentenceIndex, retry });

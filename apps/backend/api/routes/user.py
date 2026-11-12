@@ -105,7 +105,7 @@ def delete_user_account(
     """Permanently purge all user data, texts, and learning analytics (GDPR Article 17 / CCPA)."""
     with Session(engine) as session:
         # Preserve account-wide quota/spend reservations without retaining the owner's ID.
-        session.exec(update(ProviderCallRecord).where(col(ProviderCallRecord.owner_id) == owner_id).values(owner_id=f"erased:{uuid4().hex}"))
+        session.exec(update(ProviderCallRecord).where(col(ProviderCallRecord.owner_id) == owner_id).values(owner_id=f"erased:{uuid4().hex}", request_hash=None))
         session.exec(delete(LlmLogRecord).where(col(LlmLogRecord.owner_id) == owner_id))
         session.exec(delete(DictionaryEntryRecord).where(col(DictionaryEntryRecord.owner_id) == owner_id))
         # Cascade-delete all records belonging to owner

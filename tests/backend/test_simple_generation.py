@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, Mock, patch
 
 import httpx
 from sqlmodel import SQLModel, Session, create_engine, select
@@ -15,7 +15,12 @@ from sqlmodel import SQLModel, Session, create_engine, select
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "apps/backend"))
 from core.settings import Settings  # noqa: E402
 from models.llm_logs import LlmLogRecord  # noqa: E402
-from models.providers import ProviderCallRecord  # noqa: E402
+from models.providers import ProviderCallRecord
+from repositories.job_repository import JobRepository
+from repositories.text_repository import TextRepository
+from schemas.texts import PracticeSentencesResponse
+from services.preprocessing_service import PreprocessingService
+from services.text_service import TextService  # noqa: E402
 from schemas.quality import GENERATION_POLICY_VERSION  # noqa: E402
 from services.llm_service import LlmService  # noqa: E402
 from services.provider_governor import ProviderGovernor  # noqa: E402
@@ -38,7 +43,7 @@ class SimpleGenerationTests(unittest.TestCase):
         self.cfg = Settings(openrouter_rpm=100, daily_token_limit=1000000)
         self.requests = []
 
-    def service(self, *, fail_first=False):
+    def service(self, *, fail_first=False, bad_span_first=False, corrupt_first=False, corrupt_always=False):
         def handler(request):
             if request.method == "GET":
                 return httpx.Response(
@@ -65,9 +70,28 @@ class SimpleGenerationTests(unittest.TestCase):
                 body["provider"]["max_price"],
                 {"prompt": 0, "completion": 0, "request": 0},
             )
-            return historical.LlmProviderFallbackTests.success(
+            response = historical.LlmProviderFallbackTests.success(
                 request, invalid=fail_first and len(self.requests) == 1
             )
+            if corrupt_always or (corrupt_first and len(self.requests) == 1):
+                data = response.json()
+                call = data["choices"][0]["message"]["tool_calls"][0]["function"]
+                output = json.loads(call["arguments"])
+                if "translation" in output:
+                    output["translation"] = "E"
+                else:
+                    for group in output["translation_hints"]:
+                        group["hint"] = "m"
+                call["arguments"] = json.dumps(output)
+                return httpx.Response(200, json=data)
+            if bad_span_first and len(self.requests) == 1:
+                data = response.json()
+                call = data["choices"][0]["message"]["tool_calls"][0]["function"]
+                output = json.loads(call["arguments"])
+                output["translation_hints"][0]["english_spans"][0]["source_indices"] = []
+                call["arguments"] = json.dumps(output)
+                return httpx.Response(200, json=data)
+            return response
 
         service = LlmService(
             str(self.cfg.translation_prompt_file),
@@ -94,6 +118,34 @@ class SimpleGenerationTests(unittest.TestCase):
         with patch.dict(os.environ, {"MODEL_NAME": "groq:future-fast-model"}):
             self.assertEqual(Settings().structured_model_name, "groq:future-fast-model")
 
+    def test_normal_multi_paragraph_enrichment_uses_only_single_sentence_requests(self):
+        llm = self.service()
+        self.assertFalse(llm.supports_sentence_batches)
+        llm.translate_batch_async = AsyncMock(side_effect=AssertionError("Batching is parked"))
+        llm.plan_translation_batches = Mock(side_effect=AssertionError("Batch planning is parked"))
+        llm.generate_practice_sentences_async = AsyncMock(return_value=PracticeSentencesResponse(sentences=[]))
+        dictionary = Mock()
+        dictionary.translate_word.return_value = "Saved definition"
+        service = TextService(TextRepository(self.engine), llm, PreprocessingService(), dictionary,
+                              job_repository=JobRepository(self.engine))
+        source = "Der Hund läuft. Die Katze schläft.\n\nDas Kind lacht. Der Vogel singt."
+        record = service.upload(source, "simple", language="German", title="Singleton test",
+                                author="Synthetic", category="Test", difficulty_level="A1")
+        assert record.id is not None
+        service.process_pending_text(record.id, "simple")
+        data = service.get_one(str(record.id), "simple")
+        self.assertEqual(data.status, "processed")
+        self.assertEqual(data.source_text, source)
+        self.assertEqual(len(self.requests), 4)
+        self.assertEqual([len(p.sentences) for p in data.original_paragraphs], [2, 2])
+        self.assertTrue(all(s.translation for p in data.original_paragraphs for s in p.sentences))
+        for request in self.requests:
+            payload = json.loads(next(m["content"] for m in json.loads(request.content)["messages"] if m["role"] == "user"))
+            self.assertIn("sentence", payload)
+            self.assertNotIn("sentences", payload)
+        llm.translate_batch_async.assert_not_called()
+        llm.plan_translation_batches.assert_not_called()
+
     def test_translation_is_one_structurally_validated_accounted_request(self):
         result, usage = asyncio.run(
             self.service().translate_sentence_with_usage_async(
@@ -110,6 +162,18 @@ class SimpleGenerationTests(unittest.TestCase):
                 [(c.provider, c.task) for c in calls], [("openrouter", "translation")]
             )
             self.assertEqual(len(session.exec(select(LlmLogRecord)).all()), 1)
+
+    def test_missing_english_source_link_gets_bounded_accounted_repair(self):
+        result = asyncio.run(self.service(bad_span_first=True).translate_sentence_async("Test", "", "Der Hund läuft."))
+        self.assertEqual(len(self.requests), 2)
+        self.assertEqual(result.translation_hints[0].hint, "[1:Test meaning]")
+        first = json.loads(self.requests[0].content)
+        defs = first["tools"][0]["function"]["parameters"]["$defs"]
+        self.assertIn("SourceHint", defs)
+        self.assertIn("SourceSpan", defs)
+        self.assertNotIn("SimpleHint", defs)
+        with Session(self.engine) as session:
+            self.assertEqual(len(session.exec(select(ProviderCallRecord)).all()), 2)
 
     def test_invalid_coverage_still_gets_only_one_accounted_format_repair(self):
         result = asyncio.run(
@@ -130,12 +194,13 @@ class SimpleGenerationTests(unittest.TestCase):
         )
         self.assertEqual(len(self.requests), 6)
         self.assertEqual(len(result.sentences), 5)
+        self.assertTrue(all(not sentence.translation_hints for sentence in result.sentences))
         self.assertEqual(usage.total_tokens, 720)
         self.assertEqual(getattr(result, "quality_policy"), GENERATION_POLICY_VERSION)
         with Session(self.engine) as session:
             logs = session.exec(select(LlmLogRecord)).all()
             self.assertEqual(
-                [entry.task for entry in logs], ["practice"] + ["translation"] * 5
+                [entry.task for entry in logs], ["practice"] + ["translation_plain"] * 5
             )
             self.assertEqual(len({entry.run_id for entry in logs}), 1)
 

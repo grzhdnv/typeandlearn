@@ -1,10 +1,35 @@
 """Normalize hint spellings without inventing meanings; enforce word coverage."""
 
 from collections import Counter
+import re
 import unicodedata
 
 from schemas.texts import HintGroup, SentenceTranslation
-from schemas.quality import IndexedSentenceTranslation, SimpleIndexedTranslation
+from schemas.quality import IndexedSentenceTranslation, SimpleIndexedTranslation, SourceAlignedTranslation
+
+def bind_group_hints(source: str, draft) -> list[HintGroup]:
+    """Validate occurrence coverage; a plain gloss highlights the whole group."""
+    tokens = source_tokens(source)
+    indices = [i for group in draft.translation_hints for i in group.word_indices]
+    if Counter(indices) != Counter(range(len(tokens))):
+        raise ValueError("Cover every source occurrence exactly once with valid IDs")
+    hints = []
+    for group in sorted(draft.translation_hints, key=lambda g: g.word_indices[0]):
+        from schemas.optional_hints import validate_english_text
+        meaning = validate_english_text(group.hint)
+        letters = [c for c in meaning if c.isalpha()]
+        if len(letters) == 1:
+            literal = len(group.word_indices) == 1 and meaning.casefold() == tokens[group.word_indices[0]].casefold()
+            if not literal and (meaning not in {"a", "I"} or len(group.word_indices) > 1):
+                raise ValueError("Provide the group's English meaning, not a single-letter placeholder")
+        if group.word_indices != sorted(group.word_indices) or any(c in group.hint for c in "[]"):
+            raise ValueError("Use ordered source IDs and plain English hints without markers")
+        item = HintGroup(words=[tokens[i] for i in group.word_indices], hint=group.hint.strip(),
+                         kind="word" if len(group.word_indices) == 1 else "group")
+        item._source_indices = group.word_indices.copy()
+        hints.append(item)
+    return normalize_hints(source, hints, require_group_reasons=False)
+
 
 APOSTROPHES = str.maketrans({"’": "'", "‘": "'", "ʼ": "'", "＇": "'", "‐": "-", "‑": "-"})
 
@@ -32,7 +57,10 @@ def normalize_hints(source: str, hints: list[HintGroup], *, require_group_reason
     normalized = []
     observed: Counter[str] = Counter()
     for group in hints:
-        if not group.hint.strip():
+        if not group.available:
+            if require_group_reasons or group.hint or group.source_indices is None:
+                raise ValueError("Unavailable hints require explicit source positions, no invented text, and the partial-hint path")
+        elif not group.hint.strip():
             raise ValueError("Every hint group must have a nonempty English meaning")
         # Normalize source spellings before enforcing learning-hint granularity.
         pieces = [p for entry in group.words for p in entry.split() if word_key(p)]
@@ -59,6 +87,10 @@ def normalize_hints(source: str, hints: list[HintGroup], *, require_group_reason
             i += 1
         if not words:
             raise ValueError("Every hint group must contain source words")
+        if group.source_indices is not None:
+            ids = group.source_indices
+            if ids != sorted(set(ids)) or any(i < 0 or i >= len(source_words) for i in ids) or [source_words[i] for i in ids] != words:
+                raise ValueError("Hint occurrence IDs must match its exact source words")
         reason = group.reason.strip() if group.reason else None
         if require_group_reasons and len(words) > 1 and (group.kind == "word" or not reason):
             raise ValueError(
@@ -69,7 +101,7 @@ def normalize_hints(source: str, hints: list[HintGroup], *, require_group_reason
                 "and poetic lines must be split into individual contextual hints. "
                 "Do not copy a phrase translation onto each word."
             )
-        item = HintGroup(words=words, hint=group.hint.strip(), kind=group.kind, reason=reason)
+        item = HintGroup(words=words, hint=group.hint.strip(), kind=group.kind, reason=reason, source_indices=group.source_indices, available=group.available)
         item._source_indices = group._source_indices
         normalized.append(item)
 
@@ -113,6 +145,18 @@ def bind_simple_translation(source: str, draft: SimpleIndexedTranslation) -> Sen
         raise ValueError("Cover every source occurrence exactly once with valid indices")
     if not draft.translation.strip():
         raise ValueError("Translation cannot be empty")
+    for hint in draft.translation_hints:
+        markers = re.findall(r"\[(\d+(?:,\d+)*):", hint.hint)
+        if markers:
+            positions = {int(value) for marker in markers for value in marker.split(",")}
+            expected_positions = set(range(1, len(hint.word_indices) + 1))
+            if positions != expected_positions:
+                raise ValueError(
+                    f"English markers for a {len(hint.word_indices)}-source-word hint must cover "
+                    f"exactly positions 1..{len(hint.word_indices)} within that SOURCE group, "
+                    "not English word numbers. Use [1:wants to] for one source word, "
+                    "or [1,2:brings] for a two-word inseparable unit."
+                )
     hints = []
     for hint in draft.translation_hints:
         if hint.word_indices != sorted(hint.word_indices):
@@ -122,3 +166,42 @@ def bind_simple_translation(source: str, draft: SimpleIndexedTranslation) -> Sen
         item._source_indices = hint.word_indices.copy()
         hints.append(item)
     return SentenceTranslation(translation=draft.translation.strip(), translation_hints=normalize_hints(source, hints, require_group_reasons=False))
+
+
+def bind_source_aligned_translation(source: str, draft: SourceAlignedTranslation) -> SentenceTranslation:
+    """Validate one source-ID scheme and compile existing display markers locally."""
+    tokens = source_tokens(source)
+    indices = [i for hint in draft.translation_hints for i in hint.word_indices]
+    if Counter(indices) != Counter(range(len(tokens))):
+        raise ValueError("Cover every source occurrence exactly once with valid source IDs")
+    if not draft.translation.strip():
+        raise ValueError("Translation cannot be empty")
+    hints = []
+    for hint in sorted(draft.translation_hints, key=lambda item: item.word_indices[0]):
+        if hint.word_indices != sorted(hint.word_indices):
+            raise ValueError("Keep hint source IDs in source order")
+        group = set(hint.word_indices)
+        positions = {index: offset + 1 for offset, index in enumerate(hint.word_indices)}
+        covered: set[int] = set()
+        parts: list[str] = []
+        previous = ""
+        for span in hint.english_spans:
+            text = span.text.strip()
+            if not text or "[" in text or "]" in text:
+                raise ValueError("English span text must be nonempty plain text without display-marker brackets")
+            ids = span.source_indices
+            if ids != sorted(set(ids)) or not set(ids) <= group:
+                raise ValueError("English source_indices must be unique ordered IDs from this hint's word_indices; never English word numbers")
+            covered.update(ids)
+            rendered = f"[{','.join(str(positions[i]) for i in ids)}:{text}]" if ids else text
+            separator = "" if not parts or text[0] in ",.;:!?%)]}”’" or previous[-1:] in "(“‘" else " "
+            parts.append(separator + rendered)
+            previous = text
+        if covered != group:
+            raise ValueError("English spans must collectively reference every source ID in their hint; an idiom can share one English span")
+        item = HintGroup(words=[tokens[i] for i in hint.word_indices], hint="".join(parts),
+                         kind="word" if len(group) == 1 else "group")
+        item._source_indices = hint.word_indices.copy()
+        hints.append(item)
+    return SentenceTranslation(translation=draft.translation.strip(),
+                               translation_hints=normalize_hints(source, hints, require_group_reasons=False))
