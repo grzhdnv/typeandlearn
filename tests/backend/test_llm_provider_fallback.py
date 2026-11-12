@@ -27,6 +27,7 @@ from services.preprocessing_service import PreprocessingService
 from services.text_service import TextService
 from repositories.text_repository import TextRepository
 from models.providers import ProviderCallRecord
+from schemas.texts import SentenceTranslation
 from services.llm_service import LlmNotConfiguredError, LlmService, _can_create_model, should_fallback
 from services.provider_governor import ProviderGovernor
 
@@ -49,7 +50,15 @@ class LlmProviderFallbackTests(unittest.TestCase):
         self.addCleanup(lambda: asyncio.run(service.aclose()))
         # These historical fixtures exercise the retained experimental semantic path.
         # Normal single-pass behavior is covered in test_simple_generation.py.
-        service._generate_once = service._execute_checked
+        async def historical_generate(task, prompt, output_type, owner_id, source_text=None):
+            if task == "translation_plain":
+                task, output_type = "translation", SentenceTranslation
+                payload = json.loads(prompt)
+                payload["source_tokens"] = {str(i): word for i, word in enumerate((source_text or "").rstrip(".!?").split())}
+                prompt = json.dumps(payload)
+            return await service._execute_checked(task, prompt, output_type, owner_id, source_text)
+        service._generate_once = historical_generate
+        service.translate_text_async = service.translate_sentence_async
         if isolate_source_analysis:
             self.stub_source_analysis(service)
         return service
@@ -78,6 +87,7 @@ class LlmProviderFallbackTests(unittest.TestCase):
         body = json.loads(request.content)
         schema = body.get("response_format", {}).get("json_schema", {}).get("schema")
         tool = (body.get("tools") or [{}])[0].get("function", {})
+        words = []
         properties = (schema or tool.get("parameters", {})).get("properties", {})
         if not properties:
             key = next((key for key in ("approved", "difficulty_level", "sentences", "translation_hints")
@@ -130,8 +140,15 @@ class LlmProviderFallbackTests(unittest.TestCase):
                         pass
             words = [re.sub(r"[.,!?]+$", "", w) for w in source.split()]
             output = {"translation": 42 if invalid else "The dog runs.", "translation_hints": [{"word_indices": [index], "hint": "Test meaning", "kind": "word", "reason": None} for index, word in enumerate(words)]}
+        if "SourceHint" in (schema or tool.get("parameters", {})).get("$defs", {}):
+            output["translation_hints"] = [{"word_indices": hint["word_indices"], "english_spans": [
+                {"source_indices": hint["word_indices"], "text": hint["hint"]}]} for hint in output["translation_hints"]]
         if "SimpleHint" in (schema or tool.get("parameters", {})).get("$defs", {}):
             output["translation_hints"] = [{"word_indices": hint["word_indices"], "hint": hint["hint"]} for hint in output["translation_hints"]]
+        if (schema or tool.get("parameters", {})).get("properties") and set(properties) == {"translation"}:
+            output = {"translation": 42 if invalid else "The dog runs."}
+        if (schema or tool.get("parameters", {})).get("properties") and set(properties) == {"translation_hints"}:
+            output = {"translation_hints": [{"word_indices": [i], "hint": "meaning"} for i in range(len(words))]}
         output = LlmProviderFallbackTests.audit_maps(output)
         message = {"role": "assistant", "content": json.dumps(output)}
         if tool:
@@ -283,7 +300,15 @@ class LlmProviderFallbackTests(unittest.TestCase):
                              f"openrouter:{model}", f"openrouter:{model}", [], governor=self.governor,
                              transport=httpx.MockTransport(wrapped))
         self.addCleanup(lambda: asyncio.run(service.aclose()))
-        service._generate_once = service._execute_checked
+        async def historical_generate(task, prompt, output_type, owner_id, source_text=None):
+            if task == "translation_plain":
+                task, output_type = "translation", SentenceTranslation
+                payload = json.loads(prompt)
+                payload["source_tokens"] = {str(i): word for i, word in enumerate((source_text or "").rstrip(".!?").split())}
+                prompt = json.dumps(payload)
+            return await service._execute_checked(task, prompt, output_type, owner_id, source_text)
+        service._generate_once = historical_generate
+        service.translate_text_async = service.translate_sentence_async
         self.stub_source_analysis(service)
         return service
 
@@ -444,7 +469,15 @@ class LlmProviderFallbackTests(unittest.TestCase):
                              ["openrouter:minimax/minimax-m3.1-flash:free", "deepseek:deepseek-flash"],
                              governor=self.governor, transport=httpx.MockTransport(handler))
         self.addCleanup(lambda: asyncio.run(service.aclose()))
-        service._generate_once = service._execute_checked
+        async def historical_generate(task, prompt, output_type, owner_id, source_text=None):
+            if task == "translation_plain":
+                task, output_type = "translation", SentenceTranslation
+                payload = json.loads(prompt)
+                payload["source_tokens"] = {str(i): word for i, word in enumerate((source_text or "").rstrip(".!?").split())}
+                prompt = json.dumps(payload)
+            return await service._execute_checked(task, prompt, output_type, owner_id, source_text)
+        service._generate_once = historical_generate
+        service.translate_text_async = service.translate_sentence_async
         self.stub_source_analysis(service)
         return service
 
@@ -1079,6 +1112,40 @@ class LlmProviderFallbackTests(unittest.TestCase):
         self.assertEqual(LlmService._practice_source({"source": {"sampled": True,
             "excerpts": ["first sentence", "last sentence"]}}), "first sentence last sentence")
 
+    def test_openrouter_local_minute_wait_does_not_fail_or_select_paid_fallback(self):
+        from core.llm_context import llm_capacity_wait
+        from services.llm_service import _create_model
+        self.cfg.openrouter_rpm = 1
+        self.cfg.openrouter_rpd = 0
+        self.cfg.openrouter_max_wait_seconds = 0
+        clock = [1_800_000_000.0]
+        self.governor.clock = lambda: clock[0]
+        model = "nvidia/nemotron-3-ultra-550b-a55b:free"
+        self.governor.reserve("openrouter", model, "reader", "translation", 1, 1, 1)
+        service = self.openrouter_service(self.success, model)
+        service._fallbacks = ["deepseek:deepseek-flash"]
+        assert service._client is not None
+        service._models[service._fallbacks[0]] = _create_model(service._fallbacks[0], service._client)
+        waits = []
+        async def advance(seconds):
+            clock[0] += seconds
+        token = llm_capacity_wait.set(waits.append)
+        try:
+            with mock.patch("services.llm_service.asyncio.sleep", side_effect=advance):
+                result = asyncio.run(service.translate_sentence_async("Test", "", "Der Hund läuft."))
+        finally:
+            llm_capacity_wait.reset(token)
+        self.assertEqual(result.translation, "The dog runs.")
+        self.assertGreaterEqual(clock[0], 1_800_000_060)
+        self.assertTrue(waits)
+        self.assertEqual(waits.count(True), waits.count(False))
+        self.assertTrue(all(r.url.host == "openrouter.ai" for r in self.requests))
+        with Session(self.engine) as session:
+            calls = session.exec(select(ProviderCallRecord)).all()
+            self.assertTrue(all(call.provider == "openrouter" for call in calls))
+            logs = session.exec(select(LlmLogRecord)).all()
+            self.assertTrue(all(log.status_code == 200 for log in logs))
+
     def test_long_groq_capacity_wait_uses_ultra_without_sleep_or_groq_dispatch(self):
         self.cfg.groq_max_wait_seconds = 2
         self.cfg.groq_tpm = 8000
@@ -1139,7 +1206,15 @@ class LlmProviderFallbackTests(unittest.TestCase):
                              ["openrouter:minimax/minimax-m3.1-flash:free", "deepseek:deepseek-flash"],
                              governor=self.governor, transport=httpx.MockTransport(handler))
         self.addCleanup(lambda: asyncio.run(service.aclose()))
-        service._generate_once = service._execute_checked
+        async def historical_generate(task, prompt, output_type, owner_id, source_text=None):
+            if task == "translation_plain":
+                task, output_type = "translation", SentenceTranslation
+                payload = json.loads(prompt)
+                payload["source_tokens"] = {str(i): word for i, word in enumerate((source_text or "").rstrip(".!?").split())}
+                prompt = json.dumps(payload)
+            return await service._execute_checked(task, prompt, output_type, owner_id, source_text)
+        service._generate_once = historical_generate
+        service.translate_text_async = service.translate_sentence_async
         self.stub_source_analysis(service)
         result = asyncio.run(service.translate_sentence_async("Test", "", "Der Hund läuft."))
         self.assertEqual(result.translation, "The dog runs.")

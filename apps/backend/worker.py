@@ -13,6 +13,7 @@ sys.path.append(str(Path(__file__).resolve().parent))
 
 from repositories.job_repository import JobRepository, LeaseLostError
 from services.text_service import TextService
+from services.azure_alignment import TranslationNeedsReview
 
 logger = logging.getLogger("typeandlearn.worker")
 
@@ -80,6 +81,7 @@ class Worker:
         self.lease_duration = lease_duration
         self.poll_interval = poll_interval
         self._shutdown = threading.Event()
+        self.text_service.priority_hint_checkpoint = self.process_priority_hint
         if lease_duration <= 0:
             raise ValueError("Lease duration must be positive")
 
@@ -88,12 +90,18 @@ class Worker:
         logger.info("Shutdown requested for worker %s", self.worker_id)
         self._shutdown.set()
 
-    def process_one_job(self) -> bool:
+    def process_priority_hint(self) -> None:
+        """Serve at most one interactive request between in-flight source calls."""
+        if not self._shutdown.is_set():
+            self.process_one_job(urgent_only=True)
+
+    def process_one_job(self, *, urgent_only: bool = False) -> bool:
         """Claim and process one job from the queue. Returns True if a job was processed."""
         lease_owner = f"{self.worker_id}:{uuid4().hex}"
         job = self.job_repo.claim_next_job(
             worker_id=lease_owner,
             lease_duration_seconds=self.lease_duration,
+            **({"urgent_only": True} if urgent_only else {}),
         )
         if not job or job.id is None:
             return False
@@ -123,13 +131,22 @@ class Worker:
                 raise LeaseLostError("Worker no longer owns this job")
 
         try:
-            if job.task_type != "process_text" or job.text_id is None:
+            if job.text_id is None:
                 raise ValueError("Unsupported job type or missing text ID")
-            self.text_service.process_pending_text(
-                job.text_id, job.owner_id, ensure_lease=ensure_lease
-            )
+            if job.task_type == "process_text":
+                self.process_priority_hint()
+                self.text_service.process_pending_text(
+                    job.text_id, job.owner_id, ensure_lease=ensure_lease
+                )
+            elif job.task_type in {"practice_hints", "background_hints"}:
+                self.text_service.process_hints(job.text_id, job.owner_id, job.payload, ensure_lease)
+            else:
+                raise ValueError("Unsupported job type")
             if self.job_repo.complete(job.id, lease_owner):
                 logger.info("Worker %s completed job %s", self.worker_id, job.id)
+        except TranslationNeedsReview as error:
+            logger.warning("Job %s needs translation review", job.id)
+            self.job_repo.fail(job.id, lease_owner, str(error), retryable=False)
         except LeaseLostError:
             logger.warning("Worker %s lost lease for job %s", self.worker_id, job.id)
         except Exception as err:

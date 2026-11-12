@@ -24,6 +24,9 @@ class ProviderCallRecord(SQLModel, table=True):
     created_at: float = Field(index=True)
     status: str = "reserved"
     tokens: int
+    characters: int = 0
+    metered_characters: Optional[int] = None
+    request_hash: Optional[str] = None
     cost_microusd: int = 0
     response_model: Optional[str] = None
     status_code: Optional[int] = None

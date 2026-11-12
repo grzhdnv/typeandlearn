@@ -1,0 +1,85 @@
+"""German source groups over a pinned dependency parser; no provider calls."""
+from collections import Counter
+import threading
+from importlib.metadata import version
+import spacy
+
+RULE_VERSION = "de-alignment-v2"
+
+class GermanChunker:
+    def __init__(self):
+        self._nlp = None
+        self._lock = threading.Lock()
+        self.version = RULE_VERSION + ":" + version("de-core-news-sm")
+
+    def parse(self, source: str) -> dict:
+        with self._lock:
+            if self._nlp is None:
+                self._nlp = spacy.load("de_core_news_sm", disable=["ner"])
+            return chunk_sentence(self._nlp, source)
+
+
+def chunk_sentence(nlp, source: str) -> dict:
+    """Fixed grammar rules over a pinned statistical parse; exact token partition."""
+    if any(ord(c) > 0xFFFF for c in source):
+        raise ValueError("Pilot accepts BMP text only; astral alignment offsets need a separate contract test")
+    doc = nlp(source)
+    words = [t for t in doc if not t.is_punct and not t.is_space]
+    parent = {t.i: t.i for t in words}
+    def root(i):
+        while parent[i] != i:
+            i = parent[i]
+        return i
+    def merge(ids):
+        ids = [i for i in ids if i in parent]
+        if ids:
+            head = min(root(i) for i in ids)
+            for i in ids:
+                parent[root(i)] = head
+    noun_chunks = list(doc.noun_chunks)
+    for phrase in noun_chunks:
+        merge([t.i for t in phrase])
+    # Bind prepositions to their noun objects, without swallowing whole subtrees.
+    for token in words:
+        if token.pos_ == "ADP" and token.dep_ != "svp":
+            for phrase in noun_chunks:
+                if phrase.root.head.i == token.i:
+                    merge([token.i, *[t.i for t in phrase]])
+        # Modal + infinitive and complex prepositions are single meaningful units.
+        if token.dep_ == "oc" and token.head.lemma_ in {"können", "müssen", "sollen", "dürfen", "wollen", "mögen"}:
+            merge([token.i, token.head.i])
+        if token.lemma_ == "rund" and token.head.pos_ == "ADP" and token.head.lemma_ == "um":
+            merge([token.i, token.head.i])
+        if token.dep_ in {"svp", "compound:prt"}:
+            merge([token.i, token.head.i])
+        if token.dep_ in {"aux", "aux:pass"} or (token.dep_ == "oc" and token.head.pos_ == "AUX"):
+            merge([token.i, token.head.i])
+    # Two explicit idiom entries for this bounded prototype; not a general idiom lexicon.
+    for verb in words:
+        idiom = {"stecken": ("in", "Krise"), "stehen": ("auf", "Schlauch")}.get(verb.lemma_)
+        if idiom:
+            prep, noun = idiom
+            for phrase in noun_chunks:
+                head = phrase.root.head
+                if phrase.root.lemma_ == noun and head.lemma_ == prep and head.head.i == verb.i:
+                    merge([verb.i, head.i, *[t.i for t in phrase]])
+    groups = {}
+    for token in words:
+        groups.setdefault(root(token.i), []).append(token.i)
+    chunks = []
+    for ids in sorted(groups.values(), key=min):
+        chunks.append({"token_ids": ids, "text": " ".join(doc[i].text for i in ids),
+                       "display": " … ".join(" ".join(doc[i].text for i in run) for run in contiguous(ids)),
+                       "source_ranges": [[doc[i].idx, doc[i].idx + len(doc[i])] for i in ids]})
+    assert Counter(i for g in chunks for i in g["token_ids"]) == Counter(t.i for t in words)
+    return {"source": source, "chunks": chunks,
+            "parse": [{"id": t.i, "text": t.text, "lemma": t.lemma_, "pos": t.pos_, "dep": t.dep_, "head": t.head.i} for t in doc]}
+
+
+def contiguous(ids):
+    runs = []
+    for i in ids:
+        if not runs or i != runs[-1][-1] + 1:
+            runs.append([])
+        runs[-1].append(i)
+    return runs

@@ -20,6 +20,7 @@ from models.texts import (
     LearnedWordRecord,
     DictionaryEntryRecord,
 )
+from schemas.texts import HintGroup
 from sqlalchemy import Engine, delete, func, or_, text, update
 from sqlmodel import Session, col, select
 
@@ -162,6 +163,7 @@ class TextRepository:
             active = session.exec(select(BackgroundJobRecord.id).where(
                 BackgroundJobRecord.text_id == expected.id,
                 BackgroundJobRecord.owner_id == expected.owner_id,
+                BackgroundJobRecord.task_type == "process_text",
                 col(BackgroundJobRecord.status).in_(["pending", "leased"]),
             )).first()
             if active is not None:
@@ -543,6 +545,90 @@ class TextRepository:
             session.refresh(merged_record)
             return merged_record
 
+    def _hint_rows(self, session: Session, text_id: int, owner_id: str, target_type: str):
+        model = SentenceRecord if target_type == "original" else PracticeSentenceRecord
+        order = [col(SentenceRecord.paragraph_index), col(SentenceRecord.sentence_index)] if target_type == "original" else [col(PracticeSentenceRecord.sentence_index)]
+        return list(session.exec(select(model).where(model.text_id == text_id, model.owner_id == owner_id).order_by(*order)).all())
+
+    def queue_hints(self, text_id: int, owner_id: str, *, target_type: str | None = None,
+                    sentence_index: int | None = None, retry: bool = False) -> None:
+        """Serialize deduplication/promotions with edits and concurrent page requests."""
+        with Session(self._engine) as session:
+            if self._engine.dialect.name == "sqlite":
+                session.connection().exec_driver_sql("BEGIN IMMEDIATE")
+            parent = session.exec(select(TextRecord).where(TextRecord.id == text_id, TextRecord.owner_id == owner_id).with_for_update()).first()
+            if parent is None:
+                raise IndexError("Text not found")
+            jobs = list(session.exec(select(BackgroundJobRecord).where(
+                BackgroundJobRecord.text_id == text_id, BackgroundJobRecord.owner_id == owner_id,
+                col(BackgroundJobRecord.task_type).in_(["practice_hints", "background_hints"])
+            ).order_by(col(BackgroundJobRecord.id))).all())
+            for kind in ([target_type] if target_type else ["original", "generated"]):
+                rows = self._hint_rows(session, text_id, owner_id, kind)
+                if sentence_index is not None:
+                    if sentence_index >= len(rows):
+                        raise IndexError("Sentence not found")
+                    rows = rows[sentence_index:sentence_index + 3]
+                for row in rows:
+                    if not (row.translation or "").strip() or row.translation_hints:
+                        continue
+                    existing = [job for job in jobs if job.payload.get("target_type") == kind and job.payload.get("sentence_id") == row.id]
+                    job = existing[-1] if existing else None
+                    if job and job.status in {"pending", "leased"}:
+                        if target_type and job.status == "pending":
+                            job.task_type = "practice_hints"
+                            session.add(job)
+                        continue
+                    if job and not retry:
+                        continue
+                    session.add(BackgroundJobRecord(owner_id=owner_id, text_id=text_id,
+                        task_type="practice_hints" if target_type else "background_hints",
+                        payload={"target_type": kind, "sentence_id": row.id}, max_retries=1))
+            session.commit()
+
+    def hint_statuses(self, text_id: int, owner_id: str) -> dict:
+        with Session(self._engine) as session:
+            jobs = session.exec(select(BackgroundJobRecord).where(
+                BackgroundJobRecord.text_id == text_id, BackgroundJobRecord.owner_id == owner_id,
+                col(BackgroundJobRecord.task_type).in_(["practice_hints", "background_hints"])
+            ).order_by(col(BackgroundJobRecord.id))).all()
+            statuses = {"pending": "queued", "leased": "generating", "dead_letter": "failed", "completed": "missing"}
+            return {(j.payload.get("target_type"), j.payload.get("sentence_id")): statuses.get(j.status, "missing") for j in jobs}
+
+    def hint_snapshot(self, text_id: int, owner_id: str, payload: dict):
+        with Session(self._engine) as session:
+            parent = session.exec(select(TextRecord).where(TextRecord.id == text_id, TextRecord.owner_id == owner_id)).first()
+            if parent is None:
+                return None
+            model = SentenceRecord if payload.get("target_type") == "original" else PracticeSentenceRecord
+            row = session.exec(select(model).where(model.id == payload.get("sentence_id"), model.text_id == text_id, model.owner_id == owner_id)).first()
+            if row is None or row.translation_hints or not (row.translation or "").strip():
+                return None
+            return (row.original_text if isinstance(row, SentenceRecord) else row.sentence, row.translation or "", parent.language)
+
+    def save_hints(self, text_id: int, owner_id: str, payload: dict, source: str,
+                   translation: str, hints: list[HintGroup]) -> bool:
+        """Lock and compare before changing only hints, preserving concurrent edits."""
+        model = SentenceRecord if payload.get("target_type") == "original" else PracticeSentenceRecord
+        with Session(self._engine) as session:
+            if self._engine.dialect.name == "sqlite":
+                session.connection().exec_driver_sql("BEGIN IMMEDIATE")
+            parent = session.exec(select(TextRecord).where(TextRecord.id == text_id,
+                TextRecord.owner_id == owner_id).with_for_update()).first()
+            if parent is None:
+                return False
+            row = session.exec(select(model).where(model.id == payload.get("sentence_id"),
+                model.text_id == text_id, model.owner_id == owner_id).with_for_update()).first()
+            if row is None or row.translation_hints or row.translation != translation:
+                return False
+            current_source = row.original_text if isinstance(row, SentenceRecord) else row.sentence
+            if current_source != source:
+                return False
+            row.translation_hints = [h.model_dump() for h in hints]
+            session.add(row)
+            session.commit()
+            return True
+
     def update_sentence(self, record: SentenceRecord) -> SentenceRecord:
         """Update an existing sentence record in the database."""
         with Session(self._engine) as session:
@@ -589,7 +675,17 @@ class TextRepository:
             if len(hints) != len(payload.hints):
                 raise ValueError("Edit existing hint text without changing the groups")
             record.translation = payload.translation
-            record.translation_hints = [{**hint, "hint": text} for hint, text in zip(hints, payload.hints, strict=True)]
+            edited_hints = []
+            for hint, hint_text in zip(hints, payload.hints, strict=True):
+                if hint_text is None:
+                    if hint.get("available", True):
+                        raise ValueError("Existing hints cannot be cleared")
+                    edited_hints.append(hint)
+                else:
+                    edited = {**hint, "hint": hint_text}
+                    edited.pop("available", None)
+                    edited_hints.append(edited)
+            record.translation_hints = edited_hints
             if isinstance(record, SentenceRecord):
                 record.status = "processed"
             session.add(record)

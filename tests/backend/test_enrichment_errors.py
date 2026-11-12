@@ -40,7 +40,7 @@ class EnrichmentErrorTests(unittest.TestCase):
         self.assertNotIn("PRIVATE", message)
         validation = enrichment_failure_message(UnexpectedModelBehavior("PRIVATE response"))
         assert validation is not None
-        self.assertIn("word-hint validation", validation)
+        self.assertIn("response validation", validation)
         self.assertNotIn("PRIVATE", validation)
         self.assertIsNone(enrichment_failure_message(ValueError("PRIVATE unknown error")))
 

@@ -7,6 +7,7 @@ from repositories.cache_repository import CacheRepository
 from repositories.job_repository import JobRepository
 from repositories.text_repository import TextRepository
 from services.analytics_service import AnalyticsService
+from services.azure_translation_service import AzureTranslationService
 from services.dictionary_service import DictionaryService
 from services.llm_service import LlmService
 from services.provider_governor import ProviderGovernor
@@ -28,6 +29,10 @@ llm_service = LlmService(
     governor=ProviderGovernor(engine, settings),
 )
 
+azure_translation_service = (AzureTranslationService(settings, ProviderGovernor(engine, settings), cache_repository)
+                             if settings.translation_provider == "azure" else None)
+llm_service.translation_engine = azure_translation_service
+
 text_service = TextService(
     repository=text_repository,
     llm=llm_service,
@@ -37,6 +42,8 @@ text_service = TextService(
     cache_repository=cache_repository,
     daily_token_limit=settings.daily_token_limit,
     prompt_version=settings.prompt_version,
+    translation_concurrency=settings.translation_concurrency,
+    translation_engine=azure_translation_service,
 )
 
 analytics_service = AnalyticsService(

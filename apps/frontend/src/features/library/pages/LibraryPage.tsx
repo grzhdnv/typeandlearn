@@ -1,6 +1,8 @@
 import { Component, createResource, createSignal, createMemo, Show, For, createEffect, onCleanup } from 'solid-js';
-import { fetchTextTitles, postText, updateTextMetadata, deleteText, resetProgress, retryEnrichment } from '../../../features/texts/api/textsApi';
+import { fetchTextTitles, postText, previewWebImport, updateTextMetadata, deleteText, resetProgress, retryEnrichment } from '../../../features/texts/api/textsApi';
 import { StatusBadge } from '../../../features/texts/components/StatusBadge';
+
+import type { SourceImport } from "../../../shared/types/contracts";
 
 const LANGUAGES = ["German", "French", "Italian", "Spanish", "English"];
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2", "Unrated"];
@@ -33,6 +35,38 @@ const LibraryPage: Component = () => {
   });
 
   const [customText, setCustomText] = createSignal("");
+  const [importUrl, setImportUrl] = createSignal("");
+  const [captionLanguage, setCaptionLanguage] = createSignal("German");
+  const [isFetching, setIsFetching] = createSignal(false);
+  const [importSource, setImportSource] = createSignal<SourceImport>();
+  const [importWarning, setImportWarning] = createSignal("");
+  const [importTitle, setImportTitle] = createSignal("");
+  const [importAuthor, setImportAuthor] = createSignal("");
+  const fetchImport = async () => {
+    if (isFetching() || isSubmitting()) return;
+    setIsFetching(true);
+    setSubmitError("");
+    try {
+      const preview = await previewWebImport(importUrl().trim(), captionLanguage());
+      setCustomText(preview.text);
+      setImportSource(preview.source);
+      setImportWarning(preview.warning);
+      setImportTitle(preview.source.title);
+      setImportAuthor(preview.source.author);
+      setIntakeLanguage(preview.source.language);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Import failed. Paste the text instead.");
+    } finally {
+      setIsFetching(false);
+    }
+  };
+  const clearImport = () => {
+    setImportSource(undefined);
+    setImportWarning("");
+    setImportTitle("");
+    setImportAuthor("");
+    setImportUrl("");
+  };
   const [intakeLanguage, setIntakeLanguage] = createSignal("");
   const [submitError, setSubmitError] = createSignal("");
   const [isSavingMetadata, setIsSavingMetadata] = createSignal(false);
@@ -106,12 +140,13 @@ const LibraryPage: Component = () => {
 
   const handleSubmitText = async () => {
     const text = customText().trim();
-    if (!text || isSubmitting()) return;
+    if (!text || isSubmitting() || isFetching()) return;
 
     try {
       setIsSubmitting(true);
       setSubmitError("");
-      await postText(text, intakeLanguage());
+      await postText(text, intakeLanguage(), importSource() ? importTitle() : undefined, undefined, importSource() ? importAuthor() : undefined, undefined, "spacy", importSource());
+      clearImport();
       setCustomText("");
       setIsAdding(false);
       refetch();
@@ -257,6 +292,7 @@ const LibraryPage: Component = () => {
           </div>
           <button
             id="btn-add-text"
+            disabled={isFetching() || isSubmitting()}
             onClick={() => setIsAdding(!isAdding())}
             aria-expanded={isAdding() ? "true" : "false"}
             aria-label="Add Text"
@@ -267,7 +303,27 @@ const LibraryPage: Component = () => {
         </div>
 
         <Show when={isAdding()}>
-          <div class="bg-surface-container-low border border-outline-variant p-4 space-y-4">
+          <div class="bg-surface-container-low border border-outline-variant p-4 space-y-4" aria-busy={isFetching()}>
+            <fieldset disabled={isFetching() || isSubmitting()} class="space-y-3">
+              <label class="block font-mono-label" for="import-url">Import from URL</label>
+              <input id="import-url" type="url" value={importUrl()} onInput={e => setImportUrl(e.currentTarget.value)} placeholder="https://… article or YouTube video" class="w-full p-3 border border-outline-variant bg-surface" />
+              <div class="flex flex-wrap items-center gap-3">
+                <label>Video caption language
+                  <select aria-label="Video caption language" value={captionLanguage()} onChange={e => setCaptionLanguage(e.currentTarget.value)} class="ml-2 p-2 border border-outline-variant bg-surface">
+                    <For each={LANGUAGES}>{language => <option value={language}>{language}</option>}</For>
+                  </select>
+                </label>
+                <button onClick={fetchImport} disabled={!importUrl().trim()} class="px-4 py-2 bg-primary text-on-primary disabled:opacity-50">{isFetching() ? "FETCHING…" : "FETCH PREVIEW"}</button>
+              </div>
+              <p class="text-sm text-on-surface-variant">Fetch an article or an individual video's captions, then review the text below. Fetching replaces this draft. Nothing is saved until you submit.</p>
+            </fieldset>
+            <Show when={importSource()}>{source => <div class="space-y-2 border border-outline-variant p-3">
+              <a href={source().url} target="_blank" rel="noopener noreferrer" class="text-primary break-all">{source().url}</a>
+              <p role="status">{importWarning()}</p>
+              <label class="block">Title<input aria-label="Import title" value={importTitle()} onInput={e => setImportTitle(e.currentTarget.value)} class="block w-full p-2 bg-surface border border-outline-variant" /></label>
+              <label class="block">Author / channel<input aria-label="Import author" value={importAuthor()} onInput={e => setImportAuthor(e.currentTarget.value)} class="block w-full p-2 bg-surface border border-outline-variant" /></label>
+              <button onClick={clearImport} disabled={isFetching() || isSubmitting()} class="text-primary">Use as pasted text instead</button>
+            </div>}</Show>
             <label class="block font-mono-label">
               Text language
               <select aria-label="Text language" value={intakeLanguage()} onChange={e => setIntakeLanguage(e.currentTarget.value)} class="ml-3 p-2 border border-outline-variant bg-surface">
@@ -277,6 +333,7 @@ const LibraryPage: Component = () => {
             </label>
             <textarea
               aria-label="Source text"
+              disabled={isFetching() || isSubmitting()}
               class="w-full p-4 border border-outline-variant focus:border-primary focus:ring-0 font-mono-input text-[18px] outline-none"
               rows={6}
               placeholder="Paste new text here..."
@@ -289,10 +346,10 @@ const LibraryPage: Component = () => {
                 Metadata is detected automatically when AI is available. Select a language to add text without AI; you can edit metadata afterward.
               </span>
               <div class="flex justify-end gap-2">
-                <button onClick={() => setIsAdding(false)} class="px-4 py-2 font-mono-label text-on-surface-variant hover:text-primary">CANCEL</button>
+                <button disabled={isFetching() || isSubmitting()} onClick={() => setIsAdding(false)} class="px-4 py-2 font-mono-label text-on-surface-variant hover:text-primary">CANCEL</button>
                 <button
                   onClick={handleSubmitText}
-                  disabled={isSubmitting() || !customText().trim()}
+                  disabled={isSubmitting() || isFetching() || !customText().trim()}
                   class="px-6 py-2 bg-primary text-on-primary font-mono-label disabled:opacity-50"
                 >
                   {isSubmitting() ? "ANALYZING..." : "SUBMIT"}
@@ -376,7 +433,7 @@ const LibraryPage: Component = () => {
                         <StatusBadge
                           status={text.status}
                           stage={text.enrichment_stage}
-                          completedCount={text.completed_sentences}
+                          translatedCount={text.translated_sentences}
                           totalCount={text.total_sentences}
                           errorMessage={text.error_message}
                           onRetry={() => handleRetry(text.id)}

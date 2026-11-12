@@ -294,15 +294,15 @@ test("word hints handle Spanish punctuation and repeated meanings", async ({ pag
   await page.goto("/practice/1");
   await page.locator("#typing-hidden-input").focus();
   await page.keyboard.down("Alt");
-  await expect(page.getByText("¿Dónde → where", { exact: true })).toBeVisible();
+  await expect(page.getByText("¿Dónde = where", { exact: true })).toBeVisible();
   await page.keyboard.up("Alt");
   await page.keyboard.insertText("¿Dónde ");
   await page.keyboard.down("Alt");
-  await expect(page.getByText("Bank → bench", { exact: true })).toBeVisible();
+  await expect(page.getByText("Bank = bench", { exact: true })).toBeVisible();
   await page.keyboard.up("Alt");
   await page.keyboard.insertText("Bank ");
   await page.keyboard.down("Alt");
-  await expect(page.getByText("Bank. → bank", { exact: true })).toBeVisible();
+  await expect(page.getByText("Bank. = bank", { exact: true })).toBeVisible();
   await page.keyboard.up("Alt");
 });
 
@@ -324,7 +324,8 @@ for (const example of [
     await page.locator("#typing-hidden-input").focus();
     if (example.prefix) await page.keyboard.insertText(example.prefix);
     await page.keyboard.down("Alt");
-    await expect(page.getByText(`${example.active} → ${example.hint}`, { exact: true })).toBeVisible();
+    await expect(page.locator("#word-hint [data-hint-translation]")).toHaveText(example.hint);
+    await expect(page.locator("#word-hint [data-hint-source]")).toContainText(example.active);
     await expect(page.locator('#typing-canvas span[style*="background-color"]')).not.toHaveCount(0);
     await page.keyboard.up("Alt");
   });
@@ -423,4 +424,62 @@ test("frequency chips accommodate large totals and long words on a phone", async
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: test.info().outputPath("word-frequencies-mobile.png"), fullPage: true });
+});
+
+
+test("aligned contextual hints follow the cursor, survive reload and fit a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  const story = {
+    ...inProgressStory, status: "processed", enrichment_stage: "completed", language: "German",
+    original_paragraphs: [{ index: 0, sentences: [{ index: 0, text: "Sie ist es, auf meine Bitte gekommen.", translation: "She is the one; she has come at my request.",
+      translation_hints: [{ words: ["Sie", "ist", "es"], hint: "Sie ist es = [1:She] [2:is] [3:the one] / [3:It] [2:is] [1:she]" }] }] }],
+  };
+  await page.route(/\/api\/texts\/1$/, route => route.fulfill({ json: { data: story } }));
+  await page.goto("/practice/1");
+  await page.locator("#typing-hidden-input").focus();
+  await page.keyboard.down("Alt");
+  const hint = page.locator("#word-hint");
+  await expect(hint).toHaveText("Sie ist es = She is the one / It is she");
+  await expect(hint.locator("[data-hint-source] mark")).toHaveText(["Sie"]);
+  await expect(hint.locator("[data-hint-translation] mark")).toHaveText(["She", "she"]);
+  await page.screenshot({ path: "/private/tmp/typeandlearn-aligned-hints-phone.png", fullPage: true });
+  await page.keyboard.up("Alt");
+  await page.keyboard.insertText("Sie ist ");
+  await page.keyboard.down("Alt");
+  await expect(hint.locator("[data-hint-source] mark")).toHaveText(["es"]);
+  await expect(hint.locator("[data-hint-translation] mark")).toHaveText(["the one", "It"]);
+  await page.keyboard.down("Meta");
+  await expect(page.getByText("Translation → She is the one; she has come at my request.", { exact: true })).toBeVisible();
+  await page.keyboard.up("Meta");
+  await page.keyboard.up("Alt");
+  await page.reload();
+  await page.locator("#typing-hidden-input").focus();
+  await page.keyboard.down("Alt");
+  await expect(hint).toHaveText("Sie ist es = She is the one / It is she");
+  await expect(hint.locator("[data-hint-translation] mark")).toHaveText(["She", "she"]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.keyboard.up("Alt");
+});
+
+
+test("generated contextual hints align punctuation and alternative translations", async ({ page }) => {
+  const story = { ...inProgressStory, status: "processed", enrichment_stage: "completed",
+    practice_sentences: [{ index: 0, sentence: "Siehe, da wimmeln Blumen!", translation: "Look, flowers swarm there!",
+      translation_hints: [{ words: ["Siehe", "da"], hint: "Siehe, da = [1:See], [2:there] (or [1:Look], [2:there]; [1:behold], [2:there])" }] }],
+  };
+  await page.route(/\/api\/texts\/1$/, route => route.fulfill({ json: { data: story } }));
+  await page.goto("/practice/1");
+  await page.getByRole("button", { name: "Generated", exact: true }).click();
+  await page.locator("#typing-hidden-input").focus();
+  await page.keyboard.down("Alt");
+  const hint = page.locator("#word-hint");
+  await expect(hint).toHaveText("Siehe, da = See, there (or Look, there; behold, there)");
+  await expect(hint.locator("[data-hint-source] mark")).toHaveText(["Siehe,"]);
+  await expect(hint.locator("[data-hint-translation] mark")).toHaveText(["See", "Look", "behold"]);
+  await page.keyboard.up("Alt");
+  await page.keyboard.insertText("Siehe, ");
+  await page.keyboard.down("Alt");
+  await expect(hint.locator("[data-hint-source] mark")).toHaveText(["da"]);
+  await expect(hint.locator("[data-hint-translation] mark")).toHaveText(["there", "there", "there"]);
+  await page.keyboard.up("Alt");
 });

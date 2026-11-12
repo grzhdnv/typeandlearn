@@ -7,6 +7,7 @@ from core.auth import get_current_owner_id
 from repositories.text_repository import AnnotationConflictError
 from schemas.texts import (
     AnnotationUpdateRequest,
+    HintRequest,
     DeleteResponse,
     ProgressUpdateRequest,
     RegenerateWordsRequest,
@@ -19,7 +20,21 @@ from schemas.texts import (
 )
 from services import preprocessing_service
 
+from schemas.imports import ImportPreview, ImportPreviewRequest
+from services.web_import import ImportFailure, preview_url
+
 router = APIRouter(prefix="/texts", tags=["texts"])
+
+
+@router.post("/import-preview", response_model=ImportPreview)
+def import_preview(payload: ImportPreviewRequest, owner_id: str = Depends(get_current_owner_id)) -> ImportPreview:
+    """Fetch a reviewable draft without saving or enriching anything."""
+    try:
+        return preview_url(payload.url, payload.language)
+    except ImportFailure as error:
+        raise HTTPException(status_code=400, detail=str(error)) from error
+
+
 @router.get("", response_model=TextsResponse)
 def get_texts(owner_id: str = Depends(get_current_owner_id)) -> TextsResponse:
     """Return all stored text entries for the authenticated owner."""
@@ -86,6 +101,7 @@ def upload_text(
     try:
         record = text_service.upload(
             text=text,
+            source_import=payload.source_import,
             language=payload.language,
             owner_id=owner_id,
             title=payload.title,
@@ -292,3 +308,13 @@ def retry_enrichment(
         raise HTTPException(
             status_code=500, detail=f"Error retrying enrichment: {error}"
         )
+
+
+@router.post("/{text_id}/hints")
+def request_hints(text_id: int, payload: HintRequest, owner_id: str = Depends(get_current_owner_id)) -> dict:
+    """Prioritize this sentence and two ahead; never block practice on a provider call."""
+    try:
+        text_service.request_hints(text_id, owner_id, payload.target_type, payload.sentence_index, payload.retry)
+    except IndexError as error:
+        raise HTTPException(status_code=404, detail="Text or sentence not found") from error
+    return {"message": "Hints requested"}

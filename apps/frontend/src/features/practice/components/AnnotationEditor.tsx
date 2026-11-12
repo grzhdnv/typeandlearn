@@ -51,7 +51,7 @@ export const AnnotationEditor: Component<Props> = (props) => {
       await updateAnnotations(props.textId, {
         target_type: props.targetType, sentence_index: props.sentenceIndex,
         source: expected.source, expected_translation: expected.translation, expected_hints: expected.hints,
-        translation: translation(), hints: hints(),
+        translation: translation(), hints: hints().map((text, i) => !text.trim() && props.hints[i].available === false ? null : text),
       });
       props.onSaved();
       if (revision === startedRevision) {
@@ -78,18 +78,19 @@ export const AnnotationEditor: Component<Props> = (props) => {
           <textarea id="edit-sentence-translation" required maxLength={10000} value={translation()}
             onInput={event => setTranslation(event.currentTarget.value)} disabled={saving()}
             class="block w-full p-2 border border-outline-variant bg-surface text-on-surface" />
+          <p class="text-on-surface-variant">For contextual hints, use “source phrase = translation”. To match words, mark translation spans with their source-word numbers: Sie ist es = [1:She] [2:is] [3:the one]. Use [1,2:meaning] for words that translate together.</p>
           <For each={props.hints}>{(hint, index) => (
             <div>
               <label for={`edit-hint-${index()}`}>{hint.words.join(" … ")}</label>
               <input id={`edit-hint-${index()}`} aria-label={`Hint ${index() + 1}: ${hint.words.join(" ")}`}
-                required maxLength={2000} value={hints()[index()] ?? ""} disabled={saving()}
+                required={hint.available !== false} placeholder={hint.available === false ? "No automatic hint; add a meaning if you know it" : undefined} maxLength={2000} value={hints()[index()] ?? ""} disabled={saving()}
                 onInput={event => { const value = event.currentTarget.value; setHints(values => values.map((v, i) => i === index() ? value : v)); }}
                 class="block w-full p-2 border border-outline-variant bg-surface text-on-surface" />
             </div>
           )}</For>
           <Show when={error()}><p role="alert" class="text-error">{error()}</p></Show>
           <div class="flex gap-4">
-            <button type="submit" disabled={saving() || !translation().trim() || hints().some(h => !h.trim())}
+            <button type="submit" disabled={saving() || !translation().trim() || hints().some((h, i) => !h.trim() && props.hints[i].available !== false)}
               class="px-4 py-2 bg-primary text-on-primary disabled:opacity-50">{saving() ? "Saving…" : "Save corrections"}</button>
             <button type="button" disabled={saving()} onClick={() => setEditing(false)}>Cancel</button>
           </div>

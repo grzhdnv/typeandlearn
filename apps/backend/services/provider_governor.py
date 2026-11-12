@@ -7,11 +7,11 @@ import re
 import time
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
-from typing import Callable
+from typing import Callable, Literal
 from uuid import uuid4
 
-from sqlalchemy import Engine, func, text
-from sqlmodel import Session, select
+from sqlalchemy import Engine, case, func, text
+from sqlmodel import Session, select, col
 
 from core.settings import Settings
 from models.cache import TokenUsageRecord
@@ -20,9 +20,10 @@ from services.provider_errors import is_structured_output_failure
 
 
 class QuotaUnavailable(RuntimeError):
-    def __init__(self, wait_seconds: float):
+    def __init__(self, wait_seconds: float, *, scope: Literal["provider", "minute", "daily"] = "provider"):
         super().__init__("Provider allowance temporarily exhausted")
         self.wait_seconds = max(0.05, wait_seconds)
+        self.scope = scope
 
 
 class ProviderBudgetExceeded(RuntimeError):
@@ -122,9 +123,16 @@ class ProviderGovernor:
                     gate.requests_remaining -= 1
             elif provider == "openrouter":
                 if self.settings.openrouter_rpd > 0 and self._totals(session, provider, day_start)[0] >= self.settings.openrouter_rpd:
-                    raise QuotaUnavailable(day_start + 86400 - now)
+                    raise QuotaUnavailable(day_start + 86400 - now, scope="daily")
                 if self._totals(session, provider, now - 60)[0] >= self.settings.openrouter_rpm:
-                    raise QuotaUnavailable(1)
+                    oldest = session.exec(select(func.min(ProviderCallRecord.created_at)).where(
+                        ProviderCallRecord.provider == provider,
+                        ProviderCallRecord.created_at >= now - 60,
+                    )).one()
+                    # Ordinary rolling-window admission, not an upstream failure.
+                    # Keep a small margin because the quota window includes its boundary.
+                    raise QuotaUnavailable((float(oldest) + 60 - now + .05) if oldest is not None else 1,
+                                           scope="minute")
             elif provider == "deepseek":
                 daily_cost = self._totals(session, provider, day_start)[2]
                 monthly_cost = self._totals(session, provider, month_start)[2]
@@ -163,6 +171,55 @@ class ProviderGovernor:
                         cost_microusd=cost_bound))
             session.commit()
             return call_id
+
+    def reserve_characters(self, owner: str, characters: int, request_hash: str) -> str:
+        if not 0 < characters <= self.settings.azure_request_character_limit:
+            raise ProviderBudgetExceeded("Azure request character limit exceeded", code="azure_character_limit")
+        now = self.clock()
+        month_start = datetime.fromtimestamp(now, timezone.utc).replace(day=1, hour=0, minute=0, second=0, microsecond=0).timestamp()
+        with Session(self.engine) as session:
+            self._lock(session)
+            gate = session.get(ProviderGateRecord, "azure")
+            if gate is not None and gate.cooldown_until > now:
+                raise QuotaUnavailable(gate.cooldown_until - now)
+            uncertain = session.exec(select(ProviderCallRecord).where(
+                ProviderCallRecord.provider == "azure", ProviderCallRecord.owner_id == owner,
+                ProviderCallRecord.request_hash == request_hash,
+                ProviderCallRecord.status.in_(["reserved", "unknown"]),  # pyright: ignore
+            )).first()
+            if uncertain:
+                if uncertain.status == "reserved" and now - uncertain.created_at < 60:
+                    raise QuotaUnavailable(0.25)
+                raise ProviderBudgetExceeded("Prior Azure request has an uncertain outcome; inspect its log before retrying", code="azure_uncertain_request")
+            used = session.exec(select(func.coalesce(func.sum(case(
+                (col(ProviderCallRecord.metered_characters) > col(ProviderCallRecord.characters), col(ProviderCallRecord.metered_characters)),
+                else_=col(ProviderCallRecord.characters))), 0)).where(
+                    ProviderCallRecord.provider == "azure", ProviderCallRecord.created_at >= month_start)).one()  # pyright: ignore
+            if int(used) + characters > self.settings.azure_monthly_character_limit:
+                raise ProviderBudgetExceeded("Azure monthly application character allowance reached", code="azure_character_limit")
+            call_id = uuid4().hex
+            session.add(ProviderCallRecord(id=call_id, provider="azure", model="general", owner_id=owner,
+                task="translation_aligned", created_at=now, tokens=0, characters=characters, request_hash=request_hash))
+            session.commit()
+            return call_id
+
+    def finish_characters(self, call_id: str, status_code: int | None, metered: int | None = None,
+                          retry_after: float = 1) -> None:
+        with Session(self.engine) as session:
+            self._lock(session)
+            row = session.get(ProviderCallRecord, call_id)
+            if row is None or row.provider != "azure" or row.status != "reserved":
+                return
+            row.status_code = status_code
+            row.status = "unknown" if status_code is None else "succeeded" if status_code < 400 else "failed"
+            row.metered_characters = metered
+            # Conservatively retain reserved characters even if a rejection reports no usage.
+            if status_code == 429:
+                gate = session.get(ProviderGateRecord, "azure") or ProviderGateRecord(provider="azure")
+                gate.cooldown_until = max(gate.cooldown_until, self.clock() + max(1, min(3600, retry_after)))
+                session.add(gate)
+            session.add(row)
+            session.commit()
 
     def finish(self, call_id: str, status_code: int | None, body: dict | None = None,
                headers: dict[str, str] | None = None) -> None:

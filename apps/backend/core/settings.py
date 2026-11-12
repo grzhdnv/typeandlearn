@@ -1,9 +1,10 @@
 import json
 import os
 from pathlib import Path
+from typing import Literal, cast
 
 from dotenv import load_dotenv
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, SecretStr
 
 load_dotenv()
 
@@ -24,6 +25,12 @@ def _get_fallback_models() -> list[str]:
 class Settings(BaseModel):
     """Strongly typed configuration values for backend services."""
 
+    translation_provider: Literal["llm", "azure"] = Field(default_factory=lambda: cast(Literal["llm", "azure"], os.getenv("TRANSLATION_PROVIDER", "llm")), validate_default=True)
+    azure_translator_key: SecretStr = Field(default_factory=lambda: SecretStr(os.getenv("AZURE_TRANSLATOR_KEY", "")))
+    azure_translator_region: str = Field(default_factory=lambda: os.getenv("AZURE_TRANSLATOR_REGION", ""))
+    azure_translator_endpoint: str = Field(default_factory=lambda: os.getenv("AZURE_TRANSLATOR_ENDPOINT", "https://api.cognitive.microsofttranslator.com"))
+    azure_monthly_character_limit: int = Field(default_factory=lambda: int(os.getenv("AZURE_MONTHLY_CHARACTER_LIMIT", "100000")), gt=0, le=2000000)
+    azure_request_character_limit: int = Field(default_factory=lambda: int(os.getenv("AZURE_REQUEST_CHARACTER_LIMIT", "5000")), gt=0, le=5000)
     translation_prompt_file: Path = Path("apps/backend/prompts/annotate_sentence.md")
     practice_prompt_file: Path = Path("apps/backend/prompts/generate_practice.md")
     model_name: str = Field(
@@ -50,6 +57,12 @@ class Settings(BaseModel):
     llm_max_output_tokens: int = Field(default_factory=lambda: int(os.getenv("LLM_MAX_OUTPUT_TOKENS", "2048")), gt=0)
     llm_annotation_max_output_tokens: int = Field(default_factory=lambda: int(os.getenv("LLM_ANNOTATION_MAX_OUTPUT_TOKENS", "8192")), gt=0)
     llm_practice_max_output_tokens: int = Field(default_factory=lambda: int(os.getenv("LLM_PRACTICE_MAX_OUTPUT_TOKENS", "4096")), gt=0)
+    translation_concurrency: int = Field(
+        default_factory=lambda: int(os.getenv("TRANSLATION_CONCURRENCY", "3")), ge=1, le=15
+    )
+    translation_batch_input_tokens: int = Field(
+        default_factory=lambda: int(os.getenv("TRANSLATION_BATCH_INPUT_TOKENS", "6000")), ge=2000
+    )
     llm_max_request_bytes: int = Field(default_factory=lambda: int(os.getenv("LLM_MAX_REQUEST_BYTES", "32000")), gt=0)
     deepseek_daily_usd: float = Field(default_factory=lambda: float(os.getenv("DEEPSEEK_DAILY_USD", "0.50")), ge=0)
     deepseek_monthly_usd: float = Field(default_factory=lambda: float(os.getenv("DEEPSEEK_MONTHLY_USD", "5")), ge=0)
@@ -57,7 +70,7 @@ class Settings(BaseModel):
     deepseek_cached_input_usd_per_mtok: float = Field(default_factory=lambda: float(os.getenv("DEEPSEEK_CACHED_INPUT_USD_PER_MTOK", "0.006")), ge=0)
     deepseek_output_usd_per_mtok: float = Field(default_factory=lambda: float(os.getenv("DEEPSEEK_OUTPUT_USD_PER_MTOK", "1.20")), ge=0)
     prompt_version: str = Field(
-        default_factory=lambda: os.getenv("PROMPT_VERSION", "v12-simple-context")
+        default_factory=lambda: os.getenv("PROMPT_VERSION", "v15-source-spans")
     )
     auth_mode: str = Field(
         default_factory=lambda: os.getenv("AUTH_MODE", "local").lower()

@@ -1,6 +1,6 @@
 import { segmentGraphemes } from "./unicode.ts";
 
-export interface HintGroup { words: string[]; hint: string }
+export interface HintGroup { words: string[]; hint: string; source_indices?: number[] | null; available?: boolean }
 export interface HintSpan { word: string; start: number; end: number; group: HintGroup | null }
 
 export function hintWordKey(word: string): string {
@@ -21,7 +21,15 @@ export function buildHintSpans(text: string, hints: HintGroup[]): HintSpan[] {
   }
   const keys = spans.map(s => hintWordKey(s.word));
   const candidates = new Map<string, HintGroup[]>();
+  const occurrences = spans.filter(span => /[\p{L}\p{N}]/u.test(hintWordKey(span.word)));
   for (const group of hints) {
+    const ids = group.source_indices;
+    if (ids && ids.length === group.words.length && new Set(ids).size === ids.length && ids.every((id, n) =>
+      Number.isInteger(id) && id >= 0 && id < occurrences.length &&
+      hintWordKey(occurrences[id].word) === hintWordKey(group.words[n]))) {
+      ids.forEach(id => { occurrences[id].group = group; });
+      continue;
+    }
     for (const entry of group.words) {
       for (const word of entry.split(/\s+/u)) {
         const key = hintWordKey(word);
@@ -49,4 +57,73 @@ export function hintAt(spans: HintSpan[], cursor: number): HintSpan | null {
     current = span;
   }
   return current;
+}
+
+
+export interface HintPart { text: string; highlighted: boolean }
+export interface HintPresentation { source: HintPart[]; translation: HintPart[] }
+
+/** Translation markers address words within this hint group, starting at one.
+ * They are text, never HTML. Unmarked legacy translations describe the whole unit.
+ */
+export function presentHint(spans: HintSpan[], active: HintSpan): HintPresentation | null {
+  const group = active.group;
+  if (!group || group.available === false || !group.hint.trim()) return null;
+  const members = spans.filter(span => span.group === group);
+  const activeIndex = members.indexOf(active) + 1;
+  const marker = /\[(\d+(?:,\d+)*):([^\[\]]+)\]/gu;
+  const validMarker = (ids: string) => ids.split(",").every(id => Number(id) >= 1 && Number(id) <= members.length);
+  // Treat a leading source phrase as context only when it contains the group's
+  // words in order. An equals sign in an English explanation is otherwise literal.
+  const separator = / (?:=|—|–|→) /u.exec(group.hint);
+  const split = separator?.index ?? -1;
+  const prefix = split >= 0 ? group.hint.slice(0, split) : "";
+  const prefixSpans = buildHintSpans(prefix, [group]);
+  const prefixMembers = prefixSpans.filter(span => span.group === group);
+  const hasSource = split >= 0 && prefixMembers.length === members.length && members.every((member, i) =>
+    hintWordKey(prefixMembers[i].word) === hintWordKey(member.word));
+  const translationText = hasSource ? group.hint.slice(split + (separator?.[0].length ?? 0)) : group.hint;
+  const translation: HintPart[] = [];
+  const highlightedIds = new Set<number>();
+  let offset = 0;
+  let hasAlignment = false;
+  for (const match of translationText.matchAll(marker)) {
+    if (!validMarker(match[1])) continue;
+    hasAlignment = true;
+    const ids = match[1].split(",").map(Number);
+    const highlighted = ids.includes(activeIndex);
+    if (highlighted) ids.forEach(id => highlightedIds.add(id));
+    if (match.index > offset) translation.push({ text: translationText.slice(offset, match.index), highlighted: false });
+    translation.push({ text: match[2], highlighted });
+    offset = match.index + match[0].length;
+  }
+  if (offset < translationText.length) translation.push({ text: translationText.slice(offset), highlighted: false });
+  if (!hasAlignment) {
+    translation.forEach(part => { part.highlighted = true; });
+    // A legacy grouped gloss has no per-word alignment; show it as one unit.
+    members.forEach((_, index) => highlightedIds.add(index + 1));
+  }
+  highlightedIds.add(activeIndex);
+  const source: HintPart[] = [];
+  if (hasSource) {
+    let position = 0;
+    let memberIndex = 0;
+    for (const span of prefixSpans) {
+      const start = segmentGraphemes(prefix).slice(0, span.start).join("").length;
+      if (start > position) source.push({ text: prefix.slice(position, start), highlighted: false });
+      const id = span.group === group ? ++memberIndex : 0;
+      source.push({ text: span.word, highlighted: highlightedIds.has(id) });
+      position = start + span.word.length;
+    }
+    if (position < prefix.length) source.push({ text: prefix.slice(position), highlighted: false });
+  } else {
+    members.forEach((member, index) => {
+      if (index) {
+        const previous = members[index - 1];
+        source.push({ text: spans.indexOf(member) === spans.indexOf(previous) + 1 ? " " : " … ", highlighted: false });
+      }
+      source.push({ text: member.word, highlighted: highlightedIds.has(index + 1) });
+    });
+  }
+  return { source, translation };
 }
