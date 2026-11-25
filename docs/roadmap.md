@@ -1,11 +1,28 @@
 # TypeAndLearn Roadmap
 
-Updated: 11 November 2026
+Updated: 13 November 2026
 
 This is the current backlog. The production plan records the target architecture;
 checkmarks in the historical issue map do not establish production readiness.
 
-## Current prototype priority
+## Import reliability priority
+
+The import audit supersedes the experimental generation priorities below.
+
+- [x] Phase one: persist alignment evidence and truthful status; isolate optional exercise/
+  dictionary failures; preserve translation when Unicode/parser alignment is unavailable.
+  See [implementation and validation](alignment-readiness-2026-11-12.md).
+- [x] Text-addition recovery: idempotent save retries, confirmed language rebuilding,
+  persisted exercise drafts/translations and explicit incomplete-hint retries with edit protection.
+  See [recovery details](text-addition-recovery-2026-11-12.md).
+- [x] Phase two: durable sentence/stage work, current-sentence priority, explicit retry,
+  budget/wait/review/unknown-outcome states, pause/resume and transactional fencing.
+  See [implementation and acceptance](durable-workflow-2026-11-13.md).
+- [ ] Phase three: structured many-to-many links and granular highlighting with legacy
+  compatibility, repeated occurrences, idioms, edits and explicit gaps.
+- [ ] Simplify competing paths after parity and human quality acceptance.
+
+## Historical prototype priority
 
 The user chose [single-pass Ultra generation and editable annotations](simple-prototype-2026-10-31.md).
 This supersedes the critic/NMT acceptance tasks in the historical sections below.

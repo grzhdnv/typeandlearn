@@ -55,7 +55,7 @@ export const fetchStory = async (id: string): Promise<TextData> => {
  *
  * @param text Raw user input from the editor.
  */
-export const postText = async (text: string, language?: string, title?: string, difficultyLevel?: string, author?: string, category?: string, filteringMethod: "spacy" | "llm" = "spacy", sourceImport?: SourceImport): Promise<UploadResponse> => {
+export const postText = async (text: string, language?: string, title?: string, difficultyLevel?: string, author?: string, category?: string, filteringMethod: "spacy" | "llm" = "spacy", sourceImport?: SourceImport, submissionId?: string): Promise<UploadResponse> => {
   const trimmed = text.trim();
   if (!trimmed) {
     throw new Error("Text cannot be empty");
@@ -63,6 +63,7 @@ export const postText = async (text: string, language?: string, title?: string, 
   return postJson<UploadResponse>("/api/texts", { 
     text: trimmed,
     source_import: sourceImport,
+    submission_id: submissionId,
     language: language?.trim() || undefined,
     title: title?.trim() || undefined,
     difficulty_level: difficultyLevel?.trim() || undefined,
@@ -87,8 +88,8 @@ export const regenerateTopWords = async (id: string, filteringMethod: "spacy" | 
   return response.data;
 };
 
-export const updateTextMetadata = async (id: string, language?: string, difficultyLevel?: string, author?: string, category?: string, title?: string): Promise<TextResponse> => {
-  const payload: Record<string, string> = {};
+export const updateTextMetadata = async (id: string, language?: string, difficultyLevel?: string, author?: string, category?: string, title?: string, reprocessLanguage = false): Promise<TextResponse> => {
+  const payload: Record<string, string | boolean> = { reprocess_language: reprocessLanguage };
   if (title !== undefined) payload.title = title;
   if (language) payload.language = language;
   if (difficultyLevel) payload.difficulty_level = difficultyLevel;
@@ -101,6 +102,9 @@ export const updateTextMetadata = async (id: string, language?: string, difficul
 export const deleteText = async (id: string): Promise<void> => {
   await deleteJson(`/api/texts/${id}`);
 };
+
+export const controlWorkflow = (id: string, action: "pause" | "resume" | "retry" | "prioritize", jobId?: number, acknowledgePossibleDuplicateBilling = false): Promise<{ message: string; data: TextData }> =>
+  postJson(`/api/texts/${id}/workflow`, { action, job_id: jobId, acknowledge_possible_duplicate_billing: acknowledgePossibleDuplicateBilling });
 
 export const retryEnrichment = async (id: string): Promise<TextData> => {
   const response = await postJson<{ message: string; data: TextData }>(`/api/texts/${id}/retry`, {});

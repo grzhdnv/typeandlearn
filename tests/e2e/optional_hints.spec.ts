@@ -110,3 +110,52 @@ test("missing alignment keeps phrase hints and allows editing with an unavailabl
   await page.getByRole("button", { name: "Save corrections", exact: true }).click();
   await expect(page.getByRole("status").filter({ hasText: "Corrections saved" })).toBeVisible();
 });
+
+test("optional exercise failure stays separate from usable originals and can be retried", async ({ page }) => {
+  const story = { id: 992, title: "Optional exercise failure", language: "German", status: "processed", enrichment_stage: "completed", total_sentences: 1, completed_sentences: 0,
+    readiness: { source: "ready", translations: "ready", hints: "ready", exercises: { status: "failed", error: "Practice drills could not be generated." }, dictionary: { status: "ready" } },
+    original_paragraphs: [{ index: 0, sentences: [{ index: 0, text: "Hallo Welt.", translation: "Hello world.", hint_status: "ready", translation_hints: [{ words: ["Hallo"], hint: "hello" }, { words: ["Welt"], hint: "world" }] }] }], practice_sentences: [], top_words: [] };
+  await page.route("**/api/texts/992", route => route.fulfill({ json: { data: story } }));
+  let retries = 0;
+  await page.route("**/api/texts/992/retry", route => {
+    retries++;
+    story.readiness.exercises = { status: "ready", error: "" };
+    return route.fulfill({ json: { data: story } });
+  });
+  await page.goto("/practice/992");
+  await expect(page.getByText("Original-text practice is available. Some optional work needs attention.")).toBeVisible();
+  await expect(page.getByText("Practice drills could not be generated.")).toBeVisible();
+  await expect(page.getByText("AI Enrichment Failed", { exact: true })).toHaveCount(0);
+  const input = page.locator("#typing-hidden-input");
+  await input.focus();
+  await page.keyboard.type("Hallo ");
+  await page.getByRole("button", { name: "Retry Exercises" }).click();
+  await expect(page.getByRole("button", { name: "Retry Exercises" })).toHaveCount(0);
+  expect(retries).toBe(1);
+  await expect(input).toHaveValue("Hallo ");
+});
+
+
+test("incomplete hint retry keeps saved hints and typing progress", async ({ page }) => {
+  const sentence = { index: 0, text: "Sie ruft an.", translation: "She calls.", hint_status: "partial", translation_hints: [
+    { words: ["Sie"], hint: "she", available: true, source_indices: [0] },
+    { words: ["ruft", "an"], hint: "", available: false, source_indices: [1, 2] },
+  ] };
+  const story = { id: 989, title: "Retry partial", language: "German", status: "processed", enrichment_stage: "completed", total_sentences: 1, completed_sentences: 0,
+    original_paragraphs: [{ index: 0, sentences: [sentence] }], practice_sentences: [], top_words: [] };
+  let calls = 0;
+  await page.route("**/api/texts/989", route => route.fulfill({ json: { data: story } }));
+  await page.route("**/api/texts/989/hints", async route => {
+    expect(route.request().postDataJSON().retry).toBe(true);
+    calls++;
+    sentence.hint_status = "queued";
+    await route.fulfill({ json: { message: "queued" } });
+  });
+  await page.goto("/practice/989");
+  await page.locator("#typing-hidden-input").focus();
+  await page.keyboard.type("Sie");
+  await page.getByRole("button", { name: "Retry hints", exact: true }).click();
+  await expect(page.getByText("Refreshing hints. Saved hints remain available.")).toBeVisible();
+  await expect(page.locator("#typing-canvas span.text-completed")).toHaveCount(3);
+  expect(calls).toBe(1);
+});

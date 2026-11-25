@@ -16,6 +16,7 @@ const LibraryPage: Component = () => {
     const texts = availableTexts();
     const hasActiveJob = texts?.some(
       (t) =>
+        t.has_active_work ||
         t.status === "processing" ||
         t.status === "pending" ||
         t.enrichment_stage === "queued" ||
@@ -138,6 +139,7 @@ const LibraryPage: Component = () => {
     return texts[0];
   });
 
+  let submission: { draft: string; id: string } | undefined;
   const handleSubmitText = async () => {
     const text = customText().trim();
     if (!text || isSubmitting() || isFetching()) return;
@@ -145,7 +147,10 @@ const LibraryPage: Component = () => {
     try {
       setIsSubmitting(true);
       setSubmitError("");
-      await postText(text, intakeLanguage(), importSource() ? importTitle() : undefined, undefined, importSource() ? importAuthor() : undefined, undefined, "spacy", importSource());
+      const draft = JSON.stringify([text, intakeLanguage(), importSource(), importTitle(), importAuthor()]);
+      if (!submission || submission.draft !== draft) submission = { draft, id: crypto.randomUUID() };
+      await postText(text, intakeLanguage(), importSource() ? importTitle() : undefined, undefined, importSource() ? importAuthor() : undefined, undefined, "spacy", importSource(), submission.id);
+      submission = undefined;
       clearImport();
       setCustomText("");
       setIsAdding(false);
@@ -160,7 +165,10 @@ const LibraryPage: Component = () => {
 
   const applyMetadata = async (id: string, updates: { title?: string; language?: string; difficultyLevel?: string; author?: string; category?: string }) => {
     try {
-      await updateTextMetadata(id, updates.language, updates.difficultyLevel, updates.author, updates.category, updates.title);
+      const current = availableTexts()?.find(text => text.id === id);
+      const rebuilding = !!updates.language && updates.language !== current?.language && (current?.total_sentences ?? 0) > 0;
+      if (rebuilding && !confirm("Changing language rebuilds translations, vocabulary and exercises and resets typing progress. Continue?")) return false;
+      await updateTextMetadata(id, updates.language, updates.difficultyLevel, updates.author, updates.category, updates.title, rebuilding);
       return true;
     } catch (error) {
       console.error("Failed to update metadata:", error);
@@ -170,8 +178,9 @@ const LibraryPage: Component = () => {
   };
 
   const handleUpdateMetadata = async (id: string, updates: { language?: string; difficultyLevel?: string; author?: string; category?: string }) => {
-    await applyMetadata(id, updates);
-    refetch();
+    const saved = await applyMetadata(id, updates);
+    await refetch();
+    return saved;
   };
 
   const startEditing = (text: { id: string; title: string; author?: string; category?: string }) => {
@@ -417,7 +426,11 @@ const LibraryPage: Component = () => {
                         <select
                           class="appearance-none bg-none px-2 py-0.5 bg-surface-container-high border border-outline-variant font-mono-sm text-mono-sm uppercase cursor-pointer outline-none focus:border-primary hover:bg-surface-container text-center"
                           value={text.language}
-                          onChange={(e) => handleUpdateMetadata(text.id, { language: e.currentTarget.value })}
+                          onChange={async (e) => {
+                            const select = e.currentTarget;
+                            const previous = text.language;
+                            if (!await handleUpdateMetadata(text.id, { language: select.value })) select.value = previous;
+                          }}
                         >
                           <For each={LANGUAGES}>{(l) => <option value={l}>{l.toUpperCase()}</option>}</For>
                         </select>

@@ -9,6 +9,7 @@ translations, and practice-sentence generation.
 
 - Practice highlights matching words in the source and the English hint.
 - Preview an [article or caption track](docs/web-import.md) before saving it. See [request pacing](docs/request-pacing.md) and [Azure translation](docs/azure-translation-pipeline.md) for provider behavior.
+- [Durable jobs](docs/durable-workflow-2026-11-13.md) let individual translations and optional exercises resume independently.
 
 Older evaluation records use relative paths and redacted provider request IDs.
 

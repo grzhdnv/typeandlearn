@@ -2,6 +2,8 @@
 
 from typing import Any, Dict, List, Optional
 import unicodedata
+import hashlib
+import json
 from time import time
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.dialects.postgresql import insert as postgres_insert
@@ -21,6 +23,7 @@ from models.texts import (
     DictionaryEntryRecord,
 )
 from schemas.texts import HintGroup
+from core.work_context import write_session
 from sqlalchemy import Engine, delete, func, or_, text, update
 from sqlmodel import Session, col, select
 
@@ -132,7 +135,7 @@ class TextRepository:
 
     def set_word_learned(self, owner_id: str, language: str, word: str, learned: bool) -> None:
         language, word = language.strip().lower(), unicodedata.normalize("NFC", word)
-        with Session(self._engine) as session:
+        with write_session(self._engine) as session:
             if learned:
                 insert = postgres_insert if self._engine.dialect.name == "postgresql" else sqlite_insert
                 session.execute(insert(LearnedWordRecord).values(
@@ -149,9 +152,7 @@ class TextRepository:
     def replace_vocabulary_only(self, expected: TextRecord, frequencies: list[WordFrequencyRecord]) -> None:
         """Refresh local extraction atomically, retaining all other saved content."""
         from services.word_selection import rank_words
-        with Session(self._engine) as session:
-            if self._engine.dialect.name == "sqlite":
-                session.connection().exec_driver_sql("BEGIN IMMEDIATE")
+        with write_session(self._engine) as session:
             current = session.exec(select(TextRecord).where(
                 TextRecord.id == expected.id, TextRecord.owner_id == expected.owner_id,
             ).with_for_update()).first()
@@ -247,7 +248,7 @@ class TextRepository:
 
     def save_text(self, record: TextRecord) -> TextRecord:
         """Write a new or updated text record to the database."""
-        with Session(self._engine) as session:
+        with write_session(self._engine) as session:
             session.add(record)
             session.commit()
             session.refresh(record)
@@ -262,7 +263,25 @@ class TextRepository:
         frequencies: List[WordFrequencyRecord],
     ) -> tuple[TextRecord, BackgroundJobRecord]:
         """Atomically persist a text record, its initial sentences, frequencies, and a background job in a single transaction."""
-        with Session(self._engine) as session:
+        with write_session(self._engine) as session:
+            if record.submission_id:
+                if self._engine.dialect.name == "postgresql":
+                    key = int.from_bytes(hashlib.sha256(
+                        f"{record.owner_id}:{record.submission_id}".encode()).digest()[:8], signed=True)
+                    session.execute(text("SELECT pg_advisory_xact_lock(:key)"), {"key": key})
+                existing = session.exec(select(TextRecord).where(
+                    TextRecord.owner_id == record.owner_id,
+                    TextRecord.submission_id == record.submission_id)).first()
+                if existing:
+                    if existing.submission_hash != record.submission_hash:
+                        raise ValueError("This submission ID was already used for a different draft")
+                    job = session.exec(select(BackgroundJobRecord).where(
+                        BackgroundJobRecord.text_id == existing.id,
+                        BackgroundJobRecord.owner_id == existing.owner_id,
+                        BackgroundJobRecord.task_type == task_type)).first()
+                    if job is None:
+                        raise ValueError("Saved submission has no processing job")
+                    return existing, job
             session.add(record)
             session.flush()
             assert record.id is not None
@@ -301,10 +320,8 @@ class TextRepository:
         filtering_method: Optional[str] = None,
     ) -> None:
         """Commit a text reset and its queue entry together; never duplicate live work."""
-        with Session(self._engine) as session:
-            if self._engine.dialect.name == "sqlite":
-                session.connection().exec_driver_sql("BEGIN IMMEDIATE")
-            elif self._engine.dialect.name == "postgresql":
+        with write_session(self._engine, text_id) as session:
+            if self._engine.dialect.name == "postgresql":
                 session.execute(
                     text("SELECT pg_advisory_xact_lock(:text_id)"), {"text_id": text_id}
                 )
@@ -323,13 +340,22 @@ class TextRepository:
                 .where(
                     BackgroundJobRecord.owner_id == owner_id,
                     BackgroundJobRecord.text_id == text_id,
-                    BackgroundJobRecord.task_type == "process_text",
+                    col(BackgroundJobRecord.task_type).in_(["process_text", "prepare_text"]),
                     BackgroundJobRecord.status.in_(["pending", "leased"]),  # pyright: ignore
                 )
                 .with_for_update()
             ).all()
             if any(job.status == "leased" for job in jobs):
                 raise ValueError("Enrichment is already running; wait for it to finish")
+            if filtering_method is not None and (record.intake_options or {}).get("durable_workflow"):
+                active = session.exec(select(BackgroundJobRecord.id).where(
+                    BackgroundJobRecord.text_id == text_id, BackgroundJobRecord.owner_id == owner_id,
+                    BackgroundJobRecord.status == "leased")).first()
+                if active is not None:
+                    raise ValueError("Wait for active processing before changing exercise targets")
+                session.exec(update(BackgroundJobRecord).where(
+                    col(BackgroundJobRecord.text_id) == text_id, col(BackgroundJobRecord.owner_id) == owner_id,
+                    col(BackgroundJobRecord.status) != "completed").values(status="superseded", worker_id=None, leased_until=None))
             if frequencies is not None:
                 session.exec(
                     delete(WordFrequencyRecord).where(
@@ -342,9 +368,11 @@ class TextRepository:
                 options: Dict[str, Any] = dict(
                     record.intake_options or {"prepared": True, "metadata_done": True}
                 )
+                options.pop("exercise_checkpoint", None)
                 options.update(
                     filtering_method=filtering_method,
                     words_pending=True,
+                    workflow_revision=__import__("uuid").uuid4().hex,
                     regenerate_practice=True,
                     strict_filtering=filtering_method == "llm",
                 )
@@ -353,6 +381,8 @@ class TextRepository:
             record.enrichment_stage = "queued"
             record.error_message = None
             session.add(record)
+            if filtering_method is not None and (record.intake_options or {}).get("durable_workflow"):
+                jobs = []
             if jobs:
                 # A manual retry can wake the existing backoff, but keeps its budget.
                 for job in jobs:
@@ -363,7 +393,7 @@ class TextRepository:
                     BackgroundJobRecord(
                         owner_id=owner_id,
                         text_id=text_id,
-                        task_type="process_text",
+                        task_type="prepare_text" if (record.intake_options or {}).get("durable_workflow") else "process_text",
                         payload={"text_id": text_id},
                     )
                 )
@@ -373,9 +403,7 @@ class TextRepository:
         self, text_id: int, owner_id: str, sentence_index: Optional[int] = None
     ) -> TextRecord:
         """Update only progress, without overwriting concurrent preparation or metadata."""
-        with Session(self._engine) as session:
-            if self._engine.dialect.name == "sqlite":
-                session.connection().exec_driver_sql("BEGIN IMMEDIATE")
+        with write_session(self._engine, text_id) as session:
             record = session.exec(
                 select(TextRecord)
                 .where(
@@ -408,7 +436,7 @@ class TextRepository:
         stage: str,
         error: Optional[str] = None,
     ) -> TextRecord:
-        with Session(self._engine) as session:
+        with write_session(self._engine, text_id) as session:
             record = session.exec(
                 select(TextRecord)
                 .where(
@@ -427,13 +455,22 @@ class TextRepository:
             session.refresh(record)
             return record
 
+    def save_optional_work(self, text_id: int, owner_id: str, kind: str,
+                           status: str, error: str | None = None) -> None:
+        with write_session(self._engine, text_id) as session:
+            record = session.exec(select(TextRecord).where(TextRecord.id == text_id,
+                TextRecord.owner_id == owner_id).with_for_update()).one()
+            record.optional_work = {**(record.optional_work or {}), kind: {"status": status, "error": error}}
+            session.add(record)
+            session.commit()
+
     def apply_metadata(
         self, text_id: int, owner_id: str, values: Dict[str, Any], *, inferred: bool = False,
         practice_body_start: int | None = None,
     ) -> TextRecord:
-        with Session(self._engine) as session:
-            if self._engine.dialect.name == "sqlite":
-                session.connection().exec_driver_sql("BEGIN IMMEDIATE")
+        with write_session(self._engine, text_id) as session:
+            if self._engine.dialect.name == "postgresql":
+                session.execute(text("SELECT pg_advisory_xact_lock(:text_id)"), {"text_id": text_id})
             record = session.exec(
                 select(TextRecord)
                 .where(
@@ -450,6 +487,38 @@ class TextRepository:
                 "category": None,
             }
             options = dict(record.intake_options or {})
+            changing_language = not inferred and "language" in values and values["language"] != record.language
+            prepared = options.get("prepared") or bool(session.exec(select(SentenceRecord.id).where(
+                SentenceRecord.text_id == text_id, SentenceRecord.owner_id == owner_id)).first())
+            if changing_language:
+                active = session.exec(select(BackgroundJobRecord.id).where(
+                    BackgroundJobRecord.text_id == text_id, BackgroundJobRecord.owner_id == owner_id,
+                    BackgroundJobRecord.status == "leased")).first()
+                if active is not None:
+                    raise ValueError("Wait for enrichment to finish before changing the language")
+            if changing_language and prepared:
+                if not values.get("reprocess_language"):
+                    raise ValueError("Changing language requires confirmation to rebuild translations, vocabulary and exercises and reset typing progress")
+                if record.source_text is None:
+                    rows = self._hint_rows(session, text_id, owner_id, "original")
+                    paragraphs: dict[int, list[str]] = {}
+                    for row in rows:
+                        assert isinstance(row, SentenceRecord)
+                        paragraphs.setdefault(row.paragraph_index, []).append(row.original_text)
+                    record.source_text = "\n\n".join(" ".join(lines) for lines in paragraphs.values())
+                for model in (SentenceRecord, PracticeSentenceRecord, WordFrequencyRecord):
+                    session.exec(delete(model).where(col(model.text_id) == text_id, col(model.owner_id) == owner_id))
+                session.exec(delete(BackgroundJobRecord).where(
+                    col(BackgroundJobRecord.text_id) == text_id, col(BackgroundJobRecord.owner_id) == owner_id))
+                options.update(prepared=False, words_pending=True, metadata_done=True, regenerate_practice=False, workflow_revision=__import__("uuid").uuid4().hex)
+                options.pop("exercise_checkpoint", None)
+                record.completed_sentences = 0
+                record.completed_sentence_indices = []
+                record.total_sentences = 0
+                record.word_count = 0
+                record.optional_work = None
+                record.status, record.enrichment_stage, record.error_message = "processing", "queued", None
+                session.add(BackgroundJobRecord(owner_id=owner_id, text_id=text_id, task_type="prepare_text" if options.get("durable_workflow") else "process_text", payload={}))
             missing = options.get("missing_metadata", [])
             for name in defaults:
                 if name not in values:
@@ -476,7 +545,7 @@ class TextRepository:
                 options["missing_metadata"] = [
                     name for name in missing if name not in values
                 ]
-                if record.intake_options is not None:
+                if record.intake_options is not None or (changing_language and prepared):
                     record.intake_options = options
             session.add(record)
             session.commit()
@@ -495,9 +564,7 @@ class TextRepository:
         practice_body_start: int | None = None,
     ) -> TextRecord:
         """Commit sentence boundaries and vocabulary checkpoints without replacing progress."""
-        with Session(self._engine) as session:
-            if self._engine.dialect.name == "sqlite":
-                session.connection().exec_driver_sql("BEGIN IMMEDIATE")
+        with write_session(self._engine, text_id) as session:
             record = session.exec(
                 select(TextRecord)
                 .where(
@@ -539,7 +606,7 @@ class TextRepository:
 
     def update_text(self, record: TextRecord) -> TextRecord:
         """Update an existing text record in the database."""
-        with Session(self._engine) as session:
+        with write_session(self._engine) as session:
             merged_record = session.merge(record)
             session.commit()
             session.refresh(merged_record)
@@ -553,9 +620,7 @@ class TextRepository:
     def queue_hints(self, text_id: int, owner_id: str, *, target_type: str | None = None,
                     sentence_index: int | None = None, retry: bool = False) -> None:
         """Serialize deduplication/promotions with edits and concurrent page requests."""
-        with Session(self._engine) as session:
-            if self._engine.dialect.name == "sqlite":
-                session.connection().exec_driver_sql("BEGIN IMMEDIATE")
+        with write_session(self._engine, text_id) as session:
             parent = session.exec(select(TextRecord).where(TextRecord.id == text_id, TextRecord.owner_id == owner_id).with_for_update()).first()
             if parent is None:
                 raise IndexError("Text not found")
@@ -570,9 +635,10 @@ class TextRepository:
                         raise IndexError("Sentence not found")
                     rows = rows[sentence_index:sentence_index + 3]
                 for row in rows:
-                    if not (row.translation or "").strip() or row.translation_hints:
+                    rebuilding = retry and self._rebuildable_hints(row)
+                    if not (row.translation or "").strip() or (row.translation_hints and not rebuilding):
                         continue
-                    existing = [job for job in jobs if job.payload.get("target_type") == kind and job.payload.get("sentence_id") == row.id]
+                    existing = [job for job in jobs if job.payload.get("target_type") == kind and job.payload.get("sentence_id") == row.id and (not (parent.intake_options or {}).get("durable_workflow") or job.payload.get("revision") == (parent.intake_options or {}).get("workflow_revision"))]
                     job = existing[-1] if existing else None
                     if job and job.status in {"pending", "leased"}:
                         if target_type and job.status == "pending":
@@ -583,7 +649,13 @@ class TextRepository:
                         continue
                     session.add(BackgroundJobRecord(owner_id=owner_id, text_id=text_id,
                         task_type="practice_hints" if target_type else "background_hints",
-                        payload={"target_type": kind, "sentence_id": row.id}, max_retries=1))
+                        status="paused" if (parent.intake_options or {}).get("workflow_paused") else "pending",
+                        payload={"target_type": kind, "sentence_id": row.id,
+                            **({"revision": (parent.intake_options or {}).get("workflow_revision")} if (parent.intake_options or {}).get("durable_workflow") else {}),
+                            **({"rebuild": True, "expected_hints": row.translation_hints,
+                                "expected_metadata": row.alignment_metadata, "expected_translation": row.translation,
+                                "expected_source": row.original_text if isinstance(row, SentenceRecord) else row.sentence,
+                                "expected_language": parent.language} if rebuilding else {})}, max_retries=1))
             session.commit()
 
     def hint_statuses(self, text_id: int, owner_id: str) -> dict:
@@ -595,6 +667,20 @@ class TextRepository:
             statuses = {"pending": "queued", "leased": "generating", "dead_letter": "failed", "completed": "missing"}
             return {(j.payload.get("target_type"), j.payload.get("sentence_id")): statuses.get(j.status, "missing") for j in jobs}
 
+    @staticmethod
+    def _rebuildable_hints(row) -> bool:
+        metadata = row.alignment_metadata or {}
+        return metadata.get("mode") in {"partial", "unavailable"} and metadata.get("review_reason") != "manual_edit"
+
+    @classmethod
+    def _matches_hint_rebuild(cls, row, parent, payload: dict) -> bool:
+        return bool(payload.get("rebuild") and cls._rebuildable_hints(row)
+            and row.translation_hints == payload.get("expected_hints")
+            and row.alignment_metadata == payload.get("expected_metadata")
+            and row.translation == payload.get("expected_translation")
+            and (row.original_text if isinstance(row, SentenceRecord) else row.sentence) == payload.get("expected_source")
+            and parent.language == payload.get("expected_language"))
+
     def hint_snapshot(self, text_id: int, owner_id: str, payload: dict):
         with Session(self._engine) as session:
             parent = session.exec(select(TextRecord).where(TextRecord.id == text_id, TextRecord.owner_id == owner_id)).first()
@@ -602,36 +688,45 @@ class TextRepository:
                 return None
             model = SentenceRecord if payload.get("target_type") == "original" else PracticeSentenceRecord
             row = session.exec(select(model).where(model.id == payload.get("sentence_id"), model.text_id == text_id, model.owner_id == owner_id)).first()
-            if row is None or row.translation_hints or not (row.translation or "").strip():
+            if row is None or not (row.translation or "").strip():
+                return None
+            if payload.get("rebuild"):
+                if not self._matches_hint_rebuild(row, parent, payload):
+                    return None
+            elif row.translation_hints:
                 return None
             return (row.original_text if isinstance(row, SentenceRecord) else row.sentence, row.translation or "", parent.language)
 
     def save_hints(self, text_id: int, owner_id: str, payload: dict, source: str,
-                   translation: str, hints: list[HintGroup]) -> bool:
+                   translation: str, hints: list[HintGroup], alignment_metadata: dict | None = None) -> bool:
         """Lock and compare before changing only hints, preserving concurrent edits."""
         model = SentenceRecord if payload.get("target_type") == "original" else PracticeSentenceRecord
-        with Session(self._engine) as session:
-            if self._engine.dialect.name == "sqlite":
-                session.connection().exec_driver_sql("BEGIN IMMEDIATE")
+        with write_session(self._engine, text_id) as session:
             parent = session.exec(select(TextRecord).where(TextRecord.id == text_id,
                 TextRecord.owner_id == owner_id).with_for_update()).first()
             if parent is None:
                 return False
             row = session.exec(select(model).where(model.id == payload.get("sentence_id"),
                 model.text_id == text_id, model.owner_id == owner_id).with_for_update()).first()
-            if row is None or row.translation_hints or row.translation != translation:
+            if row is None or row.translation != translation:
+                return False
+            if payload.get("rebuild"):
+                if not self._matches_hint_rebuild(row, parent, payload):
+                    return False
+            elif row.translation_hints:
                 return False
             current_source = row.original_text if isinstance(row, SentenceRecord) else row.sentence
             if current_source != source:
                 return False
             row.translation_hints = [h.model_dump() for h in hints]
+            row.alignment_metadata = alignment_metadata
             session.add(row)
             session.commit()
             return True
 
     def update_sentence(self, record: SentenceRecord) -> SentenceRecord:
         """Update an existing sentence record in the database."""
-        with Session(self._engine) as session:
+        with write_session(self._engine) as session:
             merged_record = session.merge(record)
             session.commit()
             session.refresh(merged_record)
@@ -639,10 +734,8 @@ class TextRepository:
 
     def update_annotations(self, text_id: int, owner_id: str, payload: AnnotationUpdateRequest) -> None:
         """Lock against retry/regeneration; compare before changing only annotation text."""
-        with Session(self._engine) as session:
-            if self._engine.dialect.name == "sqlite":
-                session.connection().exec_driver_sql("BEGIN IMMEDIATE")
-            elif self._engine.dialect.name == "postgresql":
+        with write_session(self._engine, text_id) as session:
+            if self._engine.dialect.name == "postgresql":
                 session.execute(text("SELECT pg_advisory_xact_lock(:text_id)"), {"text_id": text_id})
             parent = session.exec(select(TextRecord).where(
                 TextRecord.id == text_id, TextRecord.owner_id == owner_id
@@ -686,14 +779,28 @@ class TextRepository:
                     edited.pop("available", None)
                     edited_hints.append(edited)
             record.translation_hints = edited_hints
+            if record.alignment_metadata is not None:
+                record.alignment_metadata = {"mode": "manual", "derivation_version": "manual-v1",
+                                             "review_reason": "manual_edit"}
             if isinstance(record, SentenceRecord):
                 record.status = "processed"
             session.add(record)
             session.commit()
 
+    def save_exercise_checkpoint(self, text_id: int, owner_id: str, language: str, state: dict) -> None:
+        """Persist unpublished drafts/results without replacing existing usable exercises."""
+        with write_session(self._engine, text_id) as session:
+            parent = session.exec(select(TextRecord).where(TextRecord.id == text_id,
+                TextRecord.owner_id == owner_id).with_for_update()).first()
+            if parent is None or parent.language != language:
+                raise AnnotationConflictError("Text changed while saving exercise drafts")
+            parent.intake_options = {**(parent.intake_options or {}), "exercise_checkpoint": json.loads(json.dumps(state))}
+            session.add(parent)
+            session.commit()
+
     def replace_practice_sentences(self, text_id: int, owner_id: str, sentences: List[PracticeSentenceRecord]) -> None:
         """Publish a complete new set atomically and clear its regeneration request."""
-        with Session(self._engine) as session:
+        with write_session(self._engine, text_id) as session:
             parent = session.exec(select(TextRecord).where(
                 TextRecord.id == text_id, TextRecord.owner_id == owner_id
             ).with_for_update()).one()
@@ -703,7 +810,9 @@ class TextRepository:
                 col(PracticeSentenceRecord.text_id) == text_id, col(PracticeSentenceRecord.owner_id) == owner_id
             ))
             session.add_all(sentences)
-            parent.intake_options = {**(parent.intake_options or {}), "regenerate_practice": False}
+            options = {**(parent.intake_options or {}), "regenerate_practice": False}
+            options.pop("exercise_checkpoint", None)
+            parent.intake_options = options
             session.add(parent)
             session.commit()
 
@@ -715,7 +824,7 @@ class TextRepository:
         Lock the parent like vocabulary regeneration; stale language results and
         deleted texts cannot recreate rows or overwrite learning content.
         """
-        with Session(self._engine) as session:
+        with write_session(self._engine, text_id) as session:
             parent = session.exec(select(TextRecord).where(
                 TextRecord.id == text_id, TextRecord.owner_id == owner_id,
             ).with_for_update()).first()
@@ -756,7 +865,7 @@ class TextRepository:
 
     def update_word_frequency(self, record: WordFrequencyRecord) -> WordFrequencyRecord:
         """Update an existing word frequency record in the database."""
-        with Session(self._engine) as session:
+        with write_session(self._engine) as session:
             merged_record = session.merge(record)
             session.commit()
             session.refresh(merged_record)
@@ -764,19 +873,19 @@ class TextRepository:
 
     def save_sentences(self, sentences: List[SentenceRecord]) -> None:
         """Bulk save sentences to the database."""
-        with Session(self._engine) as session:
+        with write_session(self._engine) as session:
             session.add_all(sentences)
             session.commit()
 
     def save_practice_sentences(self, sentences: List[PracticeSentenceRecord]) -> None:
         """Bulk save practice sentences to the database."""
-        with Session(self._engine) as session:
+        with write_session(self._engine) as session:
             session.add_all(sentences)
             session.commit()
 
     def save_word_frequencies(self, frequencies: List[WordFrequencyRecord]) -> None:
         """Bulk save word frequencies to the database."""
-        with Session(self._engine) as session:
+        with write_session(self._engine) as session:
             session.add_all(frequencies)
             session.flush()
             for row in frequencies:
@@ -788,7 +897,7 @@ class TextRepository:
 
     def delete_word_frequencies(self, text_id: int, owner_id: str) -> None:
         """Delete all word frequencies for a specific text and owner."""
-        with Session(self._engine) as session:
+        with write_session(self._engine, text_id) as session:
             statement = select(WordFrequencyRecord).where(
                 WordFrequencyRecord.text_id == text_id,
                 WordFrequencyRecord.owner_id == owner_id,
@@ -800,7 +909,7 @@ class TextRepository:
 
     def delete_practice_sentences(self, text_id: int, owner_id: str) -> None:
         """Delete all practice sentences for a specific text and owner."""
-        with Session(self._engine) as session:
+        with write_session(self._engine, text_id) as session:
             statement = select(PracticeSentenceRecord).where(
                 PracticeSentenceRecord.text_id == text_id,
                 PracticeSentenceRecord.owner_id == owner_id,
@@ -812,7 +921,7 @@ class TextRepository:
 
     def delete_text(self, text_id: int, owner_id: str) -> Optional[TextRecord]:
         """Delete one text entry and its dependent records by ID and owner ID."""
-        with Session(self._engine) as session:
+        with write_session(self._engine, text_id) as session:
             record = self.load_one_text(text_id, owner_id)
             if record is not None:
                 for table in (

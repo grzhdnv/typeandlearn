@@ -10,7 +10,11 @@ class TextRecord(SQLModel, table=True):
     """Database record representation of a text unit."""
 
     __tablename__ = "texts"  # pyright: ignore[reportAssignmentType]
-    __table_args__ = (Index("ix_texts_owner_id_id", "owner_id", "id"),)
+    __table_args__ = (Index("ix_texts_owner_id_id", "owner_id", "id"),
+                      Index("ix_texts_owner_submission", "owner_id", "submission_id", unique=True))
+
+    submission_id: Optional[str] = Field(default=None)
+    submission_hash: Optional[str] = Field(default=None)
 
     id: Optional[int] = Field(default=None, primary_key=True)
     owner_id: str = Field(default="owner_local_default", index=True)
@@ -32,6 +36,7 @@ class TextRecord(SQLModel, table=True):
     estimated_time_minutes: int = Field(default=0)
     enrichment_stage: Optional[str] = Field(default="queued", index=True)
     error_message: Optional[str] = Field(default=None)
+    optional_work: Optional[Dict[str, Any]] = Field(default=None, sa_column=Column(JSON))
 
 
 class SentenceRecord(SQLModel, table=True):
@@ -49,6 +54,7 @@ class SentenceRecord(SQLModel, table=True):
     sentence_index: int
     original_text: str
     translation: Optional[str] = None
+    alignment_metadata: Optional[Dict[str, Any]] = Field(default=None, sa_column=Column(JSON))
     translation_hints: Optional[List[Dict[str, Any]]] = Field(
         default_factory=list,
         sa_column=Column(JSON),
@@ -102,6 +108,7 @@ class PracticeSentenceRecord(SQLModel, table=True):
     sentence_index: int
     sentence: str
     translation: str
+    alignment_metadata: Optional[Dict[str, Any]] = Field(default=None, sa_column=Column(JSON))
     translation_hints: Optional[List[Dict[str, Any]]] = Field(
         default_factory=list,
         sa_column=Column(JSON),

@@ -29,6 +29,8 @@ def _policy_message(data: dict) -> str | None:
         return value if type(value) is int and 0 <= value <= 10**12 else None
     if code == "azure_character_limit":
         return "The configured Azure character allowance cannot fit this request. Your source and saved translations are preserved."
+    if code == "uncertain_provider_request":
+        return "An earlier provider request has an uncertain outcome. Review its log before authorizing replay; it may be billed twice."
     if code == "azure_uncertain_request":
         return "An earlier Azure request has an uncertain outcome. Review its log before retrying; automatic replay is blocked."
     if code == "daily_token_limit":

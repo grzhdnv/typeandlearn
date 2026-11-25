@@ -12,7 +12,7 @@ import os
 import threading
 import time
 import unicodedata
-from typing import Any, TypeVar, cast
+from typing import Any, Callable, TypeVar, cast
 
 import httpx
 from groq import AsyncGroq, APIConnectionError as GroqConnectionError
@@ -39,6 +39,7 @@ from schemas.optional_hints import PlainTranslation, GroupHints, validate_transl
 from services.azure_translation_service import AzureTranslationService
 from services.hint_validation import bind_group_hints
 from schemas.texts import FilteredWordsResponse, GeneratedMetadata, PracticeSentencesResponse, SentenceTranslation
+from core.work_context import defer_capacity
 from core.llm_context import llm_run_id, llm_capacity_wait, llm_check_active
 from uuid import uuid4
 from repositories.llm_log_repository import LlmLogRepository
@@ -58,6 +59,8 @@ def should_fallback(error: Exception) -> bool:
     cause: BaseException | None = error
     while cause is not None and id(cause) not in seen:
         seen.add(id(cause))
+        if defer_capacity.get() and isinstance(cause, QuotaUnavailable):
+            return False
         if isinstance(cause, UnexpectedModelBehavior):
             return True  # Bounded output repair has already been exhausted.
         if isinstance(cause, ModelHTTPError):
@@ -65,9 +68,11 @@ def should_fallback(error: Exception) -> bool:
             data = body.get("error", body) if isinstance(body, dict) else {}
             if isinstance(data, dict) and data.get("type") == "typeandlearn_policy" and data.get("code") in {"provider_unavailable", "provider_request_capacity"}:
                 return True
+            if defer_capacity.get() and cause.status_code in (408, 429):
+                return False
             return cause.status_code in (408, 429, 500, 502, 503, 504)
         if isinstance(cause, (httpx.TransportError, GroqConnectionError, OpenAIConnectionError)):
-            return True
+            return not defer_capacity.get()
         cause = cause.__cause__
     return False
 
@@ -149,6 +154,8 @@ class _GovernedTransport(httpx.AsyncBaseTransport):
                             await asyncio.to_thread(self.audit.attach_call, log_id, call_id)
                         break
                     except QuotaUnavailable as error:
+                        if defer_capacity.get():
+                            raise
                         # Local OpenRouter minute windows are normal queue admission:
                         # keep waiting without retries, fallback or failed log entries.
                         # Daily allowances and upstream cooldowns retain bounded policy.
@@ -687,20 +694,39 @@ class LlmService:
         sample = (context or {}).get("source", {})
         return sample.get("text", "") or " ".join(sample.get("excerpts", []))
 
+    async def draft_practice_sentences_async(self, words: list[str], owner_id: str, source_language: str, learning_context: dict):
+        drafts, _, _ = await asyncio.wrap_future(self._submit(self._generate_once("practice",
+            self._input_json({"language": source_language, "words": words, "learning_context": learning_context}),
+            PracticeDrafts, owner_id, self._practice_source(learning_context))))
+        return drafts
+
     async def _generate_practice(self, words: list[str], owner_id: str,
-                                           source_language: str, learning_context: dict | None) -> tuple[PracticeSentencesResponse, RunUsage, str]:
+                                           source_language: str, learning_context: dict | None,
+                                           resume: dict | None = None, checkpoint: Callable[[dict], None] | None = None) -> tuple[PracticeSentencesResponse, RunUsage, str]:
         token = llm_run_id.set(llm_run_id.get() or uuid4().hex)
         try:
-            drafts, usage, spec = await self._generate_once("practice",
-                self._input_json({"language": source_language, "words": words, "learning_context": learning_context or {}}),
-                PracticeDrafts, owner_id, self._practice_source(learning_context))
-            sentences = []
-            # Translate each draft independently; optional hints use the durable queue.
-            for draft in drafts.sentences:
+            if resume:
+                drafts = PracticeDrafts.model_validate(resume["drafts"])
+                sentences = list(resume.get("sentences", []))
+                usage, spec = RunUsage(), resume["spec"]
+            else:
+                drafts, usage, spec = await self._generate_once("practice",
+                    self._input_json({"language": source_language, "words": words, "learning_context": learning_context or {}}),
+                    PracticeDrafts, owner_id, self._practice_source(learning_context))
+                sentences = []
+            async def save_checkpoint():
+                if checkpoint:
+                    await asyncio.to_thread(checkpoint, {"drafts": drafts.model_dump(mode="json"),
+                        "sentences": sentences, "spec": spec})
+            # Save stable drafts before any translation, including on an empty result.
+            await save_checkpoint()
+            for draft in drafts.sentences[len(sentences):]:
                 hints = []
+                alignment_metadata = None
                 if self.translation_engine and source_language.lower() == "german":
                     translated = await self.translation_engine.translate_text_async("Practice exercise", "", draft.sentence, owner_id, source_language)
                     hints = translated.translation_hints
+                    alignment_metadata = translated.alignment_metadata
                 else:
                     translated, annotation_usage, _ = await self._generate_once("translation_plain",
                         self._input_json({"language": source_language, "title": "Practice exercise",
@@ -708,22 +734,24 @@ class LlmService:
                         PlainTranslation, owner_id, draft.sentence)
                     usage.incr(annotation_usage)
                 sentences.append({"sentence": draft.sentence, "translation": translated.translation,
-                                  "translation_hints": hints})
+                                  "translation_hints": [h.model_dump(mode="json") for h in hints],
+                                  "alignment_metadata": alignment_metadata.model_dump(mode="json") if alignment_metadata else None})
+                await save_checkpoint()
             output = PracticeSentencesResponse.model_validate({"sentences": sentences})
             setattr(output, "quality_policy", GENERATION_POLICY_VERSION)
             return output, usage, spec
         finally:
             llm_run_id.reset(token)
 
-    async def generate_practice_sentences_with_usage_async(self, words: list[str], owner_id: str = "owner_local_default", source_language: str = "German", learning_context: dict | None = None) -> tuple[PracticeSentencesResponse, Any]:
+    async def generate_practice_sentences_with_usage_async(self, words: list[str], owner_id: str = "owner_local_default", source_language: str = "German", learning_context: dict | None = None, *, resume: dict | None = None, checkpoint: Callable[[dict], None] | None = None) -> tuple[PracticeSentencesResponse, Any]:
         output, usage, spec = await asyncio.wrap_future(self._submit(
-            self._generate_practice(words, owner_id, source_language, learning_context)))
+            self._generate_practice(words, owner_id, source_language, learning_context, resume, checkpoint)))
         setattr(output, "provider", spec.split(":", 1)[0])
         setattr(output, "model", spec.split(":", 1)[1])
         return output, usage
 
-    async def generate_practice_sentences_async(self, words: list[str], owner_id: str = "owner_local_default", source_language: str = "German", learning_context: dict | None = None) -> PracticeSentencesResponse:
-        output, usage = await self.generate_practice_sentences_with_usage_async(words, owner_id, source_language, learning_context)
+    async def generate_practice_sentences_async(self, words: list[str], owner_id: str = "owner_local_default", source_language: str = "German", learning_context: dict | None = None, *, resume: dict | None = None, checkpoint: Callable[[dict], None] | None = None) -> PracticeSentencesResponse:
+        output, usage = await self.generate_practice_sentences_with_usage_async(words, owner_id, source_language, learning_context, resume=resume, checkpoint=checkpoint)
         setattr(output, "usage", usage)
         return output
 

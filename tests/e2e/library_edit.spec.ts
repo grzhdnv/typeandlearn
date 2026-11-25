@@ -25,7 +25,7 @@ test("offline intake, metadata save, reload, and deletion", async ({ page }) => 
   await expect(card).toContainText("Short story");
   await card.getByRole("link", { name: /Practice text/ }).click();
   await expect(page.locator("#typing-canvas")).toContainText("Le petit chat dort.");
-  await expect(page.getByText("AI Enrichment Failed", { exact: true })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Processing work" })).toContainText("Configuration needed");
   await page.goto("/");
   await card.getByTitle("Delete Text", { exact: true }).click();
   await expect(card).not.toBeVisible();
@@ -184,4 +184,34 @@ test("new intake keeps semicolon clauses as separate practice sentences", async 
   }).toEqual(["Der Hund schläft;", "die Katze wartet;", "ja."]);
   const saved = (await (await request.get(`http://127.0.0.1:18000/texts/${id}`)).json()).data;
   expect(saved.source_text).toBe(source);
+});
+
+
+test("changing prepared text language asks before resetting progress", async ({ page, request }) => {
+  const upload = await request.post("http://127.0.0.1:18000/texts", { data: {
+    text: "Le petit chat dort.", language: "German", title: "Language recovery",
+  } });
+  const { id } = await upload.json();
+  await expect.poll(async () => (await (await request.get(`http://127.0.0.1:18000/texts/${id}`)).json()).data.total_sentences).toBe(1);
+  await expect.poll(async () => {
+    const data = (await (await request.get(`http://127.0.0.1:18000/texts/${id}`)).json()).data;
+    return data.work.some((w: { state: string }) => ["pending", "leased"].includes(w.state));
+  }).toBe(false);
+  await request.post(`http://127.0.0.1:18000/texts/${id}/progress`, { data: { sentence_index: 0 } });
+  await page.goto("/");
+  const card = page.locator(`.text-card-hover:has(a[href="/practice/${id}"])`);
+  const language = card.locator("select").first();
+  page.once("dialog", dialog => dialog.dismiss());
+  await language.selectOption("French");
+  await expect(language).toHaveValue("German");
+  const before = (await (await request.get(`http://127.0.0.1:18000/texts/${id}`)).json()).data;
+  expect(before.completed_sentences).toBe(1);
+  page.once("dialog", async dialog => {
+    expect(dialog.message()).toContain("resets typing progress");
+    await dialog.accept();
+  });
+  await language.selectOption("French");
+  await expect(language).toHaveValue("French");
+  await expect.poll(async () => (await (await request.get(`http://127.0.0.1:18000/texts/${id}`)).json()).data.completed_sentences).toBe(0);
+  await request.delete(`http://127.0.0.1:18000/texts/${id}`);
 });

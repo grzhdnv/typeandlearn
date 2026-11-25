@@ -78,3 +78,34 @@ test("mobile preview fits and fetching prevents duplicate or premature submit", 
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: "/private/tmp/typeandlearn-import-phone.png", fullPage: true });
 });
+
+
+test("a lost save response retries the same submission without creating another text", async ({ page, request }) => {
+  let loseResponse = true;
+  const ids: number[] = [];
+  const keys: string[] = [];
+  await page.route("**/api/texts", async route => {
+    if (route.request().method() !== "POST") return route.continue();
+    keys.push(route.request().postDataJSON().submission_id);
+    const response = await route.fetch();
+    ids.push((await response.json()).id);
+    if (loseResponse) {
+      loseResponse = false;
+      await route.abort("failed");
+    } else await route.fulfill({ response });
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Add Text", exact: true }).click();
+  await page.getByLabel("Text language", { exact: true }).selectOption("German");
+  await page.getByLabel("Source text", { exact: true }).fill("Der Hund läuft.");
+  await page.getByRole("button", { name: "SUBMIT", exact: true }).click();
+  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(page.getByLabel("Source text", { exact: true })).toHaveValue("Der Hund läuft.");
+  await page.getByRole("button", { name: "SUBMIT", exact: true }).click();
+  await expect(page.getByLabel("Source text", { exact: true })).toHaveCount(0);
+  expect(ids).toHaveLength(2);
+  expect(ids[0]).toBe(ids[1]);
+  expect(keys[0]).toBeTruthy();
+  expect(keys[0]).toBe(keys[1]);
+  await request.delete(`http://127.0.0.1:18000/texts/${ids[0]}`);
+});

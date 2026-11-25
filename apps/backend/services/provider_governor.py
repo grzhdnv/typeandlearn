@@ -14,6 +14,8 @@ from sqlalchemy import Engine, case, func, text
 from sqlmodel import Session, select, col
 
 from core.settings import Settings
+from core.work_context import work_lease, defer_capacity
+from models.jobs import BackgroundJobRecord
 from models.cache import TokenUsageRecord
 from models.providers import ProviderCallRecord, ProviderGateRecord
 from services.provider_errors import is_structured_output_failure
@@ -27,7 +29,7 @@ class QuotaUnavailable(RuntimeError):
 
 
 class ProviderBudgetExceeded(RuntimeError):
-    def __init__(self, message: str, *, code: str = "provider_budget", **details: int | float):
+    def __init__(self, message: str, *, code: str = "provider_budget", **details: int | float | str):
         super().__init__(message)
         self.details = {"code": code, **details}
 
@@ -71,6 +73,26 @@ class ProviderGovernor:
                          + cached * cfg.deepseek_cached_input_usd_per_mtok
                          + outputs * cfg.deepseek_output_usd_per_mtok)
 
+    @staticmethod
+    def _check_work_replay(session: Session, owner: str) -> None:
+        lease = work_lease.get()
+        if lease is None or not defer_capacity.get():
+            return
+        job = session.get(BackgroundJobRecord, lease.job_id)
+        if job is None:
+            from core.work_context import LeaseLostError
+            raise LeaseLostError("Work was deleted before admission")
+        if job.worker_id != lease.worker_id or job.status != "leased" or job.work_identity != lease.identity:
+            from core.work_context import LeaseLostError
+            raise LeaseLostError("Worker no longer owns this work")
+        calls = session.exec(select(ProviderCallRecord).where(
+            ProviderCallRecord.background_work_key == lease.identity, ProviderCallRecord.owner_id == owner,
+            col(ProviderCallRecord.status).in_(["unknown", "reserved", "succeeded"]))).all()
+        for call in calls:
+            stamp = job.updated_at.replace(tzinfo=timezone.utc).timestamp() if job.updated_at.tzinfo is None else job.updated_at.timestamp()
+            if call.status in {"unknown", "reserved"} or call.created_at < stamp:
+                raise ProviderBudgetExceeded("Earlier attempt requires replay review", code="uncertain_provider_request")
+
     def reserve(self, provider: str, model: str, owner: str, task: str,
                 input_bound: int, token_estimate: int, max_output: int) -> str:
         if provider not in ("groq", "deepseek", "openrouter"):
@@ -85,6 +107,7 @@ class ProviderGovernor:
         cost_bound = self._cost(provider, input_bound, max_output)
         with Session(self.engine) as session:
             self._lock(session)
+            self._check_work_replay(session, owner)
             gate = session.get(ProviderGateRecord, provider) or ProviderGateRecord(provider=provider)
             if now < gate.cooldown_until:
                 raise QuotaUnavailable(gate.cooldown_until - now)
@@ -152,7 +175,7 @@ class ProviderGovernor:
             pending = session.exec(select(func.coalesce(func.sum(ProviderCallRecord.tokens), 0)).where(
                 ProviderCallRecord.owner_id == owner,
                 ProviderCallRecord.created_at >= day_start,
-                ProviderCallRecord.status.in_(["reserved", "unknown"]),  # pyright: ignore[reportAttributeAccessIssue]
+                ProviderCallRecord.status.in_(["reserved", "unknown", "replay_authorized"]),  # pyright: ignore[reportAttributeAccessIssue]
             )).one()
             used = session.exec(select(func.coalesce(func.sum(TokenUsageRecord.total_tokens), 0)).where(
                 TokenUsageRecord.owner_id == owner, TokenUsageRecord.created_at >= today,
@@ -166,7 +189,7 @@ class ProviderGovernor:
 
             call_id = uuid4().hex
             session.add(gate)
-            session.add(ProviderCallRecord(id=call_id, provider=provider, model=model,
+            session.add(ProviderCallRecord(id=call_id, background_job_id=lease.job_id if (lease := work_lease.get()) else None, background_work_key=lease.identity if lease else None, provider=provider, model=model,
                         owner_id=owner, task=task, created_at=now, tokens=reservation_tokens,
                         cost_microusd=cost_bound))
             session.commit()
@@ -174,11 +197,12 @@ class ProviderGovernor:
 
     def reserve_characters(self, owner: str, characters: int, request_hash: str) -> str:
         if not 0 < characters <= self.settings.azure_request_character_limit:
-            raise ProviderBudgetExceeded("Azure request character limit exceeded", code="azure_character_limit")
+            raise ProviderBudgetExceeded("Azure request character limit exceeded", code="provider_request_capacity")
         now = self.clock()
         month_start = datetime.fromtimestamp(now, timezone.utc).replace(day=1, hour=0, minute=0, second=0, microsecond=0).timestamp()
         with Session(self.engine) as session:
             self._lock(session)
+            self._check_work_replay(session, owner)
             gate = session.get(ProviderGateRecord, "azure")
             if gate is not None and gate.cooldown_until > now:
                 raise QuotaUnavailable(gate.cooldown_until - now)
@@ -190,18 +214,32 @@ class ProviderGovernor:
             if uncertain:
                 if uncertain.status == "reserved" and now - uncertain.created_at < 60:
                     raise QuotaUnavailable(0.25)
-                raise ProviderBudgetExceeded("Prior Azure request has an uncertain outcome; inspect its log before retrying", code="azure_uncertain_request")
+                raise ProviderBudgetExceeded("Prior Azure request has an uncertain outcome; inspect its log before retrying", code="azure_uncertain_request", call_id=uncertain.id)
             used = session.exec(select(func.coalesce(func.sum(case(
                 (col(ProviderCallRecord.metered_characters) > col(ProviderCallRecord.characters), col(ProviderCallRecord.metered_characters)),
                 else_=col(ProviderCallRecord.characters))), 0)).where(
                     ProviderCallRecord.provider == "azure", ProviderCallRecord.created_at >= month_start)).one()  # pyright: ignore
             if int(used) + characters > self.settings.azure_monthly_character_limit:
-                raise ProviderBudgetExceeded("Azure monthly application character allowance reached", code="azure_character_limit")
+                if characters > self.settings.azure_monthly_character_limit:
+                    raise ProviderBudgetExceeded("Request exceeds the configured Azure allowance", code="provider_request_capacity")
+                current = datetime.fromtimestamp(now, timezone.utc)
+                reset = current.replace(year=current.year + (current.month == 12), month=current.month % 12 + 1, day=1, hour=0, minute=0, second=0, microsecond=0)
+                raise ProviderBudgetExceeded("Azure monthly application character allowance reached", code="azure_character_limit", reset_at=reset.timestamp())
             call_id = uuid4().hex
-            session.add(ProviderCallRecord(id=call_id, provider="azure", model="general", owner_id=owner,
+            session.add(ProviderCallRecord(id=call_id, background_job_id=lease.job_id if (lease := work_lease.get()) else None, background_work_key=lease.identity if lease else None, provider="azure", model="general", owner_id=owner,
                 task="translation_aligned", created_at=now, tokens=0, characters=characters, request_hash=request_hash))
             session.commit()
             return call_id
+
+    def cancel_undispatched_characters(self, call_id: str) -> None:
+        """Release only a local reservation whose caller has not dispatched HTTP."""
+        with Session(self.engine) as session:
+            self._lock(session)
+            row = session.get(ProviderCallRecord, call_id)
+            if row is not None and row.provider == "azure" and row.status == "reserved":
+                row.status, row.characters, row.metered_characters = "cancelled", 0, 0
+                session.add(row)
+                session.commit()
 
     def finish_characters(self, call_id: str, status_code: int | None, metered: int | None = None,
                           retry_after: float = 1) -> None:

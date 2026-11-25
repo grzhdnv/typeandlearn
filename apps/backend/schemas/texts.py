@@ -20,6 +20,35 @@ class HintGroup(BaseModel):
     _source_indices: list[int] | None = PrivateAttr(default=None)
 
 
+class AlignmentMetadata(BaseModel):
+    """Structural evidence, never a claim of linguistic acceptance.
+
+    Ranges in the raw Azure projection are inclusive. They are interpreted as Python
+    Unicode code points only for BMP source/target text; astral text is not interpreted.
+    Coverage counts linked alphanumeric characters in the raw provider links.
+    """
+    mode: Literal["aligned", "partial", "unavailable", "manual"]
+    source_coverage: float | None = Field(default=None, ge=0, le=1)
+    target_coverage: float | None = Field(default=None, ge=0, le=1)
+    derivation_version: str
+    review_reason: str | None = None
+    raw_projection: str | None = None
+    offset_unit: Literal["unicode_codepoint_bmp", "uninterpreted"] = "uninterpreted"
+
+
+class OptionalWork(BaseModel):
+    status: Literal["pending", "ready", "failed", "skipped", "unknown"] = "unknown"
+    error: str | None = None
+
+
+class Readiness(BaseModel):
+    source: Literal["pending", "ready"] = "pending"
+    translations: Literal["pending", "partial", "ready"] = "pending"
+    hints: Literal["pending", "partial", "ready", "unavailable"] = "pending"
+    exercises: OptionalWork = Field(default_factory=OptionalWork)
+    dictionary: OptionalWork = Field(default_factory=OptionalWork)
+
+
 class Sentence(BaseModel):
     """A sentence in the source text with translation metadata."""
 
@@ -27,6 +56,7 @@ class Sentence(BaseModel):
     text: str
     translation: str
     translation_hints: List[HintGroup]
+    alignment_metadata: AlignmentMetadata | None = None
     hint_status: Literal["missing", "queued", "generating", "failed", "ready", "partial", "unavailable"] = "missing"
 
 
@@ -44,6 +74,7 @@ class PracticeSentence(BaseModel):
     sentence: str
     translation: str
     translation_hints: List[HintGroup]
+    alignment_metadata: AlignmentMetadata | None = None
     hint_status: Literal["missing", "queued", "generating", "failed", "ready", "partial", "unavailable"] = "missing"
 
 
@@ -54,6 +85,25 @@ class TopWord(BaseModel):
     translation: Optional[str] = None
     count: int = 0
     language_count: int = 0
+
+
+class WorkItem(BaseModel):
+    id: int
+    operation: str
+    state: str
+    sentence_id: int | None = None
+    sentence_number: int | None = None
+    exercise_index: int | None = None
+    retry_at: str | None = None
+    error_code: str | None = None
+    message: str | None = None
+    attempts: int = 0
+
+
+class WorkflowControl(BaseModel):
+    action: Literal["pause", "resume", "retry", "prioritize"]
+    job_id: int | None = None
+    acknowledge_possible_duplicate_billing: bool = False
 
 
 class TextData(BaseModel):
@@ -73,6 +123,9 @@ class TextData(BaseModel):
     total_sentences: int = 0
     estimated_time_minutes: int = 0
     completed_sentence_indices: List[int] = Field(default_factory=list)
+    readiness: Readiness = Field(default_factory=Readiness)
+    work: list[WorkItem] = Field(default_factory=list)
+    workflow_paused: bool = False
     original_paragraphs: List[Paragraph]
     practice_sentences: List[PracticeSentence]
     top_words: List[TopWord] = []
@@ -87,6 +140,7 @@ class SentenceTranslation(BaseModel):
     
     translation: str
     translation_hints: List[HintGroup]
+    alignment_metadata: AlignmentMetadata | None = None
 
 
 class PracticeSentencesResponse(BaseModel):
@@ -98,6 +152,7 @@ class PracticeSentencesResponse(BaseModel):
         sentence: str
         translation: str
         translation_hints: List[HintGroup]
+        alignment_metadata: AlignmentMetadata | None = None
         
     sentences: List[GeneratedSentence]
 
@@ -127,6 +182,7 @@ class TextUploadRequest(BaseModel):
     """Request payload for submitting raw text content."""
 
     text: str
+    submission_id: str | None = Field(default=None, min_length=1, max_length=100)
     source_import: SourceImport | None = None
     language: Optional[str] = None
     title: Optional[str] = None
@@ -138,6 +194,8 @@ class TextUploadRequest(BaseModel):
 
 class TextUpdateRequest(BaseModel):
     """Request payload for updating text metadata."""
+
+    reprocess_language: bool = False
 
     title: Optional[str] = None
     language: Optional[str] = None
@@ -188,6 +246,7 @@ class ProgressUpdateRequest(BaseModel):
 class TextTitle(BaseModel):
     """Compact text identifier and title pair."""
 
+    has_active_work: bool = False
     id: str
     title: str
     status: str

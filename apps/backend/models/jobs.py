@@ -1,9 +1,10 @@
 """Database model for background job tracking and transactional leasing."""
 
 from datetime import datetime, timezone
+from uuid import uuid4
 from typing import Any, Dict, Optional
 
-from sqlalchemy import JSON, Column, DateTime
+from sqlalchemy import JSON, Column, DateTime, Index
 from sqlmodel import Field, SQLModel
 
 
@@ -17,6 +18,11 @@ class BackgroundJobRecord(SQLModel, table=True):
 
     __tablename__ = "background_jobs"  # pyright: ignore[reportAssignmentType]
 
+    __table_args__ = (Index("ix_work_identity", "owner_id", "text_id", "work_key", unique=True),)
+    work_identity: str = Field(default_factory=lambda: uuid4().hex)
+    work_key: Optional[str] = None
+    error_code: Optional[str] = None
+    retry_at: Optional[datetime] = Field(default=None, sa_column=Column(DateTime(timezone=True), index=True))
     id: Optional[int] = Field(default=None, primary_key=True)
     owner_id: str = Field(index=True)
     text_id: Optional[int] = Field(

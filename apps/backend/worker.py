@@ -12,6 +12,10 @@ from uuid import uuid4
 sys.path.append(str(Path(__file__).resolve().parent))
 
 from repositories.job_repository import JobRepository, LeaseLostError
+from core.work_context import WorkLease, work_lease
+from repositories.workflow_repository import WORK_TYPES, WorkflowRepository
+from services.durable_workflow import DurableWorkflow
+from services.work_policy import classify_work_error
 from services.text_service import TextService
 from services.azure_alignment import TranslationNeedsReview
 
@@ -130,10 +134,20 @@ class Worker:
             if not self.job_repo.owns_lease(job_id, lease_owner):
                 raise LeaseLostError("Worker no longer owns this job")
 
+        lease_token = work_lease.set(WorkLease(job_id, lease_owner, job.owner_id, job.text_id, job.work_identity)) if job.text_id is not None else None
+        durable = job.task_type in WORK_TYPES
+        if job.task_type in {"practice_hints", "background_hints"} and job.text_id is not None:
+            from models.texts import TextRecord
+            from sqlmodel import Session
+            with Session(self.job_repo._engine) as session:
+                parent = session.get(TextRecord, job.text_id)
+                durable = bool(parent and (parent.intake_options or {}).get("durable_workflow"))
         try:
             if job.text_id is None:
                 raise ValueError("Unsupported job type or missing text ID")
-            if job.task_type == "process_text":
+            if durable:
+                DurableWorkflow(self.text_service).run(job, ensure_lease)
+            elif job.task_type == "process_text":
                 self.process_priority_hint()
                 self.text_service.process_pending_text(
                     job.text_id, job.owner_id, ensure_lease=ensure_lease
@@ -145,19 +159,28 @@ class Worker:
             if self.job_repo.complete(job.id, lease_owner):
                 logger.info("Worker %s completed job %s", self.worker_id, job.id)
         except TranslationNeedsReview as error:
-            logger.warning("Job %s needs translation review", job.id)
-            self.job_repo.fail(job.id, lease_owner, str(error), retryable=False)
+            if durable:
+                WorkflowRepository(self.job_repo._engine).suspend(job_id, lease_owner, classify_work_error(error))
+            else:
+                self.job_repo.fail(job_id, lease_owner, str(error), retryable=False)
         except LeaseLostError:
             logger.warning("Worker %s lost lease for job %s", self.worker_id, job.id)
         except Exception as err:
-            # Upstream exceptions can contain prompts; keep only the error class.
             logger.warning("Job %s failed (%s)", job.id, type(err).__name__)
-            self.job_repo.fail(
-                job.id, lease_owner, f"Enrichment failed ({type(err).__name__})"
-            )
+            if durable:
+                try:
+                    WorkflowRepository(self.job_repo._engine).suspend(job_id, lease_owner, classify_work_error(err))
+                except LeaseLostError:
+                    logger.warning("Lease lost while recording task outcome")
+            else:
+                self.job_repo.fail(job_id, lease_owner, f"Enrichment failed ({type(err).__name__})")
         finally:
+            if lease_token is not None:
+                work_lease.reset(lease_token)
             heartbeat.stop()
             heartbeat.join()
+            if durable and job.text_id is not None:
+                WorkflowRepository(self.job_repo._engine).refresh(job.text_id, job.owner_id)
 
         return True
 

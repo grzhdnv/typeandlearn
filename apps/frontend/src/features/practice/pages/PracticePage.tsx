@@ -1,6 +1,7 @@
 import { Component, createResource, createSignal, createMemo, Show, createEffect, onMount, onCleanup } from 'solid-js';
 import { A, useNavigate, useParams } from '@solidjs/router';
-import { fetchStory, updateProgress, resetProgress, retryEnrichment, repairDictionary, requestHints } from '../../../features/texts/api/textsApi';
+import WorkPanel from "../../texts/components/WorkPanel";
+import { fetchStory, updateProgress, resetProgress, retryEnrichment, repairDictionary, requestHints, controlWorkflow } from '../../../features/texts/api/textsApi';
 import { recordPracticeSession } from '../../../features/analytics/api/analyticsApi';
 import { AnnotationEditor } from "../components/AnnotationEditor";
 import { StatusBadge } from '../../../features/texts/components/StatusBadge';
@@ -12,6 +13,7 @@ type UiSentence = {
   text: string;
   hints: HintGroup[];
   translation: string;
+  manuallyEdited?: boolean;
   hintStatus?: "missing" | "queued" | "generating" | "failed" | "ready" | "partial" | "unavailable";
 };
 
@@ -54,6 +56,7 @@ const PracticePage: Component = () => {
     let intervalId: number | undefined;
     const story = storyData();
     const isJobActive =
+      story?.work?.some(w => ["pending", "leased", "retry_at"].includes(w.state) || (w.state === "waiting_for_budget" && !!w.retry_at)) ||
       story?.status === "processing" ||
       story?.status === "pending" ||
       story?.enrichment_stage === "queued" ||
@@ -82,6 +85,7 @@ const PracticePage: Component = () => {
         hints: sentence.translation_hints,
         translation: sentence.translation,
         hintStatus: sentence.hint_status,
+        manuallyEdited: sentence.alignment_metadata?.review_reason === "manual_edit",
       }))
     );
   });
@@ -94,10 +98,21 @@ const PracticePage: Component = () => {
       hints: sentence.translation_hints,
       translation: sentence.translation,
       hintStatus: sentence.hint_status,
+        manuallyEdited: sentence.alignment_metadata?.review_reason === "manual_edit",
     }));
   });
 
   const currentSentence = () => (activeTab() === "original" ? originalSentences() : generatedSentences())[activeTab() === "original" ? originalIndex() : generatedIndex()];
+  let prioritizedJob: number | undefined;
+  createEffect(() => {
+    const id = params.id;
+    if (!id || activeTab() !== "original" || currentSentence()?.translation || storyData()?.workflow_paused) return;
+    const work = storyData()?.work?.find(w => w.operation === "translate_original" && w.state === "pending" && w.sentence_number === originalIndex());
+    if (work && prioritizedJob !== work.id) {
+      prioritizedJob = work.id;
+      void controlWorkflow(id, "prioritize", work.id).catch(() => {});
+    }
+  });
   const askForHints = async (retry = false) => {
     const id = params.id;
     if (!id) return;
@@ -439,6 +454,23 @@ const PracticePage: Component = () => {
           </div>
         </Show>
 
+        <WorkPanel textId={params.id!} work={storyData()?.work ?? []} paused={storyData()?.workflow_paused ?? false} onChange={() => void refetchStory()} />
+
+        <Show when={storyData()?.readiness?.exercises.status === "failed" || storyData()?.readiness?.dictionary.status === "failed"}>
+          <div role="status" class="p-4 mb-6 border border-outline-variant font-mono-label">
+            <p>Original-text practice is available. Some optional work needs attention.</p>
+            <Show when={storyData()?.readiness?.exercises.status === "failed"}>
+              <p>{storyData()?.readiness?.exercises.error}</p>
+              <button onClick={handleRetry} disabled={isRetrying() || storyData()?.status === "processing" || storyData()?.status === "pending"} class="mt-2 px-3 py-1 bg-primary text-on-primary">
+                {isRetrying() ? "Retrying..." : "Retry Exercises"}
+              </button>
+            </Show>
+            <Show when={storyData()?.readiness?.dictionary.status === "failed"}>
+              <p>{storyData()?.readiness?.dictionary.error}</p>
+            </Show>
+          </div>
+        </Show>
+
         <Show when={storyData()?.status === "failed" || storyData()?.enrichment_stage === "failed"}>
           <div role="alert" class="p-4 mb-6 bg-red-50 border border-red-300 dark:bg-red-950/30 dark:border-red-800 text-red-900 dark:text-red-200 font-mono-label flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-center gap-3">
@@ -510,6 +542,13 @@ const PracticePage: Component = () => {
 
           <Show when={currentSentence()?.hints.some(h => h.available === false)}>
             <p class="text-sm text-on-surface-variant mt-3" role="status">Some words have no reliable phrase hint. The full translation is still available.</p>
+          </Show>
+          <Show when={currentSentence()?.translation && currentSentence()?.hints.length && !currentSentence()?.manuallyEdited &&
+            ["partial", "unavailable", "failed"].includes(currentSentence()?.hintStatus ?? "")}>
+            <button type="button" class="underline text-sm mt-2" onClick={() => void askForHints(true)}>Retry hints</button>
+          </Show>
+          <Show when={currentSentence()?.hints.length && ["queued", "generating"].includes(currentSentence()?.hintStatus ?? "")}>
+            <p role="status" class="text-sm mt-2">Refreshing hints. Saved hints remain available.</p>
           </Show>
           <Show when={currentSentence()?.translation && !currentSentence()?.hints.length}>
             <div class="text-sm text-on-surface-variant mt-3" role="status">
