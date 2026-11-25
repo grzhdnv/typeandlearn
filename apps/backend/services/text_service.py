@@ -24,7 +24,7 @@ from services.hint_validation import normalize_hints
 from services.intake_headers import HEADER_POLICY, local_headers, confirmed_headers, could_have_headers
 from schemas.quality import GENERATION_POLICY_VERSION
 from schemas.optional_hints import validate_translation_text
-from services.dictionary_service import DictionaryService
+from services.dictionary_service import DictionaryService, DictionaryOutcome
 from services.llm_service import LlmService
 from services.azure_translation_service import AzureTranslationService
 from services.azure_alignment import TranslationNeedsReview
@@ -91,8 +91,10 @@ class TextService:
         def hint_status(hints, kind, sentence_id, metadata):
             pending = hint_statuses.get((kind, sentence_id))
             if pending in {"queued", "generating", "failed"} and (not hints or
-                    (metadata and metadata.get("mode") in {"partial", "unavailable"}
-                     and metadata.get("review_reason") != "manual_edit")):
+                    (metadata and metadata.get("mode") != "manual" and metadata.get("review_reason") != "manual_edit" and (
+                        metadata.get("mode") in {"partial", "unavailable"} or
+                        metadata.get("derivation_version", "").startswith("de-alignment-") or
+                        any(h.get("available", True) and not h.get("alignment") for h in hints)))):
                 return pending
             if metadata and metadata.get("mode") in {"partial", "unavailable"}:
                 return metadata["mode"]
@@ -971,13 +973,9 @@ class TextService:
             check_lease()
             self._repository.save_optional_work(text_id, owner_id, "dictionary", "pending")
             try:
-                self._fill_missing_definitions(record, select_top_words(frequencies, learned=learned_words), check_lease)
-                remaining = select_top_words(frequencies, learned=learned_words)
-                definitions = self._repository.load_definitions(owner_id, record.language)
-                incomplete = any(not (definitions.get(word.word) or word.translation or "").strip() for word in remaining)
+                outcome = self._fill_missing_definitions(record, select_top_words(frequencies, learned=learned_words), check_lease)
                 check_lease()
-                self._repository.save_optional_work(text_id, owner_id, "dictionary", "failed" if incomplete else "ready",
-                    "Some dictionary definitions are unavailable. You can repair the dictionary." if incomplete else None)
+                self._save_dictionary_outcome(record, outcome)
             except LeaseLostError:
                 raise
             except Exception:
@@ -1049,21 +1047,20 @@ class TextService:
         if snapshot is None:
             return
         source, translation, language = snapshot
-        translator = self._translation_engine if self._translation_engine and language.lower() == "german" else self._llm
-        if translator is self._llm and self._cache_repository and not self._cache_repository.check_daily_budget(owner_id, self._daily_token_limit):
+        # Teaching annotations are semantic glosses, independently generated from
+        # the saved sentence. Never retranslate or publish raw NMT word alignment.
+        if getattr(self._llm, "is_configured", True) is False:
+            from services.provider_governor import ProviderBudgetExceeded
+            raise ProviderBudgetExceeded("Configure a hint provider", code="provider_unavailable")
+        if self._cache_repository and not self._cache_repository.check_daily_budget(owner_id, self._daily_token_limit):
             raise DailyBudgetExceededError("Daily token budget exceeded")
         token = llm_text_id.set(text_id)
         active = llm_check_active.set(ensure_lease)
         try:
-            metadata = None
-            if translator is self._translation_engine:
-                result = asyncio.run(translator.translate_text_async("", "", source, owner_id, language))
-                if result.translation != translation:
-                    raise TranslationNeedsReview("Saved translation differs from Azure; review before rebuilding hints")
-                hints = result.translation_hints
-                metadata = result.alignment_metadata.model_dump() if result.alignment_metadata else None
-            else:
-                hints = asyncio.run(translator.generate_hints_async(source, translation, language, owner_id))
+            hints = asyncio.run(self._llm.generate_hints_async(source, translation, language, owner_id))
+            metadata = {"mode": "partial" if any(not h.available for h in hints) else "aligned",
+                "derivation_version": "semantic-hints-v1",
+                "review_reason": "source_wording_unclear" if any(not h.available for h in hints) else None}
             hints = normalize_hints(source, hints, require_group_reasons=False)
             ensure_lease()
             if not self._repository.save_hints(text_id, owner_id, payload, source, translation, hints, metadata):
@@ -1075,15 +1072,15 @@ class TextService:
     def _fill_missing_definitions(
         self, record: TextRecord, words: list[TopWord],
         check_lease: Callable[[], None] = lambda: None,
-    ) -> None:
-        """Fetch only missing definitions, without regenerating any learning content."""
+    ) -> DictionaryOutcome:
+        """Fetch missing definitions, separating absent entries from failed requests."""
         assert record.id is not None
         text_id = record.id
         definitions = self._repository.load_definitions(record.owner_id, record.language)
         for word in words:
             word.translation = definitions.get(word.word, word.translation)
 
-        def fetch(word: TopWord) -> None:
+        def fetch(word: TopWord) -> tuple[str, str]:
             check_lease()
             try:
                 definition = self._dictionary.translate_word(word.word, record.language)
@@ -1091,17 +1088,33 @@ class TextService:
                 raise
             except Exception:
                 logger.info("Dictionary lookup unavailable.")
-                return
+                return word.word, "failed"
             if definition and definition.strip():
                 check_lease()
                 self._repository.fill_missing_word_definition(
                     text_id, record.owner_id, record.language, word.word, definition,
                 )
+                return word.word, "ready"
+            return word.word, "missing"
 
+        outcome = DictionaryOutcome()
         with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
             futures = [executor.submit(copy_context().run, fetch, word) for word in words if not word.translation]
             for future in futures:
-                future.result()
+                word, state = future.result()
+                if state == "failed":
+                    outcome.failed.append(word)
+                elif state == "missing":
+                    outcome.missing.append(word)
+        # A concurrent lookup may already have filled one of these entries.
+        current = self._repository.load_definitions(record.owner_id, record.language)
+        outcome.failed = [word for word in outcome.failed if not current.get(word)]
+        outcome.missing = [word for word in outcome.missing if not current.get(word)]
+        return outcome
+
+    def _save_dictionary_outcome(self, record: TextRecord, outcome: DictionaryOutcome) -> None:
+        assert record.id is not None
+        self._repository.save_optional_work(record.id, record.owner_id, "dictionary", outcome.status, outcome.message)
 
     def rebuild_vocabulary(self, text_id: str, owner_id: str) -> TextData:
         """Re-extract all words locally without replacing sentences or exercises."""
@@ -1125,11 +1138,8 @@ class TextService:
             raise IndexError("Text not found")
         words = select_top_words(self._repository.load_word_frequencies(tid, owner_id),
                                  learned=self._repository.load_learned_words(owner_id, record.language))
-        self._fill_missing_definitions(record, words)
-        definitions = self._repository.load_definitions(owner_id, record.language)
-        incomplete = any(not (definitions.get(word.word) or word.translation or "").strip() for word in words)
-        self._repository.save_optional_work(tid, owner_id, "dictionary", "failed" if incomplete else "ready",
-            "Some dictionary definitions are unavailable. You can repair the dictionary." if incomplete else None)
+        outcome = self._fill_missing_definitions(record, words)
+        self._save_dictionary_outcome(record, outcome)
         return self.get_one(text_id, owner_id)
 
     def control_workflow(self, text_id: str, owner_id: str, payload):

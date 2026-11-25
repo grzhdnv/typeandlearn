@@ -10,6 +10,10 @@ translations, and practice-sentence generation.
 - Practice highlights matching words in the source and the English hint.
 - Preview an [article or caption track](docs/web-import.md) before saving it. See [request pacing](docs/request-pacing.md) and [Azure translation](docs/azure-translation-pipeline.md) for provider behavior.
 - [Durable jobs](docs/durable-workflow-2026-11-13.md) let individual translations and optional exercises resume independently.
+- [Structured links](docs/structured-highlights-2026-11-25.md) distinguish repeated words and shared meanings.
+- Missing dictionary entries leave the rest of a text available for practice.
+- [Teaching hints](docs/semantic-teaching-hints-2026-11-25.md) use the saved sentence and translation. Hint generation can send both to the configured provider.
+- Practice returns to the last text opened in the same browser tab.
 
 Older evaluation records use relative paths and redacted provider request IDs.
 

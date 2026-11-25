@@ -16,12 +16,12 @@ from core.settings import Settings
 from models.providers import ProviderCallRecord
 from models.llm_logs import LlmLogRecord
 from repositories.cache_repository import CacheRepository
-from schemas.texts import PracticeSentencesResponse
+from schemas.texts import PracticeSentencesResponse, HintGroup
 from services.azure_alignment import make_hints, TranslationNeedsReview
 from services.azure_translation_service import AzureTranslationService
 from services.german_chunks import GermanChunker
 from services.provider_governor import ProviderGovernor, ProviderBudgetExceeded
-from services.hint_validation import normalize_hints
+from services.hint_validation import normalize_hints, source_tokens
 
 CASES = json.loads((Path(__file__).parents[1] / "fixtures/azure-alignment.json").read_text())
 
@@ -210,11 +210,6 @@ class AzureServiceTests(unittest.TestCase):
         self.assertNotIn("private", result.model_dump_json())
         self.assertEqual(len(self.requests), 1)
 
-    def test_saved_translation_mismatch_does_not_replace_existing_hints(self):
-        service = self.service()
-        with self.assertRaises(TranslationNeedsReview):
-            asyncio.run(service.generate_hints_async(CASES[0]["source"], "A manually edited translation.", "German", "owner"))
-
     def test_cached_translation_replays_without_key_or_current_request_allowance(self):
         service = self.service()
         source = CASES[0]["source"]
@@ -266,7 +261,7 @@ class AzurePipelineTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200, response.text)
         return response.json()["id"]
 
-    def test_real_worker_saves_azure_translation_and_local_hints_in_one_call(self):
+    def test_real_worker_saves_azure_translation_before_independent_semantic_hints(self):
         self.enable_azure()
         ident = self.upload(CASES[0]["source"])
         self.worker.process_one_job()
@@ -274,12 +269,21 @@ class AzurePipelineTests(unittest.TestCase):
         self.assertEqual(data["status"], "processed")
         sentence = data["original_paragraphs"][0]["sentences"][0]
         self.assertEqual(sentence["translation"], CASES[0]["translation"])
-        self.assertTrue(sentence["translation_hints"])
-        self.assertEqual(sentence["hint_status"], "ready")
+        self.assertEqual(sentence["translation_hints"], [])
+        self.assertEqual(sentence["hint_status"], "queued")
         self.llm.translate_text_async.assert_not_awaited()
         self.llm.generate_hints_async.assert_not_called()
         self.assertEqual(len(self.requests), 1)
-        self.assertFalse(self.worker.process_one_job())
+        self.llm.generate_hints_async = mock.AsyncMock(return_value=[
+            HintGroup(
+                words=source_tokens(CASES[0]["source"]),
+                hint="A semantic teaching gloss", kind="group")])
+        self.assertTrue(self.worker.process_one_job())
+        after = self.client.get(f"/texts/{ident}").json()["data"]["original_paragraphs"][0]["sentences"][0]
+        self.assertEqual(after["hint_status"], "ready")
+        self.assertEqual(after["alignment_metadata"]["derivation_version"], "semantic-hints-v1")
+        self.assertEqual(after["alignment_metadata"]["raw_projection"], CASES[0]["projection"])
+        self.assertEqual(len(self.requests), 1)
 
     def test_unmapped_target_word_stays_partial_after_save_and_readback(self):
         azure = self.enable_azure()
@@ -290,13 +294,14 @@ class AzurePipelineTests(unittest.TestCase):
         data = self.client.get(f"/texts/{ident}").json()["data"]
         sentence = data["original_paragraphs"][0]["sentences"][0]
         self.assertTrue(all(h.get("available", True) for h in sentence["translation_hints"]))
-        self.assertEqual(sentence["hint_status"], "partial")
-        self.assertEqual(sentence["alignment_metadata"]["mode"], "partial")
+        self.assertEqual(sentence["translation_hints"], [])
+        self.assertEqual(sentence["hint_status"], "queued")
+        self.assertEqual(sentence["alignment_metadata"]["mode"], "unavailable")
         self.assertEqual(sentence["alignment_metadata"]["source_coverage"], 1)
         self.assertLess(sentence["alignment_metadata"]["target_coverage"], 1)
         self.assertEqual(sentence["alignment_metadata"]["raw_projection"], "0:4-5:9 6:9-11:15")
         self.assertEqual(data["readiness"]["translations"], "ready")
-        self.assertEqual(data["readiness"]["hints"], "partial")
+        self.assertEqual(data["readiness"]["hints"], "pending")
 
     def test_exercise_and_dictionary_failure_do_not_fail_originals_or_retry_translation(self):
         self.enable_azure()
@@ -379,6 +384,20 @@ class AzurePipelineTests(unittest.TestCase):
         case = CASES[3]
         ident = self.upload(case["source"])
         self.worker.process_one_job()
+        from repositories.text_repository import TextRepository
+        repo = TextRepository(self.engine)
+        row = repo.load_sentences(ident, "owner_local_default")[0]
+        hints, _ = make_hints(GermanChunker().parse(case["source"]), case["translation"], case["projection"])
+        row.translation_hints = [h.model_dump() for h in hints]
+        row.alignment_metadata = {"mode": "partial", "derivation_version": "de-alignment-v3"}
+        repo.update_sentence(row)
+        # Retire the original pending annotation to exercise editing historical hints.
+        with Session(self.engine) as session:
+            from models.jobs import BackgroundJobRecord
+            for job in session.exec(select(BackgroundJobRecord).where(BackgroundJobRecord.text_id == ident)).all():
+                job.status = "completed"
+                session.add(job)
+            session.commit()
         data = self.client.get(f"/texts/{ident}").json()["data"]
         sentence = data["original_paragraphs"][0]["sentences"][0]
         self.assertEqual(data["status"], "processed")
@@ -401,3 +420,34 @@ class AzurePipelineTests(unittest.TestCase):
         self.assertNotEqual(equal.get("available"), False)
         self.assertEqual(next(h for h in updated["translation_hints"] if h["words"] == ["das"])["available"], False)
         self.assertEqual(len(self.requests), 1)
+
+    def test_existing_automatic_highlights_upgrade_semantically_without_retranslation(self):
+        from repositories.text_repository import TextRepository
+        from schemas.texts import HintGroup
+        from services.hint_validation import source_tokens
+        self.enable_azure()
+        case = CASES[1]
+        ident = self.upload(case["source"])
+        self.worker.process_one_job()
+        self.client.post(f"/texts/{ident}/progress", json={"sentence_index": 0})
+        repo = TextRepository(self.engine)
+        row = repo.load_sentences(ident, "owner_local_default")[0]
+        old_hints, _ = make_hints(GermanChunker().parse(case["source"]), case["translation"], case["projection"])
+        row.translation_hints = [h.model_dump() for h in old_hints]
+        row.alignment_metadata = {"mode": "aligned", "derivation_version": "de-alignment-v3", "raw_projection": case["projection"]}
+        repo.update_sentence(row)
+        self.llm.generate_hints_async = mock.AsyncMock(return_value=[HintGroup(words=source_tokens(case["source"]), hint="New semantic gloss", kind="group")])
+        before = self.client.get(f"/texts/{ident}").json()["data"]
+        self.assertEqual(self.client.post(f"/texts/{ident}/hints", json={"target_type": "original", "sentence_index": 0, "retry": True}).status_code, 200)
+        # Promotion upgrades the pending job snapshot, with no duplicate request.
+        self.worker.process_one_job()
+        after = self.client.get(f"/texts/{ident}").json()["data"]
+        self.assertEqual(len(self.requests), 1)
+        self.assertEqual(after["source_text"], before["source_text"])
+        self.assertEqual(after["completed_sentence_indices"], [0])
+        new = after["original_paragraphs"][0]["sentences"][0]
+        self.assertEqual(new["translation"], case["translation"])
+        self.assertEqual(new["translation_hints"][0]["hint"], "New semantic gloss")
+        self.assertEqual(new["alignment_metadata"]["raw_projection"], case["projection"])
+        self.assertEqual(new["alignment_metadata"]["derivation_version"], "semantic-hints-v1")
+        self.llm.generate_hints_async.assert_awaited_once_with(case["source"], case["translation"], "German", "owner_local_default")

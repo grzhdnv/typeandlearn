@@ -6,6 +6,7 @@ import unittest
 
 from sqlalchemy import create_engine, text
 import test_durable_workflow as workflow_tests
+import test_structured_highlights as highlight_tests
 
 
 @unittest.skipUnless(os.environ.get("TYPEANDLEARN_TEST_POSTGRES_URL"), "Disposable PostgreSQL URL not supplied")
@@ -52,3 +53,20 @@ class WorkMigrationPostgresTests(unittest.TestCase):
         import test_provider_migration as migrations
         migrations.ProviderMigrationTests.test_durable_work_upgrade_preserves_rows_and_resume_identity_on_rollback(
             cast(migrations.ProviderMigrationTests, self))
+
+
+@unittest.skipUnless(os.environ.get("TYPEANDLEARN_TEST_POSTGRES_URL"), "Disposable PostgreSQL URL not supplied")
+class HighlightStoragePostgresTests(highlight_tests.SavedHighlightTests):
+    def setUp(self):
+        url = os.environ["TYPEANDLEARN_TEST_POSTGRES_URL"]
+        schema = "highlights_" + uuid4().hex
+        admin = create_engine(url)
+        with admin.begin() as connection:
+            connection.execute(text(f'CREATE SCHEMA "{schema}"'))
+        def cleanup():
+            with admin.begin() as connection:
+                connection.execute(text(f'DROP SCHEMA "{schema}" CASCADE'))
+            admin.dispose()
+        self.addCleanup(cleanup)
+        self.database_url_override = url + ("&" if "?" in url else "?") + "options=" + quote("-csearch_path=" + schema, safe="")
+        super().setUp()

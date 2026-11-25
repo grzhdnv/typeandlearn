@@ -384,6 +384,11 @@ export const TypingInterface: Component<TypingInterfaceProps> = (props) => {
                     <span data-hint-translation><For each={presentation().translation}>{part =>
                       <Show when={part.highlighted} fallback={part.text}><mark class="bg-primary/15 text-on-surface font-bold rounded px-0.5">{part.text}</mark></Show>
                     }</For></span>
+                    <Show when={presentation().gap}><span data-hint-gap role="status" class="block text-xs font-normal mt-1">
+                      {presentation().gap === "source" ? "No word-level link for this word; the phrase meaning is shown."
+                        : presentation().gap === "target" ? "Some English words have no source link."
+                        : "Word links are unavailable; the phrase meaning is shown."}
+                    </span></Show>
                   </>}
                 </Show>
               </span>

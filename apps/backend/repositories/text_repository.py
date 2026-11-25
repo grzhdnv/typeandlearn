@@ -643,6 +643,12 @@ class TextRepository:
                     if job and job.status in {"pending", "leased"}:
                         if target_type and job.status == "pending":
                             job.task_type = "practice_hints"
+                            if rebuilding:
+                                job.payload = {**job.payload, "rebuild": True,
+                                    "expected_hints": row.translation_hints, "expected_metadata": row.alignment_metadata,
+                                    "expected_translation": row.translation,
+                                    "expected_source": row.original_text if isinstance(row, SentenceRecord) else row.sentence,
+                                    "expected_language": parent.language}
                             session.add(job)
                         continue
                     if job and not retry:
@@ -670,7 +676,10 @@ class TextRepository:
     @staticmethod
     def _rebuildable_hints(row) -> bool:
         metadata = row.alignment_metadata or {}
-        return metadata.get("mode") in {"partial", "unavailable"} and metadata.get("review_reason") != "manual_edit"
+        if metadata.get("review_reason") == "manual_edit" or metadata.get("mode") == "manual":
+            return False
+        return metadata.get("derivation_version", "").startswith("de-alignment-") or metadata.get("mode") in {"partial", "unavailable"} or (metadata.get("mode") == "aligned"
+            and any(h.get("available", True) and not h.get("alignment") for h in row.translation_hints or []))
 
     @classmethod
     def _matches_hint_rebuild(cls, row, parent, payload: dict) -> bool:
@@ -719,7 +728,10 @@ class TextRepository:
             if current_source != source:
                 return False
             row.translation_hints = [h.model_dump() for h in hints]
-            row.alignment_metadata = alignment_metadata
+            # Retain raw translation evidence separately from semantic hint provenance.
+            row.alignment_metadata = ({**(row.alignment_metadata or {}), **alignment_metadata}
+                if alignment_metadata and alignment_metadata.get("derivation_version") == "semantic-hints-v1"
+                else alignment_metadata)
             session.add(row)
             session.commit()
             return True
@@ -767,6 +779,7 @@ class TextRepository:
                 raise AnnotationConflictError("Annotations changed; reload this sentence before saving")
             if len(hints) != len(payload.hints):
                 raise ValueError("Edit existing hint text without changing the groups")
+            translation_changed = record.translation != payload.translation
             record.translation = payload.translation
             edited_hints = []
             for hint, hint_text in zip(hints, payload.hints, strict=True):
@@ -777,11 +790,12 @@ class TextRepository:
                 else:
                     edited = {**hint, "hint": hint_text}
                     edited.pop("available", None)
+                    if hint_text != hint.get("hint") or translation_changed:
+                        edited.pop("alignment", None)
                     edited_hints.append(edited)
             record.translation_hints = edited_hints
-            if record.alignment_metadata is not None:
-                record.alignment_metadata = {"mode": "manual", "derivation_version": "manual-v1",
-                                             "review_reason": "manual_edit"}
+            record.alignment_metadata = {"mode": "manual", "derivation_version": "manual-v1",
+                                         "review_reason": "manual_edit"}
             if isinstance(record, SentenceRecord):
                 record.status = "processed"
             session.add(record)

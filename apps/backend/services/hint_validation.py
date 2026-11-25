@@ -4,7 +4,7 @@ from collections import Counter
 import re
 import unicodedata
 
-from schemas.texts import HintGroup, SentenceTranslation
+from schemas.texts import HintGroup, HintAlignment, HintLink, SentenceTranslation
 from schemas.quality import IndexedSentenceTranslation, SimpleIndexedTranslation, SourceAlignedTranslation
 
 def bind_group_hints(source: str, draft) -> list[HintGroup]:
@@ -15,17 +15,50 @@ def bind_group_hints(source: str, draft) -> list[HintGroup]:
         raise ValueError("Cover every source occurrence exactly once with valid IDs")
     hints = []
     for group in sorted(draft.translation_hints, key=lambda g: g.word_indices[0]):
+        if group.word_indices != sorted(group.word_indices) or any(c in group.hint for c in "[]"):
+            raise ValueError("Use ordered source IDs and plain English hints without markers")
         from schemas.optional_hints import validate_english_text
+        if getattr(group, "source_issue", None):
+            item = HintGroup(words=[tokens[i] for i in group.word_indices], hint="", available=False,
+                source_indices=group.word_indices.copy(), reason=group.source_issue)
+            item._source_indices = group.word_indices.copy()
+            hints.append(item)
+            continue
         meaning = validate_english_text(group.hint)
+        if re.match(r"^(?:['’](?:m|re|s|ve|ll|d)\b|m\s+(?:glad|happy|pleased)\b)", meaning, re.I):
+            raise ValueError("Use a complete English gloss, not a contraction fragment")
         letters = [c for c in meaning if c.isalpha()]
         if len(letters) == 1:
             literal = len(group.word_indices) == 1 and meaning.casefold() == tokens[group.word_indices[0]].casefold()
-            if not literal and (meaning not in {"a", "I"} or len(group.word_indices) > 1):
+            if not literal and (meaning not in {"a", "A", "I"} or len(group.word_indices) > 1):
                 raise ValueError("Provide the group's English meaning, not a single-letter placeholder")
-        if group.word_indices != sorted(group.word_indices) or any(c in group.hint for c in "[]"):
-            raise ValueError("Use ordered source IDs and plain English hints without markers")
         item = HintGroup(words=[tokens[i] for i in group.word_indices], hint=group.hint.strip(),
-                         kind="word" if len(group.word_indices) == 1 else "group")
+                         kind="word" if len(group.word_indices) == 1 else "group", source_indices=group.word_indices.copy())
+        if hasattr(group, "english_spans"):
+            links = []
+            if group.mode == "links":
+                if "".join(span.text for span in group.english_spans) != item.hint:
+                    raise ValueError("English span text must concatenate to the exact saved hint")
+                represented = {i for span in group.english_spans for i in span.word_indices}
+                if represented != set(group.word_indices):
+                    raise ValueError("Every source member needs a meaningful gloss; use a shared unit for inseparable meanings")
+                offset = 0
+                owners = []
+                for span in group.english_spans:
+                    owners.append((offset, offset + len(span.text), set(span.word_indices)))
+                    if span.word_indices:
+                        links.append(HintLink(source_indices=span.word_indices,
+                            target_ranges=[(offset, offset + len(span.text))]))
+                    offset += len(span.text)
+                for word in re.finditer(r"[^\W_]+(?:['’][^\W_]+)*", item.hint):
+                    mappings = {frozenset(ids) for start, end, ids in owners
+                                if ids and start < word.end() and word.start() < end}
+                    if len(mappings) > 1:
+                        raise ValueError("Keep each English word or contraction under one shared source mapping")
+            elif group.english_spans:
+                raise ValueError("Whole-unit hints use an empty English span list")
+            item.alignment = HintAlignment(mode=group.mode, links=links)
+            item = HintGroup.model_validate(item.model_dump())
         item._source_indices = group.word_indices.copy()
         hints.append(item)
     return normalize_hints(source, hints, require_group_reasons=False)
@@ -101,7 +134,7 @@ def normalize_hints(source: str, hints: list[HintGroup], *, require_group_reason
                 "and poetic lines must be split into individual contextual hints. "
                 "Do not copy a phrase translation onto each word."
             )
-        item = HintGroup(words=words, hint=group.hint.strip(), kind=group.kind, reason=reason, source_indices=group.source_indices, available=group.available)
+        item = HintGroup(words=words, hint=group.hint.strip(), kind=group.kind, reason=reason, source_indices=group.source_indices, available=group.available, alignment=group.alignment)
         item._source_indices = group._source_indices
         normalized.append(item)
 

@@ -1,4 +1,4 @@
-"""Opt-in Azure full-sentence NMT with locally derived German hints."""
+"""Azure sentence translation; raw alignment is evidence, never a teaching hint."""
 import asyncio
 import hashlib
 import json
@@ -180,12 +180,17 @@ class AzureTranslationService:
                     # Local parser/model/derivation failure must not discard valid NMT.
                     metadata.review_reason = "alignment_derivation_failed"
             metadata = AlignmentMetadata.model_validate({**metadata.model_dump(), "mode": mode})
-            result = SentenceTranslation(translation=translated, translation_hints=hints,
+            # Provider links may be structurally valid yet semantically wrong. Keep the
+            # evidence, but let the independent semantic hint job teach the sentence.
+            metadata.mode = "unavailable"
+            if metadata.review_reason is None or metadata.review_reason == "incomplete_provider_links":
+                metadata.review_reason = "semantic_hints_pending"
+            result = SentenceTranslation(translation=translated, translation_hints=[],
                                          alignment_metadata=metadata)
             setattr(result, "provider", "azure")
             setattr(result, "model", "general")
             setattr(result, "quality_policy", GENERATION_POLICY_VERSION)
-            setattr(result, "annotation_mode", mode)
+            setattr(result, "annotation_mode", "unavailable")
             setattr(result, "chunker_version", self.chunker.version)
             return result
         finally:
@@ -196,9 +201,3 @@ class AzureTranslationService:
         positions = {i for i, char in enumerate(text) if char.isalnum()}
         covered = {i for a, b in ranges for i in range(a, b)}
         return len(positions & covered) / len(positions) if positions else 1.0
-
-    async def generate_hints_async(self, source: str, translation: str, language: str, owner_id: str) -> list:
-        result = await self.translate_text_async("", "", source, owner_id, language)
-        if result.translation != translation:
-            raise TranslationNeedsReview("Saved translation differs from Azure; review it before replacing its hints")
-        return result.translation_hints

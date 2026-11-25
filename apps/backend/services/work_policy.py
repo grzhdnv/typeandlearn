@@ -8,6 +8,7 @@ from pydantic_ai.exceptions import ModelHTTPError, UnexpectedModelBehavior
 from models.jobs import utc_now
 from repositories.cache_repository import DailyBudgetExceededError
 from schemas.quality import LearningQualityError
+from services.dictionary_service import DictionaryLookupUnavailable
 from services.azure_alignment import TranslationNeedsReview
 from services.enrichment_errors import enrichment_failure_message
 from services.preprocessing_service import MissingLanguageModelError
@@ -29,6 +30,8 @@ def classify_work_error(error: BaseException) -> WorkDecision:
     message = enrichment_failure_message(error) or "Processing was interrupted. Saved work is preserved."
     while cause is not None and id(cause) not in seen:
         seen.add(id(cause))
+        if isinstance(cause, DictionaryLookupUnavailable):
+            return WorkDecision("retry_at", "transient_error", "The dictionary service is temporarily unavailable. Saved practice is ready.")
         if isinstance(cause, QuotaUnavailable):
             return WorkDecision("retry_at", "provider_quota", "Waiting for provider capacity.", cause.wait_seconds)
         if isinstance(cause, ProviderBudgetExceeded):

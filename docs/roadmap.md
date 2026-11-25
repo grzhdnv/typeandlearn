@@ -1,6 +1,6 @@
 # TypeAndLearn Roadmap
 
-Updated: 13 November 2026
+Updated: 25 November 2026
 
 This is the current backlog. The production plan records the target architecture;
 checkmarks in the historical issue map do not establish production readiness.
@@ -18,8 +18,11 @@ The import audit supersedes the experimental generation priorities below.
 - [x] Phase two: durable sentence/stage work, current-sentence priority, explicit retry,
   budget/wait/review/unknown-outcome states, pause/resume and transactional fencing.
   See [implementation and acceptance](durable-workflow-2026-11-13.md).
-- [ ] Phase three: structured many-to-many links and granular highlighting with legacy
+- [x] Phase three: structured many-to-many links and granular highlighting with legacy
   compatibility, repeated occurrences, idioms, edits and explicit gaps.
+  See [implementation and validation](structured-highlights-2026-11-25.md).
+- [ ] Human linguistic acceptance: review real practice passages and record actionable
+  translation/grouping/link errors; infrastructure checks do not establish meaning quality.
 - [ ] Simplify competing paths after parity and human quality acceptance.
 
 ## Historical prototype priority

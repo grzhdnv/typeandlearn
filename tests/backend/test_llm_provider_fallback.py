@@ -149,6 +149,11 @@ class LlmProviderFallbackTests(unittest.TestCase):
             output = {"translation": 42 if invalid else "The dog runs."}
         if (schema or tool.get("parameters", {})).get("properties") and set(properties) == {"translation_hints"}:
             output = {"translation_hints": [{"word_indices": [i], "hint": "meaning"} for i in range(len(words))]}
+        if "LinkedGroupHint" in (schema or tool.get("parameters", {})).get("$defs", {}):
+            linked_groups = output.get("translation_hints")
+            if isinstance(linked_groups, list):
+                for hint in linked_groups:
+                    hint.update(mode="links", english_spans=[{"text": hint["hint"], "word_indices": hint["word_indices"]}])
         output = LlmProviderFallbackTests.audit_maps(output)
         message = {"role": "assistant", "content": json.dumps(output)}
         if tool:

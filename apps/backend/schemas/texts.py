@@ -2,10 +2,25 @@
 
 from typing import List, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, StrictInt, field_validator
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, StrictInt, field_validator, model_validator
 
 from core.metadata import CategoryMetadata, OptionalMetadata
 from schemas.imports import SourceImport
+
+
+class HintLink(BaseModel):
+    """Global source occurrence IDs mapped to half-open code-point ranges in hint text."""
+    model_config = ConfigDict(extra="forbid")
+    source_indices: list[StrictInt] = Field(min_length=1)
+    target_ranges: list[tuple[StrictInt, StrictInt]] = Field(min_length=1)
+
+
+class HintAlignment(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    version: Literal["hint-links-v1"] = "hint-links-v1"
+    offset_unit: Literal["unicode_codepoint"] = "unicode_codepoint"
+    mode: Literal["links", "unit"]
+    links: list[HintLink] = Field(default_factory=list)
 
 
 class HintGroup(BaseModel):
@@ -17,7 +32,28 @@ class HintGroup(BaseModel):
     kind: Literal["word", "separable_verb", "idiom", "construction", "group"] = "word"
     reason: Optional[str] = None
     source_indices: list[StrictInt] | None = Field(default=None, exclude_if=lambda value: value is None)
+    alignment: HintAlignment | None = Field(default=None, exclude_if=lambda value: value is None)
     _source_indices: list[int] | None = PrivateAttr(default=None)
+
+    @model_validator(mode="after")
+    def validate_alignment(self):
+        if self.alignment is None:
+            return self
+        ids = self.source_indices
+        if ids is None or ids != sorted(set(ids)) or any(i < 0 for i in ids) or len(ids) != len(self.words):
+            raise ValueError("Structured hints require ordered exact source occurrence IDs")
+        if not self.available or not self.hint.strip():
+            raise ValueError("Unavailable hints cannot claim highlighting links")
+        if self.alignment.mode == "unit" and self.alignment.links:
+            raise ValueError("A whole-unit hint has no individual word links")
+        for link in self.alignment.links:
+            if link.source_indices != sorted(set(link.source_indices)) or not set(link.source_indices) <= set(ids):
+                raise ValueError("Links must address occurrences in their own hint group")
+            if any(not 0 <= a < b <= len(self.hint) for a, b in link.target_ranges):
+                raise ValueError("Hint ranges must address exact Unicode code points in the saved hint")
+            if len(set(link.target_ranges)) != len(link.target_ranges):
+                raise ValueError("Duplicate hint ranges are not permitted")
+        return self
 
 
 class AlignmentMetadata(BaseModel):
@@ -37,7 +73,7 @@ class AlignmentMetadata(BaseModel):
 
 
 class OptionalWork(BaseModel):
-    status: Literal["pending", "ready", "failed", "skipped", "unknown"] = "unknown"
+    status: Literal["pending", "ready", "partial", "failed", "skipped", "unknown"] = "unknown"
     error: str | None = None
 
 
