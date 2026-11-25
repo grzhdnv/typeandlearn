@@ -2,6 +2,7 @@
 
 import logging
 from typing import Optional
+from dataclasses import dataclass, field
 from html.parser import HTMLParser
 
 import requests
@@ -29,6 +30,28 @@ def strip_tags(html: str) -> str:
     s.feed(html)
     return s.get_data().strip()
 
+class DictionaryLookupUnavailable(RuntimeError):
+    """The dictionary request failed; absence of an entry is a separate normal result."""
+
+
+@dataclass
+class DictionaryOutcome:
+    missing: list[str] = field(default_factory=list)
+    failed: list[str] = field(default_factory=list)
+
+    @property
+    def status(self) -> str:
+        return "failed" if self.failed else "partial" if self.missing else "ready"
+
+    @property
+    def message(self) -> str | None:
+        if self.failed:
+            return "The dictionary service is temporarily unavailable for some words. Saved text and translations remain usable."
+        if self.missing:
+            return "No dictionary entry found for: " + ", ".join(sorted(self.missing)) + "."
+        return None
+
+
 class DictionaryService:
     """Fetch word definitions from Wiktionary."""
 
@@ -46,8 +69,8 @@ class DictionaryService:
             target_language: Unused for Wiktionary since we hit the English wiktionary.
             
         Returns:
-            A formatted string containing all definitions grouped by part of speech,
-            or None if lookup failed.
+            Definitions grouped by part of speech, or None for no matching entry.
+            Service/transport failures raise DictionaryLookupUnavailable.
         """
         lang_map = {
             "english": "en",
@@ -63,7 +86,7 @@ class DictionaryService:
         source_code = lang_map.get(source_language.lower(), source_language[:2].lower())
         
         # Try fetching exact word, fallback to capitalized if not found (for German nouns)
-        words_to_try = [word, word.capitalize(), word.lower()]
+        words_to_try = list(dict.fromkeys([word, word.capitalize(), word.lower()]))
         
         headers = {
             "User-Agent": "TypeAndLearnApp/1.0 (https://github.com/mgrzhdnv/typeandlearn; hello@typeandlearn.com)"
@@ -71,30 +94,28 @@ class DictionaryService:
         
         import urllib.parse
         for w in words_to_try:
-            url = f"{self.base_url}/{urllib.parse.quote(w)}"
+            url = f"{self.base_url}/{urllib.parse.quote(w, safe='')}"
             try:
                 response = requests.get(url, headers=headers, timeout=5.0)
                 if response.status_code == 404:
-                    continue # Try next capitalization
+                    continue
                 response.raise_for_status()
                 data = response.json()
-                
-                # Wiktionary groups definitions by the source language code
+                if not isinstance(data, dict):
+                    raise ValueError("Unexpected dictionary response")
                 entries = data.get(source_code, [])
-                if not entries:
-                    continue # No definitions for this language code, try next capitalization
-                
+                if not isinstance(entries, list):
+                    raise ValueError("Unexpected dictionary entries")
                 lines = []
                 for entry in entries:
-                    pos = entry.get("partOfSpeech", "Definition")
-                    lines.append(f"[{pos}]")
-                    for i, d in enumerate(entry.get("definitions", []), 1):
-                        clean_def = strip_tags(d.get("definition", ""))
-                        lines.append(f"  {i}. {clean_def}")
-                
+                    definitions = [strip_tags(d.get("definition", "")) for d in entry.get("definitions", [])]
+                    definitions = [definition for definition in definitions if definition]
+                    if definitions:
+                        lines.append(f"[{entry.get('partOfSpeech', 'Definition')}]")
+                        lines.extend(f"  {i}. {definition}" for i, definition in enumerate(definitions, 1))
                 if lines:
                     return "\n".join(lines)
-            except Exception as e:
-                logger.warning(f"Failed to fetch definition for '{w}' via Wiktionary API: {e}")
-            
+            except Exception as error:
+                logger.warning("Dictionary request unavailable (%s)", type(error).__name__)
+                raise DictionaryLookupUnavailable("Dictionary lookup is temporarily unavailable") from error
         return None

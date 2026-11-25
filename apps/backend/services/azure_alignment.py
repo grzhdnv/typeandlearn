@@ -2,6 +2,7 @@
 import re
 from collections import Counter
 from schemas.texts import HintGroup
+from services.hint_links import azure_hint_alignment
 from services.hint_validation import source_tokens, word_key, normalize_hints
 
 class TranslationNeedsReview(RuntimeError):
@@ -127,6 +128,7 @@ def make_hints(packet: dict, target: str, projection: str) -> tuple[list[HintGro
                 break
     groups = [g for g in groups if g["canonical_ids"]]
     hints = []
+    raw_links = alignment_links(source, target, projection)
     for group in sorted(groups, key=lambda g: min(g["canonical_ids"])):
         spans = []
         for a, b in sorted(group["target_ranges"]):
@@ -137,9 +139,10 @@ def make_hints(packet: dict, target: str, projection: str) -> tuple[list[HintGro
             else:
                 spans.append([a, b])
         indices = sorted(group["canonical_ids"])
+        alignment, kind = azure_hint_alignment(packet, target, raw_links, indices, spans)
         item = HintGroup(words=[words[i] for i in indices], hint=" … ".join(target[a:b] for a, b in spans),
-                         kind="word" if len(indices) == 1 else "group", available=bool(spans))
-        item.source_indices = indices
+                         kind=kind, available=bool(spans), source_indices=indices,
+                         alignment=alignment if spans else None)
         item._source_indices = indices
         hints.append(item)
     if Counter(i for h in hints for i in h._source_indices or []) != Counter(range(len(words))):

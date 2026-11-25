@@ -1,4 +1,4 @@
-import { Component, createResource, createSignal, createMemo, Show, createEffect, onMount, onCleanup } from 'solid-js';
+import { Component, createResource, createSignal, createMemo, Show, For, createEffect, onMount, onCleanup } from 'solid-js';
 import { A, useNavigate, useParams } from '@solidjs/router';
 import WorkPanel from "../../texts/components/WorkPanel";
 import { fetchStory, updateProgress, resetProgress, retryEnrichment, repairDictionary, requestHints, controlWorkflow } from '../../../features/texts/api/textsApi';
@@ -7,6 +7,7 @@ import { AnnotationEditor } from "../components/AnnotationEditor";
 import { StatusBadge } from '../../../features/texts/components/StatusBadge';
 import { TypingInterface } from '../../../features/typing/components/TypingInterface';
 import { HintGroup } from '../../../shared/types/contracts';
+import { rememberPracticeText } from "../practiceLocation";
 import type { TypingMetrics } from '../../../features/typing/core/types.ts';
 
 type UiSentence = {
@@ -14,6 +15,7 @@ type UiSentence = {
   hints: HintGroup[];
   translation: string;
   manuallyEdited?: boolean;
+  needsWordLinks?: boolean;
   hintStatus?: "missing" | "queued" | "generating" | "failed" | "ready" | "partial" | "unavailable";
 };
 
@@ -40,6 +42,7 @@ const PracticePage: Component = () => {
     const story = storyData();
     if (story && story.id !== lastStoryId) {
       lastStoryId = story.id;
+      if (story.id !== undefined) rememberPracticeText(story.id);
       setDictionaryMessage("");
       setHintMessage("");
       const completed = new Set(story.completed_sentence_indices ?? []);
@@ -86,6 +89,7 @@ const PracticePage: Component = () => {
         translation: sentence.translation,
         hintStatus: sentence.hint_status,
         manuallyEdited: sentence.alignment_metadata?.review_reason === "manual_edit",
+        needsWordLinks: sentence.alignment_metadata?.mode === "aligned" && (sentence.alignment_metadata.derivation_version.startsWith("de-alignment-") || sentence.translation_hints.some(h => h.available !== false && !h.alignment)),
       }))
     );
   });
@@ -99,6 +103,7 @@ const PracticePage: Component = () => {
       translation: sentence.translation,
       hintStatus: sentence.hint_status,
         manuallyEdited: sentence.alignment_metadata?.review_reason === "manual_edit",
+        needsWordLinks: sentence.alignment_metadata?.mode === "aligned" && (sentence.alignment_metadata.derivation_version.startsWith("de-alignment-") || sentence.translation_hints.some(h => h.available !== false && !h.alignment)),
     }));
   });
 
@@ -543,6 +548,12 @@ const PracticePage: Component = () => {
           <Show when={currentSentence()?.hints.some(h => h.available === false)}>
             <p class="text-sm text-on-surface-variant mt-3" role="status">Some words have no reliable phrase hint. The full translation is still available.</p>
           </Show>
+          <For each={currentSentence()?.hints.filter(h => h.available === false && h.reason)}>
+            {hint => <p class="text-sm text-on-surface-variant mt-2" role="status">Source wording needs review ({hint.words.join(" ")}): {hint.reason}</p>}
+          </For>
+          <Show when={currentSentence()?.needsWordLinks && !currentSentence()?.manuallyEdited && currentSentence()?.hintStatus === "ready"}>
+            <button type="button" class="underline text-sm mt-2" onClick={() => void askForHints(true)}>Improve learning hints</button>
+          </Show>
           <Show when={currentSentence()?.translation && currentSentence()?.hints.length && !currentSentence()?.manuallyEdited &&
             ["partial", "unavailable", "failed"].includes(currentSentence()?.hintStatus ?? "")}>
             <button type="button" class="underline text-sm mt-2" onClick={() => void askForHints(true)}>Retry hints</button>
@@ -590,6 +601,7 @@ const PracticePage: Component = () => {
                     {isRepairingDictionary() ? "Fetching definitions…" : "Fetch missing definitions"}
                   </button>
                 </Show>
+                <Show when={storyData()?.readiness?.dictionary.status === "partial"}><p role="status" class="text-xs text-on-surface-variant break-words">{storyData()?.readiness?.dictionary.error}</p></Show>
                 <p role="status" class="text-xs text-on-surface-variant">{dictionaryMessage()}</p>
                 <div class="flex flex-wrap gap-3">
                   {storyData()!.top_words.map(item => (

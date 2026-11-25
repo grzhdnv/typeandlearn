@@ -120,3 +120,97 @@ test("an unavailable group gives no invented gloss while neighboring hints remai
   assert.equal(presentHint(spans, spans[2]), null);
   assert.equal(visible(presentHint(spans, spans[1])!.translation), "calls");
 });
+
+
+const links = (value: { source_indices: number[]; target_ranges: [number, number][] }[]) =>
+  ({ version: "hint-links-v1" as const, offset_unit: "unicode_codepoint" as const, mode: "links" as const, links: value });
+
+test("structured noun phrases highlight only the active source occurrence and English word", () => {
+  const group = { words: ["Der", "große", "Hund"], hint: "The big dog", source_indices: [0, 1, 2],
+    alignment: links([{ source_indices: [0], target_ranges: [[0, 3]] }, { source_indices: [1], target_ranges: [[4, 7]] }, { source_indices: [2], target_ranges: [[8, 11]] }]) };
+  const spans = buildHintSpans("Der große Hund.", [group]);
+  const presentation = presentHint(spans, spans[1])!;
+  assert.deepEqual(marked(presentation.source), ["große"]);
+  assert.deepEqual(marked(presentation.translation), ["big"]);
+  assert.equal(visible(presentation.translation), group.hint);
+  assert.equal(presentation.gap, undefined);
+});
+
+test("structured discontinuous alternatives and shared ranges form many-to-many units", () => {
+  const group = { words: ["Sie", "ist", "es"], hint: "She is the one / It is she", source_indices: [0, 1, 2],
+    alignment: links([{ source_indices: [0], target_ranges: [[0, 3], [23, 26]] }, { source_indices: [1], target_ranges: [[4, 6], [20, 22]] },
+      { source_indices: [2], target_ranges: [[7, 14], [17, 19]] }]) };
+  const spans = buildHintSpans("Sie ist es.", [group]);
+  const presentation = presentHint(spans, spans[0])!;
+  assert.deepEqual(marked(presentation.source), ["Sie"]);
+  assert.deepEqual(marked(presentation.translation), ["She", "she"]);
+  const shared = { words: ["tu", "ne", "pas"], hint: "you don't", source_indices: [0, 1, 2],
+    alignment: links([{ source_indices: [0], target_ranges: [[0, 3]] }, { source_indices: [1], target_ranges: [[4, 9]] }, { source_indices: [2], target_ranges: [[4, 9]] }]) };
+  const sharedSpans = buildHintSpans("tu ne pas", [shared]);
+  assert.deepEqual(marked(presentHint(sharedSpans, sharedSpans[1])!.source), ["ne", "pas"]);
+  assert.deepEqual(marked(presentHint(sharedSpans, sharedSpans[1])!.translation), ["don't"]);
+});
+
+test("repeated preposition and particle retain exact structured meanings", () => {
+  const verb = { words: ["ruft", "an"], hint: "calls", source_indices: [1, 5], alignment: links([{ source_indices: [1, 5], target_ranges: [[0, 5]] }]) };
+  const phrase = { words: ["an", "der", "Tür"], hint: "at the door", source_indices: [2, 3, 4], alignment: links([
+    { source_indices: [2], target_ranges: [[0, 2]] }, { source_indices: [3], target_ranges: [[3, 6]] }, { source_indices: [4], target_ranges: [[7, 11]] }]) };
+  const spans = buildHintSpans("Er ruft an der Tür an.", [verb, phrase]);
+  assert.deepEqual(marked(presentHint(spans, spans[2])!.source), ["an"]);
+  assert.deepEqual(marked(presentHint(spans, spans[2])!.translation), ["at"]);
+  assert.deepEqual(marked(presentHint(spans, spans[5])!.source), ["ruft", "an."]);
+});
+
+test("whole idioms retain whole-unit highlighting and exact unmarked wording", () => {
+  const group = { words: ["steht", "auf", "dem", "Schlauch"], hint: "is stumped", source_indices: [1, 2, 3, 4],
+    alignment: { ...links([]), mode: "unit" as const } };
+  const spans = buildHintSpans("Er steht auf dem Schlauch.", [group]);
+  assert.deepEqual(marked(presentHint(spans, spans[2])!.source), ["steht", "auf", "dem", "Schlauch."]);
+  assert.deepEqual(marked(presentHint(spans, spans[2])!.translation), ["is stumped"]);
+});
+
+test("explicit missing links show a phrase without inventing a highlighted equivalent", () => {
+  const group = { words: ["es", "regnet"], hint: "rains", source_indices: [0, 1], alignment: links([{ source_indices: [1], target_ranges: [[0, 5]] }]) };
+  const spans = buildHintSpans("es regnet", [group]);
+  const missing = presentHint(spans, spans[0])!;
+  assert.equal(missing.gap, "source");
+  assert.deepEqual(marked(missing.source), ["es"]);
+  assert.deepEqual(marked(missing.translation), []);
+  assert.equal(visible(missing.translation), "rains");
+  group.hint = "Well, rains";
+  group.alignment = links([{ source_indices: [1], target_ranges: [[6, 11]] }]);
+  assert.equal(presentHint(spans, spans[1])!.gap, "target");
+});
+
+test("code-point ranges handle astral characters and do not normalize or split combining accents", () => {
+  const group = { words: ["Café"], hint: "😀 cafe\u0301", source_indices: [0], alignment: links([{ source_indices: [0], target_ranges: [[2, 7]] }]) };
+  const spans = buildHintSpans("Café", [group]);
+  assert.deepEqual(marked(presentHint(spans, spans[0])!.translation), ["cafe\u0301"]);
+  assert.equal(visible(presentHint(spans, spans[0])!.translation), "😀 cafe\u0301");
+  group.alignment = links([{ source_indices: [0], target_ranges: [[2, 6]] }]);
+  assert.deepEqual(marked(presentHint(spans, spans[0])!.translation), ["cafe\u0301"]);
+});
+
+test("invalid explicit occurrence IDs do not fall back to same-spelled words", () => {
+  const bad = { words: ["Bank"], hint: "bench", source_indices: [9], alignment: links([{ source_indices: [9], target_ranges: [[0, 5]] }]) };
+  assert.ok(buildHintSpans("Bank Bank", [bad]).every(span => span.group === null));
+});
+
+test("malformed structured links fail closed while legacy markers remain usable", () => {
+  const group = { words: ["Hund"], hint: "dog <img src=x>", source_indices: [0], alignment: links([{ source_indices: [0], target_ranges: [[0, 900]] }]) };
+  const spans = buildHintSpans("Hund", [group]);
+  const presentation = presentHint(spans, spans[0])!;
+  assert.equal(presentation.gap, "invalid");
+  assert.equal(visible(presentation.translation), group.hint);
+  assert.deepEqual(marked(presentation.translation), []);
+});
+
+
+test("manual source prefixes keep legacy local markers alongside global occurrence IDs", () => {
+  const group = { words: ["ruft", "an"], hint: "ruft an = [1,2:calls]", source_indices: [1, 5] };
+  const spans = buildHintSpans("Er ruft an der Tür an.", [group]);
+  const value = presentHint(spans, spans[1])!;
+  assert.equal(visible(value.source), "ruft an");
+  assert.equal(visible(value.translation), "calls");
+  assert.deepEqual(marked(value.source), ["ruft", "an"]);
+});

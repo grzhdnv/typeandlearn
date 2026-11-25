@@ -31,6 +31,7 @@ class DurableWorkflowTests(unittest.TestCase):
     engine: Engine
     client: fixtures.testclient.TestClient
     llm: mock.Mock
+    dictionary: mock.Mock
     worker: Worker
     job_repo: fixtures.job_repository.JobRepository
 
@@ -473,3 +474,59 @@ class DurableWorkflowTests(unittest.TestCase):
         assert completed is not None
         self.assertEqual(completed.status, "completed")
         self.assertEqual(self.llm.translate_text_async.call_args.kwargs["target_sentence"], "Der Vogel singt.")
+
+    def test_missing_dictionary_entry_completes_without_retrying_or_retranslating(self):
+        self.dictionary.translate_word.side_effect = lambda word, *_: None if word == "Emde" else "Saved definition"
+        ident = self.upload("Emde arbeitet hier.")
+        self.drain()
+        data = self.data(ident)
+        dictionary_job = self.jobs(ident, "dictionary_lookup")[0]
+        self.assertEqual(dictionary_job.status, "completed")
+        self.assertEqual(dictionary_job.attempt_count, 1)
+        self.assertEqual(data["status"], "processed")
+        self.assertEqual(data["readiness"]["dictionary"]["status"], "partial")
+        self.assertIn("Emde", data["readiness"]["dictionary"]["error"])
+        calls = self.llm.translate_text_async.await_count
+        lookups = self.dictionary.translate_word.call_count
+        self.assertFalse(self.worker.process_one_job())
+        self.assertEqual(self.llm.translate_text_async.await_count, calls)
+        self.assertEqual(self.dictionary.translate_word.call_count, lookups)
+
+    def test_dictionary_outage_keeps_a_clear_retryable_error(self):
+        from services.dictionary_service import DictionaryLookupUnavailable
+        self.dictionary.translate_word.side_effect = DictionaryLookupUnavailable("Synthetic service outage")
+        ident = self.upload("Der Hund läuft.")
+        self.drain()
+        job = self.jobs(ident, "dictionary_lookup")[0]
+        self.assertEqual((job.status, job.attempt_count), ("retry_at", 1))
+        self.assertIn("dictionary service", job.error_message or "")
+        self.assertEqual(self.data(ident)["readiness"]["translations"], "ready")
+
+    def test_bad_raw_alignment_never_becomes_a_teaching_hint_and_no_retranslation(self):
+        from schemas.texts import SentenceTranslation, AlignmentMetadata
+        import json
+        from pathlib import Path
+        from schemas.optional_hints import LinkedGroupHints
+        from services.hint_validation import bind_group_hints
+        case = json.loads((Path(__file__).parents[1] / "fixtures/teaching-hints.json").read_text())[3]
+        azure = mock.Mock()
+        azure.translate_text_async = mock.AsyncMock(return_value=SentenceTranslation(
+            translation=case["translation"], translation_hints=[],
+            alignment_metadata=AlignmentMetadata.model_validate({**case["raw_alignment"], "mode":"unavailable", "review_reason":"semantic_hints_pending"})))
+        self.service._translation_engine = azure
+        self.llm.generate_hints_async = mock.AsyncMock(side_effect=lambda source,*_: bind_group_hints(source, LinkedGroupHints.model_validate(case["draft"])))
+        ident = self.upload(case["source"])
+        self.worker.process_one_job()
+        self.worker.process_one_job()
+        before = self.data(ident)
+        original = before["original_paragraphs"][0]["sentences"][0]
+        self.assertEqual(original["translation_hints"], [])
+        self.client.post(f"/texts/{ident}/hints", json={"target_type":"original", "sentence_index":0})
+        self.worker.process_one_job()
+        after = self.data(ident)["original_paragraphs"][0]["sentences"][0]
+        self.assertEqual(after["translation"], original["translation"])
+        self.assertEqual(after["alignment_metadata"]["raw_projection"], case["raw_alignment"]["raw_projection"])
+        self.assertEqual(after["alignment_metadata"]["derivation_version"], "semantic-hints-v1")
+        self.assertEqual(next(h["hint"] for h in after["translation_hints"] if h["words"] == ["dass"]), "that")
+        azure.translate_text_async.assert_awaited_once()
+        self.llm.translate_text_async.assert_not_awaited()

@@ -35,7 +35,7 @@ from services.translation_batches import BatchAnnotations, BatchResult, BatchSen
 from services.openrouter_policy import FREE_ROUTING, reasoning_settings, uses_native_output, uses_prompted_output, validate_free_model
 
 from core.settings import Settings
-from schemas.optional_hints import PlainTranslation, GroupHints, validate_translation_text
+from schemas.optional_hints import PlainTranslation, GroupHints, LinkedGroupHints, validate_translation_text
 from services.azure_translation_service import AzureTranslationService
 from services.hint_validation import bind_group_hints
 from schemas.texts import FilteredWordsResponse, GeneratedMetadata, PracticeSentencesResponse, SentenceTranslation
@@ -370,7 +370,7 @@ class LlmService:
                     try:
                         if isinstance(result, PlainTranslation):
                             validate_translation_text(source_text or "", result.translation)
-                        elif isinstance(result, GroupHints):
+                        elif isinstance(result, (GroupHints, LinkedGroupHints)):
                             bind_group_hints(source_text or "", result)
                         elif isinstance(result, SourceAlignedTranslation):
                             bind_source_aligned_translation(source_text or "", result)
@@ -686,7 +686,7 @@ class LlmService:
         prompt = self._input_json({"language": language, "sentence": source, "translation": translation,
                                   "source_tokens": {str(i): word for i, word in enumerate(source_tokens(source))}})
         output, _, _ = await asyncio.wrap_future(self._submit(self._generate_once(
-            "hint_groups", prompt, GroupHints, owner_id, source)))
+            "hint_groups", prompt, LinkedGroupHints, owner_id, source)))
         return bind_group_hints(source, output)
 
     @staticmethod

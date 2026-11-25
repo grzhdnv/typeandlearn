@@ -1,11 +1,15 @@
+import type { HintAlignment } from "../../features/typing/core/hints";
+
 /**
  * Sentence item in original text paragraphs.
  */
 export type HintGroup = {
+  alignment?: HintAlignment | null;
   available?: boolean;
   source_indices?: number[] | null;
   words: string[];
   hint: string;
+  reason?: string | null;
 };
 
 /**
@@ -27,7 +31,7 @@ export type WorkItem = {
   message?: string | null; attempts: number;
 };
 
-export type OptionalWork = { status: "pending" | "ready" | "failed" | "skipped" | "unknown"; error?: string | null };
+export type OptionalWork = { status: "pending" | "ready" | "partial" | "failed" | "skipped" | "unknown"; error?: string | null };
 
 export type Sentence = {
   index: number;

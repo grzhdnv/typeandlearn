@@ -8,6 +8,7 @@ from repositories.cache_repository import DailyBudgetExceededError
 from repositories.workflow_repository import WorkflowRepository, input_revision, revision
 from schemas.optional_hints import validate_translation_text
 from schemas.texts import HintGroup, SentenceTranslation
+from services.dictionary_service import DictionaryLookupUnavailable
 from services.hint_validation import normalize_hints
 from services.provider_governor import ProviderBudgetExceeded
 from services.translation_context import CACHE_SUFFIX, nearby_context
@@ -99,11 +100,10 @@ class DurableWorkflow:
             elif job.task_type == "dictionary_lookup":
                 words = select_top_words(self.repo.load_word_frequencies(job.text_id, job.owner_id),
                     learned=self.repo.load_learned_words(job.owner_id, parent.language))
-                self.service._fill_missing_definitions(parent, words, check)
-                definitions = self.repo.load_definitions(job.owner_id, parent.language)
-                if any(not (definitions.get(w.word) or w.translation or "").strip() for w in words):
-                    raise RuntimeError("Some dictionary definitions remain unavailable")
-                self.repo.save_optional_work(job.text_id, job.owner_id, "dictionary", "ready")
+                outcome = self.service._fill_missing_definitions(parent, words, check)
+                self.service._save_dictionary_outcome(parent, outcome)
+                if outcome.failed:
+                    raise DictionaryLookupUnavailable("The dictionary service is temporarily unavailable. Saved practice is ready.")
             else:
                 raise ValueError("Unsupported work type")
         finally:

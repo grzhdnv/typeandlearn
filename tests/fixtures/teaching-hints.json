@@ -1,0 +1,598 @@
+[
+  {
+    "id": "reported-1",
+    "source": "Einen schönen guten Morgen.",
+    "translation": "A very good morning.",
+    "raw_alignment": {
+      "mode": "aligned",
+      "source_coverage": 0.782608695652174,
+      "target_coverage": 1.0,
+      "derivation_version": "de-alignment-v3:3.8.0:evidence-v1",
+      "review_reason": null,
+      "raw_projection": "0:4-0:0 6:12-2:5 6:12-7:10 20:25-12:18 26:26-19:19",
+      "offset_unit": "unicode_codepoint_bmp"
+    },
+    "draft": {
+      "translation_hints": [
+        {
+          "word_indices": [
+            0
+          ],
+          "hint": "a",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "a",
+              "word_indices": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "word_indices": [
+            1
+          ],
+          "hint": "lovely",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "lovely",
+              "word_indices": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "word_indices": [
+            2
+          ],
+          "hint": "good",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "good",
+              "word_indices": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "word_indices": [
+            3
+          ],
+          "hint": "morning",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "morning",
+              "word_indices": [
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "reported-2",
+    "source": "Hier ist an Marlin Holt und hier ist auch das morgendlicher SZ Nachrichtenupdate.",
+    "translation": "Here is Marlin Holt and here is also the morning SZ news update.",
+    "raw_alignment": {
+      "mode": "aligned",
+      "source_coverage": 0.9117647058823529,
+      "target_coverage": 1.0,
+      "derivation_version": "de-alignment-v3:3.8.0:evidence-v1",
+      "review_reason": null,
+      "raw_projection": "0:3-0:3 5:7-5:6 9:10-8:13 19:22-15:18 24:26-20:22 28:31-24:27 33:35-29:30 37:40-32:35 42:44-37:39 46:58-41:47 60:61-49:50 63:79-52:55 63:79-57:62 80:80-63:63",
+      "offset_unit": "unicode_codepoint_bmp"
+    },
+    "draft": {
+      "translation_hints": [
+        {
+          "word_indices": [
+            0
+          ],
+          "hint": "here",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "here",
+              "word_indices": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "word_indices": [
+            1
+          ],
+          "hint": "is",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "is",
+              "word_indices": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "word_indices": [
+            2
+          ],
+          "hint": "",
+          "mode": "unit",
+          "english_spans": [],
+          "source_issue": "Stray preposition before the name; check the source wording."
+        },
+        {
+          "word_indices": [
+            3,
+            4
+          ],
+          "hint": "Marlin Holt",
+          "mode": "unit",
+          "english_spans": []
+        },
+        {
+          "word_indices": [
+            5
+          ],
+          "hint": "and",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "and",
+              "word_indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "word_indices": [
+            6
+          ],
+          "hint": "here",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "here",
+              "word_indices": [
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "word_indices": [
+            7
+          ],
+          "hint": "is",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "is",
+              "word_indices": [
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "word_indices": [
+            8
+          ],
+          "hint": "also",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "also",
+              "word_indices": [
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "word_indices": [
+            9
+          ],
+          "hint": "the",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "the",
+              "word_indices": [
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "word_indices": [
+            10
+          ],
+          "hint": "morning",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "morning",
+              "word_indices": [
+                10
+              ]
+            }
+          ]
+        },
+        {
+          "word_indices": [
+            11
+          ],
+          "hint": "SZ",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "SZ",
+              "word_indices": [
+                11
+              ]
+            }
+          ]
+        },
+        {
+          "word_indices": [
+            12
+          ],
+          "hint": "news update",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "news update",
+              "word_indices": [
+                12
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "reported-3",
+    "source": "Herzlich willkommen zu Auf dem Punkt am Morgen.",
+    "translation": "Welcome to On the Spot in the Morning.",
+    "raw_alignment": {
+      "mode": "partial",
+      "source_coverage": 0.7435897435897436,
+      "target_coverage": 1.0,
+      "derivation_version": "de-alignment-v3:3.8.0:evidence-v1",
+      "review_reason": "incomplete_provider_links",
+      "raw_projection": "0:7-0:6 20:21-8:9 23:25-11:12 27:29-14:16 31:35-18:21 37:38-23:24 40:45-26:28 40:45-30:36 46:46-37:37",
+      "offset_unit": "unicode_codepoint_bmp"
+    },
+    "draft": {
+      "translation_hints": [
+        {
+          "word_indices": [
+            0,
+            1
+          ],
+          "hint": "a warm welcome",
+          "mode": "unit",
+          "english_spans": []
+        },
+        {
+          "word_indices": [
+            2
+          ],
+          "hint": "to",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "to",
+              "word_indices": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "word_indices": [
+            3,
+            4,
+            5
+          ],
+          "hint": "On the Spot",
+          "mode": "unit",
+          "english_spans": []
+        },
+        {
+          "word_indices": [
+            6
+          ],
+          "hint": "in the",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "in the",
+              "word_indices": [
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "word_indices": [
+            7
+          ],
+          "hint": "morning",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "morning",
+              "word_indices": [
+                7
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "reported-4",
+    "source": "Es ist Mittwoch, der 25. November und ich freue mich, dass ihr zuhört.",
+    "translation": "It's Wednesday, November 25th, and I'm glad you're listening.",
+    "raw_alignment": {
+      "mode": "partial",
+      "source_coverage": 0.7592592592592593,
+      "target_coverage": 0.9574468085106383,
+      "derivation_version": "de-alignment-v3:3.8.0:evidence-v1",
+      "review_reason": "incomplete_provider_links",
+      "raw_projection": "0:1-0:1 0:1-2:2 0:1-3:3 7:14-5:13 15:15-14:14 21:22-25:28 25:32-16:23 34:36-31:33 38:40-35:35 42:46-37:37 42:46-39:42 52:52-29:29 54:57-44:46 63:68-47:47 63:68-51:59 69:69-60:60",
+      "offset_unit": "unicode_codepoint_bmp"
+    },
+    "draft": {
+      "translation_hints": [
+        {
+          "word_indices": [
+            0,
+            1
+          ],
+          "hint": "It's",
+          "mode": "unit",
+          "english_spans": []
+        },
+        {
+          "word_indices": [
+            2
+          ],
+          "hint": "Wednesday",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "Wednesday",
+              "word_indices": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "word_indices": [
+            3,
+            4,
+            5
+          ],
+          "hint": "November 25th",
+          "mode": "unit",
+          "english_spans": []
+        },
+        {
+          "word_indices": [
+            6
+          ],
+          "hint": "and",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "and",
+              "word_indices": [
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "word_indices": [
+            7,
+            8,
+            9
+          ],
+          "hint": "I'm glad",
+          "mode": "unit",
+          "english_spans": []
+        },
+        {
+          "word_indices": [
+            10
+          ],
+          "hint": "that",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "that",
+              "word_indices": [
+                10
+              ]
+            }
+          ]
+        },
+        {
+          "word_indices": [
+            11,
+            12
+          ],
+          "hint": "you're listening",
+          "mode": "unit",
+          "english_spans": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "unseen-reflexive",
+    "source": "Wir freuen uns, dass du zuhörst.",
+    "translation": "We're glad you're listening.",
+    "draft": {
+      "translation_hints": [
+        {
+          "word_indices": [
+            0,
+            1,
+            2
+          ],
+          "hint": "We're glad",
+          "mode": "unit",
+          "english_spans": []
+        },
+        {
+          "word_indices": [
+            3
+          ],
+          "hint": "that",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "that",
+              "word_indices": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "word_indices": [
+            4,
+            5
+          ],
+          "hint": "you're listening",
+          "mode": "unit",
+          "english_spans": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "unseen-reflexive-and-copula",
+    "source": "Sie erinnert sich, dass es spät ist.",
+    "translation": "She remembers it's late.",
+    "draft": {
+      "translation_hints": [
+        {
+          "word_indices": [
+            0,
+            1,
+            2
+          ],
+          "hint": "she remembers",
+          "mode": "unit",
+          "english_spans": []
+        },
+        {
+          "word_indices": [
+            3
+          ],
+          "hint": "that",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "that",
+              "word_indices": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "word_indices": [
+            4,
+            6
+          ],
+          "hint": "it's",
+          "mode": "unit",
+          "english_spans": []
+        },
+        {
+          "word_indices": [
+            5
+          ],
+          "hint": "late",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "late",
+              "word_indices": [
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "unseen-separable",
+    "source": "Du hörst mir zu.",
+    "translation": "You listen to me.",
+    "draft": {
+      "translation_hints": [
+        {
+          "word_indices": [
+            0
+          ],
+          "hint": "you",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "you",
+              "word_indices": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "word_indices": [
+            1,
+            3
+          ],
+          "hint": "listen to",
+          "mode": "unit",
+          "english_spans": []
+        },
+        {
+          "word_indices": [
+            2
+          ],
+          "hint": "me",
+          "mode": "links",
+          "english_spans": [
+            {
+              "text": "me",
+              "word_indices": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

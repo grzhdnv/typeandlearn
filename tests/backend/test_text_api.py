@@ -775,7 +775,7 @@ class TextApiTests(unittest.TestCase):
         unavailable = self.client.post(path + "/dictionary/repair")
         self.assertEqual(unavailable.status_code, 200)
         unavailable_data = unavailable.json()["data"]
-        self.assertEqual(unavailable_data["readiness"]["dictionary"]["status"], "failed")
+        self.assertEqual(unavailable_data["readiness"]["dictionary"]["status"], "partial")
         for key in before:
             if key != "readiness":
                 self.assertEqual(unavailable_data[key], before[key], key)

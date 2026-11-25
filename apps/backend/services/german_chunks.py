@@ -4,7 +4,7 @@ import threading
 from importlib.metadata import version
 import spacy
 
-RULE_VERSION = "de-alignment-v2"
+RULE_VERSION = "de-alignment-v3"
 
 class GermanChunker:
     def __init__(self):
@@ -40,6 +40,7 @@ def chunk_sentence(nlp, source: str) -> dict:
     for phrase in noun_chunks:
         merge([t.i for t in phrase])
     # Bind prepositions to their noun objects, without swallowing whole subtrees.
+    joint_units = []
     for token in words:
         if token.pos_ == "ADP" and token.dep_ != "svp":
             for phrase in noun_chunks:
@@ -52,9 +53,11 @@ def chunk_sentence(nlp, source: str) -> dict:
             merge([token.i, token.head.i])
         if token.dep_ in {"svp", "compound:prt"}:
             merge([token.i, token.head.i])
+            joint_units.append({token.i, token.head.i})
         if token.dep_ in {"aux", "aux:pass"} or (token.dep_ == "oc" and token.head.pos_ == "AUX"):
             merge([token.i, token.head.i])
     # Two explicit idiom entries for this bounded prototype; not a general idiom lexicon.
+    idiom_units = []
     for verb in words:
         idiom = {"stecken": ("in", "Krise"), "stehen": ("auf", "Schlauch")}.get(verb.lemma_)
         if idiom:
@@ -62,13 +65,17 @@ def chunk_sentence(nlp, source: str) -> dict:
             for phrase in noun_chunks:
                 head = phrase.root.head
                 if phrase.root.lemma_ == noun and head.lemma_ == prep and head.head.i == verb.i:
-                    merge([verb.i, head.i, *[t.i for t in phrase]])
+                    ids = [verb.i, head.i, *[t.i for t in phrase]]
+                    merge(ids)
+                    idiom_units.append(set(ids))
     groups = {}
     for token in words:
         groups.setdefault(root(token.i), []).append(token.i)
     chunks = []
     for ids in sorted(groups.values(), key=min):
-        chunks.append({"token_ids": ids, "text": " ".join(doc[i].text for i in ids),
+        chunks.append({"kind": "idiom" if any(unit <= set(ids) for unit in idiom_units) else "group",
+                       "joint_units": [sorted(unit) for unit in joint_units if unit <= set(ids)],
+                       "token_ids": ids, "text": " ".join(doc[i].text for i in ids),
                        "display": " … ".join(" ".join(doc[i].text for i in run) for run in contiguous(ids)),
                        "source_ranges": [[doc[i].idx, doc[i].idx + len(doc[i])] for i in ids]})
     assert Counter(i for g in chunks for i in g["token_ids"]) == Counter(t.i for t in words)

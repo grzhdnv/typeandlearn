@@ -2,6 +2,8 @@ import { Component, createResource, createEffect } from 'solid-js';
 import { useNavigate } from '@solidjs/router';
 import { fetchTextTitles } from '../../../features/texts/api/textsApi';
 
+import { lastPracticeText } from "../practiceLocation";
+
 const PracticeRedirect: Component = () => {
   const [texts] = createResource(fetchTextTitles);
   const navigate = useNavigate();
@@ -10,8 +12,10 @@ const PracticeRedirect: Component = () => {
     if (texts()) {
       if (texts()!.length > 0) {
         const ts = texts()!;
+        const remembered = lastPracticeText();
+        const previous = ts.find(t => String(t.id) === remembered);
         const inProgress = ts.find(t => t.completed_sentences > 0 && t.completed_sentences < t.total_sentences);
-        const id = inProgress ? inProgress.id : ts[0].id;
+        const id = (previous ?? inProgress ?? ts[0]).id;
         navigate(`/practice/${id}`, { replace: true });
       } else {
         navigate('/', { replace: true });
