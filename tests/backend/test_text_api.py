@@ -48,10 +48,9 @@ class TextApiTests(unittest.TestCase):
 
     def setUp(self) -> None:
         directory = self.enterContext(tempfile.TemporaryDirectory())
-        self.engine = sqlmodel.create_engine(
-            f"sqlite:///{directory}/test.sqlite",
-            connect_args={"check_same_thread": False},
-        )
+        test_url = getattr(self, "database_url_override", f"sqlite:///{directory}/test.sqlite")
+        self.engine = sqlmodel.create_engine(test_url,
+            connect_args={"check_same_thread": False} if test_url.startswith("sqlite") else {})
         sqlmodel.SQLModel.metadata.create_all(self.engine)
         self.addCleanup(self.engine.dispose)
         llm = mock.Mock(spec=llm_service.LlmService)
@@ -89,6 +88,7 @@ class TextApiTests(unittest.TestCase):
             self.preprocessing,
             dictionary,
             job_repository=self.job_repo,
+            durable_workflow=False,
         )
         self.worker = Worker(self.job_repo, service, poll_interval=.02)
         self.enterContext(mock.patch.object(vocabulary, "vocabulary_service", VocabularyService(
@@ -774,7 +774,11 @@ class TextApiTests(unittest.TestCase):
         self.dictionary.translate_word.return_value = None
         unavailable = self.client.post(path + "/dictionary/repair")
         self.assertEqual(unavailable.status_code, 200)
-        self.assertEqual(unavailable.json()["data"], before)
+        unavailable_data = unavailable.json()["data"]
+        self.assertEqual(unavailable_data["readiness"]["dictionary"]["status"], "failed")
+        for key in before:
+            if key != "readiness":
+                self.assertEqual(unavailable_data[key], before[key], key)
         self.dictionary.translate_word.return_value = "Repaired definition"
         response = self.client.post(path + "/dictionary/repair")
         self.assertEqual(response.status_code, 200, response.text)
@@ -967,9 +971,11 @@ class TextApiTests(unittest.TestCase):
         self.llm.generate_practice_sentences_async.side_effect = RuntimeError("Provider unavailable")
         text_id = self._upload()
         data = self.client.get(f"/texts/{text_id}").json()["data"]
-        self.assertEqual(data["status"], "failed")
-        self.assertIn("could not be generated", data["error_message"])
+        self.assertEqual(data["status"], "processed")
+        self.assertIn("could not be generated", data["readiness"]["exercises"]["error"])
         self.assertTrue(data["original_paragraphs"][0]["sentences"][0]["translation"])
+        self.assertEqual(data["readiness"]["exercises"]["status"], "failed")
+        self.assertEqual(data["readiness"]["translations"], "ready")
 
     def test_drill_budget_failure_preserves_old_data_and_explains_limit(self) -> None:
         from pydantic_ai.exceptions import ModelHTTPError
@@ -986,16 +992,16 @@ class TextApiTests(unittest.TestCase):
         self.assertEqual(self.client.post(path + "/regenerate-words").status_code, 200)
         self.worker.process_one_job()
         data = self.client.get(path).json()["data"]
-        self.assertEqual(data["status"], "failed")
-        self.assertIn("remaining daily AI token allowance", data["error_message"])
-        self.assertIn("45,566", data["error_message"])
-        self.assertIn("50,000", data["error_message"])
-        self.assertIn("2026-10-22 00:00 UTC", data["error_message"])
-        self.assertNotIn("PRIVATE", data["error_message"])
+        self.assertEqual(data["status"], "processed")
+        self.assertIn("remaining daily AI token allowance", data["readiness"]["exercises"]["error"])
+        self.assertIn("45,566", data["readiness"]["exercises"]["error"])
+        self.assertIn("50,000", data["readiness"]["exercises"]["error"])
+        self.assertIn("2026-10-22 00:00 UTC", data["readiness"]["exercises"]["error"])
+        self.assertNotIn("PRIVATE", data["readiness"]["exercises"]["error"])
         self.assertEqual(data["original_paragraphs"], before["original_paragraphs"])
         self.assertEqual(data["practice_sentences"], before["practice_sentences"])
         titles = self.client.get("/texts/titles").json()["titles"]
-        self.assertEqual(titles[0]["error_message"], data["error_message"])
+        self.assertIsNone(titles[0]["error_message"])
 
     def test_translation_validation_and_auth_failures_keep_safe_actionable_reasons(self) -> None:
         from pydantic_ai.exceptions import ModelHTTPError, UnexpectedModelBehavior
@@ -1161,9 +1167,9 @@ class TextApiTests(unittest.TestCase):
         self.assertEqual(self.client.post(path + "/regenerate-words").status_code, 200)
         self.worker.process_one_job()
         after = self.client.get(path).json()["data"]
-        self.assertEqual(after["status"], "failed")
-        self.assertIn("learning-quality review", after["error_message"])
-        self.assertNotIn("PRIVATE", after["error_message"])
+        self.assertEqual(after["status"], "processed")
+        self.assertIn("learning-quality review", after["readiness"]["exercises"]["error"])
+        self.assertNotIn("PRIVATE", after["readiness"]["exercises"]["error"])
         self.assertEqual(after["original_paragraphs"], before["original_paragraphs"])
         self.assertEqual(after["practice_sentences"], before["practice_sentences"])
 

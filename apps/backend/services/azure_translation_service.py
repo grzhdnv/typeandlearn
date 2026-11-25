@@ -9,6 +9,7 @@ from uuid import uuid4
 import httpx
 from pydantic_ai.exceptions import ModelHTTPError
 
+from core.work_context import defer_capacity
 from core.llm_context import llm_check_active, llm_run_id, llm_capacity_wait
 from core.settings import Settings
 from models.cache import compute_translation_hash
@@ -17,10 +18,11 @@ from repositories.job_repository import LeaseLostError
 from repositories.llm_log_repository import LlmLogRepository
 from schemas.optional_hints import validate_translation_text
 from schemas.quality import GENERATION_POLICY_VERSION
-from schemas.texts import SentenceTranslation
-from services.azure_alignment import make_hints, TranslationNeedsReview
+from schemas.texts import SentenceTranslation, AlignmentMetadata, HintGroup
+from services.azure_alignment import make_hints, TranslationNeedsReview, alignment_links
+from services.hint_validation import source_tokens
 from services.german_chunks import GermanChunker
-from services.provider_governor import ProviderGovernor, QuotaUnavailable
+from services.provider_governor import ProviderGovernor, ProviderBudgetExceeded, QuotaUnavailable
 
 
 class AzureTranslationService:
@@ -44,8 +46,6 @@ class AzureTranslationService:
 
     async def _translate(self, source: str, owner: str) -> tuple[str, str]:
         key = compute_translation_hash(source, "", "")
-        if len(source) > self.settings.azure_request_character_limit:
-            raise ValueError("This sentence exceeds the Azure request character limit")
         check_active = llm_check_active.get()
         callback = llm_capacity_wait.get()
         params = {"api-version": "3.0", "from": "de", "to": "en", "textType": "plain", "includeAlignment": "true"}
@@ -63,12 +63,16 @@ class AzureTranslationService:
                     projection = cached.translation_hints.get("alignment")
                     if isinstance(projection, str):
                         return cached.translation, projection
+                if len(source) > self.settings.azure_request_character_limit:
+                    raise ProviderBudgetExceeded("Azure sentence limit exceeded", code="provider_request_capacity")
                 if not self.is_configured:
-                    raise ValueError("Configure the Azure Translator key and region to translate German texts")
+                    raise ProviderBudgetExceeded("Configure the Azure Translator key and region", code="provider_unavailable")
                 try:
                     call_id = await asyncio.to_thread(self.governor.reserve_characters, owner, len(source), request_hash)
                     break
                 except QuotaUnavailable as error:
+                    if defer_capacity.get():
+                        raise
                     if time.monotonic() >= deadline:
                         raise RuntimeError("Azure request capacity remains unavailable; saved translations are preserved") from error
                     if callback and not waiting:
@@ -86,6 +90,15 @@ class AzureTranslationService:
         error_type = None
         start = time.monotonic()
         try:
+            # A peer may have cached a response between our cache read and admission.
+            # This reservation has never dispatched; uncertain calls remain untouched.
+            cached = await asyncio.to_thread(self.cache.get_translation, "German", "English", key, self.RAW_CACHE_VERSION)
+            if cached and isinstance(cached.translation_hints, dict) and cached.translation_hints.get("raw_nmt") is True:
+                projection = cached.translation_hints.get("alignment")
+                if isinstance(projection, str):
+                    translated = validate_translation_text(source, cached.translation)
+                    await asyncio.to_thread(self.governor.cancel_undispatched_characters, call_id)
+                    return translated, projection
             log_id = await asyncio.to_thread(self.audit.start, owner, "translation_aligned", "azure", "general",
                 json.dumps({"params": params, "body": body}, ensure_ascii=False))
             if not log_id:
@@ -142,17 +155,33 @@ class AzureTranslationService:
             raise ValueError("The Azure chunk pipeline currently supports German source text")
         token = llm_run_id.set(llm_run_id.get() or uuid4().hex)
         try:
-            # Separate parser pipeline; never change stored sentence boundaries.
-            packet = await asyncio.to_thread(self.chunker.parse, target_sentence)
             translated, projection = await self._translate(target_sentence, owner_id)
-            try:
-                hints, mode = await asyncio.to_thread(make_hints, packet, translated, projection)
-            except TranslationNeedsReview:
-                raise
-            except ValueError:
-                # A good translation stays usable when alignment metadata is malformed.
-                hints, mode = await asyncio.to_thread(make_hints, packet, translated, "")
-            result = SentenceTranslation(translation=translated, translation_hints=hints)
+            metadata = AlignmentMetadata(mode="unavailable", derivation_version=self.chunker.version + ":evidence-v1",
+                                         raw_projection=projection)
+            hints = [HintGroup(words=[word], hint="", available=False, source_indices=[i])
+                     for i, word in enumerate(source_tokens(target_sentence))]
+            mode = "unavailable"
+            if any(ord(c) > 0xFFFF for c in target_sentence + translated):
+                metadata.review_reason = "unsupported_unicode_offsets"
+            else:
+                metadata.offset_unit = "unicode_codepoint_bmp"
+                try:
+                    packet = await asyncio.to_thread(self.chunker.parse, target_sentence)
+                    links = alignment_links(target_sentence, translated, projection)
+                    metadata.source_coverage = self._coverage(target_sentence, [(a, b) for a, b, _, _ in links])
+                    metadata.target_coverage = self._coverage(translated, [(c, d) for _, _, c, d in links])
+                    hints, mode = await asyncio.to_thread(make_hints, packet, translated, projection)
+                    metadata.review_reason = ("missing_alignment" if not projection else
+                                              "incomplete_provider_links" if mode != "aligned" else None)
+                except (TranslationNeedsReview, LeaseLostError):
+                    # Suspected bad translation remains a review candidate, never usable content.
+                    raise
+                except Exception:
+                    # Local parser/model/derivation failure must not discard valid NMT.
+                    metadata.review_reason = "alignment_derivation_failed"
+            metadata = AlignmentMetadata.model_validate({**metadata.model_dump(), "mode": mode})
+            result = SentenceTranslation(translation=translated, translation_hints=hints,
+                                         alignment_metadata=metadata)
             setattr(result, "provider", "azure")
             setattr(result, "model", "general")
             setattr(result, "quality_policy", GENERATION_POLICY_VERSION)
@@ -161,6 +190,12 @@ class AzureTranslationService:
             return result
         finally:
             llm_run_id.reset(token)
+
+    @staticmethod
+    def _coverage(text: str, ranges: list[tuple[int, int]]) -> float:
+        positions = {i for i, char in enumerate(text) if char.isalnum()}
+        covered = {i for a, b in ranges for i in range(a, b)}
+        return len(positions & covered) / len(positions) if positions else 1.0
 
     async def generate_hints_async(self, source: str, translation: str, language: str, owner_id: str) -> list:
         result = await self.translate_text_async("", "", source, owner_id, language)

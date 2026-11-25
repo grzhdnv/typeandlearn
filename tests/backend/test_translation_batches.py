@@ -173,7 +173,7 @@ class BatchSdkTests(unittest.TestCase):
         cache = CacheRepository(self.engine)
         service = TextService(repository, llm, PreprocessingService(), dictionary,
                               job_repository=JobRepository(self.engine), cache_repository=cache,
-                              daily_token_limit=1000000, prompt_version="batch-test")
+                              daily_token_limit=1000000, prompt_version="batch-test", durable_workflow=False)
         source = "Der Hund läuft. Die Katze schläft.\n\nDas Kind lacht. Der Vogel singt."
         for _ in range(2):
             record = service.upload(source, "reader", language="German", title="Batch test",

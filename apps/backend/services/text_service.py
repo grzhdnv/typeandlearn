@@ -1,7 +1,10 @@
 """Domain service for text retrieval, upload, and deletion workflows."""
 
 import concurrent.futures
+from contextvars import copy_context
 import logging
+import hashlib
+import json
 import threading
 import unicodedata
 from itertools import groupby
@@ -14,7 +17,7 @@ from models.texts import PracticeSentenceRecord, SentenceRecord, TextRecord, Wor
 from repositories.cache_repository import CacheRepository, DailyBudgetExceededError
 from repositories.job_repository import JobRepository, LeaseLostError
 from repositories.text_repository import TextRepository
-from schemas.texts import AnnotationUpdateRequest, HintGroup, Paragraph, PracticeSentence, Sentence, TextData, TextTitle, TextUpdateRequest, TopWord
+from schemas.texts import AlignmentMetadata, Readiness, WorkItem, AnnotationUpdateRequest, HintGroup, Paragraph, PracticeSentence, Sentence, TextData, TextTitle, TextUpdateRequest, TopWord
 from core.llm_context import llm_text_id, llm_capacity_wait, llm_check_active
 from services.enrichment_errors import enrichment_failure_message
 from services.hint_validation import normalize_hints
@@ -48,8 +51,10 @@ class TextService:
         prompt_version: str = "v1",
         translation_concurrency: int = 3,
         translation_engine: AzureTranslationService | None = None,
+        durable_workflow: bool = True,
     ) -> None:
         """Bind storage, generation, caching, and background job dependencies."""
+        self.durable_workflow = durable_workflow
         self._repository = repository
         self._llm = llm
         self._translation_engine = translation_engine
@@ -83,7 +88,14 @@ class TextService:
         """Reconstruct the nested API response from flat database records."""
 
         hint_statuses = self._repository.hint_statuses(record.id, record.owner_id) if record.id is not None else {}
-        def hint_status(hints, kind, sentence_id):
+        def hint_status(hints, kind, sentence_id, metadata):
+            pending = hint_statuses.get((kind, sentence_id))
+            if pending in {"queued", "generating", "failed"} and (not hints or
+                    (metadata and metadata.get("mode") in {"partial", "unavailable"}
+                     and metadata.get("review_reason") != "manual_edit")):
+                return pending
+            if metadata and metadata.get("mode") in {"partial", "unavailable"}:
+                return metadata["mode"]
             if not hints:
                 return hint_statuses.get((kind, sentence_id), "missing")
             usable = sum(bool(h.get("available", True) and h.get("hint", "").strip()) for h in hints)
@@ -103,7 +115,8 @@ class TextService:
                 sentences.append(
                     Sentence(
                         index=s.sentence_index,
-                        hint_status=hint_status(hints, "original", s.id),
+                        hint_status=hint_status(hints, "original", s.id, s.alignment_metadata),
+                        alignment_metadata=AlignmentMetadata.model_validate(s.alignment_metadata) if s.alignment_metadata else None,
                         text=s.original_text,
                         translation=s.translation or "",
                         translation_hints=[HintGroup(**h) for h in hints] if hints else [],
@@ -120,16 +133,44 @@ class TextService:
             practice_sentences.append(
                 PracticeSentence(
                     index=p.sentence_index,
-                    hint_status=hint_status(hints, "generated", p.id),
+                    hint_status=hint_status(hints, "generated", p.id, p.alignment_metadata),
+                    alignment_metadata=AlignmentMetadata.model_validate(p.alignment_metadata) if p.alignment_metadata else None,
                     sentence=p.sentence,
                     translation=p.translation,
                     translation_hints=[HintGroup(**h) for h in hints] if hints else [],
                 )
             )
 
+        work = []
+        if (record.intake_options or {}).get("durable_workflow") and self._job_repository and record.id is not None:
+            from repositories.workflow_repository import WorkflowRepository
+            jobs = WorkflowRepository.project(record, self._job_repository.load_jobs_by_text(record.id, record.owner_id))
+            sentence_numbers = {s.id: index for index, s in enumerate(sentence_records)}
+            work = [{"sentence_number": sentence_numbers.get(j.payload.get("sentence_id")), "id": j.id, "operation": j.task_type, "state": j.status,
+                "sentence_id": j.payload.get("sentence_id"), "exercise_index": j.payload.get("index"),
+                "retry_at": j.retry_at.isoformat() + ("Z" if j.retry_at.tzinfo is None else "") if j.retry_at else None,
+                "error_code": j.error_code, "message": j.error_message, "attempts": j.attempt_count}
+                for j in jobs]
+
         stage = self._effective_stage(record)
 
+        originals = [sentence for paragraph in paragraphs for sentence in paragraph.sentences]
+        translated = sum(bool(sentence.translation.strip()) for sentence in originals)
+        hints_ready = sum(sentence.hint_status == "ready" for sentence in originals)
+        hints_available = sum(sentence.hint_status in {"ready", "partial"} for sentence in originals)
+        optional = record.optional_work or {}
+        readiness = {
+            "source": "ready" if originals else "pending",
+            "translations": "ready" if originals and translated == len(originals) else "partial" if translated else "pending",
+            "hints": "ready" if originals and hints_ready == len(originals) else "partial" if hints_available else
+                     "unavailable" if originals and all(s.hint_status == "unavailable" for s in originals) else "pending",
+            "exercises": optional.get("exercises", {"status": "ready" if practice_records else "unknown"}),
+            "dictionary": optional.get("dictionary", {"status": "unknown"}),
+        }
         return TextData(
+            work=[WorkItem.model_validate(item) for item in work],
+            workflow_paused=bool((record.intake_options or {}).get("workflow_paused")),
+            readiness=Readiness.model_validate(readiness),
             id=record.id,
             source_text=record.source_text,
             source_import=(record.intake_options or {}).get("source_import"),
@@ -166,9 +207,18 @@ class TextService:
     def get_titles(self, owner_id: str) -> list[TextTitle]:
         """Return database-backed title metadata for text selection."""
         records = self._repository.load_titles(owner_id)
+        active_work = {}
+        for record in records:
+            if record.id is not None and self._job_repository and (record.intake_options or {}).get("durable_workflow"):
+                from repositories.workflow_repository import WorkflowRepository
+                jobs = WorkflowRepository.project(record, self._job_repository.load_jobs_by_text(record.id, owner_id))
+                active_work[record.id] = any(j.status in {"pending", "leased", "retry_at"} or
+                    (j.status == "waiting_for_budget" and j.retry_at is not None) for j in jobs)
+
         return [
             TextTitle(
-                id=str(record.id), 
+                id=str(record.id),
+                has_active_work=active_work.get(record.id, False),
                 title=record.title,
                 status=record.status,
                 language=record.language,
@@ -221,6 +271,7 @@ class TextService:
         category: str | None = None,
         filtering_method: str = "spacy",
         source_import: SourceImport | None = None,
+        submission_id: str | None = None,
     ) -> TextRecord:
         """Persist immutable source and its durable job without NLP or provider work."""
         languages = {
@@ -248,10 +299,16 @@ class TextService:
             "category": category,
         }
         missing = [name for name, value in provided.items() if not value]
+        identity = {**provided, "text": text, "filtering_method": filtering_method,
+                    "source_import": source_import.model_dump() if source_import else None}
         record = TextRecord(
+            submission_id=submission_id,
+            submission_hash=hashlib.sha256(json.dumps(identity, sort_keys=True, ensure_ascii=False).encode()).hexdigest() if submission_id else None,
             owner_id=owner_id,
             source_text=text,
             intake_options={
+                "durable_workflow": self.durable_workflow,
+                "workflow_revision": __import__("uuid").uuid4().hex,
                 "source_import": source_import.model_dump() if source_import else None,
                 "prepared": False,
                 "header_policy": HEADER_POLICY,
@@ -272,7 +329,7 @@ class TextService:
         )
         record, _ = self._repository.save_text_with_job(
             record,
-            "process_text",
+            "prepare_text" if self.durable_workflow else "process_text",
             {"filtering_method": filtering_method},
             [],
             [],
@@ -287,7 +344,7 @@ class TextService:
         return source[offset:] if type(offset) is int and 0 <= offset < len(source) else source
 
     def _prepare_intake(
-        self, record: TextRecord, check_lease: Callable[[], None]
+        self, record: TextRecord, check_lease: Callable[[], None], *, defer_optional_metadata: bool = False
     ) -> TextRecord:
         """Resume persisted preparation checkpoints; never resegment playable sentences."""
         if record.id is None or record.intake_options is None:
@@ -310,6 +367,17 @@ class TextService:
         defer_for_headers = (header_policy and not options.get("prepared") and not options.get("headers_checked")
                              and not body_start and could_have_headers(source) and not options.get("metadata_done")
                              and getattr(self._llm, "is_configured", True) is not False)
+
+        if defer_optional_metadata:
+            local_values = {}
+            missing = options.get("missing_metadata", [])
+            if local.title and "title" in missing and record.title == "[Untitled]":
+                local_values["title"] = local.title
+            if local.author and "author" in missing and record.author is None:
+                local_values["author"] = local.author
+            if local_values:
+                record = self._repository.apply_metadata(text_id, owner_id, local_values)
+                options = record.intake_options or {}
 
         def prepare(current: TextRecord) -> TextRecord:
             check_lease()
@@ -356,7 +424,7 @@ class TextService:
         if not options.get("prepared") and record.language.lower() in languages and not defer_for_headers:
             record = prepare(record)
         options = record.intake_options or {}
-        if not options.get("metadata_done"):
+        if not options.get("metadata_done") and not (defer_optional_metadata and record.language.lower() in languages and not defer_for_headers):
             check_lease()
             record = self._repository.update_processing_state(
                 text_id, owner_id, "processing", "analyzing_metadata"
@@ -717,6 +785,7 @@ class TextService:
                             if not batching:
                                 validate_translation_text(s.original_text, result.translation)
                             s.translation = result.translation
+                            s.alignment_metadata = result.alignment_metadata.model_dump() if result.alignment_metadata else None
                             s.translation_hints = [hg.model_dump() for hg in result.translation_hints]
                             s.status = "processed"
                             check_lease()
@@ -824,46 +893,22 @@ class TextService:
             top_words = [word.word for word in selected_words]
             
             if getattr(self._llm, "is_configured", True) is not False and top_words and (not self._repository.load_practice_sentences(text_id, owner_id)
-                              or (record.intake_options or {}).get("regenerate_practice")):
-                if self._cache_repository and not self._cache_repository.check_daily_budget(owner_id, self._daily_token_limit):
-                    raise DailyBudgetExceededError(
-                        f"Daily token budget of {self._daily_token_limit} exceeded for owner {owner_id}"
-                    )
-
+                              or (record.intake_options or {}).get("regenerate_practice")
+                              or ((record.optional_work or {}).get("exercises") or {}).get("status") == "failed"):
+                check_lease()
+                self._repository.save_optional_work(text_id, owner_id, "exercises", "pending")
                 logger.info(f"Generating drills for text {text_id} using {len(top_words)} seed words.")
                 try:
+                    if self._cache_repository and not self._cache_repository.check_daily_budget(owner_id, self._daily_token_limit):
+                        raise DailyBudgetExceededError("Daily application token budget exhausted")
                     import asyncio
-                    lexical_units = []
-                    other_units = []
-                    seen_units = set()
-                    seed_forms = {unicodedata.normalize("NFC", word).casefold() for word in top_words}
-                    source_learned_words = learned_words & {unicodedata.normalize("NFC", row.word) for row in frequencies}
-                    learned_forms = source_learned_words | {
-                        unicodedata.normalize("NFC", form["form"])
-                        for row in frequencies if unicodedata.normalize("NFC", row.word) in source_learned_words
-                        for form in row.forms or []
-                    }
-                    for sentence in s_records:
-                        for hint in sentence.translation_hints or []:
-                            words = hint.get("words", [])
-                            meaning = hint.get("hint", "")
-                            key = (tuple(words), meaning)
-                            if words and all(unicodedata.normalize("NFC", word) in learned_forms for word in words):
-                                continue
-                            if words and meaning and key not in seen_units:
-                                seen_units.add(key)
-                                unit = {"words": words, "meaning": meaning}
-                                relevant = len(words) > 1 or any(unicodedata.normalize("NFC", word).casefold() in seed_forms for word in words)
-                                (lexical_units if relevant else other_units).append(unit)
-                    lexical_units.extend(other_units)
-                    learning_context = {
-                        "source": LlmService._source_sample(self._practice_source(record) or " ".join(s.original_text for s in s_records), 4000),
-                        "target_reading_level": record.difficulty_level,
-                        "lexical_units": lexical_units[:20],
-                        "learned_words": sorted(source_learned_words),
-                    }
+                    learning_context = self._exercise_learning_context(record, s_records, frequencies, learned_words, top_words)
+                    def checkpoint(state: dict) -> None:
+                        check_lease()
+                        self._repository.save_exercise_checkpoint(text_id, owner_id, record.language, state)
                     practice_result = asyncio.run(self._llm.generate_practice_sentences_async(
-                        top_words, owner_id=owner_id, source_language=record.language, learning_context=learning_context))
+                        top_words, owner_id=owner_id, source_language=record.language, learning_context=learning_context,
+                        resume=(record.intake_options or {}).get("exercise_checkpoint"), checkpoint=checkpoint))
                     practice_usage = getattr(practice_result, "usage", None)
 
                     check_lease()
@@ -877,6 +922,7 @@ class TextService:
                                 sentence_index=idx,
                                 sentence=ps.sentence,
                                 translation=ps.translation,
+                                alignment_metadata=ps.alignment_metadata.model_dump() if ps.alignment_metadata else None,
                                 translation_hints=[hg.model_dump() for hg in ps.translation_hints]
                             )
                         )
@@ -905,18 +951,39 @@ class TextService:
                                 total_tokens=tot_tokens,
                                 estimated_cost_usd=est_cost,
                             )
-                except (DailyBudgetExceededError, LeaseLostError, TranslationNeedsReview):
+                    check_lease()
+                    self._repository.save_optional_work(text_id, owner_id, "exercises", "ready")
+                except LeaseLostError:
                     raise
                 except Exception as error:
+                    check_lease()
                     detail = enrichment_failure_message(error)
-                    raise RuntimeError("Practice drills could not be generated. "
-                                       + (detail + " " if detail else "You can retry enrichment. ")
-                                       + "Your source and completed translations are saved; original-text practice is available.") from error
+                    self._repository.save_optional_work(text_id, owner_id, "exercises", "failed",
+                        "Practice drills could not be generated. " + (detail or "You can retry enrichment."))
+            else:
+                check_lease()
+                existing_practice = self._repository.load_practice_sentences(text_id, owner_id)
+                self._repository.save_optional_work(text_id, owner_id, "exercises", "ready" if existing_practice else "skipped")
 
             self.queue_background_hints(text_id, owner_id)
 
             # Dictionary repair shares the exact selection used by display and drills.
-            self._fill_missing_definitions(record, select_top_words(frequencies, learned=learned_words), check_lease)
+            check_lease()
+            self._repository.save_optional_work(text_id, owner_id, "dictionary", "pending")
+            try:
+                self._fill_missing_definitions(record, select_top_words(frequencies, learned=learned_words), check_lease)
+                remaining = select_top_words(frequencies, learned=learned_words)
+                definitions = self._repository.load_definitions(owner_id, record.language)
+                incomplete = any(not (definitions.get(word.word) or word.translation or "").strip() for word in remaining)
+                check_lease()
+                self._repository.save_optional_work(text_id, owner_id, "dictionary", "failed" if incomplete else "ready",
+                    "Some dictionary definitions are unavailable. You can repair the dictionary." if incomplete else None)
+            except LeaseLostError:
+                raise
+            except Exception:
+                check_lease()
+                self._repository.save_optional_work(text_id, owner_id, "dictionary", "failed",
+                    "Dictionary definitions could not be completed. You can repair the dictionary.")
 
             # 4. Mark text as fully processed
             check_lease()
@@ -932,6 +999,38 @@ class TextService:
             message = message or (str(err) if known or type(err) is RuntimeError else "Text preparation failed; your source is saved. Retry enrichment.")
             self._repository.update_processing_state(text_id, owner_id, "failed", "failed", message)
             raise
+
+    @staticmethod
+    def _exercise_learning_context(record, s_records, frequencies, learned_words, top_words):
+        lexical_units = []
+        other_units = []
+        seen_units = set()
+        seed_forms = {unicodedata.normalize("NFC", word).casefold() for word in top_words}
+        source_learned_words = learned_words & {unicodedata.normalize("NFC", row.word) for row in frequencies}
+        learned_forms = source_learned_words | {
+            unicodedata.normalize("NFC", form["form"])
+            for row in frequencies if unicodedata.normalize("NFC", row.word) in source_learned_words
+            for form in row.forms or []
+        }
+        for sentence in s_records:
+            for hint in sentence.translation_hints or []:
+                words = hint.get("words", [])
+                meaning = hint.get("hint", "")
+                key = (tuple(words), meaning)
+                if words and all(unicodedata.normalize("NFC", word) in learned_forms for word in words):
+                    continue
+                if words and meaning and key not in seen_units:
+                    seen_units.add(key)
+                    unit = {"words": words, "meaning": meaning}
+                    relevant = len(words) > 1 or any(unicodedata.normalize("NFC", word).casefold() in seed_forms for word in words)
+                    (lexical_units if relevant else other_units).append(unit)
+        lexical_units.extend(other_units)
+        return {
+            "source": LlmService._source_sample(TextService._practice_source(record) or " ".join(s.original_text for s in s_records), 4000),
+            "target_reading_level": record.difficulty_level,
+            "lexical_units": lexical_units[:20],
+            "learned_words": sorted(source_learned_words),
+        }
 
     def queue_background_hints(self, text_id: int, owner_id: str) -> None:
         if self._job_repository:
@@ -956,10 +1055,18 @@ class TextService:
         token = llm_text_id.set(text_id)
         active = llm_check_active.set(ensure_lease)
         try:
-            hints = asyncio.run(translator.generate_hints_async(source, translation, language, owner_id))
+            metadata = None
+            if translator is self._translation_engine:
+                result = asyncio.run(translator.translate_text_async("", "", source, owner_id, language))
+                if result.translation != translation:
+                    raise TranslationNeedsReview("Saved translation differs from Azure; review before rebuilding hints")
+                hints = result.translation_hints
+                metadata = result.alignment_metadata.model_dump() if result.alignment_metadata else None
+            else:
+                hints = asyncio.run(translator.generate_hints_async(source, translation, language, owner_id))
             hints = normalize_hints(source, hints, require_group_reasons=False)
             ensure_lease()
-            if not self._repository.save_hints(text_id, owner_id, payload, source, translation, hints):
+            if not self._repository.save_hints(text_id, owner_id, payload, source, translation, hints, metadata):
                 raise RuntimeError("Sentence changed while hints were generated; retry hints for its saved translation")
         finally:
             llm_check_active.reset(active)
@@ -992,7 +1099,7 @@ class TextService:
                 )
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
-            futures = [executor.submit(fetch, word) for word in words if not word.translation]
+            futures = [executor.submit(copy_context().run, fetch, word) for word in words if not word.translation]
             for future in futures:
                 future.result()
 
@@ -1019,6 +1126,18 @@ class TextService:
         words = select_top_words(self._repository.load_word_frequencies(tid, owner_id),
                                  learned=self._repository.load_learned_words(owner_id, record.language))
         self._fill_missing_definitions(record, words)
+        definitions = self._repository.load_definitions(owner_id, record.language)
+        incomplete = any(not (definitions.get(word.word) or word.translation or "").strip() for word in words)
+        self._repository.save_optional_work(tid, owner_id, "dictionary", "failed" if incomplete else "ready",
+            "Some dictionary definitions are unavailable. You can repair the dictionary." if incomplete else None)
+        return self.get_one(text_id, owner_id)
+
+    def control_workflow(self, text_id: str, owner_id: str, payload):
+        from repositories.workflow_repository import WorkflowRepository
+        if self._repository.load_one_text(int(text_id), owner_id) is None:
+            raise IndexError("Text not found")
+        WorkflowRepository(self._repository._engine).control(int(text_id), owner_id, payload.action,
+            payload.job_id, payload.acknowledge_possible_duplicate_billing)
         return self.get_one(text_id, owner_id)
 
     def retry_enrichment(self, text_id: str, owner_id: str) -> TextData:
@@ -1032,6 +1151,16 @@ class TextService:
         if record is None or record.id is None:
             raise IndexError("Text not found")
 
-        self._repository.queue_enrichment(record.id, owner_id)
+        if self.durable_workflow and not (record.intake_options or {}).get("durable_workflow"):
+            from repositories.workflow_repository import WorkflowRepository
+            WorkflowRepository(self._repository._engine).adopt(record.id, owner_id)
+        elif (record.intake_options or {}).get("durable_workflow") and self._job_repository:
+            from repositories.workflow_repository import WorkflowRepository
+            work = WorkflowRepository(self._repository._engine)
+            for job in self._job_repository.load_jobs_by_text(record.id, owner_id):
+                if job.status in {"dead_letter", "retry_at"}:
+                    work.control(record.id, owner_id, "retry", job.id)
+        else:
+            self._repository.queue_enrichment(record.id, owner_id)
 
         return self.get_one(text_id, owner_id)

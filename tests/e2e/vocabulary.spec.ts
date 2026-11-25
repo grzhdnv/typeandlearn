@@ -106,6 +106,7 @@ test("vocabulary pagination, explicit lookup, reload and mobile layout", async (
 });
 
 test("learning a word is reversible across texts and preserves occurrence counts and practice", async ({ page, request }) => {
+  test.setTimeout(60000);
   const api = "http://127.0.0.1:18000";
   const ids: number[] = [];
   try {
@@ -121,6 +122,10 @@ test("learning a word is reversible across texts and preserves occurrence counts
       const result = await (await request.get(`${api}/vocabulary?language=German&q=Tintenfisch`)).json();
       return result.words[0]?.count;
     }, { timeout: 30000 }).toBe(3);
+    await expect.poll(async () => {
+      const data = (await (await request.get(`${api}/texts/${ids[0]}`)).json()).data;
+      return data.work.some((w: { state: string }) => ["pending", "leased", "retry_at"].includes(w.state));
+    }, { timeout: 30000 }).toBe(false);
     const before = (await (await request.get(`${api}/texts/${ids[0]}`)).json()).data;
     await page.goto("/vocabulary?language=German&q=Tintenfisch");
     const word = page.locator('[data-vocabulary-word="Tintenfisch"]');

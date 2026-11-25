@@ -3,7 +3,7 @@
 from datetime import datetime, timedelta
 from typing import Any, Dict, List, Optional
 
-from sqlalchemy import Engine, case, text
+from sqlalchemy import Engine, case, text, or_, literal
 from sqlmodel import Session, col, select
 from sqlalchemy.orm import aliased
 
@@ -11,8 +11,7 @@ from models.jobs import BackgroundJobRecord, utc_now
 from models.texts import TextRecord
 
 
-class LeaseLostError(RuntimeError):
-    """The worker must stop writing after losing its lease."""
+from core.work_context import LeaseLostError  # noqa: F401, compatibility export
 
 
 class JobRepository:
@@ -79,6 +78,10 @@ class JobRepository:
             self._lock(session)
             now = utc_now()
             self._reclaim(session, now)
+            from sqlalchemy import update
+            session.exec(update(BackgroundJobRecord).where(
+                col(BackgroundJobRecord.status).in_(["retry_at", "waiting_for_budget"]),
+                col(BackgroundJobRecord.retry_at) <= now).values(status="pending", retry_at=None))
             active = aliased(BackgroundJobRecord)
             busy_text = (
                 select(active.id)
@@ -90,9 +93,9 @@ class JobRepository:
                 )
                 .exists()
             )
-            conditions = [BackgroundJobRecord.task_type == "practice_hints"] if urgent_only else []
+            conditions = [col(BackgroundJobRecord.task_type).in_(["practice_hints", "practice_translation"])] if urgent_only else []
             important = aliased(BackgroundJobRecord)
-            source_work = select(important.id).where(important.task_type == "process_text",
+            source_work = select(important.id).where(col(important.task_type).in_(["process_text", "prepare_text", "translate_original", "practice_translation"]),
                 col(important.status).in_(["pending", "leased"])).exists()
             job = session.exec(
                 select(BackgroundJobRecord)
@@ -108,7 +111,10 @@ class JobRepository:
                     BackgroundJobRecord.attempt_count < BackgroundJobRecord.max_retries,
                 )
                 .order_by(case((col(BackgroundJobRecord.task_type) == "practice_hints", 0),
-                               (col(BackgroundJobRecord.task_type) == "process_text", 1), else_=2), col(BackgroundJobRecord.id))
+                               (col(BackgroundJobRecord.task_type) == "practice_translation", 1),
+                               (col(BackgroundJobRecord.task_type) == "translate_original", 2),
+                               (col(BackgroundJobRecord.task_type).in_(["process_text", "prepare_text"]), 3),
+                               (col(BackgroundJobRecord.task_type) == "background_hints", 4), else_=5), col(BackgroundJobRecord.id))
                 .limit(1)
                 .with_for_update(skip_locked=True)
             ).first()  # pyright: ignore
@@ -128,7 +134,7 @@ class JobRepository:
                             BackgroundJobRecord.owner_id == job.owner_id,
                             BackgroundJobRecord.text_id == job.text_id,
                             BackgroundJobRecord.status == "leased",
-                            ((job.task_type != "practice_hints") | (BackgroundJobRecord.task_type != "process_text")),
+                            or_(literal(job.task_type != "practice_hints"), col(BackgroundJobRecord.task_type) != "process_text"),
                         )
                     ).first()
                     is not None
@@ -238,6 +244,7 @@ class JobRepository:
             if job.attempt_count >= job.max_retries:
                 job.status = "dead_letter"
                 job.error_message = "Worker lease expired on final attempt"
+                job.error_code = "lease_expired"
                 record = session.exec(
                     select(TextRecord).where(
                         TextRecord.id == job.text_id,
@@ -250,7 +257,12 @@ class JobRepository:
                     record.error_message = job.error_message
                     session.add(record)
             else:
-                job.status = "pending"
+                parent = session.get(TextRecord, job.text_id) if job.text_id is not None else None
+                if parent and (parent.intake_options or {}).get("workflow_paused"):
+                    job.status = "paused"
+                    job.payload = {**job.payload, "paused_from": "pending"}
+                else:
+                    job.status = "pending"
             session.add(job)
         return reclaimed
 

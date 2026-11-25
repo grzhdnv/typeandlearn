@@ -183,15 +183,53 @@ class AzureServiceTests(unittest.TestCase):
         self.assertTrue(all(not h.available for h in result.translation_hints))
         self.assertEqual(len(self.requests), 1)
 
+    def test_astral_source_or_target_keeps_translation_and_replays_without_parser(self):
+        for source, target in [("Hallo Welt 😀.", "Hello world 😀."), ("Hallo Welt.", "Hello world 😀.")]:
+            with self.subTest(source=source):
+                service = self.service(lambda _: httpx.Response(200, json=[{"translations": [
+                    {"to": "en", "text": target, "alignment": {"proj": "0:4-0:4"}}]}]))
+                with mock.patch.object(service.chunker, "parse", side_effect=AssertionError("Must not interpret astral offsets")):
+                    first = asyncio.run(service.translate_text_async("", "", source))
+                    second = asyncio.run(service.translate_text_async("", "", source))
+                self.assertEqual(first.translation, target)
+                self.assertEqual(first.alignment_metadata, second.alignment_metadata)
+                assert first.alignment_metadata is not None
+                self.assertEqual(first.alignment_metadata.review_reason, "unsupported_unicode_offsets")
+                self.assertEqual(first.alignment_metadata.mode, "unavailable")
+                self.assertIsNone(first.alignment_metadata.target_coverage)
+                self.assertTrue(all(not h.available for h in first.translation_hints))
+        self.assertEqual(len(self.requests), 2)
+
+    def test_local_parser_failure_does_not_lose_translation(self):
+        service = self.service()
+        with mock.patch.object(service.chunker, "parse", side_effect=RuntimeError("private parser text")):
+            result = asyncio.run(service.translate_text_async("", "", CASES[0]["source"]))
+        self.assertEqual(result.translation, CASES[0]["translation"])
+        assert result.alignment_metadata is not None
+        self.assertEqual(result.alignment_metadata.review_reason, "alignment_derivation_failed")
+        self.assertNotIn("private", result.model_dump_json())
+        self.assertEqual(len(self.requests), 1)
+
     def test_saved_translation_mismatch_does_not_replace_existing_hints(self):
         service = self.service()
         with self.assertRaises(TranslationNeedsReview):
             asyncio.run(service.generate_hints_async(CASES[0]["source"], "A manually edited translation.", "German", "owner"))
 
+    def test_cached_translation_replays_without_key_or_current_request_allowance(self):
+        service = self.service()
+        source = CASES[0]["source"]
+        first = asyncio.run(service.translate_text_async("", "", source))
+        service.is_configured = False
+        service.settings.azure_request_character_limit = 1
+        replay = asyncio.run(service.translate_text_async("", "", source))
+        self.assertEqual(replay.translation, first.translation)
+        self.assertEqual(len(self.requests), 1)
+
     def test_request_limit_prevents_network(self):
         service = self.service(azure_request_character_limit=10)
-        with self.assertRaises(ValueError):
+        with self.assertRaises(ProviderBudgetExceeded) as caught:
             asyncio.run(service.translate_text_async("", "", CASES[0]["source"]))
+        self.assertEqual(caught.exception.details["code"], "provider_request_capacity")
         self.assertEqual(self.requests, [])
 
     def test_http_auth_failure_is_redacted_and_not_retried_by_client(self):
@@ -242,6 +280,65 @@ class AzurePipelineTests(unittest.TestCase):
         self.llm.generate_hints_async.assert_not_called()
         self.assertEqual(len(self.requests), 1)
         self.assertFalse(self.worker.process_one_job())
+
+    def test_unmapped_target_word_stays_partial_after_save_and_readback(self):
+        azure = self.enable_azure()
+        azure.transport = httpx.MockTransport(lambda _: httpx.Response(200, json=[{"translations": [
+            {"to": "en", "text": "Well hello world.", "alignment": {"proj": "0:4-5:9 6:9-11:15"}}]}]))
+        ident = self.upload("Hallo Welt.")
+        self.worker.process_one_job()
+        data = self.client.get(f"/texts/{ident}").json()["data"]
+        sentence = data["original_paragraphs"][0]["sentences"][0]
+        self.assertTrue(all(h.get("available", True) for h in sentence["translation_hints"]))
+        self.assertEqual(sentence["hint_status"], "partial")
+        self.assertEqual(sentence["alignment_metadata"]["mode"], "partial")
+        self.assertEqual(sentence["alignment_metadata"]["source_coverage"], 1)
+        self.assertLess(sentence["alignment_metadata"]["target_coverage"], 1)
+        self.assertEqual(sentence["alignment_metadata"]["raw_projection"], "0:4-5:9 6:9-11:15")
+        self.assertEqual(data["readiness"]["translations"], "ready")
+        self.assertEqual(data["readiness"]["hints"], "partial")
+
+    def test_exercise_and_dictionary_failure_do_not_fail_originals_or_retry_translation(self):
+        self.enable_azure()
+        self.llm.generate_practice_sentences_async.side_effect = RuntimeError("PRIVATE outage")
+        dictionary = self.enterContext(mock.patch.object(self.worker.text_service._dictionary, "translate_word", side_effect=RuntimeError("PRIVATE dictionary")))
+        ident = self.upload(CASES[0]["source"])
+        self.worker.process_one_job()
+        data = self.client.get(f"/texts/{ident}").json()["data"]
+        self.assertEqual(data["status"], "processed")
+        self.assertEqual(data["readiness"]["translations"], "ready")
+        self.assertEqual(data["readiness"]["exercises"]["status"], "failed")
+        self.assertEqual(data["readiness"]["dictionary"]["status"], "failed")
+        self.assertIsNone(data["error_message"])
+        self.assertNotIn("PRIVATE", json.dumps(data))
+        self.assertEqual(len(self.requests), 1)
+        jobs = self.job_repo.load_jobs_by_text(ident, "owner_local_default")
+        self.assertEqual(jobs[0].status, "completed")
+        before = data["original_paragraphs"]
+        self.llm.generate_practice_sentences_async.side_effect = None
+        dictionary.side_effect = None
+        dictionary.return_value = "A saved definition."
+        self.assertEqual(self.client.post(f"/texts/{ident}/retry").status_code, 200)
+        self.worker.process_one_job()
+        after = self.client.get(f"/texts/{ident}").json()["data"]
+        self.assertEqual(after["original_paragraphs"], before)
+        self.assertEqual(after["readiness"]["exercises"]["status"], "ready")
+        self.assertEqual(after["readiness"]["dictionary"]["status"], "ready")
+        self.assertEqual(len(self.requests), 1)
+
+    def test_optional_stage_lease_loss_keeps_originals_without_completing_job(self):
+        from repositories.job_repository import LeaseLostError
+        self.enable_azure()
+        self.llm.generate_practice_sentences_async.side_effect = LeaseLostError("Lease lost during exercises")
+        ident = self.upload(CASES[0]["source"])
+        self.worker.process_one_job()
+        data = self.client.get(f"/texts/{ident}").json()["data"]
+        self.assertEqual(data["readiness"]["translations"], "ready")
+        self.assertEqual(data["readiness"]["exercises"]["status"], "pending")
+        self.assertEqual(data["status"], "processing")
+        jobs = self.job_repo.load_jobs_by_text(ident, "owner_local_default")
+        self.assertEqual(jobs[0].status, "leased")
+        self.assertEqual(len(self.requests), 1)
 
     def test_idiom_does_not_save_literal_translation_or_retry_job(self):
         self.enable_azure()
@@ -299,6 +396,8 @@ class AzurePipelineTests(unittest.TestCase):
         updated = self.client.get(f"/texts/{ident}").json()["data"]["original_paragraphs"][0]["sentences"][0]
         equal = next(h for h in updated["translation_hints"] if h["words"] == ["gleich"])
         self.assertEqual(equal["hint"], "shortly")
+        self.assertEqual(updated["alignment_metadata"]["mode"], "manual")
+        self.assertIsNone(updated["alignment_metadata"]["target_coverage"])
         self.assertNotEqual(equal.get("available"), False)
         self.assertEqual(next(h for h in updated["translation_hints"] if h["words"] == ["das"])["available"], False)
         self.assertEqual(len(self.requests), 1)

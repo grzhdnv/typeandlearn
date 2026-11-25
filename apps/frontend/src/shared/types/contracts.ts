@@ -11,11 +11,30 @@ export type HintGroup = {
 /**
  * Sentence item in original text paragraphs.
  */
+export type AlignmentMetadata = {
+  mode: "aligned" | "partial" | "unavailable" | "manual";
+  source_coverage: number | null;
+  target_coverage: number | null;
+  derivation_version: string;
+  review_reason: string | null;
+  raw_projection: string | null;
+  offset_unit: "unicode_codepoint_bmp" | "uninterpreted";
+};
+export type WorkItem = {
+  id: number; operation: string; state: string; sentence_id?: number | null;
+  sentence_number?: number | null;
+  exercise_index?: number | null; retry_at?: string | null; error_code?: string | null;
+  message?: string | null; attempts: number;
+};
+
+export type OptionalWork = { status: "pending" | "ready" | "failed" | "skipped" | "unknown"; error?: string | null };
+
 export type Sentence = {
   index: number;
   text: string;
   translation: string;
   translation_hints: HintGroup[];
+  alignment_metadata?: AlignmentMetadata | null;
   hint_status?: "missing" | "queued" | "generating" | "failed" | "ready" | "partial" | "unavailable";
 };
 
@@ -35,6 +54,7 @@ export type PracticeSentence = {
   sentence: string;
   translation: string;
   translation_hints: HintGroup[];
+  alignment_metadata?: AlignmentMetadata | null;
   hint_status?: "missing" | "queued" | "generating" | "failed" | "ready" | "partial" | "unavailable";
 };
 
@@ -79,6 +99,15 @@ export type TextData = {
   total_sentences: number;
   estimated_time_minutes: number;
   completed_sentence_indices?: number[];
+  work?: WorkItem[];
+  workflow_paused?: boolean;
+  readiness?: {
+    source: "pending" | "ready";
+    translations: "pending" | "partial" | "ready";
+    hints: "pending" | "partial" | "ready" | "unavailable";
+    exercises: OptionalWork;
+    dictionary: OptionalWork;
+  };
   original_paragraphs: Paragraph[];
   practice_sentences: PracticeSentence[];
   top_words: TopWord[];
@@ -90,6 +119,7 @@ export type TextData = {
  * Lightweight title record used in text selection lists.
  */
 export type TextTitle = {
+  has_active_work?: boolean;
   translated_sentences?: number;
   id: string;
   title: string;

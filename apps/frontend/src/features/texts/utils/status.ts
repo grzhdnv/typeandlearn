@@ -21,6 +21,18 @@ export function getStatusBadgeInfo(
   const normStatus = (status || "").toLowerCase();
   const normStage = (stage || "").toLowerCase();
 
+  const workStates: Record<string, [string, BadgeVariant]> = {
+    paused: ["PAUSED", "queue"], retry_at: ["WAITING TO RETRY", "queue"],
+    waiting_for_budget: ["WAITING FOR ALLOWANCE", "queue"],
+    blocked_configuration: ["CONFIGURATION NEEDED", "error"],
+    needs_review: ["REVIEW NEEDED", "error"], unknown_outcome: ["PROVIDER OUTCOME UNCERTAIN", "error"],
+  };
+  if (workStates[normStatus]) {
+    const [label, variant] = workStates[normStatus];
+    return { label, variant, isSpinning: false, canRetry: false,
+      description: "Saved practice remains available. Open the text to review or resume this step." };
+  }
+
   if (normStatus === "failed" || normStage === "failed") {
     return {
       label: "ENRICHMENT FAILED",

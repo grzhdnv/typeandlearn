@@ -17,6 +17,8 @@ class ProviderGateRecord(SQLModel, table=True):
 class ProviderCallRecord(SQLModel, table=True):
     __tablename__ = "provider_calls"  # pyright: ignore[reportAssignmentType]
     id: str = Field(primary_key=True)
+    background_job_id: Optional[int] = Field(default=None, index=True)
+    background_work_key: Optional[str] = Field(default=None, index=True)
     provider: str = Field(index=True)
     model: str
     owner_id: str = Field(index=True)

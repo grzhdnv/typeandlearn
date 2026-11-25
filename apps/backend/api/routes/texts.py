@@ -8,6 +8,7 @@ from repositories.text_repository import AnnotationConflictError
 from schemas.texts import (
     AnnotationUpdateRequest,
     HintRequest,
+    WorkflowControl,
     DeleteResponse,
     ProgressUpdateRequest,
     RegenerateWordsRequest,
@@ -102,6 +103,7 @@ def upload_text(
         record = text_service.upload(
             text=text,
             source_import=payload.source_import,
+            submission_id=payload.submission_id,
             language=payload.language,
             owner_id=owner_id,
             title=payload.title,
@@ -308,6 +310,16 @@ def retry_enrichment(
         raise HTTPException(
             status_code=500, detail=f"Error retrying enrichment: {error}"
         )
+
+
+@router.post("/{text_id}/workflow", response_model=TextResponse)
+def control_workflow(text_id: str, payload: WorkflowControl, owner_id: str = Depends(get_current_owner_id)):
+    try:
+        return TextResponse(message="Workflow updated", data=text_service.control_workflow(text_id, owner_id, payload))
+    except IndexError as error:
+        raise HTTPException(status_code=404, detail="Text not found") from error
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error)) from error
 
 
 @router.post("/{text_id}/hints")

@@ -127,7 +127,7 @@ class SimpleGenerationTests(unittest.TestCase):
         dictionary = Mock()
         dictionary.translate_word.return_value = "Saved definition"
         service = TextService(TextRepository(self.engine), llm, PreprocessingService(), dictionary,
-                              job_repository=JobRepository(self.engine))
+                              job_repository=JobRepository(self.engine), durable_workflow=False)
         source = "Der Hund läuft. Die Katze schläft.\n\nDas Kind lacht. Der Vogel singt."
         record = service.upload(source, "simple", language="German", title="Singleton test",
                                 author="Synthetic", category="Test", difficulty_level="A1")
@@ -264,3 +264,63 @@ class SimpleGenerationTests(unittest.TestCase):
             ),
         )
         self.assertEqual(bound.translation_hints[1].words, ["ruft", "an"])
+
+    def test_durable_worker_uses_real_sdk_and_associates_every_provider_receipt(self):
+        from worker import Worker
+        from repositories.cache_repository import CacheRepository
+        llm = self.service()
+        dictionary = Mock()
+        dictionary.translate_word.return_value = "Saved definition"
+        jobs = JobRepository(self.engine)
+        service = TextService(TextRepository(self.engine), llm, PreprocessingService(), dictionary,
+            job_repository=jobs, cache_repository=CacheRepository(self.engine), daily_token_limit=1000000)
+        record = service.upload("Der kleine Hund wartet vor dem Haus.", "simple", language="German", title="SDK recovery",
+            author="Fixture", category="Test", difficulty_level="A1")
+        assert record.id is not None
+        worker = Worker(jobs, service)
+        for _ in range(100):
+            if not worker.process_one_job():
+                break
+        data = service.get_one(str(record.id), "simple")
+        self.assertEqual(data.readiness.translations, "ready")
+        self.assertEqual(len(data.practice_sentences), 5)
+        with Session(self.engine) as session:
+            calls = session.exec(select(ProviderCallRecord)).all()
+            self.assertTrue(calls)
+            self.assertTrue(all(c.background_job_id is not None and c.background_work_key for c in calls))
+            self.assertTrue(all(c.status == "succeeded" for c in calls))
+        self.assertTrue(all(j.status == "completed" for j in jobs.load_jobs_by_text(record.id, "simple")))
+
+    def test_durable_transport_timeout_stops_after_one_dispatched_request(self):
+        from worker import Worker
+        llm = self.service()
+        assert llm._client is not None
+        from typing import cast
+        from services.llm_service import _GovernedTransport
+        adapter = cast(_GovernedTransport, llm._client._transport)
+        original = adapter.transport
+        dispatched = []
+        async def timeout(request):
+            if request.method == "GET":
+                return await original.handle_async_request(request)
+            dispatched.append(request)
+            raise httpx.ReadTimeout("Synthetic uncertain response")
+        adapter.transport = httpx.MockTransport(timeout)
+        dictionary = Mock()
+        dictionary.translate_word.return_value = "Saved definition"
+        jobs = JobRepository(self.engine)
+        service = TextService(TextRepository(self.engine), llm, PreprocessingService(), dictionary,
+            job_repository=jobs, daily_token_limit=1000000)
+        record = service.upload("Der Hund läuft.", "simple", language="German", title="Timeout fixture",
+            author="Fixture", category="Test", difficulty_level="A1")
+        assert record.id is not None
+        worker = Worker(jobs, service)
+        worker.process_one_job()
+        worker.process_one_job()
+        self.assertEqual(len(dispatched), 1)
+        job = next(j for j in jobs.load_jobs_by_text(record.id, "simple") if j.task_type == "translate_original")
+        self.assertEqual(job.status, "unknown_outcome")
+        with Session(self.engine) as session:
+            calls = session.exec(select(ProviderCallRecord)).all()
+            self.assertEqual(len(calls), 1)
+            self.assertEqual((calls[0].status, calls[0].background_work_key), ("unknown", job.work_identity))

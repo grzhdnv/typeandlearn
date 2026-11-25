@@ -29,15 +29,104 @@ class ProviderMigrationTests(unittest.TestCase):
         self.config = Config("alembic.ini")
         self.config.set_main_option("script_location", "apps/backend/alembic")
 
+    def test_durable_work_upgrade_preserves_rows_and_resume_identity_on_rollback(self):
+        from models.jobs import BackgroundJobRecord
+        command.upgrade(self.config, "0012_submission_identity")
+        with self.engine.begin() as connection:
+            connection.execute(text("INSERT INTO texts (id,title,owner_id,status,difficulty_level,language,word_count,completed_sentences,total_sentences,estimated_time_minutes,source_text) VALUES (1,'Keep','reader','processed','A1','German',2,1,1,1,'Hallo Welt.')"))
+            connection.execute(text("INSERT INTO background_jobs (id,owner_id,text_id,task_type,status,payload,attempt_count,max_retries,created_at,updated_at) VALUES (1,'reader',1,'process_text','completed','{}',1,3,'2026-11-12 12:00:00','2026-11-12 12:00:00')"))
+            connection.execute(text("INSERT INTO provider_calls (id,provider,model,owner_id,task,created_at,status,tokens,characters,cost_microusd) VALUES ('keep','azure','general','reader','translation_aligned',1,'unknown',0,100,0)"))
+            before = {table: dict(connection.execute(text(f"SELECT * FROM {table}")).mappings().one())
+                      for table in ("texts", "background_jobs", "provider_calls")}
+        command.upgrade(self.config, "head")
+        with self.engine.connect() as connection:
+            for table, previous in before.items():
+                after = connection.execute(text(f"SELECT * FROM {table}")).mappings().one()
+                self.assertEqual(previous, {key: after[key] for key in previous})
+        with Session(self.engine) as session:
+            job = session.get(BackgroundJobRecord, 1)
+            assert job is not None
+            self.assertEqual(len(job.work_identity), 32)
+            identity = job.work_identity
+            job.work_key, job.status, job.error_code = "stable-work", "waiting_for_budget", "daily_token_limit"
+            session.add(job)
+            call = session.get(ProviderCallRecord, "keep")
+            assert call is not None
+            call.background_job_id, call.background_work_key = 1, identity
+            session.add(call)
+            session.commit()
+        command.downgrade(self.config, "0012_submission_identity")
+        command.upgrade(self.config, "head")
+        with Session(self.engine) as session:
+            job = session.get(BackgroundJobRecord, 1)
+            call = session.get(ProviderCallRecord, "keep")
+            assert job is not None and call is not None
+            self.assertEqual((job.work_identity, job.work_key, job.status), (identity, "stable-work", "waiting_for_budget"))
+            self.assertEqual((call.background_work_key, call.status, call.characters), (identity, "unknown", 100))
+
+    def test_submission_upgrade_preserves_rows_and_enforces_owner_scoped_identity(self):
+        from sqlalchemy.exc import IntegrityError
+        command.upgrade(self.config, "0011_alignment_readiness")
+        with self.engine.begin() as connection:
+            connection.execute(text("INSERT INTO texts (id,title,owner_id,status,difficulty_level,language,word_count,completed_sentences,total_sentences,estimated_time_minutes,source_text) VALUES (1,'Keep','reader','processed','A1','German',2,1,1,1,'Hallo Welt.')"))
+            before = connection.execute(text("SELECT * FROM texts WHERE id=1")).mappings().one()
+        command.upgrade(self.config, "head")
+        with self.engine.connect() as connection:
+            after = connection.execute(text("SELECT * FROM texts WHERE id=1")).mappings().one()
+            self.assertEqual(dict(before), {key: after[key] for key in before})
+            self.assertIsNone(after["submission_id"])
+        with Session(self.engine) as session:
+            session.add_all([
+                TextRecord(title="Retry", owner_id="reader", submission_id="stable", submission_hash="hash"),
+                TextRecord(title="Other account", owner_id="other", submission_id="stable"),
+                TextRecord(title="Legacy", owner_id="reader"),
+            ])
+            session.commit()
+            session.add(TextRecord(title="Duplicate", owner_id="reader", submission_id="stable"))
+            with self.assertRaises(IntegrityError):
+                session.commit()
+            session.rollback()
+        command.downgrade(self.config, "0011_alignment_readiness")
+        command.upgrade(self.config, "head")
+        with Session(self.engine) as session:
+            saved = session.exec(select(TextRecord).where(TextRecord.submission_id == "stable", TextRecord.owner_id == "reader")).one()
+            self.assertEqual(saved.submission_hash, "hash")
+
+    def test_alignment_upgrade_retains_legacy_rows_and_rollback_evidence(self):
+        command.upgrade(self.config, "0010_nmt_characters")
+        with self.engine.begin() as connection:
+            connection.execute(text("INSERT INTO texts (id,title,owner_id,status,difficulty_level,language,word_count,completed_sentences,total_sentences,estimated_time_minutes,source_text) VALUES (1,'Keep','reader','processed','A1','German',2,0,1,1,'Hallo Welt.')"))
+            connection.execute(text("INSERT INTO sentences (id,text_id,owner_id,paragraph_index,sentence_index,original_text,translation,status) VALUES (1,1,'reader',0,0,'Hallo Welt.','Hello world.','processed')"))
+        command.upgrade(self.config, "head")
+        from models.texts import SentenceRecord
+        evidence = {"mode": "partial", "derivation_version": "fixture-v1", "target_coverage": 0.5}
+        with Session(self.engine) as session:
+            row = session.get(SentenceRecord, 1)
+            assert row is not None
+            self.assertIsNone(row.alignment_metadata)
+            row.alignment_metadata = evidence
+            session.add(row)
+            session.commit()
+        command.downgrade(self.config, "0010_nmt_characters")
+        command.upgrade(self.config, "head")
+        with Session(self.engine) as session:
+            row = session.get(SentenceRecord, 1)
+            assert row is not None
+            self.assertEqual((row.original_text, row.translation, row.alignment_metadata), ("Hallo Welt.", "Hello world.", evidence))
+            parent = session.get(TextRecord, 1)
+            assert parent is not None
+            self.assertEqual(parent.source_text, "Hallo Welt.")
+            self.assertIsNone(parent.optional_work)
+
     def test_shared_dictionary_migration_retains_conflicts_and_survives_source_deletion(self):
         from models.texts import DictionaryEntryRecord, WordFrequencyRecord
         from repositories.text_repository import TextRepository
         command.upgrade(self.config, "0008_complete_vocabulary")
         with Session(self.engine) as session:
-            session.add_all([TextRecord(id=1,title="First",language=" French ",owner_id="reader"),
-                             TextRecord(id=2,title="Second",language="french",owner_id="reader"),
-                             TextRecord(id=3,title="Private",language="French",owner_id="other")])
-            session.flush()
+            session.execute(text("INSERT INTO texts (id,title,language,owner_id,status,difficulty_level,word_count,completed_sentences,total_sentences,estimated_time_minutes) VALUES (:id,:title,:language,:owner,'processed','A1',1,0,1,1)"), [
+                {"id": 1, "title": "First", "language": " French ", "owner": "reader"},
+                {"id": 2, "title": "Second", "language": "french", "owner": "reader"},
+                {"id": 3, "title": "Private", "language": "French", "owner": "other"}])
             session.add_all([
                 WordFrequencyRecord(id=1,text_id=1,owner_id="reader",word="e\u0301cole",count=2,translation="school alternate"),
                 WordFrequencyRecord(id=2,text_id=2,owner_id="reader",word="école",count=3,translation="school"),
