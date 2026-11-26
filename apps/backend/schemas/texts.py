@@ -31,6 +31,8 @@ class HintGroup(BaseModel):
     available: bool = Field(default=True, exclude_if=lambda value: value is True)
     kind: Literal["word", "separable_verb", "idiom", "construction", "group"] = "word"
     reason: Optional[str] = None
+    review_kind: Literal["source", "hint"] | None = Field(default=None, exclude_if=lambda value: value is None)
+    grammar_note: str | None = Field(default=None, max_length=180, exclude_if=lambda value: value is None)
     source_indices: list[StrictInt] | None = Field(default=None, exclude_if=lambda value: value is None)
     alignment: HintAlignment | None = Field(default=None, exclude_if=lambda value: value is None)
     _source_indices: list[int] | None = PrivateAttr(default=None)

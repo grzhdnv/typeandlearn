@@ -14,6 +14,9 @@ translations, and practice-sentence generation.
 - Missing dictionary entries leave the rest of a text available for practice.
 - [Teaching hints](docs/semantic-teaching-hints-2026-11-25.md) use the saved sentence and translation. Hint generation can send both to the configured provider.
 - Practice returns to the last text opened in the same browser tab.
+- Optional [grammar notes](docs/grammar-notes-trial-2026-11-25.md) appear below the English hint.
+- When caption timing is unambiguous, the source warning links to the relevant point in the video.
+- Optional Jev review can request one revision of an inadequate hint.
 
 Older evaluation records use relative paths and redacted provider request IDs.
 
@@ -358,3 +361,13 @@ branch and the immutable `v1-final` tag:
 git fetch origin --tags
 git switch legacy/v1
 ```
+
+## Jev hint review
+
+Set `JEV_HINT_REVIEW_ENABLED=true` and `TYPESAFE_API_KEY` in the backend environment, then restart the backend and worker. With review enabled, newly generated original and exercise hints go to TypeSafe's pinned Jev 1.14.0 with their sentence, saved translation, source occurrences, English links and optional grammar note. Each group receives a yes/no adequacy probability and a separate diagnostic judgment in the same request. The backend logs requests and responses in provider history. The review service is optional and disabled by default.
+
+Adequate groups pass. Hints below the adequacy threshold go back to the configured hint generator in one targeted revision. Jev reviews those replacements once. Unclear wording goes directly to source review; unresolved learning hints stay unavailable while accepted groups and the sentence translation remain usable. A reviewer service failure leaves the job eligible for the existing hint failure/retry flow. Existing saved annotations are updated only through the existing hint-generation paths.
+
+`JEV_HINT_MIN_ADEQUACY` controls the minimum estimated probability that the hint is adequate, initially 0.70. This is an experimental operating point. Review judgments appear under the `hint_adequacy` task in provider history.
+
+The [ten-sentence Jev pilot](docs/evaluations/jev-hint-adequacy-2026-11-26.md) reports false rejections, missed errors and review latency.

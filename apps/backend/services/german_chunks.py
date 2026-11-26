@@ -1,6 +1,8 @@
 """German source groups over a pinned dependency parser; no provider calls."""
 from collections import Counter
 import threading
+import re
+from services.hint_validation import word_key
 from importlib.metadata import version
 import spacy
 
@@ -17,6 +19,19 @@ class GermanChunker:
             if self._nlp is None:
                 self._nlp = spacy.load("de_core_news_sm", disable=["ner"])
             return chunk_sentence(self._nlp, source)
+
+    def grammar_evidence(self, source: str) -> dict:
+        spans = [(m.start(), m.end()) for m in re.finditer(r"\S+", source) if word_key(m.group())]
+        with self._lock:
+            if self._nlp is None:
+                self._nlp = spacy.load("de_core_news_sm", disable=["ner"])
+            doc = self._nlp(source)
+            def ids(token):
+                return [i for i, (a, b) in enumerate(spans) if a < token.idx + len(token) and token.idx < b]
+            return {"status": "predicted", "model": self.version,
+                "tokens": [{"source_indices": ids(t), "text": t.text, "lemma": t.lemma_,
+                    "pos": t.pos_, "morphology": t.morph.to_dict(), "dependency": t.dep_,
+                    "head_source_indices": ids(t.head)} for t in doc if not t.is_punct and not t.is_space]}
 
 
 def chunk_sentence(nlp, source: str) -> dict:

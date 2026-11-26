@@ -7,6 +7,7 @@ import { AnnotationEditor } from "../components/AnnotationEditor";
 import { StatusBadge } from '../../../features/texts/components/StatusBadge';
 import { TypingInterface } from '../../../features/typing/components/TypingInterface';
 import { HintGroup } from '../../../shared/types/contracts';
+import { captionLink } from "../captionLink";
 import { rememberPracticeText } from "../practiceLocation";
 import type { TypingMetrics } from '../../../features/typing/core/types.ts';
 
@@ -89,7 +90,7 @@ const PracticePage: Component = () => {
         translation: sentence.translation,
         hintStatus: sentence.hint_status,
         manuallyEdited: sentence.alignment_metadata?.review_reason === "manual_edit",
-        needsWordLinks: sentence.alignment_metadata?.mode === "aligned" && (sentence.alignment_metadata.derivation_version.startsWith("de-alignment-") || sentence.translation_hints.some(h => h.available !== false && !h.alignment)),
+        needsWordLinks: sentence.alignment_metadata?.mode === "aligned" && (sentence.alignment_metadata.derivation_version.startsWith("de-alignment-") || sentence.alignment_metadata.derivation_version === "semantic-hints-v1" || sentence.translation_hints.some(h => h.available !== false && !h.alignment)),
       }))
     );
   });
@@ -103,7 +104,7 @@ const PracticePage: Component = () => {
       translation: sentence.translation,
       hintStatus: sentence.hint_status,
         manuallyEdited: sentence.alignment_metadata?.review_reason === "manual_edit",
-        needsWordLinks: sentence.alignment_metadata?.mode === "aligned" && (sentence.alignment_metadata.derivation_version.startsWith("de-alignment-") || sentence.translation_hints.some(h => h.available !== false && !h.alignment)),
+        needsWordLinks: sentence.alignment_metadata?.mode === "aligned" && (sentence.alignment_metadata.derivation_version.startsWith("de-alignment-") || sentence.alignment_metadata.derivation_version === "semantic-hints-v1" || sentence.translation_hints.some(h => h.available !== false && !h.alignment)),
     }));
   });
 
@@ -549,7 +550,11 @@ const PracticePage: Component = () => {
             <p class="text-sm text-on-surface-variant mt-3" role="status">Some words have no reliable phrase hint. The full translation is still available.</p>
           </Show>
           <For each={currentSentence()?.hints.filter(h => h.available === false && h.reason)}>
-            {hint => <p class="text-sm text-on-surface-variant mt-2" role="status">Source wording needs review ({hint.words.join(" ")}): {hint.reason}</p>}
+            {hint => <p class="text-sm text-on-surface-variant mt-2" role="status">{hint.review_kind === "hint" ? "Learning hint needs review" : "Source wording needs review"} ({hint.words.join(" ")}): {hint.reason}{" "}
+              <Show when={hint.review_kind !== "hint" && activeTab() === "original" && captionLink(storyData()?.source_import, currentSentence()?.text ?? "", hint)}>
+                {link => <a class="underline" href={link().href} target="_blank" rel="noopener noreferrer">Listen at {link().time}</a>}
+              </Show>
+            </p>}
           </For>
           <Show when={currentSentence()?.needsWordLinks && !currentSentence()?.manuallyEdited && currentSentence()?.hintStatus === "ready"}>
             <button type="button" class="underline text-sm mt-2" onClick={() => void askForHints(true)}>Improve learning hints</button>

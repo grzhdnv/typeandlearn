@@ -678,7 +678,7 @@ class TextRepository:
         metadata = row.alignment_metadata or {}
         if metadata.get("review_reason") == "manual_edit" or metadata.get("mode") == "manual":
             return False
-        return metadata.get("derivation_version", "").startswith("de-alignment-") or metadata.get("mode") in {"partial", "unavailable"} or (metadata.get("mode") == "aligned"
+        return metadata.get("derivation_version") == "semantic-hints-v1" or metadata.get("derivation_version", "").startswith("de-alignment-") or metadata.get("mode") in {"partial", "unavailable"} or (metadata.get("mode") == "aligned"
             and any(h.get("available", True) and not h.get("alignment") for h in row.translation_hints or []))
 
     @classmethod
@@ -730,7 +730,7 @@ class TextRepository:
             row.translation_hints = [h.model_dump() for h in hints]
             # Retain raw translation evidence separately from semantic hint provenance.
             row.alignment_metadata = ({**(row.alignment_metadata or {}), **alignment_metadata}
-                if alignment_metadata and alignment_metadata.get("derivation_version") == "semantic-hints-v1"
+                if alignment_metadata and alignment_metadata.get("derivation_version", "").startswith("semantic-hints-")
                 else alignment_metadata)
             session.add(row)
             session.commit()
@@ -792,6 +792,7 @@ class TextRepository:
                     edited.pop("available", None)
                     if hint_text != hint.get("hint") or translation_changed:
                         edited.pop("alignment", None)
+                        edited.pop("grammar_note", None)
                     edited_hints.append(edited)
             record.translation_hints = edited_hints
             record.alignment_metadata = {"mode": "manual", "derivation_version": "manual-v1",

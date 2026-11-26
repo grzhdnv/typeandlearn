@@ -94,6 +94,7 @@ class TextService:
                     (metadata and metadata.get("mode") != "manual" and metadata.get("review_reason") != "manual_edit" and (
                         metadata.get("mode") in {"partial", "unavailable"} or
                         metadata.get("derivation_version", "").startswith("de-alignment-") or
+                        metadata.get("derivation_version") == "semantic-hints-v1" or
                         any(h.get("available", True) and not h.get("alignment") for h in hints)))):
                 return pending
             if metadata and metadata.get("mode") in {"partial", "unavailable"}:
@@ -1058,9 +1059,12 @@ class TextService:
         active = llm_check_active.set(ensure_lease)
         try:
             hints = asyncio.run(self._llm.generate_hints_async(source, translation, language, owner_id))
+            from services.jev_hints import JevHintReviewer, MODEL as JEV_MODEL
+            reviewed = isinstance(getattr(self._llm, "hint_reviewer", None), JevHintReviewer)
             metadata = {"mode": "partial" if any(not h.available for h in hints) else "aligned",
-                "derivation_version": "semantic-hints-v1",
-                "review_reason": "source_wording_unclear" if any(not h.available for h in hints) else None}
+                "derivation_version": f"semantic-hints-v2:{JEV_MODEL}" if reviewed else "semantic-hints-v2",
+                "review_reason": "hint_quality_unresolved" if any(h.review_kind == "hint" for h in hints) else
+                                 "source_wording_unclear" if any(not h.available for h in hints) else None}
             hints = normalize_hints(source, hints, require_group_reasons=False)
             ensure_lease()
             if not self._repository.save_hints(text_id, owner_id, payload, source, translation, hints, metadata):

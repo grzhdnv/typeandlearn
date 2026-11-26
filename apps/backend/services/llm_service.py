@@ -35,8 +35,9 @@ from services.translation_batches import BatchAnnotations, BatchResult, BatchSen
 from services.openrouter_policy import FREE_ROUTING, reasoning_settings, uses_native_output, uses_prompted_output, validate_free_model
 
 from core.settings import Settings
-from schemas.optional_hints import PlainTranslation, GroupHints, LinkedGroupHints, validate_translation_text
+from schemas.optional_hints import LinkedGroupHint, PlainTranslation, GroupHints, LinkedGroupHints, validate_translation_text
 from services.azure_translation_service import AzureTranslationService
+from services.jev_hints import JevHintReviewer
 from services.hint_validation import bind_group_hints
 from schemas.texts import FilteredWordsResponse, GeneratedMetadata, PracticeSentencesResponse, SentenceTranslation
 from core.work_context import defer_capacity
@@ -280,6 +281,7 @@ class LlmService:
         self._model_name, self._structured_model_name = model_name, structured_model_name
         self._fallbacks = fallback_models or []
         self._governor = governor
+        self.hint_reviewer: JevHintReviewer | None = None
         self.translation_engine: AzureTranslationService | None = None
         self._settings = governor.settings if governor else Settings()
         self._prompts = {
@@ -342,7 +344,7 @@ class LlmService:
             self._loop.close()
             self._loop, self._thread = None, None
 
-    async def _execute(self, task: str, prompt: str, output_type: type[T], owner_id: str, source_text: str | None = None, review_items: int | None = None, review_hint_groups: list[int] | None = None, review_hint_count: int = 0, review_relation_hints: list[list[int]] | None = None) -> tuple[T, Any, str]:
+    async def _execute(self, task: str, prompt: str, output_type: type[T], owner_id: str, source_text: str | None = None, review_items: int | None = None, review_hint_groups: list[int] | None = None, review_hint_count: int = 0, review_relation_hints: list[list[int]] | None = None, fixed_groups: list[LinkedGroupHint] | None = None) -> tuple[T, Any, str]:
         if not self.is_configured:
             raise LlmNotConfiguredError("LLM provider credentials are not configured.")
         owner_token, task_token = _owner.set(owner_id), _task.set(task)
@@ -370,6 +372,9 @@ class LlmService:
                     try:
                         if isinstance(result, PlainTranslation):
                             validate_translation_text(source_text or "", result.translation)
+                        elif isinstance(result, LinkedGroupHints) and fixed_groups is not None:
+                            merged = LinkedGroupHints(translation_hints=[*fixed_groups, *result.translation_hints])
+                            bind_group_hints(source_text or "", merged)
                         elif isinstance(result, (GroupHints, LinkedGroupHints)):
                             bind_group_hints(source_text or "", result)
                         elif isinstance(result, SourceAlignedTranslation):
@@ -683,11 +688,28 @@ class LlmService:
 
     async def generate_hints_async(self, source: str, translation: str, language: str,
                                    owner_id: str) -> list:
+        from services.grammar_evidence import grammar_evidence
+        evidence = await asyncio.to_thread(grammar_evidence, source, language)
         prompt = self._input_json({"language": language, "sentence": source, "translation": translation,
-                                  "source_tokens": {str(i): word for i, word in enumerate(source_tokens(source))}})
+                                  "source_tokens": {str(i): word for i, word in enumerate(source_tokens(source))},
+                                  "grammar_evidence": evidence})
         output, _, _ = await asyncio.wrap_future(self._submit(self._generate_once(
             "hint_groups", prompt, LinkedGroupHints, owner_id, source)))
-        return bind_group_hints(source, output)
+        hints = bind_group_hints(source, output)
+        reviewer = self.hint_reviewer
+        if reviewer is None:
+            return hints
+
+        async def regenerate(fixed: list[LinkedGroupHint], rejected: list[LinkedGroupHint],
+                             feedback: dict[int, str]) -> LinkedGroupHints:
+            task = json.loads(prompt)
+            task["revision"] = {"instruction": "Return ONLY replacements for these groups, covering exactly their occurrence IDs once. You may split or regroup them. Use the full source sentence as context.",
+                "groups": [{"previous": g.model_dump(), "feedback": feedback[g.word_indices[0]]} for g in rejected]}
+            revised, _, _ = await asyncio.wrap_future(self._submit(self._execute(
+                "hint_groups", self._input_json(task), LinkedGroupHints, owner_id, source, fixed_groups=fixed)))
+            return revised
+
+        return await reviewer.review_and_repair(source, translation, language, owner_id, hints, output, regenerate)
 
     @staticmethod
     def _practice_source(context: dict | None) -> str:

@@ -161,10 +161,52 @@ class OptionalHintSdkTests(unittest.TestCase):
         self.assertEqual([h.words for h in hints], [["Der"], ["Hund"], ["läuft"]])
         self.assertTrue(all("[" not in h.hint for h in hints))
         self.assertEqual(len(self.requests), 2)
+        import json
+        payload = json.loads(self.requests[-1].content)
+        user = json.loads(next(m["content"] for m in payload["messages"] if m["role"] == "user"))
+        self.assertEqual(user["grammar_evidence"]["status"], "predicted")
+        self.assertIn("morphology", user["grammar_evidence"]["tokens"][0])
         with Session(self.engine) as session:
             calls = session.exec(select(ProviderCallRecord)).all()
             self.assertEqual(len(calls), 2)
             self.assertTrue(all(c.cost_microusd == 0 for c in calls))
+
+    def test_jev_repair_runs_through_the_normal_generation_entry_point(self):
+        import asyncio
+        import json
+        import httpx
+        from pydantic import SecretStr
+        from services.jev_hints import JevHintReviewer
+
+        llm = self.service()
+        original = sdk_fixtures.historical.LlmProviderFallbackTests.success
+        def generate(request, invalid=False):
+            response = original(request, invalid)
+            body = json.loads(request.content)
+            prompt = json.loads(next(m["content"] for m in body["messages"] if m["role"] == "user"))
+            if "revision" not in prompt:
+                return response
+            self.assertEqual([g["previous"]["word_indices"] for g in prompt["revision"]["groups"]], [[2]])
+            result = response.json()
+            call = result["choices"][0]["message"]["tool_calls"][0]["function"]
+            call["arguments"] = json.dumps({"translation_hints": [
+                {"word_indices": [2], "hint": "runs", "mode": "unit", "english_spans": []}]})
+            return httpx.Response(200, json=result)
+
+        def judge(request):
+            payload = json.loads(request.content)
+            entries = json.loads(payload["state"])["groups"]
+            answers = {key: {"type": "choice", "confidence": .96,
+                "choice": "meaning" if key == "group_2" and entry["gloss"] != "runs" else "adequate"}
+                for key, entry in entries.items()}
+            for key, entry in entries.items():
+                answers["adequacy_" + key] = {"type": "noul", "noul": .1 if answers[key]["choice"] == "meaning" else .95}
+            return httpx.Response(200, json={"answers": answers})
+        llm.hint_reviewer = JevHintReviewer(SecretStr("fixture"), .5, transport=httpx.MockTransport(judge))
+        with mock.patch.object(sdk_fixtures.historical.LlmProviderFallbackTests, "success", side_effect=generate):
+            hints = asyncio.run(llm.generate_hints_async("Der Hund läuft.", "The dog runs.", "German", "reader"))
+        self.assertEqual([h.hint for h in hints], ["meaning", "meaning", "runs"])
+        self.assertEqual(len(self.requests), 2)
 
     def test_single_character_translation_is_repaired_before_return(self):
         import asyncio

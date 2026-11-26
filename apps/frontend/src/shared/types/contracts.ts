@@ -10,6 +10,8 @@ export type HintGroup = {
   words: string[];
   hint: string;
   reason?: string | null;
+  review_kind?: "source" | "hint" | null;
+  grammar_note?: string | null;
 };
 
 /**

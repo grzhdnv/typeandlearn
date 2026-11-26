@@ -3,7 +3,7 @@ import { segmentGraphemes } from "./unicode.ts";
 
 export type HintAlignment = { version: "hint-links-v1"; offset_unit: "unicode_codepoint"; mode: "links" | "unit";
   links: { source_indices: number[]; target_ranges: [number, number][] }[] };
-export interface HintGroup { words: string[]; hint: string; source_indices?: number[] | null; available?: boolean; alignment?: HintAlignment | null }
+export interface HintGroup { words: string[]; hint: string; grammar_note?: string | null; source_indices?: number[] | null; available?: boolean; alignment?: HintAlignment | null }
 export interface HintSpan { word: string; start: number; end: number; group: HintGroup | null; sourceIndex?: number }
 
 export function hintWordKey(word: string): string {

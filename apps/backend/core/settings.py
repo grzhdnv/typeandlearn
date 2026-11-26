@@ -25,6 +25,9 @@ def _get_fallback_models() -> list[str]:
 class Settings(BaseModel):
     """Strongly typed configuration values for backend services."""
 
+    typesafe_api_key: SecretStr = Field(default_factory=lambda: SecretStr(os.getenv("TYPESAFE_API_KEY", "")))
+    jev_hint_review_enabled: bool = Field(default_factory=lambda: os.getenv("JEV_HINT_REVIEW_ENABLED", "false").lower() in {"1", "true", "yes"})
+    jev_hint_min_adequacy: float = Field(default_factory=lambda: float(os.getenv("JEV_HINT_MIN_ADEQUACY", "0.70")), ge=0, le=1)
     translation_provider: Literal["llm", "azure"] = Field(default_factory=lambda: cast(Literal["llm", "azure"], os.getenv("TRANSLATION_PROVIDER", "llm")), validate_default=True)
     azure_translator_key: SecretStr = Field(default_factory=lambda: SecretStr(os.getenv("AZURE_TRANSLATOR_KEY", "")))
     azure_translator_region: str = Field(default_factory=lambda: os.getenv("AZURE_TRANSLATOR_REGION", ""))

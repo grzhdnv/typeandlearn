@@ -32,6 +32,8 @@ export default defineConfig({
       env: {
         DATABASE_URL: `sqlite:///${join(testDirectory, "test.sqlite")}`,
         DEEPSEEK_API_KEY: "",
+        TYPESAFE_API_KEY: "",
+        JEV_HINT_REVIEW_ENABLED: "false",
         GROQ_API_KEY: "",
         OPENROUTER_API_KEY: "",
         TRANSLATION_PROVIDER: "llm",

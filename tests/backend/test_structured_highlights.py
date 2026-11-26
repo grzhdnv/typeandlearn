@@ -36,6 +36,20 @@ class StructuredHighlightTests(unittest.TestCase):
         self.assertEqual([result.hint[a:b] for link in result.alignment.links if link.source_indices == [0] for a, b in link.target_ranges], ["She", "she"])
         self.assertEqual(HintGroup.model_validate_json(result.model_dump_json()).model_dump(), result.model_dump())
 
+    def test_omitted_separators_bind_to_exact_saved_gloss(self):
+        groups = [{"word_indices": [0, 1], "mode": "links", "hint": "this pressure",
+                   "english_spans": [{"word_indices": [0], "text": "this"}, {"word_indices": [1], "text": "pressure"}]}]
+        hint = bind_group_hints("diesen Druck", LinkedGroupHints.model_validate({"translation_hints": groups}))[0]
+        assert hint.alignment
+        self.assertEqual([link.target_ranges for link in hint.alignment.links], [[(0, 4)], [(5, 13)]])
+
+    def test_single_owner_receives_whole_saved_gloss_with_alternatives(self):
+        groups = [{"word_indices": [0], "hint": "releasing / letting go", "mode": "links",
+                   "english_spans": [{"word_indices": [0], "text": "releasing"}]}]
+        hint = bind_group_hints("entlassend", LinkedGroupHints.model_validate({"translation_hints": groups}))[0]
+        assert hint.alignment
+        self.assertEqual(hint.alignment.links[0].target_ranges, [(0, len(hint.hint))])
+
     def test_wire_segments_reject_changed_wording_ids_and_unsignaled_whole_units(self):
         baseline = {"translation_hints": [{"word_indices": [0, 1], "hint": "calls", "mode": "links",
             "english_spans": [{"text": "calls", "word_indices": [0, 1]}]}]}
@@ -133,7 +147,7 @@ class SavedHighlightTests(unittest.TestCase):
     def setUp(self):
         fixtures.TextApiTests.setUp(cast(fixtures.TextApiTests, self))
         self.repo = TextRepository(self.engine)
-        self.hint = HintGroup(words=["Der", "Hund", "läuft"], hint="The dog runs", source_indices=[0, 1, 2],
+        self.hint = HintGroup(words=["Der", "Hund", "läuft"], hint="The dog runs", source_indices=[0, 1, 2], grammar_note="Present tense: laufen.",
             alignment=HintAlignment(mode="links", links=[HintLink(source_indices=[0], target_ranges=[(0, 3)]),
                 HintLink(source_indices=[1], target_ranges=[(4, 7)]), HintLink(source_indices=[2], target_ranges=[(8, 12)])]))
         self.llm.translate_text_async.return_value = SentenceTranslation(translation="The dog runs.", translation_hints=[self.hint])
@@ -162,6 +176,7 @@ class SavedHighlightTests(unittest.TestCase):
         self.assertEqual(self.edit(hints=["[1:The] [2:dog] [3:runs]"]).status_code, 200)
         row = self.repo.load_sentences(self.ident, "owner_local_default")[0]
         self.assertNotIn("alignment", (row.translation_hints or [])[0])
+        self.assertNotIn("grammar_note", (row.translation_hints or [])[0])
         self.assertFalse(self.repo._rebuildable_hints(row))
         self.assertEqual((row.alignment_metadata or {})["review_reason"], "manual_edit")
         self.assertEqual(self.data()["original_paragraphs"][0]["sentences"][0]["translation_hints"][0]["hint"], "[1:The] [2:dog] [3:runs]")
@@ -169,8 +184,10 @@ class SavedHighlightTests(unittest.TestCase):
     def test_noop_edit_preserves_exact_links_but_translation_edit_invalidates_them(self):
         self.assertEqual(self.edit().status_code, 200)
         self.assertIn("alignment", (self.repo.load_sentences(self.ident, "owner_local_default")[0].translation_hints or [])[0])
+        self.assertEqual((self.repo.load_sentences(self.ident, "owner_local_default")[0].translation_hints or [])[0]["grammar_note"], "Present tense: laufen.")
         self.assertEqual(self.edit(translation="The dog is running.").status_code, 200)
         self.assertNotIn("alignment", (self.repo.load_sentences(self.ident, "owner_local_default")[0].translation_hints or [])[0])
+        self.assertNotIn("grammar_note", (self.repo.load_sentences(self.ident, "owner_local_default")[0].translation_hints or [])[0])
 
     def test_explicit_refresh_of_known_automatic_evidence_compares_the_full_old_annotations(self):
         row = self.repo.load_sentences(self.ident, "owner_local_default")[0]

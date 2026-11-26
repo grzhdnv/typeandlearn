@@ -36,6 +36,14 @@ class EnglishHintSpan(BaseModel):
 
 
 class LinkedGroupHint(GroupHint):
+    grammar_note: str | None = Field(default=None, max_length=180,
+        description="Optional short learner-facing explanation of the SOURCE grammar; omit when unnecessary or uncertain.")
+
+    @field_validator("grammar_note")
+    @classmethod
+    def clean_grammar_note(cls, value: str | None) -> str | None:
+        return value.strip() or None if value is not None else None
+
     hint: str = Field(description="A contextual gloss; empty only when source_issue explains unclear source wording.")
     source_issue: str | None = Field(default=None, description="Brief source wording problem; isolate only the unclear occurrences, never guess a repaired source.")
 
@@ -48,7 +56,7 @@ class LinkedGroupHint(GroupHint):
     def check_source_issue(self):
         if self.source_issue is not None:
             self.source_issue = self.source_issue.strip()
-            if not self.source_issue or self.hint or self.english_spans or self.mode != "unit":
+            if not self.source_issue or self.hint or self.english_spans or self.mode != "unit" or self.grammar_note:
                 raise ValueError("Unclear source uses a nonempty source_issue, empty gloss/spans and unit mode")
         elif not self.hint:
             raise ValueError("A clear source group requires a contextual gloss")
