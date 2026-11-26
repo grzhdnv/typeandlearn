@@ -29,6 +29,14 @@ llm_service = LlmService(
     governor=ProviderGovernor(engine, settings),
 )
 
+if settings.jev_hint_review_enabled:
+    from services.jev_hints import JevHintReviewer
+    from repositories.llm_log_repository import LlmLogRepository
+    if not settings.typesafe_api_key.get_secret_value():
+        raise ValueError("JEV_HINT_REVIEW_ENABLED requires TYPESAFE_API_KEY")
+    llm_service.hint_reviewer = JevHintReviewer(settings.typesafe_api_key, settings.jev_hint_min_adequacy,
+                                                audit=LlmLogRepository(engine))
+
 azure_translation_service = (AzureTranslationService(settings, ProviderGovernor(engine, settings), cache_repository)
                              if settings.translation_provider == "azure" else None)
 llm_service.translation_engine = azure_translation_service

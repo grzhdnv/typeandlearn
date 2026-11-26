@@ -13,7 +13,7 @@ def main() -> int:
         environment = {
             **os.environ,
             "DATABASE_URL": f"sqlite:///{Path(directory) / 'tests.sqlite'}",
-            "DEEPSEEK_API_KEY": "", "GROQ_API_KEY": "", "OPENROUTER_API_KEY": "",
+            "DEEPSEEK_API_KEY": "", "TYPESAFE_API_KEY": "", "JEV_HINT_REVIEW_ENABLED": "false", "GROQ_API_KEY": "", "OPENROUTER_API_KEY": "",
             "EMBEDDED_WORKER_ENABLED": "false", "AUTH_MODE": "local",
             "TRANSLATION_PROVIDER": "llm", "AZURE_TRANSLATOR_KEY": "", "AZURE_TRANSLATOR_REGION": "",
         }

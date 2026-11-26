@@ -65,13 +65,32 @@ test("unclear source wording is explained without a false hint or failed transla
     { words: ["an"], source_indices: [0], hint: "", available: false, reason: "Stray preposition before a name; check the source." },
     { words: ["Marlin", "Holt"], source_indices: [1, 2], hint: "Marlin Holt" },
   ] };
-  await page.route("**/api/texts/984", route => route.fulfill({ json: { data: { id: 984, title: "Unclear wording", language: "German", status: "processed", enrichment_stage: "completed", total_sentences: 1, completed_sentences: 0,
+  await page.route("**/api/texts/984", route => route.fulfill({ json: { data: { id: 984, title: "Unclear wording",
+    source_import: { kind: "youtube", url: "https://www.youtube.com/watch?v=abcdefghijk", title: "Caption source", original_text: "an Marlin Holt", cues: [
+      { start: 5.759, end: 8.07, text: "an Marlin Holt" }, { start: 8.08, end: 10, text: "an Marlin Holt" }] }, language: "German", status: "processed", enrichment_stage: "completed", total_sentences: 1, completed_sentences: 0,
     original_paragraphs: [{ index: 0, sentences: [sentence] }], practice_sentences: [], top_words: [] } } }));
   await page.goto("/practice/984");
   await expect(page.getByText("Source wording needs review (an): Stray preposition before a name; check the source.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Listen at 0:05" })).toHaveAttribute("href", "https://www.youtube.com/watch?v=abcdefghijk&t=5");
   await page.locator("#typing-hidden-input").focus();
   await page.keyboard.down("Alt");
   await expect(page.locator("#word-hint")).toContainText("an (no reliable hint)");
   await expect(page.locator("[data-hint-translation]")).toHaveCount(0);
   await page.keyboard.up("Alt");
+});
+
+test("unresolved learning hints show the hint warning and leave caption review for source issues", async ({ page }) => {
+  const source = "Er geht heim.";
+  const sentence = { index: 0, text: source, translation: "He goes home.", hint_status: "partial",
+    translation_hints: [{ words: ["geht"], source_indices: [1], hint: "", available: false, review_kind: "hint",
+      reason: "The proposed hint could not be verified after one revision." }] };
+  await page.route("**/api/texts/984", route => route.fulfill({ json: { data: { id: 984, title: "Hint review",
+    language: "German", status: "processed", enrichment_stage: "completed", total_sentences: 1, completed_sentences: 0,
+    source_import: { kind: "youtube", url: "https://www.youtube.com/watch?v=abcdefghijk", original_text: source,
+      cues: [{ start: 5, end: 7, text: source }] },
+    original_paragraphs: [{ index: 0, sentences: [sentence] }], practice_sentences: [], top_words: [] } } }));
+  await page.goto("/practice/984");
+  await expect(page.getByText(/Learning hint needs review \(geht\)/)).toBeVisible();
+  await expect(page.getByRole("link", { name: /Listen at/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Retry hints" })).toBeVisible();
 });

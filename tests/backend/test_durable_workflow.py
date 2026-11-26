@@ -526,7 +526,7 @@ class DurableWorkflowTests(unittest.TestCase):
         after = self.data(ident)["original_paragraphs"][0]["sentences"][0]
         self.assertEqual(after["translation"], original["translation"])
         self.assertEqual(after["alignment_metadata"]["raw_projection"], case["raw_alignment"]["raw_projection"])
-        self.assertEqual(after["alignment_metadata"]["derivation_version"], "semantic-hints-v1")
+        self.assertEqual(after["alignment_metadata"]["derivation_version"], "semantic-hints-v2")
         self.assertEqual(next(h["hint"] for h in after["translation_hints"] if h["words"] == ["dass"]), "that")
         azure.translate_text_async.assert_awaited_once()
         self.llm.translate_text_async.assert_not_awaited()

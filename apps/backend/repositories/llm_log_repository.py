@@ -56,6 +56,8 @@ class LlmLogRepository:
                 data = json.loads(response or "{}")
             except (ValueError, TypeError):
                 data = {}
+            if row.provider == "typesafe" and error_type and status_code is not None and status_code < 400:
+                row.status = "failed"
             if isinstance(data, dict):
                 error = data.get("error")
                 if isinstance(error, dict) and error.get("type") == "typeandlearn_policy":
@@ -66,6 +68,8 @@ class LlmLogRepository:
                         value = usage.get(key)
                         return max(0, int(value)) if isinstance(value, (int, float)) else None
                     row.prompt_tokens, row.completion_tokens = number("prompt_tokens"), number("completion_tokens")
+                    if row.provider == "typesafe":
+                        row.prompt_tokens, row.completion_tokens = number("input_tokens"), number("output_tokens")
                     if row.prompt_tokens is not None and row.completion_tokens is not None:
                         row.total_tokens = row.prompt_tokens + row.completion_tokens
                     details = usage.get("prompt_tokens_details")

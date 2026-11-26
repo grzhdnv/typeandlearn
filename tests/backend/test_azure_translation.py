@@ -281,7 +281,7 @@ class AzurePipelineTests(unittest.TestCase):
         self.assertTrue(self.worker.process_one_job())
         after = self.client.get(f"/texts/{ident}").json()["data"]["original_paragraphs"][0]["sentences"][0]
         self.assertEqual(after["hint_status"], "ready")
-        self.assertEqual(after["alignment_metadata"]["derivation_version"], "semantic-hints-v1")
+        self.assertEqual(after["alignment_metadata"]["derivation_version"], "semantic-hints-v2")
         self.assertEqual(after["alignment_metadata"]["raw_projection"], CASES[0]["projection"])
         self.assertEqual(len(self.requests), 1)
 
@@ -449,5 +449,5 @@ class AzurePipelineTests(unittest.TestCase):
         self.assertEqual(new["translation"], case["translation"])
         self.assertEqual(new["translation_hints"][0]["hint"], "New semantic gloss")
         self.assertEqual(new["alignment_metadata"]["raw_projection"], case["projection"])
-        self.assertEqual(new["alignment_metadata"]["derivation_version"], "semantic-hints-v1")
+        self.assertEqual(new["alignment_metadata"]["derivation_version"], "semantic-hints-v2")
         self.llm.generate_hints_async.assert_awaited_once_with(case["source"], case["translation"], "German", "owner_local_default")

@@ -29,6 +29,18 @@ class TeachingHintCases(unittest.TestCase):
         self.assertEqual(next(h.hint for h in fourth if h.words == ["dass"]), "that")
         self.assertEqual(next(h.hint for h in fourth if "mich" in h.words), "I'm glad")
 
+    def test_contraction_cannot_mix_linked_and_unlinked_characters(self):
+        for apostrophe in ("'", "’"):
+            contraction = f"I{apostrophe}m"
+            draft = LinkedGroupHints.model_validate({"translation_hints": [{
+                "word_indices": [0, 1], "hint": contraction + " glad", "mode": "links",
+                "english_spans": [{"text": "I", "word_indices": []},
+                                  {"text": apostrophe + "m", "word_indices": [0]},
+                                  {"text": " glad", "word_indices": [1]}],
+            }]})
+            with self.assertRaisesRegex(ValueError, "one shared source mapping"):
+                bind_group_hints("Bin froh", draft)
+
     def test_uppercase_indefinite_article_is_a_valid_gloss(self):
         result = bind_group_hints("Einen", LinkedGroupHints.model_validate({"translation_hints":[
             {"word_indices":[0], "hint":"A", "mode":"links", "english_spans":[{"text":"A", "word_indices":[0]}]}]}))
