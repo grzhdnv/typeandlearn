@@ -1,6 +1,7 @@
 """Review structurally valid teaching hints against their source context."""
 import asyncio
 import json
+import math
 import time
 from collections.abc import Awaitable, Callable
 from typing import Literal
@@ -11,6 +12,7 @@ from pydantic import BaseModel, Field, SecretStr
 from pydantic_ai.exceptions import ModelHTTPError, UnexpectedModelBehavior
 from schemas.optional_hints import LinkedGroupHint, LinkedGroupHints
 from services.hint_validation import bind_group_hints
+from services.provider_governor import ProviderBudgetExceeded, ProviderGovernor, QuotaUnavailable
 
 from core.llm_context import llm_check_active
 from core.work_context import LeaseLostError
@@ -50,8 +52,9 @@ class HintDecision(BaseModel):
 
 class JevHintReviewer:
     def __init__(self, key: SecretStr, threshold: float, *, audit: LlmLogRepository | None = None,
+                 governor: ProviderGovernor | None = None,
                  transport: httpx.AsyncBaseTransport | None = None):
-        self.key, self.threshold, self.audit, self.transport = key, threshold, audit, transport
+        self.key, self.threshold, self.audit, self.governor, self.transport = key, threshold, audit, governor, transport
 
     async def review(self, source: str, translation: str, language: str, owner: str,
                      hints: list[HintGroup]) -> dict[int, HintDecision]:
@@ -77,17 +80,48 @@ class JevHintReviewer:
                         "criteria": CRITERIA}
                 payload = {"model": MODEL, "state": json.dumps({"language": language, "source": source,
                     "translation": translation, "groups": entries}, ensure_ascii=False), "questions": questions}
+                payload_json = json.dumps(payload)
+                payload_bytes = payload_json.encode("utf-8")
+                input_bound = len(payload_bytes) + 256
+                token_estimate = math.ceil(len(payload_bytes) / 3) + 128
+                max_output = max(128, 32 * len(questions))
                 if check := llm_check_active.get():
                     await asyncio.to_thread(check)
                 log_id = None
                 if self.audit:
-                    log_id = await asyncio.to_thread(self.audit.start, owner, "hint_adequacy", "typesafe", MODEL, json.dumps(payload))
+                    log_id = await asyncio.to_thread(self.audit.start, owner, "hint_adequacy", "typesafe", MODEL, payload_json)
                     if not log_id:
                         raise LeaseLostError("Text removed before hint review")
+                call_id = None
+                dispatched = False
                 before = time.monotonic()
                 response = None
                 error_type = None
+                blocked_status = None
+                blocked_body = None
                 try:
+                    if self.governor:
+                        try:
+                            call_id = await asyncio.to_thread(
+                                self.governor.reserve, "typesafe", MODEL, owner, "hint_adequacy",
+                                input_bound, token_estimate, max_output,
+                            )
+                        except ProviderBudgetExceeded as error:
+                            blocked_status = 400 if error.details.get("code") == "provider_request_capacity" else 402
+                            blocked_body = json.dumps({"error": {"type": "typeandlearn_policy", **error.details,
+                                "message": "AI allowance cannot fit this request"}})
+                            raise
+                        except QuotaUnavailable as error:
+                            blocked_status = 429
+                            blocked_body = json.dumps({"error": {"type": "typeandlearn_policy", "code": "provider_quota",
+                                "retry_after_seconds": math.ceil(error.wait_seconds),
+                                "message": "Provider quota is unavailable; retry later"}})
+                            raise
+                        if self.audit and log_id:
+                            await asyncio.to_thread(self.audit.attach_call, log_id, call_id)
+                    if check := llm_check_active.get():
+                        await asyncio.to_thread(check)
+                    dispatched = True
                     response = await client.post("https://api.typesafe.ai/v1/systemone", json=payload,
                         headers={"Authorization": "Bearer " + self.key.get_secret_value()})
                     if not response.is_success:
@@ -106,12 +140,40 @@ class JevHintReviewer:
                         judgments[index] = HintDecision(diagnosis=diagnosis, adequacy=adequacy.noul)
                 except BaseException as error:
                     error_type = type(error).__name__
+                    if not dispatched and blocked_status is None and isinstance(error, LeaseLostError):
+                        blocked_status = 409
+                        blocked_body = json.dumps({"error": {"type": "typeandlearn_policy", "code": "lease_lost",
+                            "message": "Worker lost lease before request dispatch"}})
                     raise
                 finally:
+                    if call_id and self.governor:
+                        if not dispatched:
+                            await asyncio.shield(asyncio.to_thread(self.governor.cancel_undispatched, call_id))
+                        else:
+                            parsed_body: dict = {}
+                            if response is not None:
+                                try:
+                                    raw_json = response.json()
+                                    if isinstance(raw_json, dict):
+                                        parsed_body = raw_json
+                                except (ValueError, UnicodeDecodeError):
+                                    parsed_body = {}
+                            await asyncio.shield(asyncio.to_thread(
+                                self.governor.finish,
+                                call_id,
+                                response.status_code if response is not None else None,
+                                parsed_body,
+                                dict(response.headers) if response is not None else None,
+                            ))
                     if self.audit and log_id:
+                        log_status = blocked_status if blocked_status is not None else (
+                            response.status_code if response is not None else None
+                        )
+                        log_response = blocked_body if blocked_body is not None else (
+                            response.text if response is not None and response.is_success else None
+                        )
                         await asyncio.shield(asyncio.to_thread(self.audit.finish, log_id,
-                            response.status_code if response is not None else None,
-                            response.text if response is not None and response.is_success else None,
+                            log_status, log_response,
                             round((time.monotonic() - before) * 1000), error_type))
         return judgments
 

@@ -15,10 +15,23 @@ from sqlmodel import Session, select, col
 
 from core.settings import Settings
 from core.work_context import work_lease, defer_capacity
-from models.jobs import BackgroundJobRecord
+from models.jobs import BackgroundJobRecord, utc_now
 from models.cache import TokenUsageRecord
 from models.providers import ProviderCallRecord, ProviderGateRecord
 from services.provider_errors import is_structured_output_failure
+
+
+PENDING_CALL_STATUSES = ("reserved", "unknown", "replay_authorized")
+
+
+def pending_tokens_for_owner(session: Session, owner_id: str, day_start: float) -> int:
+    """Return owner's unfinalized/uncertain token reservations since UTC day_start."""
+    pending = session.exec(select(func.coalesce(func.sum(ProviderCallRecord.tokens), 0)).where(
+        ProviderCallRecord.owner_id == owner_id,
+        ProviderCallRecord.created_at >= day_start,
+        col(ProviderCallRecord.status).in_(PENDING_CALL_STATUSES),
+    )).one()
+    return int(pending)
 
 
 class QuotaUnavailable(RuntimeError):
@@ -82,20 +95,33 @@ class ProviderGovernor:
         if job is None:
             from core.work_context import LeaseLostError
             raise LeaseLostError("Work was deleted before admission")
-        if job.worker_id != lease.worker_id or job.status != "leased" or job.work_identity != lease.identity:
+        leased_until = job.leased_until
+        if leased_until is not None and leased_until.tzinfo is None:
+            leased_until = leased_until.replace(tzinfo=timezone.utc)
+        if (
+            job.worker_id != lease.worker_id
+            or job.status != "leased"
+            or job.work_identity != lease.identity
+            or leased_until is None
+            or leased_until <= utc_now()
+        ):
             from core.work_context import LeaseLostError
             raise LeaseLostError("Worker no longer owns this work")
         calls = session.exec(select(ProviderCallRecord).where(
             ProviderCallRecord.background_work_key == lease.identity, ProviderCallRecord.owner_id == owner,
             col(ProviderCallRecord.status).in_(["unknown", "reserved", "succeeded"]))).all()
-        for call in calls:
+        claimed_at = (job.payload or {}).get("claimed_at")
+        if isinstance(claimed_at, (int, float)):
+            stamp = float(claimed_at)
+        else:
             stamp = job.updated_at.replace(tzinfo=timezone.utc).timestamp() if job.updated_at.tzinfo is None else job.updated_at.timestamp()
+        for call in calls:
             if call.status in {"unknown", "reserved"} or call.created_at < stamp:
                 raise ProviderBudgetExceeded("Earlier attempt requires replay review", code="uncertain_provider_request")
 
     def reserve(self, provider: str, model: str, owner: str, task: str,
                 input_bound: int, token_estimate: int, max_output: int) -> str:
-        if provider not in ("groq", "deepseek", "openrouter"):
+        if provider not in ("groq", "deepseek", "openrouter", "typesafe"):
             raise ValueError("Unsupported quota provider")
         if provider == "openrouter" and not model.endswith(":free"):
             raise ValueError("OpenRouter quota policy permits only :free models")
@@ -172,11 +198,7 @@ class ProviderGovernor:
                         reset_at=reset.timestamp(),
                     )
 
-            pending = session.exec(select(func.coalesce(func.sum(ProviderCallRecord.tokens), 0)).where(
-                ProviderCallRecord.owner_id == owner,
-                ProviderCallRecord.created_at >= day_start,
-                ProviderCallRecord.status.in_(["reserved", "unknown", "replay_authorized"]),  # pyright: ignore[reportAttributeAccessIssue]
-            )).one()
+            pending = pending_tokens_for_owner(session, owner, day_start)
             used = session.exec(select(func.coalesce(func.sum(TokenUsageRecord.total_tokens), 0)).where(
                 TokenUsageRecord.owner_id == owner, TokenUsageRecord.created_at >= today,
             )).one()
@@ -231,6 +253,16 @@ class ProviderGovernor:
             session.commit()
             return call_id
 
+    def cancel_undispatched(self, call_id: str) -> None:
+        """Release only a local reservation whose caller has not dispatched HTTP."""
+        with Session(self.engine) as session:
+            self._lock(session)
+            row = session.get(ProviderCallRecord, call_id)
+            if row is not None and row.status == "reserved":
+                row.status, row.tokens, row.cost_microusd = "cancelled", 0, 0
+                session.add(row)
+                session.commit()
+
     def cancel_undispatched_characters(self, call_id: str) -> None:
         """Release only a local reservation whose caller has not dispatched HTTP."""
         with Session(self.engine) as session:
@@ -272,8 +304,15 @@ class ProviderGovernor:
             reserved_tokens = call.tokens
             call.status_code = status_code
             usage = body.get("usage")
-            if isinstance(usage, dict) and "prompt_tokens" in usage and "completion_tokens" in usage:
-                inputs, outputs = max(0, int(usage["prompt_tokens"])), max(0, int(usage["completion_tokens"]))
+            prompt_key, completion_key = (
+                ("input_tokens", "output_tokens") if call.provider == "typesafe" else ("prompt_tokens", "completion_tokens")
+            )
+            if (
+                isinstance(usage, dict)
+                and isinstance(usage.get(prompt_key), (int, float))
+                and isinstance(usage.get(completion_key), (int, float))
+            ):
+                inputs, outputs = max(0, int(usage[prompt_key])), max(0, int(usage[completion_key]))
                 details = usage.get("prompt_tokens_details") or {}
                 cached = int(usage.get("prompt_cache_hit_tokens") or details.get("cached_tokens") or 0)
                 call.tokens = max(0, inputs + outputs - (cached if call.provider == "groq" else 0))

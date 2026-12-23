@@ -20,13 +20,15 @@ cache_repository = CacheRepository(engine)
 job_repository = JobRepository(engine)
 analytics_repository = AnalyticsRepository(engine)
 
+provider_governor = ProviderGovernor(engine, settings)
+
 llm_service = LlmService(
     str(settings.translation_prompt_file),
     str(settings.practice_prompt_file),
     settings.model_name,
     settings.structured_model_name,
     settings.fallback_models,
-    governor=ProviderGovernor(engine, settings),
+    governor=provider_governor,
 )
 
 if settings.jev_hint_review_enabled:
@@ -34,10 +36,14 @@ if settings.jev_hint_review_enabled:
     from repositories.llm_log_repository import LlmLogRepository
     if not settings.typesafe_api_key.get_secret_value():
         raise ValueError("JEV_HINT_REVIEW_ENABLED requires TYPESAFE_API_KEY")
-    llm_service.hint_reviewer = JevHintReviewer(settings.typesafe_api_key, settings.jev_hint_min_adequacy,
-                                                audit=LlmLogRepository(engine))
+    llm_service.hint_reviewer = JevHintReviewer(
+        settings.typesafe_api_key,
+        settings.jev_hint_min_adequacy,
+        audit=LlmLogRepository(engine),
+        governor=provider_governor,
+    )
 
-azure_translation_service = (AzureTranslationService(settings, ProviderGovernor(engine, settings), cache_repository)
+azure_translation_service = (AzureTranslationService(settings, provider_governor, cache_repository)
                              if settings.translation_provider == "azure" else None)
 llm_service.translation_engine = azure_translation_service
 

@@ -17,6 +17,7 @@ translations, and practice-sentence generation.
 - Optional [grammar notes](docs/grammar-notes-trial-2026-11-25.md) appear below the English hint.
 - When caption timing is unambiguous, the source warning links to the relevant point in the video.
 - Optional Jev review can request one revision of an inadequate hint.
+- See [Mac mini deployment](docs/mac-mini-deploy.md) for the invite-only setup with Cloudflare Access.
 
 Older evaluation records use relative paths and redacted provider request IDs.
 

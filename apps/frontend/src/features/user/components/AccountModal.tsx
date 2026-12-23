@@ -131,7 +131,11 @@ export const AccountModal: Component<AccountModalProps> = (props) => {
                 <div class="flex justify-between items-center">
                   <span class="text-on-surface-variant">Authentication:</span>
                   <span class="uppercase tracking-wider">
-                    {profile()?.auth_mode === "jwt" ? "Managed JWT" : "Local Workspace Default"}
+                    {profile()?.auth_mode === "cloudflare_access"
+                      ? "Cloudflare Access"
+                      : profile()?.auth_mode === "jwt"
+                        ? "Managed JWT"
+                        : "Local Workspace Default"}
                   </span>
                 </div>
                 <div class="flex justify-between items-center">

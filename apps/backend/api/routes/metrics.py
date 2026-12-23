@@ -1,11 +1,13 @@
 """API route for Prometheus-compatible telemetry and operational metrics."""
 
-from typing import Dict
+import hmac
+from typing import Annotated, Dict
 
-from fastapi import APIRouter, Response
+from fastapi import APIRouter, Header, HTTPException, Request, Response, status
 from sqlmodel import Session, col, func, select
 
 from core.database import engine
+from core.settings import settings as default_settings
 from core.telemetry import format_prometheus_metrics
 from models.cache import TokenUsageRecord
 from models.jobs import BackgroundJobRecord
@@ -13,9 +15,39 @@ from models.jobs import BackgroundJobRecord
 router = APIRouter(tags=["telemetry"])
 
 
+def _authorize_metrics(request: Request, authorization: str | None) -> None:
+    app_settings = getattr(request.app.state, "settings", None) or default_settings
+    expected = app_settings.metrics_auth_token.get_secret_value().strip()
+    if expected:
+        if not authorization or not authorization.startswith("Bearer "):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Missing metrics bearer token",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+        provided = authorization.removeprefix("Bearer ").strip()
+        if not hmac.compare_digest(provided, expected):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid metrics bearer token",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+        return
+
+    if app_settings.environment == "production":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Metrics endpoint requires METRICS_AUTH_TOKEN in production",
+        )
+
+
 @router.get("/metrics")
-def get_metrics() -> Response:
+def get_metrics(
+    request: Request,
+    authorization: Annotated[str | None, Header(alias="Authorization")] = None,
+) -> Response:
     """Return Prometheus-formatted operational telemetry and background queue metrics."""
+    _authorize_metrics(request, authorization)
     extra_metrics: Dict[str, object] = {
         "typeandlearn_app_info{version=\"1.0.0\"}": 1,
     }
