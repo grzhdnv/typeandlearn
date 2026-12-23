@@ -8,7 +8,7 @@ from core.auth import get_current_owner_id
 from core.database import engine
 from models.cache import TokenUsageRecord
 from models.llm_logs import LlmLogRecord
-from models.providers import ProviderCallRecord
+from services.provider_governor import pending_tokens_for_owner
 
 router = APIRouter(prefix="/llm-logs", tags=["llm logs"])
 
@@ -20,12 +20,10 @@ def usage(request: Request, response: Response, owner_id: Annotated[str, Depends
     with Session(engine) as session:
         used = session.exec(select(func.coalesce(func.sum(TokenUsageRecord.total_tokens), 0)).where(
             TokenUsageRecord.owner_id == owner_id, TokenUsageRecord.created_at >= today)).one()
-        pending = session.exec(select(func.coalesce(func.sum(ProviderCallRecord.tokens), 0)).where(
-            ProviderCallRecord.owner_id == owner_id, ProviderCallRecord.created_at >= today.timestamp(),
-            col(ProviderCallRecord.status).in_(["reserved", "unknown"]))).one()
+        pending = pending_tokens_for_owner(session, owner_id, today.timestamp())
     limit = request.app.state.settings.daily_token_limit
-    return {"used": int(used), "pending": int(pending), "limit": limit or None,
-            "remaining": max(0, limit - int(used) - int(pending)) if limit else None,
+    return {"used": int(used), "pending": pending, "limit": limit or None,
+            "remaining": max(0, limit - int(used) - pending) if limit else None,
             "resets_at": (today + timedelta(days=1)).isoformat()}
 
 

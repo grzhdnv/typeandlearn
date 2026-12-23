@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from typing import Any, Dict, Optional
 
 from fastapi import FastAPI, Response, status
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlmodel import Session
 
@@ -17,7 +18,7 @@ from api.routes.user import router as user_router
 from api.routes.vocabulary import router as vocabulary_router
 from core.database import engine, init_db
 from core.logging import setup_logging
-from core.settings import Settings
+from core.settings import settings as default_settings
 from core.middleware import CorrelationIdMiddleware
 
 
@@ -32,7 +33,8 @@ async def lifespan(app: FastAPI):
     if not llm_service.is_configured:
         logging.getLogger(__name__).info(
             "INFO: Running in offline mode: LLM service is not configured "
-            "(missing DEEPSEEK_API_KEY/GROQ_API_KEY). Core library and typing practice functions are active."
+            "(missing OPENROUTER_API_KEY/GROQ_API_KEY/DEEPSEEK_API_KEY). "
+            "Core library and typing practice functions are active."
         )
 
     import asyncio
@@ -57,8 +59,20 @@ async def lifespan(app: FastAPI):
 def create_app(custom_settings: Optional[Any] = None) -> FastAPI:
     """Instantiate and configure the FastAPI application."""
     setup_logging()
+    app_settings = custom_settings if custom_settings is not None else default_settings
+    if hasattr(app_settings, "validate_deployment_security"):
+        app_settings.validate_deployment_security()
+
     application = FastAPI(title="TypeAndLearn API", lifespan=lifespan)
-    application.state.settings = custom_settings if custom_settings is not None else Settings()
+    application.state.settings = app_settings
+    if getattr(app_settings, "cors_origins", None):
+        application.add_middleware(
+            CORSMiddleware,
+            allow_origins=app_settings.cors_origins,
+            allow_credentials=True,
+            allow_methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
+            allow_headers=["Authorization", "Content-Type", "X-Request-ID", "X-Correlation-ID"],
+        )
     application.add_middleware(CorrelationIdMiddleware)
 
     @application.get("/healthz", tags=["health"])

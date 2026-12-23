@@ -112,8 +112,15 @@ const App: Component<AppProps> = (props) => {
           <span class="font-mono-label text-mono-label uppercase tracking-widest text-primary">
             typeandlearn
           </span>
-          <div class="flex gap-6 font-mono-sm text-mono-sm text-on-surface-variant opacity-60">
-            <span>Prototype v2 (Local Development)</span>
+          <div class="flex items-center gap-6 font-mono-sm text-mono-sm text-on-surface-variant opacity-75">
+            <span>Guided language-learning typing practice</span>
+            <button
+              type="button"
+              class="underline hover:text-primary transition-colors cursor-pointer"
+              onClick={() => setIsAccountModalOpen(true)}
+            >
+              Privacy &amp; Data
+            </button>
           </div>
           <span class="font-mono-sm text-mono-sm text-on-surface-variant opacity-60">
             © 2026 typeandlearn.

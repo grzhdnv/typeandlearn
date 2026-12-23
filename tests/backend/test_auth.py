@@ -23,7 +23,7 @@ class TestAuthentication(unittest.TestCase):
         self.client = self.enterContext(TestClient(create_app()))
 
     def tearDown(self):
-        settings.auth_mode = self.original_auth_mode
+        settings.auth_mode = self.original_auth_mode  # type: ignore[assignment]
         settings.jwt_secret = self.original_secret
 
     def test_local_mode_default_owner(self):

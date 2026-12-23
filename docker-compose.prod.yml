@@ -1,0 +1,123 @@
+x-prod-backend-env: &prod-backend-env
+  DATABASE_URL: postgresql+psycopg://typeandlearn:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.prod}@postgres:5432/typeandlearn
+  ENVIRONMENT: production
+  AUTH_MODE: ${AUTH_MODE:-cloudflare_access}
+  CF_ACCESS_TEAM_DOMAIN: ${CF_ACCESS_TEAM_DOMAIN:-}
+  CF_ACCESS_AUDIENCE: ${CF_ACCESS_AUDIENCE:-}
+  JWT_SECRET: ${JWT_SECRET:-}
+  JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+  JWT_AUDIENCE: ${JWT_AUDIENCE:-}
+  JWT_ISSUER: ${JWT_ISSUER:-}
+  CORS_ORIGINS: ${CORS_ORIGINS:-}
+  METRICS_AUTH_TOKEN: ${METRICS_AUTH_TOKEN:?Set METRICS_AUTH_TOKEN in .env.prod}
+  MODEL_NAME: ${MODEL_NAME:-openrouter:nvidia/nemotron-3-ultra-550b-a55b:free}
+  STRUCTURED_MODEL_NAME: ${STRUCTURED_MODEL_NAME:-openrouter:nvidia/nemotron-3-ultra-550b-a55b:free}
+  FALLBACK_MODELS: ${FALLBACK_MODELS:-[]}
+  TRANSLATION_PROVIDER: ${TRANSLATION_PROVIDER:-llm}
+  DAILY_TOKEN_LIMIT: ${DAILY_TOKEN_LIMIT:-50000}
+  PROMPT_VERSION: ${PROMPT_VERSION:-v15-source-spans}
+  LLM_MAX_OUTPUT_TOKENS: ${LLM_MAX_OUTPUT_TOKENS:-2048}
+  LLM_ANNOTATION_MAX_OUTPUT_TOKENS: ${LLM_ANNOTATION_MAX_OUTPUT_TOKENS:-8192}
+  LLM_PRACTICE_MAX_OUTPUT_TOKENS: ${LLM_PRACTICE_MAX_OUTPUT_TOKENS:-4096}
+  LLM_MAX_REQUEST_BYTES: ${LLM_MAX_REQUEST_BYTES:-32000}
+  TRANSLATION_CONCURRENCY: ${TRANSLATION_CONCURRENCY:-3}
+  TRANSLATION_BATCH_INPUT_TOKENS: ${TRANSLATION_BATCH_INPUT_TOKENS:-6000}
+  OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+  OPENROUTER_RPM: ${OPENROUTER_RPM:-16}
+  OPENROUTER_RPD: ${OPENROUTER_RPD:-40}
+  OPENROUTER_MAX_WAIT_SECONDS: ${OPENROUTER_MAX_WAIT_SECONDS:-10}
+  DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+  DEEPSEEK_DAILY_USD: ${DEEPSEEK_DAILY_USD:-0.50}
+  DEEPSEEK_MONTHLY_USD: ${DEEPSEEK_MONTHLY_USD:-5}
+  DEEPSEEK_INPUT_USD_PER_MTOK: ${DEEPSEEK_INPUT_USD_PER_MTOK:-0.30}
+  DEEPSEEK_CACHED_INPUT_USD_PER_MTOK: ${DEEPSEEK_CACHED_INPUT_USD_PER_MTOK:-0.006}
+  DEEPSEEK_OUTPUT_USD_PER_MTOK: ${DEEPSEEK_OUTPUT_USD_PER_MTOK:-1.20}
+  GROQ_API_KEY: ${GROQ_API_KEY:-}
+  GROQ_RPM: ${GROQ_RPM:-24}
+  GROQ_RPD: ${GROQ_RPD:-800}
+  GROQ_TPM: ${GROQ_TPM:-8000}
+  GROQ_TPD: ${GROQ_TPD:-160000}
+  GROQ_MAX_WAIT_SECONDS: ${GROQ_MAX_WAIT_SECONDS:-120}
+  AZURE_TRANSLATOR_KEY: ${AZURE_TRANSLATOR_KEY:-}
+  AZURE_TRANSLATOR_REGION: ${AZURE_TRANSLATOR_REGION:-}
+  AZURE_TRANSLATOR_ENDPOINT: ${AZURE_TRANSLATOR_ENDPOINT:-https://api.cognitive.microsofttranslator.com}
+  AZURE_MONTHLY_CHARACTER_LIMIT: ${AZURE_MONTHLY_CHARACTER_LIMIT:-100000}
+  AZURE_REQUEST_CHARACTER_LIMIT: ${AZURE_REQUEST_CHARACTER_LIMIT:-5000}
+  TYPESAFE_API_KEY: ${TYPESAFE_API_KEY:-}
+  JEV_HINT_REVIEW_ENABLED: ${JEV_HINT_REVIEW_ENABLED:-false}
+  JEV_HINT_MIN_ADEQUACY: ${JEV_HINT_MIN_ADEQUACY:-0.70}
+  YTDLP_PATH: ${YTDLP_PATH:-/usr/bin/yt-dlp}
+
+services:
+  postgres:
+    image: postgres:18.6-alpine@sha256:77f585114c32fbca283dc835b0596f4e52b51b4c6662d7810b2f4084f60a1873
+    container_name: typeandlearn-prod-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: typeandlearn
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.prod}
+      POSTGRES_DB: typeandlearn
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres18_prod_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U typeandlearn -d typeandlearn"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    container_name: typeandlearn-prod-api
+    restart: unless-stopped
+    environment:
+      <<: *prod-backend-env
+      PORT: 8000
+      EMBEDDED_WORKER_ENABLED: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  worker:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    container_name: typeandlearn-prod-worker
+    restart: unless-stopped
+    command: ["python", "apps/backend/worker.py"]
+    environment:
+      <<: *prod-backend-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: apps/frontend/Dockerfile
+    container_name: typeandlearn-prod-frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: typeandlearn-prod-tunnel
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN:?Set CLOUDFLARE_TUNNEL_TOKEN in .env.prod}
+    depends_on:
+      - frontend
+
+volumes:
+  postgres18_prod_data:

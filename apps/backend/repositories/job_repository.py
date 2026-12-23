@@ -145,6 +145,7 @@ class JobRepository:
             job.worker_id = worker_id
             job.leased_until = now + timedelta(seconds=lease_duration_seconds)
             job.attempt_count += 1
+            job.payload = {**(job.payload or {}), "claimed_at": now.timestamp()}
             job.updated_at = now
             session.add(job)
             session.commit()

@@ -8,18 +8,27 @@ from pydantic import BaseModel, Field, SecretStr
 
 load_dotenv()
 
+DEFAULT_DEV_JWT_SECRET = "typeandlearn-default-jwt-secret-dev"
 
-def _get_fallback_models() -> list[str]:
-    raw = os.getenv("FALLBACK_MODELS")
+
+def _parse_str_list(raw: str | None) -> list[str]:
     if not raw:
         return []
     try:
         parsed = json.loads(raw)
         if isinstance(parsed, list):
-            return [str(m) for m in parsed]
+            return [str(m).strip() for m in parsed if str(m).strip()]
     except Exception:
         pass
     return [m.strip() for m in raw.split(",") if m.strip()]
+
+
+def _get_fallback_models() -> list[str]:
+    return _parse_str_list(os.getenv("FALLBACK_MODELS"))
+
+
+def _get_cors_origins() -> list[str]:
+    return _parse_str_list(os.getenv("CORS_ORIGINS"))
 
 
 class Settings(BaseModel):
@@ -55,7 +64,7 @@ class Settings(BaseModel):
     groq_tpd: int = Field(default_factory=lambda: int(os.getenv("GROQ_TPD", "160000")), gt=0)
     groq_max_wait_seconds: float = Field(default_factory=lambda: float(os.getenv("GROQ_MAX_WAIT_SECONDS", "120")), ge=0)
     openrouter_rpm: int = Field(default_factory=lambda: int(os.getenv("OPENROUTER_RPM", "16")), gt=0)
-    openrouter_rpd: int = Field(default_factory=lambda: int(os.getenv("OPENROUTER_RPD", "40")), ge=0)
+    openrouter_rpd: int = Field(default_factory=lambda: int(os.getenv("OPENROUTER_RPD", "40")), ge=0, validate_default=True)
     openrouter_max_wait_seconds: float = Field(default_factory=lambda: float(os.getenv("OPENROUTER_MAX_WAIT_SECONDS", "10")), ge=0)
     llm_max_output_tokens: int = Field(default_factory=lambda: int(os.getenv("LLM_MAX_OUTPUT_TOKENS", "2048")), gt=0)
     llm_annotation_max_output_tokens: int = Field(default_factory=lambda: int(os.getenv("LLM_ANNOTATION_MAX_OUTPUT_TOKENS", "8192")), gt=0)
@@ -75,13 +84,15 @@ class Settings(BaseModel):
     prompt_version: str = Field(
         default_factory=lambda: os.getenv("PROMPT_VERSION", "v15-source-spans")
     )
-    auth_mode: str = Field(
-        default_factory=lambda: os.getenv("AUTH_MODE", "local").lower()
+    auth_mode: Literal["local", "jwt", "cloudflare_access"] = Field(
+        default_factory=lambda: cast(
+            Literal["local", "jwt", "cloudflare_access"],
+            os.getenv("AUTH_MODE", "local").strip().lower(),
+        ),
+        validate_default=True,
     )
     jwt_secret: str = Field(
-        default_factory=lambda: os.getenv(
-            "JWT_SECRET", "typeandlearn-default-jwt-secret-dev"
-        )
+        default_factory=lambda: os.getenv("JWT_SECRET", DEFAULT_DEV_JWT_SECRET)
     )
     jwt_algorithm: str = Field(
         default_factory=lambda: os.getenv("JWT_ALGORITHM", "HS256")
@@ -91,6 +102,16 @@ class Settings(BaseModel):
     )
     jwt_issuer: str | None = Field(
         default_factory=lambda: os.getenv("JWT_ISSUER")
+    )
+    cf_access_team_domain: str = Field(
+        default_factory=lambda: os.getenv("CF_ACCESS_TEAM_DOMAIN", "").strip()
+    )
+    cf_access_audience: str = Field(
+        default_factory=lambda: os.getenv("CF_ACCESS_AUDIENCE", "").strip()
+    )
+    cors_origins: list[str] = Field(default_factory=_get_cors_origins)
+    metrics_auth_token: SecretStr = Field(
+        default_factory=lambda: SecretStr(os.getenv("METRICS_AUTH_TOKEN", ""))
     )
     log_format: str = Field(
         default_factory=lambda: os.getenv("LOG_FORMAT", "json").lower()
@@ -105,6 +126,49 @@ class Settings(BaseModel):
         default_factory=lambda: os.getenv("SERVICE_NAME", "typeandlearn-api")
     )
 
+    def normalized_cf_access_team_domain(self) -> str:
+        """Return canonical https://<team>.cloudflareaccess.com URL without trailing slash."""
+        raw = self.cf_access_team_domain.strip().rstrip("/")
+        if not raw:
+            return ""
+        if raw.startswith("http://"):
+            return ""
+        if not raw.startswith("https://"):
+            raw = f"https://{raw}"
+        return raw
+
+    def validate_deployment_security(self) -> None:
+        """Fail fast if production or authenticated modes lack required security configuration."""
+        if self.auth_mode not in {"local", "jwt", "cloudflare_access"}:
+            raise RuntimeError(
+                f"Unsupported AUTH_MODE={self.auth_mode!r}. Expected 'local', 'jwt', or 'cloudflare_access'."
+            )
+
+        if self.environment == "production" and self.auth_mode == "local":
+            raise RuntimeError(
+                "AUTH_MODE=local is not allowed when ENVIRONMENT=production. "
+                "Configure AUTH_MODE=cloudflare_access or AUTH_MODE=jwt."
+            )
+
+        if self.auth_mode == "cloudflare_access":
+            if not self.normalized_cf_access_team_domain():
+                raise RuntimeError(
+                    "CF_ACCESS_TEAM_DOMAIN must be set to a valid HTTPS domain when AUTH_MODE=cloudflare_access."
+                )
+            if not self.cf_access_audience.strip():
+                raise RuntimeError(
+                    "CF_ACCESS_AUDIENCE must be set to your Cloudflare Access application AUD tag "
+                    "when AUTH_MODE=cloudflare_access."
+                )
+            return
+
+        if self.auth_mode == "jwt":
+            secret = self.jwt_secret.strip()
+            if not secret or secret == DEFAULT_DEV_JWT_SECRET or len(secret) < 16:
+                raise RuntimeError(
+                    "Insecure JWT_SECRET: configure a unique secret of at least 16 characters "
+                    "when AUTH_MODE=jwt."
+                )
 
 
 settings = Settings()

@@ -144,8 +144,11 @@ with ThreadPoolExecutor(max_workers=6) as pool:
 failures = [p.stderr for p in runs if p.returncode]
 assert not failures, "\\n".join(failures)
 ''')
+        from alembic.config import Config
+        from alembic.script import ScriptDirectory
+        expected_head = ScriptDirectory.from_config(Config(str(ROOT / "alembic.ini"))).get_current_head()
         with self.engine.connect() as connection:
-            self.assertEqual(connection.execute(text("SELECT version_num FROM alembic_version")).scalar(), "0007_llm_request_logs")
+            self.assertEqual(connection.execute(text("SELECT version_num FROM alembic_version")).scalar(), expected_head)
 
     def test_parallel_claimers_and_legacy_duplicate_text_jobs(self):
         self.head()
@@ -278,14 +281,17 @@ with TestClient(create_app(Settings(embedded_worker_enabled=True))) as client:
     deadline = time.monotonic() + 15
     while time.monotonic() < deadline:
         data = text_service.get_one(str(record.id), "another-reader")
-        if data.status == "failed" and data.total_sentences == 2:
+        if data.status == "blocked_configuration" and data.total_sentences == 2:
             break
         time.sleep(.05)
     else:
         raise AssertionError("API did not resume another owner's queued source")
     assert data.source_text == "Hallo Welt. Das ist ein Test."
-    assert data.enrichment_stage == "failed"
-    assert len(job_repository.load_jobs_by_text(record.id, "another-reader")) == 1
+    assert data.enrichment_stage == "blocked_configuration"
+    assert data.readiness is not None and data.readiness.source == "ready"
+    jobs = job_repository.load_jobs_by_text(record.id, "another-reader")
+    assert any(j.task_type == "prepare_text" and j.status == "completed" for j in jobs)
+    assert sum(j.task_type == "translate_original" and j.status == "blocked_configuration" for j in jobs) == 2
 ''')
 
     def test_real_http_api_and_two_cli_workers(self):
@@ -344,15 +350,17 @@ with tempfile.TemporaryDirectory() as scratch, tempfile.TemporaryFile(mode="w+")
         while time.monotonic() < deadline:
             with urllib.request.urlopen(base + f"/texts/{text_id}", timeout=2) as response:
                 data = json.load(response)["data"]
-            if data["status"] == "failed" and data["total_sentences"] == 2:
+            if data["status"] == "blocked_configuration" and data["total_sentences"] == 2:
                 break
             time.sleep(.05)
         else:
             raise AssertionError("CLI workers did not prepare saved source")
         assert data["source_text"] == "Hallo Welt. Das ist ein Test."
+        assert data["readiness"]["source"] == "ready"
         with engine.connect() as connection:
-            row = connection.execute(text("SELECT status, attempt_count FROM background_jobs WHERE text_id=:id AND owner_id='owner_local_default'"), {"id": text_id}).one()
-            assert row.status == "pending" and row.attempt_count == 1
+            rows = connection.execute(text("SELECT task_type, status, attempt_count FROM background_jobs WHERE text_id=:id AND owner_id='owner_local_default'"), {"id": text_id}).all()
+            assert any(r.task_type == "prepare_text" and r.status == "completed" and r.attempt_count == 1 for r in rows)
+            assert sum(r.task_type == "translate_original" and r.status == "blocked_configuration" for r in rows) == 2
     finally:
         for process in processes:
             if process.poll() is None:
@@ -385,15 +393,14 @@ from datetime import timedelta
 record = text_service.upload("Hallo Welt. Das ist ein Test.", owner_id="crash-reader", language="German")
 code = """
 import os
-from app_state import text_service
+from app_state import text_service, job_repository
 from worker import Worker
-class CrashWorkerService:
-    def process_pending_text(self, text_id, owner_id, *, ensure_lease):
-        record = text_service._repository.load_one_text(text_id, owner_id)
-        text_service._prepare_intake(record, ensure_lease)
-        os._exit(23)
-from app_state import job_repository
-Worker(job_repository, CrashWorkerService(), lease_duration=1).process_one_job()
+real_prepare = text_service._prepare_intake
+def crash_after_prepare(*args, **kwargs):
+    result = real_prepare(*args, **kwargs)
+    os._exit(23)
+text_service._prepare_intake = crash_after_prepare
+Worker(job_repository, text_service, lease_duration=1).process_one_job()
 """
 result = subprocess.run([sys.executable, "-c", code], env=os.environ, timeout=25)
 assert result.returncode == 23
@@ -402,18 +409,25 @@ assert len(sentences) == 2
 ids = [s.id for s in sentences]
 text_repository.update_progress(record.id, "crash-reader", 0)
 with Session(engine) as session:
-    job = session.get(BackgroundJobRecord, job_repository.load_jobs_by_text(record.id, "crash-reader")[0].id)
+    prepare_job = next(j for j in job_repository.load_jobs_by_text(record.id, "crash-reader") if j.task_type == "prepare_text")
+    job = session.get(BackgroundJobRecord, prepare_job.id)
     job.leased_until = utc_now() - timedelta(seconds=1)
     session.add(job)
     session.commit()
 from worker import Worker
-assert Worker(job_repository, text_service).process_one_job()
+worker = Worker(job_repository, text_service)
+processed = 0
+while worker.process_one_job():
+    processed += 1
+assert processed >= 1
 assert [s.id for s in text_repository.load_sentences(record.id, "crash-reader")] == ids
 saved = text_service.get_one(str(record.id), "crash-reader")
 assert saved.completed_sentence_indices == [0]
 assert saved.source_text == "Hallo Welt. Das ist ein Test."
-assert saved.status == "failed"
-assert job_repository.load_jobs_by_text(record.id, "crash-reader")[0].attempt_count == 2
+assert saved.readiness is not None and saved.readiness.source == "ready"
+assert saved.status == "blocked_configuration"
+prepare_jobs = [j for j in job_repository.load_jobs_by_text(record.id, "crash-reader") if j.task_type == "prepare_text"]
+assert len(prepare_jobs) == 1 and prepare_jobs[0].status == "completed" and prepare_jobs[0].attempt_count == 2
 ''')
 
 
