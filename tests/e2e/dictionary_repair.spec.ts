@@ -36,7 +36,7 @@ test("dictionary repair updates hover definitions and preserves an in-progress a
   await chip.hover();
   await expect(chip).toContainText("[Noun] request; plea");
   await expect(chip.getByLabel("2 occurrences in this text")).toBeVisible();
-  await page.screenshot({ path: "/private/tmp/typeandlearn-dictionary-repair.png", fullPage: true });
+  await page.screenshot({ path: test.info().outputPath("typeandlearn-dictionary-repair.png"), fullPage: true });
   await page.reload();
   await expect(chip).toContainText("[Noun] request; plea");
   expect(mutations).toHaveLength(2);

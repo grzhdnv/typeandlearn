@@ -421,7 +421,7 @@ const LibraryPage: Component = () => {
               {(text) => (
                 <div class="bg-surface border border-outline-variant p-6 flex flex-col justify-between text-card-hover transition-colors min-h-[240px]">
                   <div class="space-y-4">
-                    <div class="flex justify-between items-start">
+                    <div class="flex flex-wrap gap-2 justify-between items-start">
                       <div class="flex gap-2">
                         <select
                           class="appearance-none bg-none px-2 py-0.5 bg-surface-container-high border border-outline-variant font-mono-sm text-mono-sm uppercase cursor-pointer outline-none focus:border-primary hover:bg-surface-container text-center"
@@ -442,7 +442,7 @@ const LibraryPage: Component = () => {
                           <For each={LEVELS}>{(l) => <option value={l}>{l.toUpperCase()}</option>}</For>
                         </select>
                       </div>
-                      <div class="flex gap-2 items-center">
+                      <div class="flex flex-wrap gap-2 items-center">
                         <StatusBadge
                           status={text.status}
                           stage={text.enrichment_stage}
