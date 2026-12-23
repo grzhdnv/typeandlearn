@@ -80,7 +80,7 @@ test("missing source links keep the phrase visible without a false English highl
   await expect(page.locator("[data-hint-translation]")).toHaveText("rains");
   await expect(page.locator("[data-hint-gap]")).toContainText("No word-level link");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.screenshot({ path: "/private/tmp/typeandlearn-linked-highlights-mobile.png", fullPage: true });
+  await page.screenshot({ path: test.info().outputPath("typeandlearn-linked-highlights-mobile.png"), fullPage: true });
   await page.keyboard.up("Alt");
 });
 

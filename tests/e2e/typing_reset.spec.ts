@@ -442,7 +442,7 @@ test("aligned contextual hints follow the cursor, survive reload and fit a phone
   await expect(hint).toHaveText("Sie ist es = She is the one / It is she");
   await expect(hint.locator("[data-hint-source] mark")).toHaveText(["Sie"]);
   await expect(hint.locator("[data-hint-translation] mark")).toHaveText(["She", "she"]);
-  await page.screenshot({ path: "/private/tmp/typeandlearn-aligned-hints-phone.png", fullPage: true });
+  await page.screenshot({ path: test.info().outputPath("typeandlearn-aligned-hints-phone.png"), fullPage: true });
   await page.keyboard.up("Alt");
   await page.keyboard.insertText("Sie ist ");
   await page.keyboard.down("Alt");

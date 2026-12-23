@@ -76,7 +76,7 @@ test("mobile preview fits and fetching prevents duplicate or premature submit", 
   await expect(page.getByLabel("Source text", { exact: true })).toHaveValue(source.original_text);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.screenshot({ path: "/private/tmp/typeandlearn-import-phone.png", fullPage: true });
+  await page.screenshot({ path: test.info().outputPath("typeandlearn-import-phone.png"), fullPage: true });
 });
 
 

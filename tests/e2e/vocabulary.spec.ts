@@ -36,7 +36,7 @@ test("account vocabulary and text vocabulary share real saved counts and source 
     await request.post(`${api}/texts/${ids[0]}/progress`, { data: { sentence_index: 0 } });
     await page.reload();
     await expect(word.getByLabel("2 occurrences in this text", { exact: true })).toBeVisible();
-    await page.screenshot({ path: "/private/tmp/typeandlearn-vocabulary-desktop.png", fullPage: true });
+    await page.screenshot({ path: test.info().outputPath("typeandlearn-vocabulary-desktop.png"), fullPage: true });
     await page.goto(`/practice/${ids[0]}`);
     await page.getByRole("link", { name: "View full text vocabulary" }).click();
     await expect(page.getByLabel("Vocabulary source")).toHaveValue(String(ids[0]));
@@ -102,7 +102,7 @@ test("vocabulary pagination, explicit lookup, reload and mobile layout", async (
   await expect(page.getByRole("link", { name: "Synthetic source" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Vocabulary", exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
-  await page.screenshot({ path: "/private/tmp/typeandlearn-vocabulary-mobile.png", fullPage: true });
+  await page.screenshot({ path: test.info().outputPath("typeandlearn-vocabulary-mobile.png"), fullPage: true });
 });
 
 test("learning a word is reversible across texts and preserves occurrence counts and practice", async ({ page, request }) => {
@@ -155,10 +155,10 @@ test("learning a word is reversible across texts and preserves occurrence counts
     await word.getByRole("button", { name: "View Tintenfisch" }).click();
     await expect(word.getByText("Forms in your texts", { exact: true })).toBeVisible();
     await expect(word.getByRole("link", { name: "Learning source two" })).toBeVisible();
-    await page.screenshot({ path: "/private/tmp/typeandlearn-learned-desktop.png", fullPage: true });
+    await page.screenshot({ path: test.info().outputPath("typeandlearn-learned-desktop.png"), fullPage: true });
     await page.setViewportSize({ width: 390, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
-    await page.screenshot({ path: "/private/tmp/typeandlearn-learned-mobile.png", fullPage: true });
+    await page.screenshot({ path: test.info().outputPath("typeandlearn-learned-mobile.png"), fullPage: true });
     await word.getByRole("button", { name: "Learn again: Tintenfisch", exact: true }).click();
     await expect(word).toHaveCount(0);
     await page.getByLabel("Vocabulary learning status").selectOption("learning");
@@ -205,7 +205,7 @@ test("elided source forms show their adjective analysis and unresolved forms rem
     await page.reload();
     await word.getByRole("button", { name: "View düster", exact: true }).click();
     await expect(sourceForm).toContainText("Analyzed as düstere");
-    await page.screenshot({ path: "/private/tmp/typeandlearn-elision-desktop.png", fullPage: true });
+    await page.screenshot({ path: test.info().outputPath("typeandlearn-elision-desktop.png"), fullPage: true });
     await page.getByLabel("Vocabulary word type").selectOption("unclassified");
     const unresolved = page.locator('[data-vocabulary-word="foo’bar"]');
     await expect(unresolved).toBeVisible();

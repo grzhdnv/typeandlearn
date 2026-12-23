@@ -15,7 +15,7 @@ test("saved corrections survive reload without resetting typing or completion", 
     await page.keyboard.type("Hal");
     await edit.click();
     await page.getByLabel("Sentence translation", { exact: true }).fill("Hello, world!");
-    await page.screenshot({ path: "/private/tmp/typeandlearn-annotation-editor.png", fullPage: true });
+    await page.screenshot({ path: test.info().outputPath("typeandlearn-annotation-editor.png"), fullPage: true });
     await page.getByRole("button", { name: "Save corrections", exact: true }).click();
     await expect(page.getByRole("status").filter({ hasText: "Corrections saved" })).toBeVisible();
     await expect(page.locator("#typing-canvas span.text-completed")).toHaveCount(3);
