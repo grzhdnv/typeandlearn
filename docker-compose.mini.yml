@@ -1,0 +1,8 @@
+# Personal deployment: one API process runs the existing durable worker thread.
+# Use as an override of docker-compose.prod.yml, never alongside a separate worker.
+services:
+  api:
+    environment:
+      EMBEDDED_WORKER_ENABLED: "true"
+      WEB_CONCURRENCY: "1"
+  worker: !reset null

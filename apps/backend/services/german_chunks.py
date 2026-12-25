@@ -4,28 +4,34 @@ import threading
 import re
 from services.hint_validation import word_key
 from importlib.metadata import version
-import spacy
+from functools import lru_cache
 
 RULE_VERSION = "de-alignment-v3"
 
+# Both alignment and grammar use this parser. Keep it separate from the
+# preprocessing pipeline, which has different tokenization and sentence rules.
+_parser_lock = threading.Lock()
+
+
+@lru_cache(maxsize=1)
+def _parser():
+    import spacy
+
+    return spacy.load("de_core_news_sm", exclude=["ner"])
+
+
 class GermanChunker:
     def __init__(self):
-        self._nlp = None
-        self._lock = threading.Lock()
         self.version = RULE_VERSION + ":" + version("de-core-news-sm")
 
     def parse(self, source: str) -> dict:
-        with self._lock:
-            if self._nlp is None:
-                self._nlp = spacy.load("de_core_news_sm", disable=["ner"])
-            return chunk_sentence(self._nlp, source)
+        with _parser_lock:
+            return chunk_sentence(_parser(), source)
 
     def grammar_evidence(self, source: str) -> dict:
         spans = [(m.start(), m.end()) for m in re.finditer(r"\S+", source) if word_key(m.group())]
-        with self._lock:
-            if self._nlp is None:
-                self._nlp = spacy.load("de_core_news_sm", disable=["ner"])
-            doc = self._nlp(source)
+        with _parser_lock:
+            doc = _parser()(source)
             def ids(token):
                 return [i for i, (a, b) in enumerate(spans) if a < token.idx + len(token) and token.idx < b]
             return {"status": "predicted", "model": self.version,

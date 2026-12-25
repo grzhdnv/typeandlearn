@@ -1126,7 +1126,7 @@ class TextApiTests(unittest.TestCase):
         self.assertEqual(response.json()["data"]["title"], "Renamed by user")
 
     def test_missing_model_is_async_actionable_failure_with_source_saved(self) -> None:
-        with mock.patch.object(preprocessing_service.spacy, "load", side_effect=OSError("missing")):
+        with mock.patch("spacy.load", side_effect=OSError("missing")):
             response = self.client.post("/texts", json={"text": "Der Hund läuft.", "language": "German"})
             self.assertEqual(response.status_code, 200)
             self.worker.process_one_job()

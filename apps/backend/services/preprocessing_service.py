@@ -1,12 +1,11 @@
 """Service for processing raw text into sentences and extracting word frequencies."""
 
-from collections import Counter
-from typing import Any, Dict, List, Tuple
+from collections import Counter, OrderedDict
+import gc
+import threading
+from typing import Any, Dict, List, Tuple, cast
 import unicodedata
 
-import spacy
-from spacy.pipeline import Sentencizer
-from spacy.util import compile_infix_regex
 from services.text_sanitizer import TextSanitizer
 from services.vocabulary_tokens import vocabulary_tokens
 
@@ -19,8 +18,8 @@ class PreprocessingService:
     """Preprocess raw text using spaCy."""
 
     def __init__(self) -> None:
-        """Initialize the spaCy NLP pipeline."""
-        self._models: Dict[str, Any] = {}
+        self._models: OrderedDict[str, Any] = OrderedDict()
+        self._model_lock = threading.Lock()
 
     def _get_nlp(self, language: str):
         lang_map = {
@@ -31,24 +30,40 @@ class PreprocessingService:
             "english": "en_core_web_sm"
         }
         model_name = lang_map.get(language.lower(), "en_core_web_sm")
-        
-        if model_name not in self._models:
+
+        # Serialize cold loads, but let active calls retain their own reference
+        # if another request evicts the pipeline while it is in use.
+        with self._model_lock:
+            if model_name in self._models:
+                self._models.move_to_end(model_name)
+                return self._models[model_name]
+
+            import spacy
+            from spacy.pipeline import Sentencizer
+            from spacy.tokenizer import Tokenizer
+            from spacy.util import compile_infix_regex
+
             try:
-                self._models[model_name] = spacy.load(model_name, disable=["ner", "parser"])
-                # Also recognize semicolons without surrounding whitespace.
-                self._models[model_name].tokenizer.infix_finditer = compile_infix_regex(
-                    [*self._models[model_name].Defaults.infixes, r";"]
-                ).finditer
-                self._models[model_name].add_pipe("sentencizer", config={
-                    "punct_chars": sorted(set(Sentencizer.default_punct_chars) | {";"}),
-                })
+                nlp = spacy.load(model_name, exclude=["ner", "parser"])
             except OSError as error:
                 raise MissingLanguageModelError(
                     f"The {language} language model ({model_name}) is missing. "
                     "Run `npm run bootstrap` from the project root, "
                     "then restart the backend."
                 ) from error
-        return self._models[model_name]
+            # Also recognize semicolons without surrounding whitespace.
+            cast(Tokenizer, nlp.tokenizer).infix_finditer = compile_infix_regex(
+                [*(nlp.Defaults.infixes or ()), r";"]
+            ).finditer
+            nlp.add_pipe("sentencizer", config={
+                "punct_chars": sorted(set(Sentencizer.default_punct_chars) | {";"}),
+            })
+            self._models[model_name] = nlp
+            if len(self._models) > 2:
+                self._models.popitem(last=False)
+                # spaCy pipelines hold reference cycles, including large vocabularies.
+                gc.collect()
+            return nlp
 
     def process_text(
         self, text: str, language: str = "english", filtering_method: str = "spacy"

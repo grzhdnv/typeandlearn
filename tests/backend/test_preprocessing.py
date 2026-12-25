@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 import pathlib
 import sys
 import unittest
@@ -15,6 +16,43 @@ from services import preprocessing_service
 
 class PreprocessingTests(unittest.TestCase):
     """Use real model packages so an incomplete bootstrap fails in CI."""
+
+    def test_language_cache_evicts_least_recent_and_reloads_identical_output(self):
+        service = preprocessing_service.PreprocessingService()
+        text = "Eine düst’re Wolke zieht vorbei;der Hund läuft."
+        before = service.process_text(text, "German")
+        german = service._get_nlp("German")
+        english = service._get_nlp("English")
+        self.assertIs(service._get_nlp("GERMAN"), german)
+        service._get_nlp("Spanish")
+        self.assertIs(service._get_nlp("German"), german)
+        self.assertIsNot(service._get_nlp("English"), english)
+        service._get_nlp("Italian")
+        self.assertEqual(len(service._models), 2)
+        self.assertEqual(service.process_text(text, "German"), before)
+        self.assertIsNot(service._get_nlp("German"), german)
+        self.assertEqual([s["text"] for s in before[0][0]["sentences"]],
+                         ["Eine düst’re Wolke zieht vorbei;", "der Hund läuft."])
+
+    def test_concurrent_cold_load_publishes_one_complete_pipeline(self):
+        service = preprocessing_service.PreprocessingService()
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            pipelines = list(pool.map(service._get_nlp, ["English"] * 4))
+        self.assertTrue(all(p is pipelines[0] for p in pipelines))
+        self.assertIn("sentencizer", pipelines[0].pipe_names)
+        self.assertFalse({"ner", "parser"}.intersection(pipelines[0].component_names))
+
+    def test_german_grammar_and_alignment_share_one_parser(self):
+        from services import german_chunks
+        import spacy
+
+        german_chunks._parser.cache_clear()
+        self.addCleanup(german_chunks._parser.cache_clear)
+        with mock.patch("spacy.load", wraps=spacy.load) as load:
+            german_chunks.GermanChunker().parse("Die Katze schläft.")
+            result = german_chunks.GermanChunker().grammar_evidence("Der Hund läuft.")
+        self.assertEqual(result["status"], "predicted")
+        load.assert_called_once_with("de_core_news_sm", exclude=["ner"])
 
     def test_supported_language_pipelines(self) -> None:
         samples = (
@@ -132,8 +170,8 @@ class PreprocessingTests(unittest.TestCase):
         self,
     ) -> None:
         service = preprocessing_service.PreprocessingService()
-        with mock.patch.object(
-            preprocessing_service.spacy, "load", side_effect=OSError("missing")
+        with mock.patch(
+            "spacy.load", side_effect=OSError("missing")
         ) as load:
             with self.assertRaisesRegex(
                 preprocessing_service.MissingLanguageModelError,
@@ -141,7 +179,7 @@ class PreprocessingTests(unittest.TestCase):
             ):
                 service.process_text("Der Hund läuft.", "German")
         load.assert_called_once_with(
-            "de_core_news_sm", disable=["ner", "parser"]
+            "de_core_news_sm", exclude=["ner", "parser"]
         )
 
 

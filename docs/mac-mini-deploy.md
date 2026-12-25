@@ -2,6 +2,30 @@
 
 This runbook deploys TypeAndLearn on an always-on Mac mini using Docker Compose (`docker-compose.prod.yml`), **Cloudflare Tunnel** (no open router ports), and **Cloudflare Access** (edge-level invite-only authentication).
 
+## Optional low-memory configuration for personal use
+
+The default production file runs a separate worker. For a single-user mini,
+add `-f docker-compose.mini.yml` after `-f docker-compose.prod.yml` on every
+Compose command, including updates. The override keeps PostgreSQL, the frontend,
+Cloudflare Access and the tunnel. One API process runs the existing durable
+worker thread. The API and job processor now share a failure and restart boundary.
+Use separate processes if you need independent scaling or worker restarts.
+
+Validate the combined configuration before launch.
+
+```bash
+docker compose -f docker-compose.prod.yml -f docker-compose.mini.yml --env-file .env.prod config --services
+```
+
+Expect `api`, `postgres`, `frontend` and `cloudflared`. The override requires
+Compose support for `!reset`. When switching from a running split deployment,
+let pending work drain and stop the standalone worker first. To switch back,
+recreate the API with the production file alone, then start the separate worker.
+Keep the same project name, database volume and environment file throughout.
+
+See [memory measurements and reproduction](backend-memory.md) for the workload
+and limits of the estimate.
+
 ## 1. Prepare the Mac mini
 
 1. **Prevent sleep and enable auto-recovery after power loss:**
