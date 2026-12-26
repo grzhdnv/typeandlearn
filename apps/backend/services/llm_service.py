@@ -488,7 +488,7 @@ class LlmService:
                         decoded = decode_source_evidence(result.output)
                     if isinstance(result.output, IndexedTranslationReview):
                         decoded = decode_translation_review(result.output, review_relation_hints or [])
-                    return cast(T, decoded), result.usage(), spec
+                    return cast(T, decoded), result.usage, spec
                 except Exception as error:
                     if index == len(specs) - 1 or not should_fallback(error):
                         raise
