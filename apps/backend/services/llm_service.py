@@ -19,7 +19,7 @@ from groq import AsyncGroq, APIConnectionError as GroqConnectionError
 from openai import AsyncOpenAI, APIConnectionError as OpenAIConnectionError
 from pydantic import BaseModel
 from pydantic_ai import Agent, ModelRetry, NativeOutput, PromptedOutput, RunContext
-from pydantic_ai.capabilities import AbstractCapability
+from pydantic_ai.capabilities import AbstractCapability, ProcessHistory
 from pydantic_ai.messages import ModelResponse, ModelResponsePart, ModelMessage, ModelRequest, RetryPromptPart, TextPart, ToolCallPart, ThinkingPart
 from pydantic_ai.usage import RunUsage
 from pydantic_ai.exceptions import ModelHTTPError, UnexpectedModelBehavior
@@ -361,7 +361,13 @@ class LlmService:
                 output = NativeOutput(response_type, strict=True) if spec.startswith(("groq:", "openrouter:")) and self._models[spec].profile.supports_json_schema_output else response_type
                 if spec.startswith("openrouter:") and uses_prompted_output(spec.split(":", 1)[1]):
                     output = PromptedOutput(response_type)
-                agent = cast(Agent[None, T], Agent(self._models[spec], output_type=output, system_prompt=self._prompts[task], retries=1, history_processors=[_compact_repair_history], capabilities=[_StructuredOutputRepair()]))
+                agent = cast(Agent[None, T], Agent(
+                    self._models[spec],
+                    output_type=output,
+                    system_prompt=self._prompts[task],
+                    retries=1,
+                    capabilities=[_StructuredOutputRepair(), ProcessHistory(_compact_repair_history)],
+                ))
                 @agent.output_validator
                 def validate_result(result: T) -> T:
                     wire_result = result
