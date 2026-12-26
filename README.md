@@ -318,13 +318,31 @@ help for other letters and layouts.
 
 ## Quality checks
 
-Run the same backend tests, Python compilation, frontend type checking, and frontend
-production build used by CI:
+Run the same check groups used by GitHub CI:
 
 ```bash
-npm run check
-npm run test:e2e
+npm run check           # quick: lint, backend and frontend checks
+npm run test:e2e        # browser tests
+npm run check:migration # forward, rollback and re-upgrade on disposable SQLite
 ```
+
+For all required CI groups, install Chromium (`npx playwright install chromium`),
+have Docker with Buildx available, and point `TYPEANDLEARN_TEST_POSTGRES_URL` at a
+disposable PostgreSQL 18 database named `typeandlearn_acceptance`. Then run:
+
+```bash
+npm run check:ci
+```
+
+You can also run `npm run check:postgresql` or `npm run check:docker` separately.
+The PostgreSQL check requires an explicit acceptance URL and never defaults to
+the development database. Docker validation builds both images without publishing
+them.
+
+Playwright writes an HTML report to `playwright-report/` and retains failed-test
+traces and screenshots in `test-results/`. Open the report locally with
+`npx playwright show-report`, or download the `playwright-diagnostics` artifact
+from the GitHub Actions run within seven days.
 
 Browser tests start isolated services on ports 13000/18000, use a temporary
 SQLite database, and disable provider keys; they never reuse the personal library
