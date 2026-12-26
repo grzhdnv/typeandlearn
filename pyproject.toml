@@ -18,7 +18,7 @@ dependencies = [
     "pydantic-ai-slim[groq,openai,openrouter]>=1.107.7,<2",
     "beautifulsoup4>=4.15.0",
     "alembic>=1.14.0",
-    "pyjwt>=2.15.0",
+    "pyjwt[crypto]>=2.15.0",
 ]
 
 [tool.uv.sources]
@@ -38,6 +38,7 @@ dev = [
 ]
 
 [tool.pyright]
+exclude = ["archive"]
 extraPaths = ["apps/backend", "scripts"]
 
 [tool.ruff]
