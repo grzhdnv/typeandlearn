@@ -38,7 +38,7 @@ dev = [
 ]
 
 [tool.pyright]
-exclude = ["archive"]
+include = ["apps/backend", "scripts", "tests"]
 extraPaths = ["apps/backend", "scripts"]
 
 [tool.ruff]
