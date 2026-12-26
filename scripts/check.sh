@@ -33,7 +33,7 @@ case "${1:-quick}" in
         bash scripts/check.sh quick
         bash scripts/check.sh migration
         bash scripts/check.sh postgresql
-        bash scripts/check.sh e2e
+        CI=1 bash scripts/check.sh e2e
         bash scripts/check.sh docker
         ;;
     lint)

@@ -334,6 +334,7 @@ disposable PostgreSQL 18 database named `typeandlearn_acceptance`. Then run:
 npm run check:ci
 ```
 
+The full check uses the same single-worker browser configuration and retry policy as CI.
 You can also run `npm run check:postgresql` or `npm run check:docker` separately.
 The PostgreSQL check requires an explicit acceptance URL and never defaults to
 the development database. Docker validation builds both images without publishing
