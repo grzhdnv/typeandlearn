@@ -12,6 +12,7 @@ apps/frontend/node_modules/
 apps/frontend/dist/
 test-results/
 playwright-report/
+dependency-audit/
 apps/backend/data/
 apps/backend/logs/
 db.sqlite

@@ -354,6 +354,33 @@ If background text preparation reports a missing language model, rerun `npm run 
 restart the backend. If ports 3000 or 8000 are occupied, stop the other local server
 before starting this one.
 
+## Dependency maintenance
+
+Dependabot checks the uv lockfile, both npm projects, GitHub Actions, Dockerfiles
+and Compose images every week. Compatible Python and npm updates are grouped to
+reduce review overhead. Security updates can open separate grouped pull requests.
+PostgreSQL major upgrades require a planned migration. Review and merge update
+pull requests after the required CI checks pass.
+
+The required CI aggregate includes Dependency Review on pull requests, which fails
+when a newly introduced dependency has a high or critical advisory. The independent
+Dependency Audit workflow scans the full existing Python and npm dependency trees
+on dependency changes, every Monday, and on demand. Existing advisories are reported
+even while incremental remediation pull requests are being reviewed.
+
+Run the same full-lockfile audit locally with uv 0.13.7 or newer and Node.js:
+
+```bash
+npm run audit:dependencies
+```
+
+The Python audit targets Python 3.14 on Linux x86-64. Both npm lockfiles include
+development dependencies. All three reports are written to `dependency-audit/`,
+and the audit exits nonzero if any scan finds an advisory or encounters an error.
+GitHub retains the JSON reports in the `dependency-audit` workflow artifact for
+14 days, including failed runs. Review Dependabot alerts under the repository's
+Security tab.
+
 ## Project documentation
 
 - [Roadmap](docs/roadmap.md) — authoritative current backlog and completed baseline

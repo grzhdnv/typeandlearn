@@ -15,6 +15,7 @@
     "dev:frontend": "npm --prefix apps/frontend run dev -- --host 127.0.0.1 --strictPort",
     "check": "bash scripts/check.sh",
     "check:ci": "bash scripts/check.sh full",
+    "audit:dependencies": "bash scripts/audit-dependencies.sh",
     "check:lint": "bash scripts/check.sh lint",
     "check:python": "bash scripts/check.sh backend",
     "check:migration": "bash scripts/check.sh migration",
