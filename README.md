@@ -234,7 +234,7 @@ removal. See [provider pacing acceptance](docs/provider-pacing-2026-10-23.md).
 
 - Python 3.14
 - [uv](https://docs.astral.sh/uv/)
-- Node.js 22 or newer with npm 10 or newer (CI uses Node.js 22)
+- Node.js 26 or newer with npm 10 or newer (use the version in `.nvmrc` to match CI and the Docker build)
 
 ## Setup
 
