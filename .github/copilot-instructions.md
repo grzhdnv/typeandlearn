@@ -9,7 +9,7 @@ new regressions from existing issues, and only cite checks with available result
 ## Project context
 
 TypeAndLearn is a language-learning typing app using FastAPI (Python 3.14),
-SolidJS (Node 22), and SQLite/PostgreSQL 18. Use current code, tests, and
+SolidJS (Node 26), and SQLite/PostgreSQL 18. Use current code, tests, and
 `docs/roadmap.md`; treat historical evaluations and `archive/` as context.
 
 ## Security and privacy

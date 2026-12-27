@@ -5,6 +5,7 @@ on:
     paths:
       - "pyproject.toml"
       - "uv.lock"
+      - ".nvmrc"
       - "package.json"
       - "package-lock.json"
       - "apps/frontend/package.json"
@@ -16,6 +17,7 @@ on:
     paths:
       - "pyproject.toml"
       - "uv.lock"
+      - ".nvmrc"
       - "package.json"
       - "package-lock.json"
       - "apps/frontend/package.json"
@@ -55,7 +57,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4.2.0
         with:
-          node-version: "22"
+          node-version-file: .nvmrc
 
       - name: Audit Python and Both npm Lockfiles
         run: npm run audit:dependencies
