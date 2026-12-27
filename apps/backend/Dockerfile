@@ -1,5 +1,5 @@
 # Multi-stage build for TypeAndLearn FastAPI backend
-FROM python:3.14-slim AS builder
+FROM python:3.15-slim AS builder
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
@@ -20,7 +20,7 @@ RUN uv sync --frozen --no-dev
 COPY apps/backend ./apps/backend
 
 # Runtime stage
-FROM python:3.14-slim AS runner
+FROM python:3.15-slim AS runner
 
 WORKDIR /app
 
