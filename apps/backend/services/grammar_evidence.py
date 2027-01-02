@@ -3,12 +3,13 @@ from functools import lru_cache
 import logging
 
 from services.german_chunks import GermanChunker
+from services.spacy_cache import shared_spacy_cache
 
 logger = logging.getLogger(__name__)
 
 @lru_cache(maxsize=1)
 def _chunker() -> GermanChunker:
-    return GermanChunker()
+    return GermanChunker(shared_spacy_cache)
 
 def grammar_evidence(source: str, language: str) -> dict:
     if language.strip().lower() not in {"german", "de"}:

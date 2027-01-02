@@ -22,6 +22,7 @@ from schemas.texts import SentenceTranslation, AlignmentMetadata, HintGroup
 from services.azure_alignment import make_hints, TranslationNeedsReview, alignment_links
 from services.hint_validation import source_tokens
 from services.german_chunks import GermanChunker
+from services.spacy_cache import shared_spacy_cache
 from services.provider_governor import ProviderGovernor, ProviderBudgetExceeded, QuotaUnavailable
 
 
@@ -36,7 +37,7 @@ class AzureTranslationService:
         self.settings, self.governor, self.cache = settings, governor, cache
         self.audit = LlmLogRepository(governor.engine)
         self.transport = transport
-        self.chunker = GermanChunker()
+        self.chunker = GermanChunker(shared_spacy_cache)
         self.is_configured = bool(settings.azure_translator_key.get_secret_value() and settings.azure_translator_region)
         endpoint = settings.azure_translator_endpoint.rstrip("/")
         url = urlsplit(endpoint)

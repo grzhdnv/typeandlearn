@@ -6,11 +6,14 @@ from collections import Counter
 import pathlib
 import sys
 import unittest
+import weakref
 from unittest import mock
 
 sys.path.append(str(pathlib.Path(__file__).resolve().parents[2] / "apps/backend"))
 
 from services import preprocessing_service
+from services.german_chunks import GermanChunker
+from services.spacy_cache import SpacyPipelineCache
 
 
 class PreprocessingTests(unittest.TestCase):
@@ -75,13 +78,13 @@ class PreprocessingTests(unittest.TestCase):
                    ("Italian","L’amore è nell’aria.")]
         for language, source in samples:
             with self.subTest(language=language):
-                nlp = service._get_nlp(language)
-                doc = nlp(source)
-                expected = [(token.text,token.lemma_.strip() or token.text,token.pos_ or "X")
-                            for token in doc if not token.is_punct and not token.is_space
-                            and any(char.isalpha() for char in token.text)]
-                actual = [(token.form,token.lemma,token.pos) for token in vocabulary_tokens(doc,nlp,language)]
-                self.assertEqual(actual,expected)
+                with service._get_nlp(language) as nlp:
+                    doc = nlp(source)
+                    expected = [(token.text,token.lemma_.strip() or token.text,token.pos_ or "X")
+                                for token in doc if not token.is_punct and not token.is_space
+                                and any(char.isalpha() for char in token.text)]
+                    actual = [(token.form,token.lemma,token.pos) for token in vocabulary_tokens(doc,nlp,language)]
+                    self.assertEqual(actual,expected)
 
     def test_all_word_types_and_source_forms_are_retained_without_raw_candidate_cap(self):
         service = preprocessing_service.PreprocessingService()
@@ -128,6 +131,34 @@ class PreprocessingTests(unittest.TestCase):
         self.assertEqual([s["text"] for s in paragraphs[0]["sentences"]],
                          ["Der Hund schläft;", "die Katze wartet;", "ja."])
 
+    def test_shared_cache_reuses_parser_and_evicts_before_loading_next_model(self):
+        cache = SpacyPipelineCache()
+        service = preprocessing_service.PreprocessingService(cache)
+        alignment = GermanChunker(cache)
+        evidence = GermanChunker(cache)
+        real_load = preprocessing_service.spacy.load
+        previous: list[weakref.ReferenceType] = []
+
+        def load(*args, **kwargs):
+            if previous:
+                self.assertIsNone(previous[-1](), "Previous pipeline must be released before loading")
+            nlp = real_load(*args, **kwargs)
+            previous.append(weakref.ref(nlp))
+            return nlp
+
+        with mock.patch.object(preprocessing_service.spacy, "load", side_effect=load) as loader:
+            source = "Die Katze schläft."
+            first = alignment.parse(source)
+            self.assertEqual(evidence.grammar_evidence(source)["status"], "predicted")
+            loader.assert_called_once_with("de_core_news_sm", exclude=["ner"])
+            service.process_text("The cat sleeps.", "English")
+            self.assertEqual(alignment.parse(source), first)
+            self.assertEqual(loader.call_args_list, [
+                mock.call("de_core_news_sm", exclude=["ner"]),
+                mock.call("en_core_web_sm", exclude=["ner", "parser"]),
+                mock.call("de_core_news_sm", exclude=["ner"]),
+            ])
+
     def test_missing_model_reports_setup_command_without_english_fallback(
         self,
     ) -> None:
@@ -141,7 +172,7 @@ class PreprocessingTests(unittest.TestCase):
             ):
                 service.process_text("Der Hund läuft.", "German")
         load.assert_called_once_with(
-            "de_core_news_sm", disable=["ner", "parser"]
+            "de_core_news_sm", exclude=["ner", "parser"]
         )
 
 

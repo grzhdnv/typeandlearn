@@ -1,12 +1,15 @@
 """Service for processing raw text into sentences and extracting word frequencies."""
 
 from collections import Counter
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Tuple, cast
 import unicodedata
 
 import spacy
+from spacy.language import Language
 from spacy.pipeline import Sentencizer
+from spacy.tokenizer import Tokenizer
 from spacy.util import compile_infix_regex
+from services.spacy_cache import SpacyPipelineCache
 from services.text_sanitizer import TextSanitizer
 from services.vocabulary_tokens import vocabulary_tokens
 
@@ -18,9 +21,9 @@ class MissingLanguageModelError(RuntimeError):
 class PreprocessingService:
     """Preprocess raw text using spaCy."""
 
-    def __init__(self) -> None:
+    def __init__(self, cache: SpacyPipelineCache | None = None) -> None:
         """Initialize the spaCy NLP pipeline."""
-        self._models: Dict[str, Any] = {}
+        self._cache = cache if cache is not None else SpacyPipelineCache()
 
     def _get_nlp(self, language: str):
         lang_map = {
@@ -31,24 +34,26 @@ class PreprocessingService:
             "english": "en_core_web_sm"
         }
         model_name = lang_map.get(language.lower(), "en_core_web_sm")
-        
-        if model_name not in self._models:
+
+        def load() -> Language:
             try:
-                self._models[model_name] = spacy.load(model_name, disable=["ner", "parser"])
+                nlp = spacy.load(model_name, exclude=["ner", "parser"])
                 # Also recognize semicolons without surrounding whitespace.
-                self._models[model_name].tokenizer.infix_finditer = compile_infix_regex(
-                    [*self._models[model_name].Defaults.infixes, r";"]
+                cast(Tokenizer, nlp.tokenizer).infix_finditer = compile_infix_regex(
+                    [*(nlp.Defaults.infixes or ()), r";"]
                 ).finditer
-                self._models[model_name].add_pipe("sentencizer", config={
+                nlp.add_pipe("sentencizer", config={
                     "punct_chars": sorted(set(Sentencizer.default_punct_chars) | {";"}),
                 })
+                return nlp
             except OSError as error:
                 raise MissingLanguageModelError(
                     f"The {language} language model ({model_name}) is missing. "
                     "Run `npm run bootstrap` from the project root, "
                     "then restart the backend."
                 ) from error
-        return self._models[model_name]
+
+        return self._cache.use(f"preprocessing:{model_name}", load)
 
     def process_text(
         self, text: str, language: str = "english", filtering_method: str = "spacy"
@@ -70,66 +75,65 @@ class PreprocessingService:
         # Split into paragraphs natively to preserve explicit line breaks
         raw_paragraphs = [p.strip() for p in text.split("\n\n") if p.strip()]
 
-        nlp = self._get_nlp(language)
+        with self._get_nlp(language) as nlp:
+            # Process the whole paragraph with spaCy in batches
+            for p_idx, doc in enumerate(nlp.pipe(raw_paragraphs, batch_size=50)):
 
-        # Process the whole paragraph with spaCy in batches
-        for p_idx, doc in enumerate(nlp.pipe(raw_paragraphs, batch_size=50)):
+                sentences_data = []
+                current_sentence = ""
+                for sent in doc.sents:
+                    s_text = sent.text.strip()
+                    if not s_text:
+                        continue
 
-            sentences_data = []
-            current_sentence = ""
-            for sent in doc.sents:
-                s_text = sent.text.strip()
-                if not s_text:
-                    continue
-                    
-                if current_sentence:
-                    # Repair spurious boundaries, but retain explicit semicolon breaks.
-                    if (not current_sentence.rstrip('"”’»\')').endswith(";")
-                            and (s_text[0].islower() or len(s_text) <= 2 or not any(c.isalpha() for c in s_text))):
-                        current_sentence += " " + s_text
+                    if current_sentence:
+                        # Repair spurious boundaries, but retain explicit semicolon breaks.
+                        if (not current_sentence.rstrip('"”’»\')').endswith(";")
+                                and (s_text[0].islower() or len(s_text) <= 2 or not any(c.isalpha() for c in s_text))):
+                            current_sentence += " " + s_text
+                        else:
+                            sentences_data.append({
+                                "index": len(sentences_data),
+                                "text": current_sentence,
+                            })
+                            current_sentence = s_text
                     else:
-                        sentences_data.append({
-                            "index": len(sentences_data),
-                            "text": current_sentence,
-                        })
                         current_sentence = s_text
-                else:
-                    current_sentence = s_text
-                    
-            if current_sentence:
-                sentences_data.append({
-                    "index": len(sentences_data),
-                    "text": current_sentence,
-                })
 
-            paragraphs_data.append(
-                {
-                    "index": p_idx,
-                    "sentences": sentences_data,
-                }
-            )
+                if current_sentence:
+                    sentences_data.append({
+                        "index": len(sentences_data),
+                        "text": current_sentence,
+                    })
 
-            # Counts are local and complete. The legacy filtering_method argument
-            # remains accepted for saved intake options; it no longer discards words.
-            for token in vocabulary_tokens(doc, nlp, language):
-                lemma = unicodedata.normalize("NFC", token.lemma)
-                if lemma == "-PRON-":
-                    lemma = token.form
-                if language.strip().lower() == "german" and token.pos in {"NOUN", "PROPN"}:
-                    lemma = lemma.capitalize() if token.pos == "NOUN" else lemma
-                else:
-                    lemma = lemma.lower()
-                word_counts[lemma] += 1
-                form = unicodedata.normalize("NFC", token.form)
-                word_forms.setdefault(lemma, Counter())[(form, token.pos, token.analysis_form)] += 1
+                paragraphs_data.append(
+                    {
+                        "index": p_idx,
+                        "sentences": sentences_data,
+                    }
+                )
 
-        word_frequencies = [
-            {"word": word, "count": count, "forms": [
-                {"form": form, "pos": pos, "count": occurrences,
-                 **({"analysis_form": analysis_form} if analysis_form else {})}
-                for (form, pos, analysis_form), occurrences in sorted(
-                    word_forms[word].items(), key=lambda item: (item[0][0], item[0][1], item[0][2] or ""))
-            ]}
-            for word, count in sorted(word_counts.items(), key=lambda item: (-item[1], item[0]))
-        ]
-        return paragraphs_data, word_frequencies
+                # Counts are local and complete. The legacy filtering_method argument
+                # remains accepted for saved intake options; it no longer discards words.
+                for token in vocabulary_tokens(doc, nlp, language):
+                    lemma = unicodedata.normalize("NFC", token.lemma)
+                    if lemma == "-PRON-":
+                        lemma = token.form
+                    if language.strip().lower() == "german" and token.pos in {"NOUN", "PROPN"}:
+                        lemma = lemma.capitalize() if token.pos == "NOUN" else lemma
+                    else:
+                        lemma = lemma.lower()
+                    word_counts[lemma] += 1
+                    form = unicodedata.normalize("NFC", token.form)
+                    word_forms.setdefault(lemma, Counter())[(form, token.pos, token.analysis_form)] += 1
+
+            word_frequencies = [
+                {"word": word, "count": count, "forms": [
+                    {"form": form, "pos": pos, "count": occurrences,
+                     **({"analysis_form": analysis_form} if analysis_form else {})}
+                    for (form, pos, analysis_form), occurrences in sorted(
+                        word_forms[word].items(), key=lambda item: (item[0][0], item[0][1], item[0][2] or ""))
+                ]}
+                for word, count in sorted(word_counts.items(), key=lambda item: (-item[1], item[0]))
+            ]
+            return paragraphs_data, word_frequencies

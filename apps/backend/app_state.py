@@ -12,6 +12,7 @@ from services.dictionary_service import DictionaryService
 from services.llm_service import LlmService
 from services.provider_governor import ProviderGovernor
 from services.preprocessing_service import PreprocessingService
+from services.spacy_cache import shared_spacy_cache
 from services.text_service import TextService
 from services.vocabulary_service import VocabularyService
 
@@ -50,7 +51,7 @@ llm_service.translation_engine = azure_translation_service
 text_service = TextService(
     repository=text_repository,
     llm=llm_service,
-    preprocessing=PreprocessingService(),
+    preprocessing=PreprocessingService(shared_spacy_cache),
     dictionary=DictionaryService(),
     job_repository=job_repository,
     cache_repository=cache_repository,

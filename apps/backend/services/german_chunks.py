@@ -1,31 +1,31 @@
 """German source groups over a pinned dependency parser; no provider calls."""
 from collections import Counter
-import threading
 import re
 from services.hint_validation import word_key
+from services.spacy_cache import SpacyPipelineCache
 from importlib.metadata import version
 import spacy
 
 RULE_VERSION = "de-alignment-v3"
 
 class GermanChunker:
-    def __init__(self):
-        self._nlp = None
-        self._lock = threading.Lock()
+    def __init__(self, cache: SpacyPipelineCache | None = None):
+        self._cache = cache if cache is not None else SpacyPipelineCache()
         self.version = RULE_VERSION + ":" + version("de-core-news-sm")
 
+    def _pipeline(self):
+        return self._cache.use(
+            "german-parser", lambda: spacy.load("de_core_news_sm", exclude=["ner"])
+        )
+
     def parse(self, source: str) -> dict:
-        with self._lock:
-            if self._nlp is None:
-                self._nlp = spacy.load("de_core_news_sm", disable=["ner"])
-            return chunk_sentence(self._nlp, source)
+        with self._pipeline() as nlp:
+            return chunk_sentence(nlp, source)
 
     def grammar_evidence(self, source: str) -> dict:
         spans = [(m.start(), m.end()) for m in re.finditer(r"\S+", source) if word_key(m.group())]
-        with self._lock:
-            if self._nlp is None:
-                self._nlp = spacy.load("de_core_news_sm", disable=["ner"])
-            doc = self._nlp(source)
+        with self._pipeline() as nlp:
+            doc = nlp(source)
             def ids(token):
                 return [i for i, (a, b) in enumerate(spans) if a < token.idx + len(token) and token.idx < b]
             return {"status": "predicted", "model": self.version,
